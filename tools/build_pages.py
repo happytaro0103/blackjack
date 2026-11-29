@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "6"
+CSS_VER = "7"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 PAGES = ARTICLES + ["privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "es", "zh-Hant"]
