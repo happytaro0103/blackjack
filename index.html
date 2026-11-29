@@ -55,8 +55,12 @@
     font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
     background:#0a3d2e;
     color:#fff;
-    height:100vh;
-    height:100dvh;
+    /* 画面の高さを数値（100vh/100dvh）で指定せず、画面の四辺に合わせる。
+       iPhone のホーム画面から開いたとき、100dvh がステータスバーの分だけ短く計算され
+       下に余白ができるため */
+    position:fixed;
+    top:0; right:0; bottom:0; left:0;
+    height:auto;
     display:flex;
     flex-direction:column;
     align-items:center;
