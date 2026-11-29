@@ -62,7 +62,7 @@
     align-items:center;
     padding:8px 10px;
     padding-top:calc(env(safe-area-inset-top) + 8px);
-    padding-bottom:calc(env(safe-area-inset-bottom) + 8px);
+    padding-bottom:0; /* 画面下の余白はフッターの内側でとる（ホーム画面から開いたときにフッターが浮かないように） */
     padding-left:calc(env(safe-area-inset-left) + 10px);
     padding-right:calc(env(safe-area-inset-right) + 10px);
   }
@@ -474,6 +474,8 @@ footer {
   backdrop-filter: blur(4px);
   border-top: 1px solid rgba(255,255,255,0.15);
   padding: 8px 12px;
+  /* iPhone のホームインジケーター用の領域を、フッターの下の余白として使う */
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
   font-size: clamp(0.65rem, 1.7vw, 0.75rem);
   text-align: center;
   margin-top: 6px;
