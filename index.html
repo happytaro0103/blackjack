@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149"
+     crossorigin="anonymous"></script>
+<meta name="google-site-verification" content="qkZHKfx9IrwYdXMTGgzPEJfvsBAdCzm8cgZHOSYMVjU" />
+<meta charset="UTF-8">
+<meta name="description" content="ブラックジャックの基本戦略（ベーシックストラテジー）を問題形式で練習できる無料トレーナー。S17/H17・DAS・サレンダーなどハウスルールに対応し、間違えた問題は自動で復習できます。">
+<link rel="canonical" href="https://happytaro0103.github.io/blackjack-trainer/">
+<link rel="alternate" hreflang="ja" href="https://happytaro0103.github.io/blackjack-trainer/">
+<link rel="alternate" hreflang="en" href="https://happytaro0103.github.io/blackjack-trainer/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://happytaro0103.github.io/blackjack-trainer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ブラックジャック基本戦略トレーナー">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ブラックジャック基本戦略トレーナー（ハウスルール対応版）">
+<meta property="og:description" content="ブラックジャックの基本戦略（ベーシックストラテジー）を問題形式で練習できる無料トレーナー。S17/H17・DAS・サレンダーなどハウスルールに対応し、間違えた問題は自動で復習できます。">
+<meta property="og:url" content="https://happytaro0103.github.io/blackjack-trainer/">
+<meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.jpeg">
+<meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ブラックジャック基本戦略トレーナー（ハウスルール対応版）</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BJ&#x6226;&#x7565;">
+<meta name="theme-color" content="#0a3d2e">
+<link rel="apple-touch-icon" href="./icon-192.jpeg">
+<link rel="icon" href="./icon-192.jpeg">
+
+<style>
+  :root{
+    --bg:#0a3d2e;
+    --card-bg:#ffffff;
+    --card-border:#333;
+    --accent:#f2c14e;
+    --correct:#4fd487;
+    --wrong:#e8635f;
+    --double:#4a90d9;
+    --split:#b07be0;
+    --surrender:#8a8a8a;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    height:100%;
+    overflow:hidden;
+    overscroll-behavior:none;
+    touch-action:manipulation;
+  }
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    background:#0a3d2e;
+    color:#fff;
+    height:100vh;
+    height:100dvh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:8px 10px;
+    padding-top:calc(env(safe-area-inset-top) + 8px);
+    padding-bottom:calc(env(safe-area-inset-bottom) + 8px);
+    padding-left:calc(env(safe-area-inset-left) + 10px);
+    padding-right:calc(env(safe-area-inset-right) + 10px);
+  }
+  h1{
+    font-size:clamp(0.85rem,2.2vw,1.15rem);
+    margin:0 0 6px 0;
+    text-align:center;
+    flex-shrink:0;
+  }
+  .view{
+    display:none;
+    width:100%;
+    max-width:720px;
+    flex:1;
+    min-height:0;
+    flex-direction:column;
+    align-items:center;
+    overflow-y:auto;
+  }
+  .view.active{ display:flex; }
+
+  .storage-warning{
+    display:none;
+    width:100%;
+    background:rgba(232,99,95,0.25);
+    border:1px solid rgba(232,99,95,0.6);
+    border-radius:8px;
+    padding:5px 10px;
+    font-size:clamp(0.62rem,1.6vw,0.75rem);
+    text-align:center;
+    margin-bottom:6px;
+    flex-shrink:0;
+  }
+  .storage-warning.show{ display:block; }
+
+  .menu-icon{
+    width:clamp(120px,38vw,180px);
+    height:clamp(120px,38vw,180px);
+    border-radius:0;
+    box-shadow:none;
+    margin:8px 0 14px 0;
+    object-fit:contain;
+    background:transparent;
+  }
+  .menu-stats{
+    display:flex;
+    gap:6px;
+    font-size:clamp(0.62rem,1.6vw,0.75rem);
+    margin-bottom:12px;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+  }
+  .disclaimer{
+    margin:10px 0 2px;
+    padding:0 8px;
+    font-size:clamp(0.62rem,1.6vw,0.72rem);
+    line-height:1.6;
+    opacity:0.6;
+    text-align:center;
+  }
+  .menu-stats-sub{ margin-top:-6px; opacity:0.85; }
+  .modal-hand{
+    font-size:clamp(0.78rem,2vw,0.88rem);
+    text-align:center;
+    opacity:0.85;
+    margin:-4px 0 10px 0;
+  }
+  .kbd-hint{
+    font-size:0.68rem;
+    opacity:0.55;
+    text-align:center;
+    margin-top:6px;
+  }
+  @media (hover:none){ .kbd-hint{ display:none; } }
+  .menu-stats > span{
+    background:rgba(0,0,0,0.25);
+    padding:3px 8px;
+    border-radius:8px;
+  }
+  .menu-stats .info-link{
+    background:transparent;
+    text-decoration:underline;
+    opacity:0.75;
+    cursor:pointer;
+    padding:3px 4px;
+  }
+  .menu-stats .info-link:active{
+    opacity:1;
+  }
+  .menu-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    width:100%;
+    margin-bottom:14px;
+  }
+  .menu-btn{
+    padding:14px 10px;
+    font-size:clamp(0.9rem,2.4vw,1.05rem);
+    border:none;
+    border-radius:14px;
+    background:var(--accent);
+    color:#222;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    text-align:center;
+  }
+  .menu-btn:active{ transform:scale(0.98); }
+  .menu-btn.secondary{
+    background:rgba(255,255,255,0.12);
+    color:#fff;
+  }
+  .menu-btn-sub{
+    display:block;
+    margin-top:4px;
+    font-size:0.72em;
+    font-weight:normal;
+    opacity:0.85;
+  }
+  .menu-reset{
+    font-size:clamp(0.62rem,1.6vw,0.72rem);
+    text-decoration:underline;
+    opacity:0.7;
+    cursor:pointer;
+    margin-bottom:8px;
+  }
+  .menu-backup-row{
+    display:flex;
+    gap:8px;
+    width:100%;
+    margin-bottom:10px;
+  }
+  .menu-backup-btn{
+    flex:1;
+    padding:9px 6px;
+    font-size:clamp(0.62rem,1.6vw,0.75rem);
+    box-shadow:none;
+  }
+
+  .rules-panel-page{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    padding:6px 4px 24px 4px;
+  }
+  .rule-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    font-size:clamp(0.7rem,1.8vw,0.82rem);
+    flex-wrap:wrap;
+  }
+  .rule-label{ opacity:0.9; }
+  .toggle-group{
+    display:flex;
+    gap:4px;
+    background:rgba(255,255,255,0.08);
+    border-radius:8px;
+    padding:3px;
+  }
+  .toggle-btn{
+    padding:5px 8px;
+    font-size:clamp(0.65rem,1.7vw,0.78rem);
+    border:none;
+    border-radius:6px;
+    background:transparent;
+    color:#ddd;
+    cursor:pointer;
+    font-weight:bold;
+  }
+  .toggle-btn.active{
+    background:var(--accent);
+    color:#222;
+  }
+  .deck-select{
+    padding:5px 7px;
+    border-radius:6px;
+    border:none;
+    background:rgba(255,255,255,0.12);
+    color:#fff;
+    font-size:clamp(0.65rem,1.7vw,0.78rem);
+  }
+  .rule-note{
+    font-size:clamp(0.6rem,1.5vw,0.7rem);
+    opacity:0.6;
+    line-height:1.3;
+  }
+
+  .play-header{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:6px;
+    flex-shrink:0;
+  }
+  .back-btn{
+    padding:6px 12px;
+    font-size:clamp(0.68rem,1.8vw,0.8rem);
+    border:none;
+    border-radius:8px;
+    background:rgba(255,255,255,0.15);
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+  }
+  .mode-badge{
+    font-size:clamp(0.68rem,1.8vw,0.8rem);
+    font-weight:bold;
+    color:var(--accent);
+    background:rgba(0,0,0,0.3);
+    padding:5px 10px;
+    border-radius:8px;
+  }
+  .stats{
+    display:flex;
+    gap:6px;
+    font-size:clamp(0.6rem,1.45vw,0.72rem);
+    margin-bottom:4px;
+    flex-wrap:wrap;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .stats > span{
+    background:rgba(0,0,0,0.25);
+    padding:2px 6px;
+    border-radius:8px;
+  }
+  .table-area{
+    width:100%;
+    background:rgba(0,0,0,0.2);
+    border-radius:16px;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1;
+    min-height:0;
+    justify-content:space-around;
+  }
+  .row-label{
+    font-size:clamp(0.75rem,1.9vw,0.9rem);
+    opacity:0.85;
+    margin-bottom:4px;
+    text-align:center;
+  }
+  .cards-row{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .card{
+    width:clamp(68px,21vw,108px);
+    height:clamp(98px,30vw,156px);
+    background:var(--card-bg);
+    color:var(--card-border);
+    border-radius:10px;
+    border:1px solid var(--card-border);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:5px 7px;
+    font-weight:bold;
+    box-shadow:0 4px 8px rgba(0,0,0,0.28);
+  }
+  .card.red{color:#c0392b;}
+  .card .rank-top{font-size:clamp(1.05rem,3.4vw,1.55rem);line-height:1;}
+  .card .suit-mid{font-size:clamp(1.7rem,5.8vw,2.7rem);text-align:center;}
+  .card .rank-bottom{font-size:clamp(1.05rem,3.4vw,1.55rem);align-self:flex-end;transform:rotate(180deg);line-height:1;}
+  .total-badge{
+    text-align:center;
+    font-size:clamp(0.8rem,2vw,1rem);
+    margin-top:4px;
+    font-weight:bold;
+    color:var(--accent);
+    min-height:0;
+  }
+  .question-text{
+    text-align:center;
+    font-size:clamp(0.85rem,2.2vw,1.05rem);
+    margin:2px 0;
+  }
+  .choices{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+    margin-top:2px;
+  }
+  button.choice{
+    padding:10px 4px;
+    font-size:clamp(0.78rem,2.1vw,0.95rem);
+    border:none;
+    border-radius:10px;
+    background:var(--accent);
+    color:#222;
+    font-weight:bold;
+    cursor:pointer;
+    transition:transform 0.1s, background 0.15s, color 0.15s;
+  }
+  button.choice:disabled{opacity:0.55;cursor:not-allowed;}
+  button.choice:active{transform:scale(0.97);}
+  button.choice.flash-correct{ background:var(--correct)!important; color:#08301c!important; opacity:1!important; }
+  button.choice.flash-wrong{ background:var(--wrong)!important; color:#fff!important; opacity:1!important; }
+  button.choice.flash-answer{ background:var(--correct)!important; color:#08301c!important; opacity:1!important; box-shadow:0 0 0 2px #fff inset; }
+
+  .review-empty{
+    display:none;
+    flex:1;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:14px;
+    padding:20px;
+  }
+  .review-empty.show{ display:flex; }
+  .review-empty p{
+    font-size:clamp(0.85rem,2.2vw,1rem);
+    line-height:1.6;
+  }
+
+  .modal-overlay{
+    position:fixed;
+    top:0; left:0; right:0; bottom:0;
+    background:rgba(0,0,0,0.72);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    z-index:50;
+  }
+  .modal-overlay.show{ display:flex; }
+  .modal-box{
+    background:#12463a;
+    border-radius:16px;
+    padding:18px 18px 16px 18px;
+    max-width:520px;
+    width:100%;
+    max-height:88vh;
+    overflow-y:auto;
+    box-shadow:0 8px 24px rgba(0,0,0,0.5);
+  }
+  .modal-result{
+    font-size:clamp(1rem,2.8vw,1.25rem);
+    font-weight:bold;
+    margin-bottom:8px;
+    text-align:center;
+  }
+  .modal-result.correct{ color:var(--correct); }
+  .modal-result.wrong{ color:var(--wrong); }
+  .modal-explain{
+    font-size:clamp(0.82rem,2.2vw,0.95rem);
+    line-height:1.6;
+    background:rgba(0,0,0,0.25);
+    border-radius:10px;
+    padding:10px 12px;
+    margin-bottom:10px;
+  }
+  .modal-explain .rule-context{
+    display:block;
+    margin-top:8px;
+    font-size:clamp(0.7rem,1.9vw,0.8rem);
+    opacity:0.75;
+    border-top:1px solid rgba(255,255,255,0.15);
+    padding-top:6px;
+  }
+  .modal-title{
+    font-size:clamp(0.95rem,2.6vw,1.15rem);
+    font-weight:bold;
+    margin-bottom:10px;
+    text-align:center;
+    color:var(--accent);
+  }
+  
+  .modal-close-btn{
+    width:100%;
+    padding:14px 10px;
+    font-size:clamp(0.9rem,2.4vw,1.05rem);
+    border:none;
+    border-radius:14px;
+    background:rgba(255,255,255,0.12);
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+  }
+  .modal-close-btn:active{ transform:scale(0.98); }
+
+  .next-btn{
+    width:100%;
+    padding:12px;
+    font-size:1rem;
+    border:none;
+    border-radius:10px;
+    background:#fff;
+    color:#0a3d2e;
+    font-weight:bold;
+    cursor:pointer;
+  }
+
+footer {
+  flex-shrink: 0;
+  width: 100%;
+  background: rgba(10,61,46,0.95);
+  backdrop-filter: blur(4px);
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding: 10px 16px;
+  font-size: clamp(0.65rem, 1.7vw, 0.75rem);
+  text-align: center;
+  margin-top: 8px;
+}
+footer a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+footer a:active {
+  color: rgba(255,255,255,1);
+}
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+}
+footer .footer-links a:not(:first-child) {
+  border-left: 1px solid rgba(255,255,255,0.35);
+  padding-left: 14px;
+  margin-left: 14px;
+}
+
+  .chart-wrap{
+    width:100%;
+    overflow-x:auto;
+    margin-bottom:14px;
+  }
+  .chart-title{
+    font-size:clamp(0.82rem,2.1vw,0.98rem);
+    font-weight:bold;
+    color:var(--accent);
+    margin:10px 0 6px 0;
+    text-align:center;
+  }
+  .chart-rule-summary{
+    font-size:clamp(0.6rem,1.5vw,0.7rem);
+    opacity:0.7;
+    text-align:center;
+    margin-bottom:10px;
+  }
+  table.chart-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:clamp(0.58rem,1.6vw,0.72rem);
+  }
+  table.chart-table th, table.chart-table td{
+    border:1px solid rgba(255,255,255,0.25);
+    text-align:center;
+    padding:4px 2px;
+    min-width:24px;
+  }
+  table.chart-table th{
+    background:rgba(0,0,0,0.35);
+  }
+  table.chart-table td.act-hit{ background:#c0453f; color:#fff; }
+  table.chart-table td.act-stand{ background:var(--correct); color:#08301c; }
+  table.chart-table td.act-double{ background:#2f6fb5; color:#fff; }
+  table.chart-table td.act-split{ background:#8a4fc4; color:#fff; }
+  table.chart-table td.act-surrender{ background:#6b6b6b; color:#fff; }
+  .chart-legend{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    font-size:clamp(0.62rem,1.6vw,0.74rem);
+    margin-bottom:14px;
+  }
+  .chart-legend span{
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .chart-legend .swatch{
+    width:12px;
+    height:12px;
+    border-radius:3px;
+    display:inline-block;
+  }
+
+  /* 縦長だが高さが小さい画面（iPhone SE など）: カードとアイコンを縮めて回答ボタンを画面内に収める */
+  @media (orientation: portrait) and (max-height: 640px){
+    h1{ margin-bottom:4px; }
+    .menu-icon{ width:84px; height:84px; margin:2px 0 8px 0; }
+    .menu-buttons{ gap:8px; margin-bottom:10px; }
+    .menu-btn{ padding:10px 10px; }
+    .menu-stats{ margin-bottom:8px; }
+    .table-area{ padding:8px; gap:4px; }
+    .card{ width:62px; height:90px; padding:4px 6px; }
+    .card .rank-top, .card .rank-bottom{ font-size:1rem; }
+    .card .suit-mid{ font-size:1.6rem; }
+    .row-label{ margin-bottom:2px; }
+    button.choice{ padding:9px 4px; }
+  }
+  /* 横向きのスマホ: メニューは左に成績、右にボタンを並べる */
+  @media (orientation: landscape) and (max-height: 520px){
+    #menuView.active{
+      display:grid;
+      grid-template-columns:minmax(220px,36%) 1fr;
+      grid-template-areas:
+        "icon   buttons"
+        "stats  buttons"
+        "sub    buttons"
+        "disc   backup"
+        "reset  backup";
+      grid-template-rows:auto auto 1fr auto auto;
+      column-gap:18px;
+      align-content:start;
+      align-items:start;
+    }
+    #menuView > .menu-icon{ grid-area:icon; justify-self:center; width:56px; height:56px; margin:0 0 4px 0; }
+    #menuView > .menu-stats{ grid-area:stats; margin-bottom:4px; }
+    #menuView > .menu-stats-sub{ grid-area:sub; margin-top:0; margin-bottom:0; }
+    #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0 0; font-size:0.6rem; }
+    #menuView > .menu-reset{ grid-area:reset; justify-self:center; margin:4px 0 0 0; }
+    #menuView > .menu-buttons{ grid-area:buttons; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+    #menuView > .menu-backup-row{ grid-area:backup; margin-bottom:0; }
+    #menuView .menu-btn{ padding:8px 6px; }
+    #menuView .menu-btn-sub{ font-size:0.66em; margin-top:2px; }
+  }
+  /* 横向きのスマホ: 手札と回答ボタンを横に並べる */
+  @media (orientation: landscape) and (max-height: 520px){
+    .table-area{
+      display:grid;
+      grid-template-columns:auto auto minmax(200px,1fr);
+      grid-template-areas:"dealer player question" "dealer player choices" "dealer player hint";
+      align-items:center;
+      column-gap:14px;
+    }
+    .table-area > div:nth-child(1){ grid-area:dealer; }
+    .table-area > div:nth-child(2){ grid-area:player; }
+    .table-area > .question-text{ grid-area:question; }
+    .table-area > .choices{ grid-area:choices; }
+    .table-area > .kbd-hint{ grid-area:hint; }
+    .card{ width:auto; height:min(34vh,112px); aspect-ratio:68/98; }
+    .cards-row{ flex-wrap:nowrap; gap:8px; }
+  }
+  @media (max-width: 400px){
+    footer .footer-links a:not(:first-child){ padding-left:10px; margin-left:10px; }
+  }
+  @media (orientation: landscape) and (max-height: 520px){
+    h1{ font-size:0.78rem; margin-bottom:4px; }
+    .menu-icon{ width:80px; height:80px; margin-bottom:8px; border-radius:0; box-shadow:none; }
+    .stats{ font-size:0.58rem; gap:4px; }
+    .table-area{ padding:6px; gap:4px; }
+    .row-label{ font-size:0.68rem; margin-bottom:2px; }
+    .card .suit-mid{ font-size:clamp(1.2rem,4vw,1.9rem); }
+    .question-text{ font-size:0.78rem; margin:1px 0; }
+    button.choice{ padding:7px 4px; font-size:0.75rem; }
+  }
+  footer .footer-links, footer .footer-links a{ font-size:0.8rem; }
+</style>
+</head>
+<body>
+
+<h1 data-i18n="h1">&spades; ブラックジャック基本戦略トレーナー &hearts;</h1>
+
+<div class="storage-warning" id="storageWarning" data-i18n="storageWarning">この端末ではデータ保存が無効になっています（プライベートブラウズ中など）。進捗は記録されません。</div>
+
+<div class="view active" id="menuView">
+  <img class="menu-icon" src="./icon-512.jpeg" alt="アプリアイコン" data-i18n-alt="iconAlt">
+
+  <div class="menu-stats">
+    <span><span data-i18n="sTotal">出題数</span>: <b id="menuStatTotal">0</b></span>
+    <span><span data-i18n="sRate">正答率</span>: <b id="menuStatRate">0%</b></span>
+    <span><span data-i18n="sBest">最高連続</span>: <b id="menuStatBestStreak">0</b></span>
+    <span class="info-link" id="infoTrigger" role="button" tabindex="0" data-i18n="about">アプリについて</span>
+    <span class="info-link" id="langToggle" role="button" tabindex="0">English</span>
+  </div>
+  <div class="menu-stats menu-stats-sub">
+    <span><span data-i18n="sHard">ハード</span>: <b id="menuHardRate">-</b></span>
+    <span><span data-i18n="sSoft">ソフト</span>: <b id="menuSoftRate">-</b></span>
+    <span><span data-i18n="sPair">ペア</span>: <b id="menuPairRate">-</b></span>
+  </div>
+
+  <div class="menu-buttons">
+    <button class="menu-btn" id="btnGoPlay">
+      <span data-i18n="mPlay">ランダム出題</span>
+      <span class="menu-btn-sub" data-i18n="mPlaySub">全パターンからランダムに出題（復習期日の問題も混在）</span>
+    </button>
+    <button class="menu-btn secondary" id="btnGoReview">
+      <span data-i18n="mReview">復習</span>
+      <span class="menu-btn-sub" id="btnReviewSub">今日の復習 0問</span>
+    </button>
+    <button class="menu-btn secondary" id="btnGoChart">
+      <span data-i18n="mChart">戦略表</span>
+      <span class="menu-btn-sub" data-i18n="mChartSub">基本戦略の全パターン一覧</span>
+    </button>
+    <button class="menu-btn secondary" id="btnGoRules">
+      <span data-i18n="mRules">ハウスルール設定</span>
+      <span class="menu-btn-sub" data-i18n="mRulesSub">S17/H17・DAS・サレンダーなどのルールを変更</span>
+    </button>
+  </div>
+
+
+  <div class="menu-backup-row">
+    <button class="menu-btn secondary menu-backup-btn" id="exportProgressBtn" data-i18n="export">進捗をエクスポート</button>
+    <button class="menu-btn secondary menu-backup-btn" id="importProgressBtn" data-i18n="import">進捗をインポート</button>
+    <input type="file" id="importFileInput" accept="application/json" style="display:none;">
+  </div>
+
+  <div class="menu-reset" id="resetStatsBtn" data-i18n="reset">統計・復習履歴・設定をリセット</div>
+
+  <p class="disclaimer" data-i18n="disclaimer">当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。</p>
+
+</div>
+
+<div class="view" id="playView">
+  <div class="play-header">
+    <button class="back-btn" id="backFromPlay" data-i18n="menu">メニュー</button>
+    <span class="mode-badge" id="modeBadge" data-i18n="mPlay">ランダム出題</span>
+  </div>
+
+  <div class="stats">
+    <span><span data-i18n="sTotal">出題数</span>: <b id="statTotal">0</b></span>
+    <span><span data-i18n="sRate">正答率</span>: <b id="statRate">0%</b></span>
+    <span><span data-i18n="sStreak">連続正解</span>: <b id="statStreak">0</b></span>
+    <span><span data-i18n="sToday">今日の復習</span>: <b id="statReview">0</b></span>
+  </div>
+
+  <div class="table-area" id="tableArea">
+    <div>
+      <div class="row-label" data-i18n="dealerLabel">ディーラーの見せ札</div>
+      <div class="cards-row" id="dealerCards"></div>
+    </div>
+    <div>
+      <div class="row-label" data-i18n="playerLabel">あなたの手札</div>
+      <div class="cards-row" id="playerCards"></div>
+      <div class="total-badge" id="playerTotal"></div>
+    </div>
+
+    <div class="question-text" data-i18n="question">あなたのコールは？</div>
+    <div class="choices" id="choicesArea">
+      <button class="choice" data-action="hit" data-i18n="a_hit">ヒット</button>
+      <button class="choice" data-action="stand" data-i18n="a_stand">スタンド</button>
+      <button class="choice" data-action="double" data-i18n="a_double">ダブルダウン</button>
+      <button class="choice" data-action="split" data-i18n="a_split">スプリット</button>
+      <button class="choice" data-action="surrender" id="surrenderBtn" style="display:none;" data-i18n="a_surrender">サレンダー</button>
+    </div>
+    <div class="kbd-hint" data-i18n="kbd">キーボード: H ヒット / S スタンド / D ダブル / P スプリット / R サレンダー / Enter 次へ</div>
+  </div>
+
+  <div class="review-empty" id="reviewEmpty">
+    <p id="reviewEmptyText" data-i18n="reviewNone">復習待ちの問題はありません。<br>間違えた問題はここに自動的に追加されます。</p>
+    <button class="next-btn" id="reviewEmptyBackBtn" style="max-width:280px;" data-i18n="menu">メニュー</button>
+  </div>
+</div>
+
+<div class="view" id="chartView">
+  <div class="play-header">
+    <button class="back-btn" id="backFromChart" data-i18n="menu">メニュー</button>
+    <span class="mode-badge" data-i18n="mChart">戦略表</span>
+  </div>
+  <div class="chart-rule-summary" id="chartRuleSummary"></div>
+  <div class="chart-legend">
+    <span><i class="swatch" style="background:#c0453f"></i><span data-i18n="a_hit">ヒット</span></span>
+    <span><i class="swatch" style="background:var(--correct)"></i><span data-i18n="a_stand">スタンド</span></span>
+    <span><i class="swatch" style="background:#2f6fb5"></i><span data-i18n="a_double">ダブルダウン</span></span>
+    <span><i class="swatch" style="background:#8a4fc4"></i><span data-i18n="a_split">スプリット</span></span>
+    <span><i class="swatch" style="background:#6b6b6b"></i><span data-i18n="a_surrender">サレンダー</span></span>
+  </div>
+  <div id="chartContent"></div>
+</div>
+
+<div class="view" id="rulesView">
+  <div class="play-header">
+    <button class="back-btn" id="backFromRules" data-i18n="menu">メニュー</button>
+    <span class="mode-badge" data-i18n="mRules">ハウスルール設定</span>
+  </div>
+  <div class="rules-panel-page">
+    <div class="rule-row">
+      <span class="rule-label" data-i18n="rSoft17">ディーラーのソフト17</span>
+      <div class="toggle-group" data-rule="soft17">
+        <button class="toggle-btn" data-value="S17" data-i18n="tS17">S17（スタンド）</button>
+        <button class="toggle-btn" data-value="H17" data-i18n="tH17">H17（ヒット）</button>
+      </div>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label" data-i18n="rDas">スプリット後のダブル（DAS）</span>
+      <div class="toggle-group" data-rule="das">
+        <button class="toggle-btn" data-value="yes" data-i18n="tDasY">DASあり</button>
+        <button class="toggle-btn" data-value="no" data-i18n="tDasN">DASなし</button>
+      </div>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label" data-i18n="rSur">サレンダー（レイトサレンダー）</span>
+      <div class="toggle-group" data-rule="surrender">
+        <button class="toggle-btn" data-value="yes" data-i18n="tSurY">あり（LS）</button>
+        <button class="toggle-btn" data-value="no" data-i18n="tSurN">なし</button>
+      </div>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label" data-i18n="rDr">ダブルダウン制限</span>
+      <div class="toggle-group" data-rule="doubleRestriction">
+        <button class="toggle-btn" data-value="any" data-i18n="tDrAny">2枚ならどれでも</button>
+        <button class="toggle-btn" data-value="9-11" data-i18n="tDr911">9・10・11のみ</button>
+      </div>
+    </div>
+    <div class="rule-row">
+      <span class="rule-label" data-i18n="rDecks">デッキ数（参考表示）</span>
+      <select class="deck-select" id="deckSelect">
+        <option value="4" data-i18n="d4">4デッキ</option>
+        <option value="6" selected data-i18n="d6">6デッキ（一般的）</option>
+        <option value="8" data-i18n="d8">8デッキ</option>
+      </select>
+    </div>
+    <div class="rule-note" data-i18n="ruleNote">
+      S17/H17・DAS・サレンダー・ダブルダウン制限の有無で判断が変わるマスがあります。このアプリの基本戦略は4〜8デッキ用です（4〜8デッキの間では判断はほぼ同じため、デッキ数は参考表示です）。1〜2デッキのテーブルでは一部の判断が変わるのでご注意ください。設定変更はランダム出題・復習・戦略表すべてに反映されます。
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-result" id="modalResult"></div>
+    <div class="modal-hand" id="modalHand"></div>
+    <div class="modal-explain" id="modalExplain"></div>
+    <button class="next-btn" id="nextBtn" data-i18n="next">次の問題 &#x2192;</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="infoModalOverlay">
+  <div class="modal-box">
+    <div class="modal-title" data-i18n="about">アプリについて</div>
+    <div class="modal-explain" data-i18n="aboutText">
+      基本戦略はハードハンド・ソフトハンド・ペアの3種類です。<br><br>
+      間違えた問題は、エビングハウスの忘却曲線の考え方に基づいて復習します。まず数問後にもう一度出題してその場で覚え直し、正解できたら1日後→3日後→7日後→14日後→30日後と、日をあけて間隔を広げながら確認します。途中で間違えたら最初からやり直し、30日後の確認にも正解したら「定着」としてリストから外れます。<br><br>
+      期日が来た問題はランダム出題に自然に混ざり、メニューの「復習」ではその日の分をまとめて練習できます。正解は常に現在のハウスルール設定で判定されます。
+    </div>
+    <button class="modal-close-btn" id="infoModalCloseBtn" data-i18n="close">閉じる</button>
+  </div>
+</div>
+
+  <footer>
+    <p class="footer-links">
+      <a href="./guide.html" data-i18n="fGuide" data-href-en="./en/guide.html">攻略ガイド</a>
+      <a href="./privacy-policy.html" data-i18n="fPrivacy" data-href-en="./en/privacy-policy.html">プライバシーポリシー</a>
+      <a href="./contact.html" data-i18n="fContact" data-href-en="./en/contact.html">お問い合わせ</a>
+    </p>
+  </footer>
+
+<script>
+// ---------- 言語（日本語 / English） ----------
+const LANG_KEY = 'bjLang';
+function detectLang(){
+  const param = new URLSearchParams(location.search).get('lang');
+  if(param === 'ja' || param === 'en'){
+    try{ localStorage.setItem(LANG_KEY, param); }catch(e){}
+    return param;
+  }
+  try{ const saved = localStorage.getItem(LANG_KEY); if(saved === 'ja' || saved === 'en') return saved; }catch(e){}
+  // 検索ロボットには元の日本語ページを見せる（英語版は ?lang=en で提供）
+  if(/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse/i.test(navigator.userAgent)) return 'ja';
+  const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'ja').toLowerCase();
+  return nav.indexOf('ja') === 0 ? 'ja' : 'en';
+}
+let LANG = detectLang();
+function L(ja, en){ return LANG === 'en' ? en : ja; }
+const I18N_EN = {
+  h1: '&spades; Blackjack Basic Strategy Trainer &hearts;',
+  storageWarning: 'Saving is disabled on this device (private browsing, etc.). Your progress will not be recorded.',
+  iconAlt: 'App icon',
+  sTotal: 'Played', sRate: 'Accuracy', sBest: 'Best streak', sStreak: 'Streak', sToday: 'Due today',
+  sHard: 'Hard', sSoft: 'Soft', sPair: 'Pairs',
+  about: 'About',
+  mPlay: 'Random practice', mPlaySub: 'Random questions from every pattern (due reviews mixed in)',
+  mReview: 'Review',
+  mChart: 'Strategy chart', mChartSub: 'Every basic strategy decision at a glance',
+  mRules: 'House rules', mRulesSub: 'Change S17/H17, DAS, surrender and more',
+  export: 'Export progress', import: 'Import progress',
+  reset: 'Reset stats, review history and settings',
+  disclaimer: 'This site is for learning and entertainment only. It does not encourage gambling with real money.',
+  menu: 'Menu',
+  dealerLabel: "Dealer's upcard", playerLabel: 'Your hand', question: "What's your call?",
+  a_hit: 'Hit', a_stand: 'Stand', a_double: 'Double down', a_split: 'Split', a_surrender: 'Surrender',
+  kbd: 'Keyboard: H hit / S stand / D double / P split / R surrender / Enter next',
+  rSoft17: 'Dealer soft 17', rDas: 'Double after split (DAS)', rSur: 'Surrender (late surrender)',
+  rDr: 'Double down restriction', rDecks: 'Decks (for reference)',
+  tS17: 'S17 (stands)', tH17: 'H17 (hits)', tDasY: 'DAS allowed', tDasN: 'No DAS',
+  tSurY: 'Allowed (LS)', tSurN: 'Not allowed', tDrAny: 'Any first two cards', tDr911: '9, 10, 11 only',
+  d4: '4 decks', d6: '6 decks (common)', d8: '8 decks',
+  ruleNote: 'Some decisions change with S17/H17, DAS, surrender and the double down restriction. The strategy in this app is for 4–8 decks (decisions are almost identical across 4–8 decks, so the deck count is for reference only). Some decisions differ at 1–2 deck tables. Changes apply to random practice, review and the strategy chart.',
+  next: 'Next question &#x2192;',
+  aboutText: 'Basic strategy covers three kinds of hands: hard hands, soft hands and pairs.<br><br>Questions you miss are reviewed using the idea behind the Ebbinghaus forgetting curve. A missed question comes back a few questions later so you can fix it on the spot. Once you get it right, it is checked again after 1 day → 3 days → 7 days → 14 days → 30 days, with the gap growing each time. A miss along the way starts it over; getting it right after 30 days marks it as learned and removes it from the list.<br><br>Due questions are mixed into random practice, and "Review" on the menu lets you work through the day\'s reviews in one go. Answers are always judged with your current house rules.',
+  close: 'Close',
+  reviewNone: 'No questions to review.<br>Questions you miss are added here automatically.',
+  fGuide: 'Strategy guide', fPrivacy: 'Privacy policy', fContact: 'Contact'
+};
+const META_JA = { title: document.title, desc: (document.querySelector('meta[name="description"]')||{}).content };
+const META_EN = {
+  title: 'Blackjack Basic Strategy Trainer (House Rules Edition)',
+  desc: 'A free trainer for practicing blackjack basic strategy as a quiz. Supports S17/H17, DAS, surrender and other house rules, and automatically reviews the hands you miss.'
+};
+function applyStaticI18n(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if(el.dataset.ja === undefined) el.dataset.ja = el.innerHTML;
+    const en = I18N_EN[el.dataset.i18n];
+    el.innerHTML = (LANG === 'en' && en !== undefined) ? en : el.dataset.ja;
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+    if(el.dataset.jaAlt === undefined) el.dataset.jaAlt = el.alt;
+    el.alt = LANG === 'en' ? I18N_EN[el.dataset.i18nAlt] : el.dataset.jaAlt;
+  });
+  document.querySelectorAll('[data-href-en]').forEach(el => {
+    if(el.dataset.hrefJa === undefined) el.dataset.hrefJa = el.getAttribute('href');
+    el.setAttribute('href', LANG === 'en' ? el.dataset.hrefEn : el.dataset.hrefJa);
+  });
+  const m = LANG === 'en' ? META_EN : META_JA;
+  document.title = m.title;
+  const d = document.querySelector('meta[name="description"]'); if(d) d.content = m.desc;
+  // ?lang=en で開いたときは英語版のURLを正規URLにする
+  const canon = document.querySelector('link[rel="canonical"]');
+  const enUrl = new URLSearchParams(location.search).get('lang') === 'en';
+  if(canon) canon.href = 'https://happytaro0103.github.io/blackjack-trainer/' + (LANG === 'en' && enUrl ? '?lang=en' : '');
+  const lt = document.getElementById('langToggle');
+  if(lt){ lt.textContent = LANG === 'en' ? '日本語' : 'English'; lt.lang = LANG === 'en' ? 'ja' : 'en'; }
+}
+applyStaticI18n();
+
+const SUITS = [
+  {name:'spade', symbol:'&spades;', color:'black'},
+  {name:'heart', symbol:'&hearts;', color:'red'},
+  {name:'diamond', symbol:'&diams;', color:'red'},
+  {name:'club', symbol:'&clubs;', color:'black'}
+];
+
+function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function pick(arr){ return arr[randInt(0,arr.length-1)]; }
+
+function makeCard(rank){
+  const suit = pick(SUITS);
+  return { rank: rank, suit: suit, value: rankValue(rank) };
+}
+function rankValue(rank){
+  if(rank==='A') return 11;
+  if(['10','J','Q','K'].includes(rank)) return 10;
+  return parseInt(rank,10);
+}
+const VALID_RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function cardHTML(card){
+  // 保存データやインポートしたファイルの値をそのままHTMLに入れないよう、決まった値だけを使う
+  const suit = SUITS.find(s => card && card.suit && s.name === card.suit.name) || SUITS[0];
+  const rank = (card && VALID_RANKS.includes(String(card.rank))) ? String(card.rank) : '?';
+  const colorClass = suit.color === 'red' ? 'red' : '';
+  return '<div class="card '+colorClass+'">'
+    +'<div class="rank-top">'+rank+'</div>'
+    +'<div class="suit-mid">'+suit.symbol+'</div>'
+    +'<div class="rank-bottom">'+rank+'</div>'
+    +'</div>';
+}
+
+// ---------- Storage availability check ----------
+function isLocalStorageAvailable(){
+  try{
+    const testKey = '__bj_test__';
+    localStorage.setItem(testKey, '1');
+    localStorage.removeItem(testKey);
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+const storageOK = isLocalStorageAvailable();
+if(!storageOK){
+  document.getElementById('storageWarning').classList.add('show');
+}
+
+// ---------- Persistence (localStorage) ----------
+const STORAGE_KEY = 'bjTrainerState_v1';
+
+function loadState(){
+  if(!storageOK) return null;
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    return JSON.parse(raw);
+  }catch(e){
+    return null;
+  }
+}
+
+function buildStateObject(){
+  return {
+    statTotal: statTotal,
+    statCorrect: statCorrect,
+    reviewQueue: reviewQueue,
+    questionCounter: questionCounter,
+    rules: rules,
+    categoryStats: categoryStats,
+    cellStats: cellStats,
+    currentStreak: currentStreak,
+    bestStreak: bestStreak
+  };
+}
+
+function saveState(){
+  if(!storageOK) return;
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStateObject()));
+  }catch(e){
+    // localStorage unavailable or full; ignore silently
+  }
+}
+
+// ---------- Export / Import progress ----------
+function exportProgress(){
+  try{
+    const data = JSON.stringify(buildStateObject(), null, 2);
+    const blob = new Blob([data], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const ts = new Date().toISOString().slice(0,10);
+    a.href = url;
+    a.download = 'bj-trainer-progress-'+ts+'.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  }catch(e){
+    alert(L('エクスポートに失敗しました: ','Export failed: ')+e.message);
+  }
+}
+
+function importProgress(file){
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      if(typeof data.statTotal === 'number') statTotal = data.statTotal;
+      if(typeof data.statCorrect === 'number') statCorrect = data.statCorrect;
+      if(Array.isArray(data.reviewQueue)) reviewQueue = normalizeQueue(data.reviewQueue);
+      if(typeof data.questionCounter === 'number') questionCounter = data.questionCounter;
+      if(data.rules) Object.assign(rules, data.rules);
+      if(![4,6,8].includes(rules.decks)) rules.decks = 6;
+      if(data.categoryStats) Object.assign(categoryStats, data.categoryStats);
+      if(data.cellStats) Object.assign(cellStats, data.cellStats);
+      if(typeof data.currentStreak === 'number') currentStreak = data.currentStreak;
+      if(typeof data.bestStreak === 'number') bestStreak = data.bestStreak;
+      saveState();
+      refreshToggleUI();
+      updateSurrenderVisibility();
+      updateMenuStats();
+      alert(L('進捗を読み込みました。','Progress imported.'));
+    }catch(err){
+      alert(L('インポートに失敗しました。ファイル形式を確認してください: ','Import failed. Please check the file format: ')+err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ---------- House rules state ----------
+const rules = {
+  soft17: 'S17',
+  das: 'yes',
+  surrender: 'no',
+  doubleRestriction: 'any',
+  decks: 6
+};
+
+const savedState = loadState();
+if(savedState && savedState.rules){
+  Object.assign(rules, savedState.rules);
+}
+if(![4,6,8].includes(rules.decks)) rules.decks = 6;
+
+function refreshToggleUI(){
+  document.querySelectorAll('.toggle-group').forEach(group => {
+    const ruleName = group.dataset.rule;
+    group.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.value === rules[ruleName]);
+    });
+  });
+  document.getElementById('deckSelect').value = String(rules.decks);
+}
+
+document.querySelectorAll('.toggle-group').forEach(group => {
+  const ruleName = group.dataset.rule;
+  group.querySelectorAll('.toggle-btn').forEach(btn => {
+    if(btn.dataset.value === rules[ruleName]) btn.classList.add('active');
+    btn.addEventListener('click', () => {
+      group.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      rules[ruleName] = btn.dataset.value;
+      updateSurrenderVisibility();
+      if(currentView === 'chart'){ renderChart(); }
+      saveState();
+    });
+  });
+});
+document.getElementById('deckSelect').addEventListener('change', (e) => {
+  rules.decks = parseInt(e.target.value,10);
+  if(currentView === 'chart'){ renderChart(); }
+  saveState();
+});
+refreshToggleUI();
+
+// ---------- Info modal (アプリについて) ----------
+const infoTrigger = document.getElementById('infoTrigger');
+const infoModalOverlay = document.getElementById('infoModalOverlay');
+const infoModalCloseBtn = document.getElementById('infoModalCloseBtn');
+function openInfoModal(){ infoModalOverlay.classList.add('show'); }
+function closeInfoModal(){ infoModalOverlay.classList.remove('show'); }
+infoTrigger.addEventListener('click', openInfoModal);
+infoTrigger.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openInfoModal(); }
+});
+infoModalCloseBtn.addEventListener('click', closeInfoModal);
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && infoModalOverlay.classList.contains('show')) closeInfoModal();
+});
+
+function setLang(lang){
+  LANG = lang;
+  try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+  const url = new URL(location.href);
+  if(url.searchParams.has('lang')){ url.searchParams.set('lang', lang); history.replaceState(null, '', url); }
+  applyStaticI18n();
+  updateStats();
+  if(currentView === 'chart') renderChart();
+  modeBadge.textContent = isReviewMode ? L('復習','Review') : L('ランダム出題','Random practice');
+  if(reviewEmpty.classList.contains('show')) showReviewEmpty();
+}
+const langToggle = document.getElementById('langToggle');
+langToggle.addEventListener('click', () => setLang(LANG === 'en' ? 'ja' : 'en'));
+langToggle.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setLang(LANG === 'en' ? 'ja' : 'en'); }
+});
+infoModalOverlay.addEventListener('click', (e) => {
+  if(e.target === infoModalOverlay) closeInfoModal();
+});
+
+const surrenderBtn = document.getElementById('surrenderBtn');
+function hasSurrender(){ return rules.surrender === 'yes'; }
+function updateSurrenderVisibility(){
+  surrenderBtn.style.display = hasSurrender() ? 'block' : 'none';
+}
+updateSurrenderVisibility();
+
+function ruleSummaryText(){
+  const s17label = rules.soft17 === 'S17' ? L('S17（ソフト17でスタンド）','S17 (dealer stands on soft 17)') : L('H17（ソフト17でもヒット）','H17 (dealer hits soft 17)');
+  const dasLabel = rules.das === 'yes' ? L('DASあり','DAS') : L('DASなし','no DAS');
+  const srLabel = rules.surrender === 'yes' ? L('サレンダーあり','surrender') : L('サレンダーなし','no surrender');
+  const drLabel = rules.doubleRestriction === '9-11' ? L('ダブルは9-11のみ','double on 9-11 only') : L('ダブル制限なし','double any two cards');
+  return '['+s17label+' / '+dasLabel+' / '+srLabel+' / '+drLabel+' / '+rules.decks+L('デッキ',' decks')+']';
+}
+
+// ---------- Basic strategy engine (rule-aware) ----------
+function dealerCode(card){
+  if(card.rank === 'A') return 'A';
+  if(['10','J','Q','K'].includes(card.rank)) return 10;
+  return parseInt(card.rank,10);
+}
+function inRange(v, lo, hi){ return v >= lo && v <= hi; }
+function isH17(){ return rules.soft17 === 'H17'; }
+function hasDAS(){ return rules.das === 'yes'; }
+function isDoubleAllowed(total){
+  if(rules.doubleRestriction !== '9-11') return true;
+  return total === 9 || total === 10 || total === 11;
+}
+
+function correctActionForHard(total, dealerV){
+  if(total <= 8){
+    return {action:'hit', rule:L('合計8以下は、ディーラーの見せ札が2〜A（全範囲）のどれでも必ずヒットです。', 'Hard 8 or less: always hit, whatever the dealer\'s upcard (2 through A).')};
+  }
+  if(total === 9){
+    if(inRange(dealerV,3,6)) return {action:'double', rule:L('合計9は、ディーラーの見せ札が3〜6のときは常にダブルダウンです（同じ根拠で合計9・ディーラー3〜6の全マスがダブルダウンになります）。', 'Hard 9: double down when the dealer shows 3–6.')};
+    return {action:'hit', rule:L('合計9で、ディーラーの見せ札が2、または7〜Aのときはヒットです（3〜6以外の全マスが同じ根拠でヒット）。', 'Hard 9: hit when the dealer shows 2 or 7–A.')};
+  }
+  if(total === 10){
+    if(dealerV!=='A' && inRange(dealerV,2,9)) return {action:'double', rule:L('合計10は、ディーラーの見せ札が2〜9のときは常にダブルダウンです（この範囲の全マスが同一根拠）。', 'Hard 10: double down when the dealer shows 2–9.')};
+    return {action:'hit', rule:L('合計10で、ディーラーの見せ札が10またはAのときはヒットです。', 'Hard 10: hit when the dealer shows 10 or A.')};
+  }
+  if(total === 11){
+    if(dealerV!=='A') return {action:'double', rule:L('合計11は、ディーラーの見せ札がA以外（2〜10）なら常にダブルダウンです（同一根拠で全マスが該当）。', 'Hard 11: double down against any dealer upcard except A (2–10).')};
+    if(isH17()) return {action:'double', rule:L('合計11 vs ディーラーAは、H17ルールではダブルダウンが正解です（S17ではヒット）。H17ではディーラーがソフト17でもヒットしてバーストしやすくなるため、Aに対しても強気にダブルダウンします。', 'Hard 11 vs dealer A: double down under H17 (hit under S17). With H17 the dealer also hits soft 17 and busts more often, so you double even against an Ace.')};
+    return {action:'hit', rule:L('合計11で、ディーラーの見せ札がAのときはヒットです（S17ルール）。同じ合計11・ディーラーAでもH17ルールに切り替えるとダブルダウンに変わります。', 'Hard 11 vs dealer A: hit under S17. Switch to H17 and the same hand becomes a double down.')};
+  }
+  if(total === 12){
+    if(dealerV!=='A' && inRange(dealerV,4,6)) return {action:'stand', rule:L('合計12は、ディーラーの見せ札が4〜6のときはスタンドです（この範囲の全マスが同一根拠：ディーラーのバースト率が高いため様子見）。', 'Hard 12: stand when the dealer shows 4–6. The dealer\'s bust chance is high, so let them draw.')};
+    return {action:'hit', rule:L('合計12で、ディーラーの見せ札が2〜3または7以上（4〜6以外）のときはヒットです。', 'Hard 12: hit when the dealer shows 2–3 or 7 and above (anything except 4–6).')};
+  }
+  if(inRange(total,13,16)){
+    if(hasSurrender()){
+      if(total === 16 && dealerV!=='A' && inRange(dealerV,9,10)){
+        return {action:'surrender', rule:L('合計16は、サレンダーが使えるルールでは、ディーラーの見せ札が9・10のときサレンダーが最適です（16 vs 9・10・Aは同一根拠でサレンダー対象、S17/H17を問いません）。', 'Hard 16: when surrender is allowed, surrender against a dealer 9 or 10 (16 vs 9, 10 and A are surrenders under both S17 and H17).')};
+      }
+      if(total === 16 && dealerV==='A'){
+        return {action:'surrender', rule:L('合計16は、サレンダーが使えるルールでは、ディーラーの見せ札がAのときサレンダーが最適です（16 vs 9・10・Aは同一根拠でサレンダー対象、S17/H17を問いません）。', 'Hard 16: when surrender is allowed, surrender against a dealer A (16 vs 9, 10 and A are surrenders under both S17 and H17).')};
+      }
+      if(total === 15 && dealerV!=='A' && dealerV===10){
+        return {action:'surrender', rule:L('合計15は、サレンダーが使えるルールでは、ディーラーの見せ札が10のときサレンダーが最適です（S17/H17を問いません）。', 'Hard 15: when surrender is allowed, surrender against a dealer 10 (under both S17 and H17).')};
+      }
+      if(total === 15 && dealerV==='A' && isH17()){
+        return {action:'surrender', rule:L('合計15 vs ディーラーAは、H17かつサレンダーが使えるルールでは、サレンダーが最適です（S17では通常ヒット）。H17ではディーラーの強さが増すため、S17より広い範囲でサレンダー対象が拡大します。', 'Hard 15 vs dealer A: surrender when H17 and surrender are both in effect (hit under S17). H17 makes the dealer stronger, so the surrender range widens.')};
+      }
+    }
+    if(dealerV!=='A' && inRange(dealerV,2,6)) return {action:'stand', rule:L('合計13〜16は、ディーラーの見せ札が2〜6のときは常にスタンドです（この範囲の全マスが同一根拠：ディーラーのバースト率が高いため）。', 'Hard 13–16: always stand when the dealer shows 2–6, because the dealer\'s bust chance is high.')};
+    return {action:'hit', rule:L('合計13〜16で、ディーラーの見せ札が7以上（2〜6以外）のときはヒットです。', 'Hard 13–16: hit when the dealer shows 7 or higher (anything except 2–6).')};
+  }
+  if(total === 17){
+    if(hasSurrender() && dealerV==='A' && isH17()){
+      return {action:'surrender', rule:L('合計17 vs ディーラーAは、H17かつサレンダーが使えるルールでは、サレンダーが最適です（S17ではこのサレンダーは不要でスタンドが正解）。ハード17でサレンダーが正解になるのはこの組み合わせのみです。', 'Hard 17 vs dealer A: surrender when H17 and surrender are both in effect (under S17 just stand). This is the only hard 17 surrender.')};
+    }
+    return {action:'stand', rule:L('合計17は、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスタンドです。ただしH17かつサレンダーが使えるルールで、ディーラーの見せ札がAのときはサレンダーが優先されます。', 'Hard 17: always stand, whatever the dealer\'s upcard (2 through A). Exception: under H17 with surrender allowed, surrender against an Ace.')};
+  }
+  return {action:'stand', rule:L('合計18以上は、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスタンドです。', 'Hard 18 or more: always stand, whatever the dealer\'s upcard (2 through A).')};
+}
+
+function correctActionForSoft(total, dealerV){
+  if(total === 13 || total === 14){
+    if(dealerV!=='A' && inRange(dealerV,5,6) && isDoubleAllowed(total)){
+      return {action:'double', rule:L('ソフト13・14（A+2 / A+3）は、ディーラーの見せ札が5〜6のときダブルダウンです（この範囲の全マスが同一根拠）。それ以外はヒットです。', 'Soft 13–14 (A+2 / A+3): double down when the dealer shows 5–6; otherwise hit.')};
+    }
+    if(dealerV!=='A' && inRange(dealerV,5,6) && !isDoubleAllowed(total)){
+      return {action:'hit', rule:L('ソフト13・14（A+2 / A+3） vs 5〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 13–14 (A+2 / A+3) vs 5–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.')};
+    }
+    return {action:'hit', rule:L('ソフト13・14（A+2 / A+3）で、ディーラーの見せ札が5〜6以外のときはヒットです。', 'Soft 13–14 (A+2 / A+3): hit unless the dealer shows 5–6.')};
+  }
+  if(total === 15 || total === 16){
+    if(dealerV!=='A' && inRange(dealerV,4,6) && isDoubleAllowed(total)){
+      return {action:'double', rule:L('ソフト15・16（A+4 / A+5）は、ディーラーの見せ札が4〜6のときダブルダウンです（この範囲の全マスが同一根拠：ディーラーが弱いため強化）。それ以外はヒットです。', 'Soft 15–16 (A+4 / A+5): double down when the dealer shows 4–6 (the dealer is weak); otherwise hit.')};
+    }
+    if(dealerV!=='A' && inRange(dealerV,4,6) && !isDoubleAllowed(total)){
+      return {action:'hit', rule:L('ソフト15・16（A+4 / A+5） vs 4〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 15–16 (A+4 / A+5) vs 4–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.')};
+    }
+    return {action:'hit', rule:L('ソフト15・16（A+4 / A+5）で、ディーラーの見せ札が4〜6以外のときはヒットです。', 'Soft 15–16 (A+4 / A+5): hit unless the dealer shows 4–6.')};
+  }
+  if(total === 17){
+    if(dealerV!=='A' && inRange(dealerV,3,6) && isDoubleAllowed(total)){
+      return {action:'double', rule:L('ソフト17（A+6）は、ディーラーの見せ札が3〜6のときダブルダウンです（この範囲の全マスが同一根拠）。それ以外はヒットです。', 'Soft 17 (A+6): double down when the dealer shows 3–6; otherwise hit.')};
+    }
+    if(dealerV!=='A' && inRange(dealerV,3,6) && !isDoubleAllowed(total)){
+      return {action:'hit', rule:L('ソフト17（A+6） vs 3〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 17 (A+6) vs 3–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.')};
+    }
+    return {action:'hit', rule:L('ソフト17（A+6）で、ディーラーの見せ札が3〜6以外（2・7〜A）のときはヒットです。', 'Soft 17 (A+6): hit when the dealer shows 2 or 7–A.')};
+  }
+  if(total === 18){
+    if(dealerV!=='A' && dealerV===2){
+      if(isH17()){
+        if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト18（A+7） vs ディーラー2は、H17ルールではダブルダウンが正解です（S17ではスタンド）。H17ではディーラーがバーストしやすい2で、より強気に攻めます。', 'Soft 18 (A+7) vs dealer 2: double down under H17 (stand under S17). H17 makes a dealer 2 bust more often, so you press your advantage.')};
+        return {action:'stand', rule:L('ソフト18（A+7） vs ディーラー2は、H17ルールでは本来ダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 18 (A+7) vs dealer 2: under H17 doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.')};
+      }
+      return {action:'stand', rule:L('ソフト18（A+7） vs ディーラー2は、S17ルールではスタンドです。同じ組み合わせでもH17ルールに変えるとダブルダウンに変わります。', 'Soft 18 (A+7) vs dealer 2: stand under S17. Switch to H17 and the same hand becomes a double down.')};
+    }
+    if(dealerV!=='A' && inRange(dealerV,3,6)){
+      if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト18（A+7）は、ディーラーの見せ札が3〜6のときはダブルダウンです（この範囲の全マスが同一根拠：ディーラーが弱いため強化）。', 'Soft 18 (A+7): double down when the dealer shows 3–6 (the dealer is weak).')};
+      return {action:'stand', rule:L('ソフト18（A+7） vs 3〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 18 (A+7) vs 3–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.')};
+    }
+    if(dealerV!=='A' && (dealerV===7 || dealerV===8)) return {action:'stand', rule:L('ソフト18（A+7）は、ディーラーの見せ札が7・8のときはスタンドです。', 'Soft 18 (A+7): stand when the dealer shows 7 or 8.')};
+    return {action:'hit', rule:L('ソフト18（A+7）で、ディーラーの見せ札が9・10・Aのときはヒットです。', 'Soft 18 (A+7): hit when the dealer shows 9, 10 or A.')};
+  }
+  if(total === 19){
+    if(dealerV!=='A' && dealerV===6 && isH17()){
+      if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト19（A+8） vs ディーラー6は、H17ルールではダブルダウンが正解です（S17ではスタンド）。H17によりディーラー6のバースト期待が上がるため強化されます。', 'Soft 19 (A+8) vs dealer 6: double down under H17 (stand under S17). H17 raises a dealer 6\'s chance of busting.')};
+      return {action:'stand', rule:L('ソフト19（A+8） vs ディーラー6は、H17ルールでは本来ダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 19 (A+8) vs dealer 6: under H17 doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.')};
+    }
+    return {action:'stand', rule:L('ソフト19（A+8）は、ディーラーの見せ札に関わらずスタンドです（H17かつディーラー6の場合のみダブルダウンに変わります）。', 'Soft 19 (A+8): stand against any upcard (the only exception is a double down vs 6 under H17).')};
+  }
+  return {action:'stand', rule:L('ソフト20以上（A+9以上）は、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスタンドです。', 'Soft 20 or more (A+9 and up): always stand, whatever the dealer\'s upcard (2 through A).')};
+}
+
+function correctActionForPair(rankVal, dealerV){
+  if(rankVal === 'A'){
+    return {action:'split', rule:L('A・Aは、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスプリットです。', 'A-A: always split, whatever the dealer\'s upcard (2 through A).')};
+  }
+  if(rankVal === 8){
+    if(dealerV==='A' && hasSurrender() && isH17()){
+      return {action:'surrender', rule:L('8・8 vs ディーラーAは、H17かつサレンダーが使えるルールでは、サレンダーが最適です（それ以外の設定・ディーラー見せ札ではスプリット）。', '8-8 vs dealer A: surrender when H17 and surrender are both in effect (split in every other case).')};
+    }
+    return {action:'split', rule:L('8・8は、ディーラーの見せ札に関わらず常にスプリットです。', '8-8: always split, whatever the dealer\'s upcard.')};
+  }
+  if(rankVal === 10){
+    return {action:'stand', rule:L('10・10は、ディーラーの見せ札に関わらず絶対にスプリットしません（20はすでに強い手のためスタンド扱い）。', '10-10: never split. 20 is already a strong hand, so stand.')};
+  }
+  if(rankVal === 9){
+    if(dealerV!=='A' && [7,10].includes(dealerV)) return {action:'stand', rule:L('9・9（合計18）は、ディーラーの見せ札が7または10のときはスプリットせず、そのままスタンドします。すでに18という強い手なので、無理にヒットする必要はありません。', '9-9 (18): don\'t split against a dealer 7 or 10. Just stand; 18 is already a strong hand.')};
+    if(dealerV==='A') return {action:'stand', rule:L('9・9（合計18）は、ディーラーの見せ札がAのときはスプリットせず、そのままスタンドします。', '9-9 (18): don\'t split against a dealer A. Just stand.')};
+    return {action:'split', rule:L('9・9は、ディーラーの見せ札が7・10・A以外（2〜6・8・9）なら常にスプリットです（同一根拠で該当範囲の全マス）。', '9-9: split against every upcard except 7, 10 and A (2–6, 8, 9).')};
+  }
+  if(rankVal === 7){
+    if(dealerV!=='A' && inRange(dealerV,2,7)) return {action:'split', rule:L('7・7は、ディーラーの見せ札が2〜7のときは常にスプリットです（この範囲の全マスが同一根拠）。', '7-7: split when the dealer shows 2–7.')};
+    return {action:'hit', rule:L('7・7で、ディーラーの見せ札が8以上・Aのときはスプリットしません（ヒット）。', '7-7: don\'t split against 8 or higher or an Ace. Hit instead.')};
+  }
+  if(rankVal === 6){
+    const lo = hasDAS() ? 2 : 3;
+    if(dealerV!=='A' && inRange(dealerV,lo,6)){
+      return {action:'split', rule: hasDAS()
+        ? L('6・6は、DASありのルールでは、ディーラーの見せ札が2〜6のときスプリットです（DASによりスプリット後さらにダブルダウンできるため対象範囲が広がります）。', '6-6: with DAS, split when the dealer shows 2–6 (being able to double after splitting widens the split range).')
+        : L('6・6は、DASなしのルールでは、ディーラーの見せ札が3〜6のときのみスプリットです（2は見送りでヒットに変わります）。', '6-6: without DAS, split only when the dealer shows 3–6 (against a 2 you hit instead).')};
+    }
+    return {action:'hit', rule: hasDAS()
+      ? L('6・6は、DASありのルールでは、ディーラーの見せ札が7以上またはAのときはスプリットせずヒットです。', '6-6: with DAS, hit (don\'t split) when the dealer shows 7 or higher or an Ace.')
+      : L('6・6は、DASなしのルールでは、ディーラーの見せ札が2、または7以上・Aのときはスプリットせずヒットです（2は6・6では見送り対象です）。', '6-6: without DAS, hit (don\'t split) when the dealer shows 2, 7 or higher, or an Ace.')};
+  }
+  if(rankVal === 4){
+    if(hasDAS() && dealerV!=='A' && (dealerV===5||dealerV===6)){
+      return {action:'split', rule:L('4・4は、DASありのルールで、ディーラーの見せ札が5〜6のときのみスプリットです（DASなしでは常にヒットに変わります）。', '4-4: split only when DAS is allowed and the dealer shows 5–6 (without DAS, always hit).')};
+    }
+    return {action:'hit', rule: hasDAS()
+      ? L('4・4で、ディーラーの見せ札が5〜6以外のときはスプリットせずヒットです。', '4-4: hit (don\'t split) unless the dealer shows 5–6.')
+      : L('4・4は、DASなしのルールでは常にスプリットせずヒットです。', '4-4: without DAS, never split. Always hit.')};
+  }
+  if(rankVal === 2 || rankVal === 3){
+    const lo = hasDAS() ? 2 : 4;
+    if(dealerV!=='A' && inRange(dealerV,lo,7)){
+      return {action:'split', rule: hasDAS()
+        ? L((rankVal===2?'2・2':'3・3')+'は、DASありのルールでは、ディーラーの見せ札が2〜7のときスプリットです（DASによりスプリット後さらにダブルダウンできるため対象範囲が広がります）。', (rankVal===2?'2-2':'3-3')+': with DAS, split when the dealer shows 2–7 (being able to double after splitting widens the split range).')
+        : L((rankVal===2?'2・2':'3・3')+'は、DASなしのルールでは、ディーラーの見せ札が4〜7のときのみスプリットです（2〜3は見送りでヒットに変わります）。', (rankVal===2?'2-2':'3-3')+': without DAS, split only when the dealer shows 4–7 (against 2–3 you hit instead).')};
+    }
+    return {action:'hit', rule: hasDAS()
+      ? L((rankVal===2?'2・2':'3・3')+'は、DASありのルールでは、ディーラーの見せ札が8以上（8・9・10・A）のときはスプリットせずヒットです。', (rankVal===2?'2-2':'3-3')+': with DAS, hit (don\'t split) when the dealer shows 8 or higher (8, 9, 10, A).')
+      : L((rankVal===2?'2・2':'3・3')+'は、DASなしのルールでは、ディーラーの見せ札が2〜3、または8以上（8・9・10・A）のときはスプリットせずヒットです（DASなしでは2〜3も見送り対象です）。', (rankVal===2?'2-2':'3-3')+': without DAS, hit (don\'t split) when the dealer shows 2–3 or 8 or higher (8, 9, 10, A).')};
+  }
+  if(rankVal === 5){
+    return correctActionForHard(10, dealerV);
+  }
+  return {action:'hit', rule:''};
+}
+
+// ---------- Adaptive question type weighting (category-level, kept for stats display) ----------
+let categoryStats = { hard:{total:0,correct:0}, soft:{total:0,correct:0}, pair:{total:0,correct:0} };
+if(savedState && savedState.categoryStats){
+  Object.assign(categoryStats, savedState.categoryStats);
+}
+
+// ---------- Cell-level weak-point tracking ----------
+// cellStats key format: "<category>|<totalOrRank>|<dealerV>" -> {total, correct}
+let cellStats = {};
+if(savedState && savedState.cellStats){
+  Object.assign(cellStats, savedState.cellStats);
+}
+
+function cellKey(category, cellValue, dealerV){
+  return category+'|'+cellValue+'|'+dealerV;
+}
+
+function recordCellResult(category, cellValue, dealerV, isCorrect){
+  const key = cellKey(category, cellValue, dealerV);
+  if(!cellStats[key]) cellStats[key] = {total:0, correct:0};
+  cellStats[key].total++;
+  if(isCorrect) cellStats[key].correct++;
+}
+
+function weightForCell(category, cellValue, dealerV){
+  const key = cellKey(category, cellValue, dealerV);
+  const s = cellStats[key];
+  if(!s || s.total < 2) return 1;
+  const errorRate = 1 - (s.correct / s.total);
+  return 1 + errorRate * 4;
+}
+
+function weightForCategory(cat){
+  const s = categoryStats[cat];
+  if(!s || s.total < 3) return 1;
+  const errorRate = 1 - (s.correct / s.total);
+  return 1 + errorRate * 2;
+}
+
+function pickWeightedType(){
+  const types = ['hard','soft','pair'];
+  const weights = types.map(weightForCategory);
+  const sum = weights.reduce((a,b)=>a+b,0);
+  let r = Math.random() * sum;
+  for(let i=0;i<types.length;i++){
+    if(r < weights[i]) return types[i];
+    r -= weights[i];
+  }
+  return types[types.length-1];
+}
+
+function pickWeightedCellValue(category, candidates, dealerV){
+  const weights = candidates.map(v => weightForCell(category, v, dealerV));
+  const sum = weights.reduce((a,b)=>a+b,0);
+  let r = Math.random() * sum;
+  for(let i=0;i<candidates.length;i++){
+    if(r < weights[i]) return candidates[i];
+    r -= weights[i];
+  }
+  return candidates[candidates.length-1];
+}
+
+// ---------- Question generation ----------
+const tenRanks = ['10','J','Q','K'];
+function randomRankValue10(){ return pick(tenRanks); }
+
+function genDealerCard(){
+  const kind = randInt(1,13);
+  if(kind === 1) return makeCard('A');
+  if(kind >= 10) return makeCard(randomRankValue10());
+  return makeCard(String(kind));
+}
+
+const HARD_TOTAL_CANDIDATES = [8,9,10,11,12,13,14,15,16,17,18];
+const SOFT_X_CANDIDATES = [2,3,4,5,6,7,8,9];
+const PAIR_RANK_CANDIDATES = ['A',2,3,4,5,6,7,8,9,10];
+
+// 正解は出題時ではなく「回答時点のハウスルール」で判定する（設定変更後の復習問題で古い正解が出ないように）
+function evalQuestion(q){
+  if(q.category === 'pair') return correctActionForPair(q.cellValue, q.dealerV);
+  if(q.category === 'soft') return correctActionForSoft(q.cellValue, q.dealerV);
+  return correctActionForHard(q.cellValue, q.dealerV);
+}
+function handSummary(q){
+  const cards = q.player.map(c => c.rank).join(L('・', ', '));
+  const label = q.category === 'pair' ? L('ペア','Pair')
+    : q.category === 'soft' ? L('ソフト ','Soft ') + q.cellValue
+    : L('ハード ','Hard ') + q.cellValue;
+  return L('あなた: ','You: ') + label + L('（',' (') + cards + L('） ／ ディーラー: ',') / Dealer: ') + q.dealer.rank;
+}
+
+function genQuestion(){
+  const type = pickWeightedType();
+  const dealer = genDealerCard();
+  const dealerV = dealerCode(dealer);
+  let player, category, total, meta, cellValue;
+
+  if(type === 'pair'){
+    const rv = pickWeightedCellValue('pair', PAIR_RANK_CANDIDATES, dealerV);
+    let rankStr;
+    if(rv==='A') rankStr='A';
+    else if(rv===10) rankStr = randomRankValue10();
+    else rankStr = String(rv);
+    const c1 = makeCard(rankStr);
+    const c2 = makeCard(rankStr);
+    player = [c1,c2];
+    category = 'pair';
+    cellValue = rv;
+    meta = correctActionForPair(rv, dealerV);
+    total = (rv==='A'?'A':rankStr)+'・'+(rv==='A'?'A':rankStr);
+  } else if(type === 'soft'){
+    const x = pickWeightedCellValue('soft', SOFT_X_CANDIDATES, dealerV);
+    const c1 = makeCard('A');
+    let rankStr2 = (x===10)?randomRankValue10():String(x);
+    const c2 = makeCard(rankStr2);
+    player = [c1,c2];
+    category = 'soft';
+    const softTotal = 11 + x;
+    cellValue = softTotal;
+    meta = correctActionForSoft(softTotal, dealerV);
+    total = 'ソフト '+softTotal;
+  } else {
+    const hardTotal = pickWeightedCellValue('hard', HARD_TOTAL_CANDIDATES, dealerV);
+    let v1, v2;
+    const minV = Math.max(2, hardTotal-10);
+    const maxV = Math.min(10, hardTotal-2);
+    do{
+      v1 = randInt(minV, maxV);
+      v2 = hardTotal - v1;
+    } while(v1 === v2 || v2 < 2 || v2 > 10);
+    const r1 = v1===10?randomRankValue10():String(v1);
+    const r2 = v2===10?randomRankValue10():String(v2);
+    const c1 = makeCard(r1);
+    const c2 = makeCard(r2);
+    player = [c1,c2];
+    category = 'hard';
+    cellValue = hardTotal;
+    meta = correctActionForHard(hardTotal, dealerV);
+    total = 'ハード '+hardTotal;
+  }
+
+  return {
+    dealer: dealer,
+    player: player,
+    category: category,
+    cellValue: cellValue,
+    dealerV: dealerV,
+    totalLabel: total,
+    correct: meta.action,
+    rule: meta.rule,
+    rulesSnapshot: ruleSummaryText()
+  };
+}
+
+// ---------- Spaced repetition（忘却曲線に基づく2段階の復習） ----------
+// 短期: 間違えた直後に数問後で出し直し、その場で覚え直す（問題数で管理）
+// 長期: その場で正解できたら、1日→3日→7日→14日→30日後と日数で間隔を広げて確認する
+//       30日後の確認にも正解したら「定着」としてリストから外す
+const SHORT_GAP = 2;                    // 間違えた問題を出し直すまでの問題数
+const LONG_INTERVAL_DAYS = [1,3,7,14,30];
+let reviewQueue = [];
+let questionCounter = 0;
+let currentItem = null;
+let isReviewMode = false;
+let reviewSession = [];
+let reviewSessionTotal = 0;
+let reviewSessionCorrect = 0;
+
+function nowMs(){ return Date.now(); }
+// n日後の0時（端末のタイムゾーン基準）。「1日後」は翌日になれば出題対象になる
+function dayStartAfter(n){
+  const d = new Date(nowMs());
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate() + n);
+  return d.getTime();
+}
+function questionKey(q){ return q.category + '|' + q.cellValue + '|' + q.dealerV; }
+
+// 旧形式（{question, box, dueAt}）のデータは短期復習として引き継ぐ。重複する問題は1つにまとめる
+function normalizeQueue(list){
+  const seen = new Set();
+  const out = [];
+  (Array.isArray(list) ? list : []).forEach(it => {
+    if(!it || !it.question || !it.question.category) return;
+    const key = questionKey(it.question);
+    if(seen.has(key)) return;
+    seen.add(key);
+    if(it.phase === 'long' && typeof it.level === 'number' && typeof it.dueTime === 'number'){
+      out.push({ question: it.question, phase:'long', level: it.level, dueTime: it.dueTime });
+    } else {
+      out.push({ question: it.question, phase:'short', dueAt: typeof it.dueAt === 'number' ? it.dueAt : 0 });
+    }
+  });
+  return out;
+}
+
+function isDue(it){
+  return it.phase === 'long' ? it.dueTime <= nowMs() : it.dueAt <= questionCounter;
+}
+// 「今日の復習」= 間違えて覚え直し中の問題すべて＋期日が来た長期の問題
+function isTodayItem(it){ return it.phase !== 'long' || isDue(it); }
+function todayCount(){ return reviewQueue.filter(isTodayItem).length; }
+function longPendingCount(){ return reviewQueue.filter(it => it.phase === 'long' && !isDue(it)).length; }
+
+// 期日が来た問題を優先度順に返す（短期の出し直し → 長期の期日が古い順）
+function dueItemsSorted(){
+  return reviewQueue.filter(isDue).sort((a,b) => {
+    if(a.phase !== b.phase) return a.phase === 'short' ? -1 : 1;
+    return a.phase === 'short' ? a.dueAt - b.dueAt : a.dueTime - b.dueTime;
+  });
+}
+function peekDueReviewItem(){ return dueItemsSorted()[0] || null; }
+
+function findQueued(q){
+  const key = questionKey(q);
+  return reviewQueue.find(it => questionKey(it.question) === key) || null;
+}
+function removeFromQueue(refItem){
+  const idx = reviewQueue.indexOf(refItem);
+  if(idx !== -1) reviewQueue.splice(idx,1);
+}
+
+// 間違えたとき: 短期に戻して数問後に出し直す。返り値は案内文
+function scheduleWrong(q){
+  let it = findQueued(q);
+  if(!it){ it = { question:q }; reviewQueue.push(it); }
+  it.phase = 'short';
+  it.dueAt = questionCounter + SHORT_GAP;
+  delete it.level; delete it.dueTime;
+  return L('この問題は復習リストに入り、' + SHORT_GAP + '問後にもう一度出題されます。そこで正解できたら、1日後・3日後・7日後…と間隔を広げて確認します。',
+    'This question goes on your review list and comes back ' + SHORT_GAP + ' questions from now. Get it right then, and it will be checked again after 1 day, 3 days, 7 days and so on.');
+}
+// 復習問題に正解したとき: 次の段階へ進める。返り値は案内文
+function scheduleCorrect(it){
+  if(it.phase !== 'long'){
+    it.phase = 'long'; it.level = 0;
+    delete it.dueAt;
+  } else {
+    it.level++;
+  }
+  if(it.level >= LONG_INTERVAL_DAYS.length){
+    removeFromQueue(it);
+    return L('30日後の確認にも正解しました。この問題は定着したので、復習リストから外れます。','Correct again after 30 days. This one is learned, so it leaves your review list.');
+  }
+  const days = LONG_INTERVAL_DAYS[it.level];
+  it.dueTime = dayStartAfter(days);
+  return L('次は ' + days + '日後 に確認します（' + (it.level + 1) + '/' + LONG_INTERVAL_DAYS.length + '段階目）。',
+    'Next check in ' + days + (days === 1 ? ' day' : ' days') + ' (step ' + (it.level + 1) + '/' + LONG_INTERVAL_DAYS.length + ').');
+}
+
+function nextQuestion(){
+  questionCounter++;
+  if(isReviewMode){
+    // 復習は開始時点のリストを1周する（同じ問題が延々と続かないように）
+    let item = reviewSession.shift();
+    while(item && !reviewQueue.includes(item)) item = reviewSession.shift();
+    if(!item){
+      showReviewEmpty();
+      return;
+    }
+    currentItem = { question: item.question, fromReview:true, refItem: item };
+  } else {
+    const due = peekDueReviewItem();
+    if(due){
+      currentItem = { question: due.question, fromReview:true, refItem: due };
+    } else {
+      currentItem = { question: genQuestion(), fromReview:false, refItem:null };
+    }
+  }
+  renderQuestion();
+  saveState();
+}
+
+// ---------- Rendering ----------
+const dealerCardsEl = document.getElementById('dealerCards');
+const playerCardsEl = document.getElementById('playerCards');
+const playerTotalEl = document.getElementById('playerTotal');
+const choiceButtons = document.querySelectorAll('button.choice');
+const modalOverlay = document.getElementById('modalOverlay');
+const modalResult = document.getElementById('modalResult');
+const modalExplain = document.getElementById('modalExplain');
+const modalHand = document.getElementById('modalHand');
+const nextBtn = document.getElementById('nextBtn');
+const tableArea = document.getElementById('tableArea');
+const reviewEmpty = document.getElementById('reviewEmpty');
+const modeBadge = document.getElementById('modeBadge');
+
+function showReviewEmpty(){
+  const t = document.getElementById('reviewEmptyText');
+  if(reviewSessionTotal > 0){
+    t.innerHTML = L('復習が1周終わりました（' + reviewSessionTotal + '問中 ' + reviewSessionCorrect + '問正解）。<br>',
+                    'Review round finished (' + reviewSessionCorrect + ' of ' + reviewSessionTotal + ' correct).<br>')
+      + (todayCount() > 0
+          ? L('間違えた問題が ' + todayCount() + '問あります。もう一度「復習」を開くか、ランダム出題中に数問後に出題されます。',
+              'You missed ' + todayCount() + '. Open "Review" again, or they will come back a few questions into random practice.')
+          : (longPendingCount() > 0
+              ? L('今日の復習は終わりです。正解した問題は、日をあけて（1日後〜）もう一度確認します。',
+                  "That's all for today. Questions you got right will be checked again after a gap (from 1 day).")
+              : L('復習リストは空になりました。お疲れ様でした！','Your review list is empty. Nice work!')));
+  } else {
+    t.innerHTML = (longPendingCount() > 0
+        ? L('今日の復習はありません。次の確認日になると、ここに問題が出てきます（確認待ち ' + longPendingCount() + '問）。',
+            'Nothing to review today. Questions will appear here on their next check date (' + longPendingCount() + ' scheduled).')
+        : L('復習待ちの問題はありません。','No questions to review.'))
+      + L('<br>間違えた問題はここに自動的に追加されます。','<br>Questions you miss are added here automatically.');
+  }
+  modalOverlay.classList.remove('show');
+  tableArea.style.display = 'none';
+  reviewEmpty.classList.add('show');
+}
+function hideReviewEmpty(){
+  tableArea.style.display = '';
+  reviewEmpty.classList.remove('show');
+}
+
+function renderQuestion(){
+  hideReviewEmpty();
+  modalOverlay.classList.remove('show');
+  choiceButtons.forEach(b => {
+    b.disabled = false;
+    b.classList.remove('flash-correct','flash-wrong','flash-answer');
+  });
+
+  const q = currentItem.question;
+  dealerCardsEl.innerHTML = cardHTML(q.dealer);
+  playerCardsEl.innerHTML = q.player.map(cardHTML).join('');
+  playerTotalEl.textContent = '';
+
+  updateSurrenderVisibility();
+  updateStats();
+}
+
+function setText(id, v){ const el = document.getElementById(id); if(el) el.textContent = v; }
+function updateStats(){
+  setText('statTotal', statTotal);
+  const rate = statTotal===0 ? 0 : Math.round((statCorrect/statTotal)*100);
+  setText('statRate', rate + '%');
+  setText('statReview', todayCount());
+  setText('statStreak', currentStreak);
+  updateMenuStats();
+}
+
+function updateMenuStats(){
+  document.getElementById('menuStatTotal').textContent = statTotal;
+  const rate = statTotal===0 ? 0 : Math.round((statCorrect/statTotal)*100);
+  document.getElementById('menuStatRate').textContent = rate + '%';
+  document.getElementById('menuStatBestStreak').textContent = bestStreak;
+  const pending = longPendingCount();
+  setText('btnReviewSub', L('今日の復習 ' + todayCount() + '問', todayCount() + ' due today')
+    + (pending > 0 ? L(' ／ 確認待ち ' + pending + '問', ' / ' + pending + ' scheduled') : ''));
+  ['hard','soft','pair'].forEach(cat => {
+    const s = categoryStats[cat];
+    setText('menu' + cat.charAt(0).toUpperCase() + cat.slice(1) + 'Rate',
+      (!s || s.total === 0) ? '-' : Math.round((s.correct/s.total)*100) + '%');
+  });
+}
+
+let statTotal = (savedState && typeof savedState.statTotal === 'number') ? savedState.statTotal : 0;
+let statCorrect = (savedState && typeof savedState.statCorrect === 'number') ? savedState.statCorrect : 0;
+let currentStreak = (savedState && typeof savedState.currentStreak === 'number') ? savedState.currentStreak : 0;
+let bestStreak = (savedState && typeof savedState.bestStreak === 'number') ? savedState.bestStreak : 0;
+if(savedState && Array.isArray(savedState.reviewQueue)){
+  reviewQueue = normalizeQueue(savedState.reviewQueue);
+}
+if(savedState && typeof savedState.questionCounter === 'number'){
+  questionCounter = savedState.questionCounter;
+}
+const ACTION_JA = { hit:'ヒット', stand:'スタンド', double:'ダブルダウン', split:'スプリット', surrender:'サレンダー' };
+function actionLabel(a){ return LANG === 'en' ? I18N_EN['a_' + a] : ACTION_JA[a]; }
+
+choiceButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    if(btn.disabled || modalOverlay.classList.contains('show')) return;
+    const action = btn.dataset.action;
+    const q = currentItem.question;
+    const meta = evalQuestion(q);
+    const correctAction = meta.action;
+    const rulesNow = ruleSummaryText();
+    statTotal++;
+    if(isReviewMode) reviewSessionTotal++;
+    choiceButtons.forEach(b => b.disabled = true);
+
+    const cat = categoryStats[q.category];
+    cat.total++;
+
+    const isCorrect = action === correctAction;
+    modalHand.textContent = handSummary(q);
+    recordCellResult(q.category, q.cellValue, q.dealerV, isCorrect);
+    if(isCorrect){
+      statCorrect++;
+      cat.correct++;
+      currentStreak++;
+      if(currentStreak > bestStreak) bestStreak = currentStreak;
+      if(isReviewMode) reviewSessionCorrect++;
+
+      let reviewNote = '';
+      if(currentItem.fromReview){
+        reviewNote = '<br>' + scheduleCorrect(currentItem.refItem);
+      }
+
+      btn.classList.add('flash-correct');
+      modalResult.className = 'modal-result correct';
+      modalResult.textContent = L('正解！ ' + actionLabel(correctAction) + ' です。', 'Correct! ' + actionLabel(correctAction) + '.');
+      modalExplain.innerHTML = meta.rule
+        + '<span class="rule-context">' + L('判定ルール: ','Rules: ') + rulesNow
+        + reviewNote
+        + '</span>';
+    } else {
+      currentStreak = 0;
+
+      const reviewNote = scheduleWrong(q);
+
+      btn.classList.add('flash-wrong');
+      choiceButtons.forEach(b => {
+        if(b.dataset.action === correctAction) b.classList.add('flash-answer');
+      });
+      modalResult.className = 'modal-result wrong';
+      modalResult.textContent = L('不正解。正解は ' + actionLabel(correctAction) + ' です。', 'Not quite. The right play is ' + actionLabel(correctAction) + '.');
+      modalExplain.innerHTML = meta.rule
+        + '<span class="rule-context">' + L('判定ルール: ','Rules: ') + rulesNow
+        + '<br>' + reviewNote
+        + '</span>';
+    }
+    updateStats();
+    saveState();
+    modalOverlay.classList.add('show');
+  });
+});
+
+nextBtn.addEventListener('click', nextQuestion);
+
+// キーボード操作（PC向け）
+const keyActionMap = { h:'hit', s:'stand', d:'double', p:'split', r:'surrender' };
+document.addEventListener('keydown', (e) => {
+  if(currentView !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(modalOverlay.classList.contains('show')){
+    if(e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight'){ e.preventDefault(); nextQuestion(); }
+    return;
+  }
+  const action = keyActionMap[e.key.toLowerCase()];
+  if(!action) return;
+  const btn = document.querySelector('button.choice[data-action="'+action+'"]');
+  if(btn && btn.style.display !== 'none' && !btn.disabled){ e.preventDefault(); btn.click(); }
+});
+
+document.getElementById('resetStatsBtn').addEventListener('click', () => {
+  if(confirm(L('保存された統計・復習履歴・ハウスルール設定をリセットしますか？','Reset your saved stats, review history and house rules?'))){
+    if(storageOK) localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+});
+
+// ---------- View navigation ----------
+let currentView = 'menu';
+function showView(view){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(view+'View').classList.add('active');
+  currentView = view;
+}
+
+document.getElementById('btnGoPlay').addEventListener('click', () => {
+  isReviewMode = false;
+  modeBadge.textContent = L('ランダム出題','Random practice');
+  showView('play');
+  nextQuestion();
+});
+document.getElementById('btnGoReview').addEventListener('click', () => {
+  isReviewMode = true;
+  // 今日やるべき問題（短期の出し直し全部＋期日が来た長期の問題）を1周する
+  reviewSession = reviewQueue.filter(isTodayItem)
+    .sort((a,b) => (a.phase === 'long') - (b.phase === 'long'));
+  reviewSessionTotal = 0;
+  reviewSessionCorrect = 0;
+  modeBadge.textContent = L('復習','Review');
+  showView('play');
+  nextQuestion();
+});
+document.getElementById('btnGoChart').addEventListener('click', () => {
+  showView('chart');
+  renderChart();
+});
+document.getElementById('btnGoRules').addEventListener('click', () => {
+  showView('rules');
+});
+document.getElementById('backFromRules').addEventListener('click', () => {
+  showView('menu');
+});
+document.getElementById('backFromPlay').addEventListener('click', () => {
+  modalOverlay.classList.remove('show');
+  showView('menu');
+  updateMenuStats();
+});
+document.getElementById('backFromChart').addEventListener('click', () => {
+  showView('menu');
+});
+document.getElementById('reviewEmptyBackBtn').addEventListener('click', () => {
+  showView('menu');
+  updateMenuStats();
+});
+
+// ---------- Chart rendering ----------
+const actionClassMap = { hit:'act-hit', stand:'act-stand', double:'act-double', split:'act-split', surrender:'act-surrender' };
+const actionShortMap = { hit:'H', stand:'S', double:'D', split:'P', surrender:'R' };
+const dealerCols = [2,3,4,5,6,7,8,9,10,'A'];
+
+function buildChartTable(title, rows, getMeta){
+  let html = '<div class="chart-title">'+title+'</div><div class="chart-wrap"><table class="chart-table"><thead><tr><th>'+L('あなたの手','Your hand')+'</th>';
+  dealerCols.forEach(c => { html += '<th>'+c+'</th>'; });
+  html += '</tr></thead><tbody>';
+  rows.forEach(row => {
+    html += '<tr><th>'+row.label+'</th>';
+    dealerCols.forEach(c => {
+      const meta = getMeta(row.value, c);
+      html += '<td class="'+actionClassMap[meta.action]+'">'+actionShortMap[meta.action]+'</td>';
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table></div>';
+  return html;
+}
+
+function renderChart(){
+  document.getElementById('chartRuleSummary').textContent = L('現在の設定: ','Current rules: ') + ruleSummaryText();
+
+  const hardRows = [8,9,10,11,12,13,14,15,16,17,18].map(v => ({label: v===8?L('8以下','8 or less'):(v===18?L('18以上','18+'):String(v)), value:v}));
+  const softRows = [13,14,15,16,17,18,19,20].map(v => ({label:L('ソフト','Soft ')+v+'(A+'+(v-11)+')', value:v}));
+  const pairRows = ['A',2,3,4,5,6,7,8,9,10].map(v => ({label:(v==='A'?L('A・A','A-A'):v+L('・','-')+v), value:v}));
+
+  let html = '';
+  html += buildChartTable(L('ハードハンド','Hard hands'), hardRows, (total, col) => {
+    const dv = col==='A' ? 'A' : col;
+    return correctActionForHard(total, dv);
+  });
+  html += buildChartTable(L('ソフトハンド','Soft hands'), softRows, (total, col) => {
+    const dv = col==='A' ? 'A' : col;
+    return correctActionForSoft(total, dv);
+  });
+  html += buildChartTable(L('ペア','Pairs'), pairRows, (rv, col) => {
+    const dv = col==='A' ? 'A' : col;
+    return correctActionForPair(rv, dv);
+  });
+
+  document.getElementById('chartContent').innerHTML = html;
+}
+
+refreshToggleUI();
+updateSurrenderVisibility();
+updateMenuStats();
+
+// ---------- Export / Import wiring ----------
+const exportBtn = document.getElementById('exportProgressBtn');
+const importBtn = document.getElementById('importProgressBtn');
+const importFileInput = document.getElementById('importFileInput');
+if(exportBtn) exportBtn.addEventListener('click', exportProgress);
+if(importBtn && importFileInput){
+  importBtn.addEventListener('click', () => importFileInput.click());
+  importFileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if(file) importProgress(file);
+    e.target.value = '';
+  });
+}
+
+// ---------- Self-verification ----------
+function runSelfTest(){
+  const soft17Opts = ['S17','H17'];
+  const dasOpts = ['yes','no'];
+  const surrenderOpts = ['yes','no'];
+  const drOpts = ['any','9-11'];
+  const dealerVals = [2,3,4,5,6,7,8,9,10,'A'];
+  const validActions = ['hit','stand','double','split','surrender'];
+  let errors = [];
+  const savedRules = Object.assign({}, rules);
+
+  soft17Opts.forEach(s17 => dasOpts.forEach(das => surrenderOpts.forEach(sur => drOpts.forEach(dr => {
+    Object.assign(rules, {soft17:s17, das:das, surrender:sur, doubleRestriction:dr});
+
+    [8,9,10,11,12,13,14,15,16,17,18].forEach(total => {
+      dealerVals.forEach(dv => {
+        const r = correctActionForHard(total, dv);
+        if(!r || !validActions.includes(r.action) || !r.rule){
+          errors.push('Hard '+total+' vs '+dv+' ['+s17+','+das+','+sur+','+dr+'] -> invalid result');
+        }
+      });
+    });
+    [13,14,15,16,17,18,19,20].forEach(total => {
+      dealerVals.forEach(dv => {
+        const r = correctActionForSoft(total, dv);
+        if(!r || !validActions.includes(r.action) || !r.rule){
+          errors.push('Soft '+total+' vs '+dv+' ['+s17+','+das+','+sur+','+dr+'] -> invalid result');
+        }
+      });
+    });
+    ['A',2,3,4,5,6,7,8,9,10].forEach(rv => {
+      dealerVals.forEach(dv => {
+        const r = correctActionForPair(rv, dv);
+        if(!r || !validActions.includes(r.action) || !r.rule){
+          errors.push('Pair '+rv+' vs '+dv+' ['+s17+','+das+','+sur+','+dr+'] -> invalid result');
+        }
+      });
+    });
+  }))));
+
+  Object.assign(rules, savedRules);
+
+  if(errors.length > 0){
+    console.error('[BJ Trainer self-test] '+errors.length+' issue(s) found:', errors);
+  } else {
+    console.log('[BJ Trainer self-test] All strategy cells returned valid actions across all rule combinations.');
+  }
+  return errors;
+}
+runSelfTest();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function(err){
+      console.log('ServiceWorker registration failed:', err);
+    });
+  });
+}
+</script>
+</body>
+</html>
