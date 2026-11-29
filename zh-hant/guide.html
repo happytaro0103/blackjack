@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>什麼是21點基本策略？ | 21點基本策略訓練器</title>
+<meta name="description" content="說明21點基本策略是什麼、為什麼有效、有效率的記憶訣竅，以及本訓練器的使用方法。">
+<link rel="canonical" href="https://happytaro0103.github.io/blackjack-trainer/zh-hant/guide.html">
+<link rel="alternate" hreflang="ja" href="https://happytaro0103.github.io/blackjack-trainer/guide.html">
+<link rel="alternate" hreflang="en" href="https://happytaro0103.github.io/blackjack-trainer/en/guide.html">
+<link rel="alternate" hreflang="es" href="https://happytaro0103.github.io/blackjack-trainer/es/guide.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://happytaro0103.github.io/blackjack-trainer/zh-hant/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://happytaro0103.github.io/blackjack-trainer/guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="21點基本策略訓練器">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="什麼是21點基本策略？ | 21點基本策略訓練器">
+<meta property="og:description" content="說明21點基本策略是什麼、為什麼有效、有效率的記憶訣竅，以及本訓練器的使用方法。">
+<meta property="og:url" content="https://happytaro0103.github.io/blackjack-trainer/zh-hant/guide.html">
+<meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon-192.jpeg">
+<link rel="stylesheet" href="../guide.css?v=5">
+<script>(function(){try{var M={"ja": "../guide.html", "en": "../en/guide.html", "es": "../es/guide.html", "zh-Hant": "../zh-hant/guide.html"},P='zh-Hant';var w=localStorage.getItem('bjLang');if(!M[w]){if(/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse/i.test(navigator.userAgent))return;var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('zh')===0?'zh-Hant':'en';}if(w!==P)location.replace(M[w]);}catch(e){}})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="page-content">
+<header class="site">
+  <a href="../?lang=zh-Hant">21點基本策略訓練器</a>
+  <a class="cta" href="../?lang=zh-Hant">用訓練器練習</a>
+</header>
+<main>
+<article>
+<h1>什麼是21點基本策略？</h1>
+<p class="lead">基本策略是針對「你的手牌」與「莊家明牌」的每一種組合，整理出數學上損失最小的動作的清單。</p>
+
+<h2>基本策略的由來</h2>
+<p>21點是少數由玩家自己做決定的賭場遊戲。什麼時候要牌、什麼時候停牌，會改變長期的期望結果。用電腦模擬大量的牌局後，每一種組合都會有一個「長期最有利的動作」。把這些動作整理成表，就是基本策略。</p>
+<p>據說照著基本策略玩，比憑感覺玩更能把賭場優勢降到大約1%以下。不過它只能把損失降到最低，並不保證會贏。</p>
+
+<h2>基本策略的三個部分</h2>
+<p>基本策略依手牌種類分成三張表。</p>
+<ul>
+<li><a href="./hard-hands.html">硬牌</a>：沒有A，或A只能算1點的手牌（例如10+6）</li>
+<li><a href="./soft-hands.html">軟牌</a>：A可以算11點的手牌（例如A+7）</li>
+<li><a href="./pairs.html">對子</a>：兩張點數相同的牌（例如8+8），判斷要不要分牌</li>
+</ul>
+<p>一般的判斷順序是：先看是不是對子，再看是不是軟牌，最後當作硬牌來判斷。</p>
+
+<h2>核心概念：莊家有多強？</h2>
+<p>要死背基本策略很辛苦，但理解背後的概念就會比較好記。最重要的是莊家明牌是弱還是強。</p>
+<div class="table-wrap"><table>
+<tr><th>明牌</th><th>莊家的狀態</th><th>玩家的基本方針</th></tr>
+<tr><td>2–6</td><td>容易爆牌（弱）</td><td>不勉強要牌；有機會就加倍或分牌</td></tr>
+<tr><td>7–A</td><td>容易做到17點以上（強）</td><td>要牌，讓自己的牌也變強</td></tr>
+</table></div>
+<p>莊家明牌是5或6時特別容易爆牌，所以基本策略在這裡加倍和分牌的情況最多。相反地，明牌是10或A時，莊家很可能做出強牌，所以要更謹慎。</p>
+
+<h2>有效率的記憶訣竅</h2>
+<ol>
+<li><strong>從硬牌開始記</strong>：出現次數最多，規則也最單純。先記住骨架：「12–16點對莊家2–6停牌（12點只有對4–6停牌）」。</li>
+<li><strong>先記必背的對子</strong>：「A-A和8-8一律分牌」「10-10和5-5絕對不分牌」。光是這四個就有很大的效果。</li>
+<li><strong>軟牌重點記A+7</strong>：軟18會分成停牌、加倍、要牌三種，最容易出錯。</li>
+<li><strong>與其看表，不如解題</strong>：在接近實戰的情境中反覆作答，更容易記住。</li>
+</ol>
+
+<h2>訓練器的使用方法</h2>
+<p>在<a href="../?lang=zh-Hant">21點基本策略訓練器</a>中，看隨機出現的手牌和莊家明牌，選出正確的動作。</p>
+<ul>
+<li>每次作答後都會顯示對錯與理由。</li>
+<li>答錯的題目會依照艾賓浩斯遺忘曲線的概念複習。答錯的題目會在幾題後再次出題，讓你當場記住；答對後，會在1天、3天、7天、14天、30天後再次確認，間隔逐次拉長。30天後再答對就視為已記住，從複習清單中移除。</li>
+<li>不擅長的組合會更常出現。</li>
+<li>選單中的「策略表」隨時可以查看符合目前規則的完整基本策略表。</li>
+<li>切換賭場規則（S17/H17、DAS、加倍限制、投降）後，正確答案和策略表也會跟著改變。</li>
+<li>進度會儲存在瀏覽器中，也可以用匯出／匯入搬到其他裝置。</li>
+</ul>
+
+<div class="note">本網站以學習與娛樂為目的。各國家與地區關於賭博的法律不同，請遵守你所在地的法律。本網站並不鼓勵以真錢賭博。</div>
+</article>
+<nav class="related">
+  <h2>相關說明</h2>
+  <ul><li><a href="./blackjack-rules.html">21點基本規則（新手入門）</a></li><li><a href="./hard-hands.html">硬牌的基本策略</a></li><li><a href="./soft-hands.html">軟牌的基本策略</a></li><li><a href="./pairs.html">對子的基本策略（何時分牌）</a></li><li><a href="./house-rules.html">賭場規則如何改變基本策略</a></li></ul>
+</nav>
+</main>
+<p class="disclaimer">本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。</p>
+</div>
+<footer>
+  <p class="footer-links"><a href="../?lang=zh-Hant">訓練器</a><a href="./privacy-policy.html">隱私權政策</a><a href="./contact.html">聯絡我們</a></p>
+  <label class="lang-picker" title="Language"><svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2c2.8 2.9 4.2 6.2 4.2 10S14.8 19.1 12 22M12 2C9.2 4.9 7.8 8.2 7.8 12s1.4 7.1 4.2 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select aria-label="Language / 言語" onchange="try{localStorage.setItem('bjLang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="ja" lang="ja" data-href="../guide.html">日本語</option><option value="en" lang="en" data-href="../en/guide.html">English</option><option value="es" lang="es" data-href="../es/guide.html">Español</option><option value="zh-Hant" lang="zh-Hant" data-href="../zh-hant/guide.html" selected>繁體中文</option></select></label>
+</footer>
+</body>
+</html>
