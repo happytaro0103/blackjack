@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>賭場規則如何改變基本策略 | 21點基本策略訓練器</title>
+<meta name="description" content="以具體牌例說明21點賭場規則（S17/H17、DAS、加倍限制、投降）如何改變基本策略。">
+<link rel="canonical" href="https://happytaro0103.github.io/blackjack-trainer/zh-hant/house-rules.html">
+<link rel="alternate" hreflang="ja" href="https://happytaro0103.github.io/blackjack-trainer/house-rules.html">
+<link rel="alternate" hreflang="en" href="https://happytaro0103.github.io/blackjack-trainer/en/house-rules.html">
+<link rel="alternate" hreflang="es" href="https://happytaro0103.github.io/blackjack-trainer/es/house-rules.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://happytaro0103.github.io/blackjack-trainer/zh-hant/house-rules.html">
+<link rel="alternate" hreflang="x-default" href="https://happytaro0103.github.io/blackjack-trainer/house-rules.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="21點基本策略訓練器">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="賭場規則如何改變基本策略 | 21點基本策略訓練器">
+<meta property="og:description" content="以具體牌例說明21點賭場規則（S17/H17、DAS、加倍限制、投降）如何改變基本策略。">
+<meta property="og:url" content="https://happytaro0103.github.io/blackjack-trainer/zh-hant/house-rules.html">
+<meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.jpeg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon-192.jpeg">
+<link rel="stylesheet" href="../guide.css?v=5">
+<script>(function(){try{var M={"ja": "../house-rules.html", "en": "../en/house-rules.html", "es": "../es/house-rules.html", "zh-Hant": "../zh-hant/house-rules.html"},P='zh-Hant';var w=localStorage.getItem('bjLang');if(!M[w]){if(/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse/i.test(navigator.userAgent))return;var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('zh')===0?'zh-Hant':'en';}if(w!==P)location.replace(M[w]);}catch(e){}})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="page-content">
+<header class="site">
+  <a href="../?lang=zh-Hant">21點基本策略訓練器</a>
+  <a class="cta" href="../?lang=zh-Hant">用訓練器練習</a>
+</header>
+<main>
+<article>
+<h1>賭場規則如何改變基本策略</h1>
+<p class="lead">21點的規則會因賭場和牌桌而略有不同，基本策略也會配合規則調整部分動作。本訓練器可以切換這些規則來練習。</p>
+
+<h2>S17與H17（莊家軟17）</h2>
+<p>莊家拿到軟17（A+6等）時停牌的規則稱為<strong>S17</strong>，再要一張牌的規則稱為<strong>H17</strong>。H17讓莊家更容易做出強牌，對玩家稍微不利。</p>
+<p>H17時基本策略改變的主要手牌如下：</p>
+<div class="table-wrap"><table>
+<tr><th>手牌</th><th>S17</th><th>H17</th></tr>
+<tr><td>硬11對A</td><td>要牌</td><td>加倍</td></tr>
+<tr><td>軟18（A+7）對2</td><td>停牌</td><td>加倍</td></tr>
+<tr><td>軟19（A+8）對6</td><td>停牌</td><td>加倍</td></tr>
+<tr><td>硬15對A（可投降）</td><td>要牌</td><td>投降</td></tr>
+<tr><td>硬17對A（可投降）</td><td>停牌</td><td>投降</td></tr>
+<tr><td>8-8對A（可投降）</td><td>分牌</td><td>投降</td></tr>
+</table></div>
+
+<h2>DAS（分牌後加倍）</h2>
+<p>分牌後的手牌也可以加倍的規則。可DAS時，小對子分牌的價值會提高。</p>
+<ul>
+<li>2-2、3-3：可DAS時對2–7分牌，不可DAS時對4–7分牌</li>
+<li>4-4：可DAS時對5、6分牌，不可DAS時要牌</li>
+<li>6-6：可DAS時對2–6分牌，不可DAS時對3–6分牌</li>
+</ul>
+<p>詳情請參考<a href="./pairs.html">對子的基本策略</a>。</p>
+
+<h2>加倍限制</h2>
+<p>大多數賭場前兩張牌無論點數都可以加倍，但也有只允許9、10、11點加倍的規則。這時軟牌無法加倍，所以改選替代動作：</p>
+<ul>
+<li>軟13–17原本加倍的情況 → 要牌</li>
+<li>軟18–19原本加倍的情況 → 停牌</li>
+</ul>
+
+<h2>投降</h2>
+<p>看到前兩張牌後放棄，拿回一半賭注的規則。用在勝算非常低的手牌，可以減少長期的損失。</p>
+<ul>
+<li>硬16對9、10、A</li>
+<li>硬15對10</li>
+<li>僅限H17：硬15對A、硬17對A、8-8對A</li>
+</ul>
+<p>投降的重點不是「可能會輸所以放棄」，而是「只在放棄的期望值比較高時才放棄」。在其他情況使用反而會增加損失。</p>
+
+<h2>先確認規則再練習</h2>
+<p>如果知道實際要玩的牌桌規則，把<a href="../?lang=zh-Hant">訓練器</a>的賭場規則設定成相同，練習會更有效。不知道規則的話，建議從S17、可DAS、無加倍限制、不可投降的組合開始。</p>
+</article>
+<nav class="related">
+  <h2>相關說明</h2>
+  <ul><li><a href="./blackjack-rules.html">21點基本規則（新手入門）</a></li><li><a href="./guide.html">什麼是21點基本策略？</a></li><li><a href="./hard-hands.html">硬牌的基本策略</a></li><li><a href="./soft-hands.html">軟牌的基本策略</a></li><li><a href="./pairs.html">對子的基本策略（何時分牌）</a></li></ul>
+</nav>
+</main>
+<p class="disclaimer">本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。</p>
+</div>
+<footer>
+  <p class="footer-links"><a href="../?lang=zh-Hant">訓練器</a><a href="./guide.html">策略指南</a><a href="./privacy-policy.html">隱私權政策</a><a href="./contact.html">聯絡我們</a></p>
+  <label class="lang-picker" title="Language"><svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2c2.8 2.9 4.2 6.2 4.2 10S14.8 19.1 12 22M12 2C9.2 4.9 7.8 8.2 7.8 12s1.4 7.1 4.2 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select aria-label="Language / 言語" onchange="try{localStorage.setItem('bjLang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="ja" lang="ja" data-href="../house-rules.html">日本語</option><option value="en" lang="en" data-href="../en/house-rules.html">English</option><option value="es" lang="es" data-href="../es/house-rules.html">Español</option><option value="zh-Hant" lang="zh-Hant" data-href="../zh-hant/house-rules.html" selected>繁體中文</option></select></label>
+</footer>
+</body>
+</html>
