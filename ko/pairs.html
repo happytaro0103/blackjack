@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<script>/* 保存された文字の大きさを、表示前に反映する */try{var t=parseFloat(localStorage.getItem('bjTextScale'));if(t>=0.85&&t<=1.8)document.documentElement.style.setProperty('--ts',t);}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-8958269603705149">
+<title>페어(스플릿)의 기본 전략 | 블랙잭 트레이너</title>
+<meta name="description" content="블랙잭에서 페어를 스플릿하는 때: A-A와 8-8은 항상 스플릿하는 이유, 10-10과 5-5는 스플릿하지 않는 이유, DAS에 따라 달라지는 작은 페어를 설명합니다.">
+<link rel="canonical" href="https://happytaro0103.github.io/blackjack-trainer/ko/pairs.html">
+<link rel="alternate" hreflang="ja" href="https://happytaro0103.github.io/blackjack-trainer/pairs.html">
+<link rel="alternate" hreflang="en" href="https://happytaro0103.github.io/blackjack-trainer/en/pairs.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://happytaro0103.github.io/blackjack-trainer/zh-hans/pairs.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://happytaro0103.github.io/blackjack-trainer/zh-hant/pairs.html">
+<link rel="alternate" hreflang="ko" href="https://happytaro0103.github.io/blackjack-trainer/ko/pairs.html">
+<link rel="alternate" hreflang="es" href="https://happytaro0103.github.io/blackjack-trainer/es/pairs.html">
+<link rel="alternate" hreflang="x-default" href="https://happytaro0103.github.io/blackjack-trainer/pairs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="블랙잭 기본 전략 트레이너">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="페어(스플릿)의 기본 전략 | 블랙잭 트레이너">
+<meta property="og:description" content="블랙잭에서 페어를 스플릿하는 때: A-A와 8-8은 항상 스플릿하는 이유, 10-10과 5-5는 스플릿하지 않는 이유, DAS에 따라 달라지는 작은 페어를 설명합니다.">
+<meta property="og:url" content="https://happytaro0103.github.io/blackjack-trainer/ko/pairs.html">
+<meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../guide.css?v=31">
+<script>(function(){try{var M={"ja": "../pairs.html", "en": "../en/pairs.html", "zh-Hans": "../zh-hans/pairs.html", "zh-Hant": "../zh-hant/pairs.html", "ko": "../ko/pairs.html", "es": "../es/pairs.html"},P='ko';var w=localStorage.getItem('bjLang');if(!M[w]){if(/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse/i.test(navigator.userAgent))return;var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('ko')===0?'ko':n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-Hant':'zh-Hans'):'en';}if(w!==P)location.replace(M[w]);}catch(e){}})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+  <div class="site-title">&spades; 블랙잭 기본 전략 트레이너 &hearts;</div>
+  <div class="play-header"><a class="back-btn" href="../?lang=ko">메뉴</a><span class="mode-badge">공략 가이드</span></div>
+</header>
+<div class="page-content">
+<main>
+<details class="series"><summary><span class="series-title">공략 가이드 (전 6편)</span><span class="series-pos">5/6 페어(스플릿)의 기본 전략</span></summary><ol><li><a href="./blackjack-rules.html">블랙잭 기본 규칙 (초보자용)</a></li><li><a href="./guide.html">블랙잭 기본 전략(베이식 스트래티지)이란?</a></li><li><a href="./hard-hands.html">하드 핸드의 기본 전략</a></li><li><a href="./soft-hands.html">소프트 핸드의 기본 전략</a></li><li class="current" aria-current="page"><span>페어(스플릿)의 기본 전략</span></li><li><a href="./house-rules.html">하우스 룰에 따라 달라지는 기본 전략</a></li></ol><a class="series-index" href="./strategy-guide.html">공략 가이드 목차로 →</a></details>
+<article>
+<h1>페어(스플릿)의 기본 전략</h1>
+<p class="lead">처음 두 장이 같은 숫자이면, 두 개의 손패로 나누는 스플릿과 그대로 한 손패로 플레이하는 것 중에서 고를 수 있습니다. 올바르게 판단하면 약한 손패를 강한 손패 두 개로 바꾸거나, 유리한 상황에서 베팅을 늘릴 수 있습니다.</p>
+<p>아래 표는 여러 덱, 스플릿 후 더블다운 가능(DAS)이라는 일반적인 규칙을 전제로 합니다.</p>
+
+<div class="rules-notice" data-assume="pair" hidden><p>현재 설정(<span class="rn-rules"></span>)에서는 이 글의 표와 판단이 다른 칸이 있습니다.</p><a href="../?lang=ko#chart">트레이너의 전략표에서 확인하기 →</a></div>
+<h2>페어 기본 전략표 (DAS)</h2>
+<div class="table-wrap"><table>
+<tr><th>페어</th><th>딜러의 업카드별 올바른 행동</th></tr>
+<tr><td>A-A</td><td>항상 스플릿</td></tr>
+<tr><td>10-10</td><td>스플릿하지 않음(스탠드)</td></tr>
+<tr><td>9-9</td><td>2~6·8·9이면 스플릿, 7·10·A이면 스탠드</td></tr>
+<tr><td>8-8</td><td>항상 스플릿</td></tr>
+<tr><td>7-7</td><td>2~7이면 스플릿, 그 외에는 히트</td></tr>
+<tr><td>6-6</td><td>2~6이면 스플릿, 그 외에는 히트</td></tr>
+<tr><td>5-5</td><td>스플릿하지 않음(합계 10으로: 2~9이면 더블다운)</td></tr>
+<tr><td>4-4</td><td>5와 6이면 스플릿, 그 외에는 히트</td></tr>
+<tr><td>3-3, 2-2</td><td>2~7이면 스플릿, 그 외에는 히트</td></tr>
+</table></div>
+
+<h2>반드시 스플릿: A-A와 8-8</h2>
+<p><strong>A-A</strong>를 한 손패로 하면 약한 소프트 12이지만, 스플릿하면 각각 11에서 시작합니다. 10점 카드를 받으면 21이 되므로 어떤 상황에서도 스플릿하는 편이 낫습니다.</p>
+<p><strong>8-8</strong>을 한 손패로 하면 가장 이기기 어려운 16입니다. 8에서 시작하는 두 손패로 나누는 편이 강한 딜러를 상대로도 손실이 적습니다. (H17이고 서렌더가 가능하면, 딜러 A를 상대로만 서렌더가 가장 좋습니다)</p>
+
+<h2>절대 스플릿하지 않음: 10-10과 5-5</h2>
+<p><strong>10-10</strong>은 20이라는 매우 강한 손패입니다. 스플릿하면 20을 버리는 셈이므로, 딜러가 약해 보여도 스탠드합니다.</p>
+<p><strong>5-5</strong>는 합계 10으로 플레이합니다. 5에서 시작하는 두 손패는 약하지만, 10은 훌륭한 더블다운 손패입니다. 하드 10과 마찬가지로 딜러가 2~9이면 더블다운합니다.</p>
+
+<h2>9-9는 7을 상대로 스탠드</h2>
+<p>9-9는 18입니다. 딜러가 7이면 딜러는 17로 끝나는 경우가 많아서 18로 스탠드하는 편이 더 이깁니다. 10이나 A를 상대로도 약한 손패 두 개를 만드는 것보다 스탠드하는 편이 손실이 적습니다.</p>
+
+<h2>작은 페어와 DAS</h2>
+<p>2-2, 3-3, 4-4, 6-6은 스플릿 후 더블다운할 수 있는지(DAS)에 따라 판단이 달라집니다. DAS가 가능하면 스플릿 후 좋은 카드를 받았을 때 더블다운으로 이익을 늘릴 수 있으므로, 스플릿하는 범위가 넓어집니다.</p>
+<div class="table-wrap"><table>
+<tr><th>페어</th><th>DAS 가능</th><th>DAS 불가</th></tr>
+<tr><td>2-2, 3-3</td><td>2~7이면 스플릿</td><td>4~7이면 스플릿</td></tr>
+<tr><td>4-4</td><td>5와 6이면 스플릿</td><td>스플릿하지 않음(히트)</td></tr>
+<tr><td>6-6</td><td>2~6이면 스플릿</td><td>3~6이면 스플릿</td></tr>
+</table></div>
+</article>
+<p class="chart-link"><a href="../?lang=ko#chart">현재 하우스 룰의 전략표를 트레이너에서 보기 →</a></p>
+<a class="next-card" href="./house-rules.html"><span class="next-label">다음에 읽기</span><span class="next-title">하우스 룰에 따라 달라지는 기본 전략 →</span></a>
+</main>
+<p class="disclaimer">이 사이트는 학습·오락 목적의 정보 사이트입니다. 실제 돈을 거는 도박을 권장하지 않습니다.</p>
+</div>
+<footer>
+  <p class="footer-links"><a href="./privacy-policy.html">개인정보 처리방침</a><a href="./contact.html">문의</a></p>
+  <label class="lang-picker" title="Language"><svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2c2.8 2.9 4.2 6.2 4.2 10S14.8 19.1 12 22M12 2C9.2 4.9 7.8 8.2 7.8 12s1.4 7.1 4.2 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select aria-label="Language / 言語" onchange="try{localStorage.setItem('bjLang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="ja" lang="ja" data-href="../pairs.html">日本語</option><option value="en" lang="en" data-href="../en/pairs.html">English</option><option value="zh-Hans" lang="zh-Hans" data-href="../zh-hans/pairs.html">简体中文</option><option value="zh-Hant" lang="zh-Hant" data-href="../zh-hant/pairs.html">繁體中文</option><option value="ko" lang="ko" data-href="../ko/pairs.html" selected>한국어</option><option value="es" lang="es" data-href="../es/pairs.html">Español</option></select></label>
+</footer>
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('bjTrainerState_v1')||'null');var r=s&&s.rules,el=document.querySelector('.rules-notice');if(!r||!el)return;var k=el.dataset.assume,d=[];if(k==='hard'){if(r.soft17==='H17')d.push('h17');if(r.surrender==='yes')d.push('ls');}if(k==='soft'){if(r.soft17==='H17')d.push('h17');if(r.doubleRestriction==='9-11')d.push('dr');}if(k==='pair'){if(r.das==='no')d.push('nodas');if(r.soft17==='H17'&&r.surrender==='yes')d.push('h17ls');}if(!d.length)return;var T={"h17": "H17", "ls": "서렌더 가능", "dr": "더블다운은 9·10·11만", "nodas": "DAS 불가", "h17ls": "H17이고 서렌더 가능"};el.querySelector('.rn-rules').textContent=d.map(function(x){return T[x];}).join(", ");el.hidden=false;}catch(e){}})();</script>
+<script>
+/* 2本指・ダブルタップでの拡大の無効化（文字の大きさはトレーナーの設定画面で変え、ここでは保存された大きさを使う） */
+(function(){
+['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault();},{passive:false});
+/* ダブルタップでの拡大の念のための対策: 素早い2回目のタップは普通のタップとして扱う */
+var lt=0,st=null;document.addEventListener('touchstart',function(e){st=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+document.addEventListener('touchend',function(e){var c=e.changedTouches[0];if(!st||!c||Math.abs(c.clientX-st.x)>=10||Math.abs(c.clientY-st.y)>=10)return;var n=Date.now();if(n-lt<350&&!e.target.closest('select,input,textarea')){e.preventDefault();var t=e.target.closest('button,a,summary,label');if(t)t.click();}lt=n;},{passive:false});})();
+</script>
+</body>
+</html>

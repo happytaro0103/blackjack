@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<script>/* 保存された文字の大きさを、表示前に反映する */try{var t=parseFloat(localStorage.getItem('bjTextScale'));if(t>=0.85&&t<=1.8)document.documentElement.style.setProperty('--ts',t);}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-8958269603705149">
+<title>21点基本规则（新手入门） | 21点基本策略训练器</title>
+<meta name="description" content="给新手的21点规则说明：牌的点数、一局的流程，以及要牌、停牌、加倍、分牌、投降的意思。">
+<link rel="canonical" href="https://happytaro0103.github.io/blackjack-trainer/zh-hans/blackjack-rules.html">
+<link rel="alternate" hreflang="ja" href="https://happytaro0103.github.io/blackjack-trainer/blackjack-rules.html">
+<link rel="alternate" hreflang="en" href="https://happytaro0103.github.io/blackjack-trainer/en/blackjack-rules.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://happytaro0103.github.io/blackjack-trainer/zh-hans/blackjack-rules.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://happytaro0103.github.io/blackjack-trainer/zh-hant/blackjack-rules.html">
+<link rel="alternate" hreflang="ko" href="https://happytaro0103.github.io/blackjack-trainer/ko/blackjack-rules.html">
+<link rel="alternate" hreflang="es" href="https://happytaro0103.github.io/blackjack-trainer/es/blackjack-rules.html">
+<link rel="alternate" hreflang="x-default" href="https://happytaro0103.github.io/blackjack-trainer/blackjack-rules.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="21点基本策略训练器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="21点基本规则（新手入门） | 21点基本策略训练器">
+<meta property="og:description" content="给新手的21点规则说明：牌的点数、一局的流程，以及要牌、停牌、加倍、分牌、投降的意思。">
+<meta property="og:url" content="https://happytaro0103.github.io/blackjack-trainer/zh-hans/blackjack-rules.html">
+<meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../guide.css?v=31">
+<script>(function(){try{var M={"ja": "../blackjack-rules.html", "en": "../en/blackjack-rules.html", "zh-Hans": "../zh-hans/blackjack-rules.html", "zh-Hant": "../zh-hant/blackjack-rules.html", "ko": "../ko/blackjack-rules.html", "es": "../es/blackjack-rules.html"},P='zh-Hans';var w=localStorage.getItem('bjLang');if(!M[w]){if(/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse/i.test(navigator.userAgent))return;var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('ko')===0?'ko':n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-Hant':'zh-Hans'):'en';}if(w!==P)location.replace(M[w]);}catch(e){}})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+  <div class="site-title">&spades; 21点基本策略训练器 &hearts;</div>
+  <div class="play-header"><a class="back-btn" href="../?lang=zh-Hans">选单</a><span class="mode-badge">策略指南</span></div>
+</header>
+<div class="page-content">
+<main>
+<details class="series"><summary><span class="series-title">策略指南（共6篇）</span><span class="series-pos">1/6 21点基本规则（新手入门）</span></summary><ol><li class="current" aria-current="page"><span>21点基本规则（新手入门）</span></li><li><a href="./guide.html">什么是21点基本策略？</a></li><li><a href="./hard-hands.html">硬牌的基本策略</a></li><li><a href="./soft-hands.html">软牌的基本策略</a></li><li><a href="./pairs.html">对子的基本策略（何时分牌）</a></li><li><a href="./house-rules.html">赌场规则如何改变基本策略</a></li></ol><a class="series-index" href="./strategy-guide.html">指南目录 →</a></details>
+<article>
+<h1>21点基本规则（新手入门）</h1>
+<p class="lead">21点是一种简单的扑克牌游戏：让手牌的点数尽量接近21。本页整理学习基本策略前需要知道的规则与用语。</p>
+
+<h2>游戏目标</h2>
+<p>玩家与庄家一对一对战。在不超过21点的前提下，比庄家更接近21点就赢。点数超过21称为<strong>爆牌</strong>，爆牌的手牌立刻输掉。</p>
+
+<h2>牌的点数</h2>
+<div class="table-wrap"><table>
+<tr><th>牌</th><th>点数</th></tr>
+<tr><td>2–9</td><td>依牌面数字</td></tr>
+<tr><td>10、J、Q、K</td><td>一律10点</td></tr>
+<tr><td>A</td><td>1点或11点（取有利的一方）</td></tr>
+</table></div>
+<p>A算11点也不会爆牌的手牌称为<strong>软牌</strong>（例如A+6＝软17）。没有A，或A只能算1点的手牌称为<strong>硬牌</strong>（例如10+7＝硬17）。这个区别在基本策略中非常重要。</p>
+
+<h2>一局的流程</h2>
+<ol>
+<li>玩家下注。</li>
+<li>玩家拿到2张牌，庄家也拿到2张牌。庄家的牌一张正面朝上（<strong>明牌</strong>），另一张朝下。</li>
+<li>玩家选择下列动作，完成自己的手牌。</li>
+<li>庄家翻开暗牌，依固定规则要牌（通常要到17点以上为止）。</li>
+<li>比较点数决定胜负。前两张牌是A加10点牌时称为<strong>Blackjack</strong>，通常赔率是3比2。</li>
+</ol>
+
+<h2>玩家可以选择的动作</h2>
+<h3>要牌（Hit）</h3>
+<p>再拿一张牌。只要不爆牌，可以一直要牌。</p>
+<h3>停牌（Stand）</h3>
+<p>不再拿牌，以目前的点数一决胜负。</p>
+<h3>加倍（Double Down）</h3>
+<p>把赌注加倍，但<strong>只能再拿一张牌</strong>。是在有利局面扩大获利的动作。有些赌场只允许在9、10、11点时加倍。</p>
+<h3>分牌（Split）</h3>
+<p>前两张牌点数相同（对子）时，可以分成两手牌各自对战。分出的手牌需要与原本相同的赌注。分牌后还能加倍的规则称为<strong>DAS</strong>（Double After Split）。</p>
+<h3>投降（Surrender）</h3>
+<p>看到前两张牌后放弃这一局，拿回一半的赌注。只能在庄家确认没有Blackjack之后投降的方式称为<strong>晚投降（LS）</strong>。并非所有赌场都提供。</p>
+
+<h2>庄家的行动规则</h2>
+<p>庄家没有选择权：16点以下要牌，17点以上停牌。至于庄家拿到软17（A+6等）时是停牌（<strong>S17</strong>）还是要牌（<strong>H17</strong>），则依赌场而定。这个差异也会影响基本策略。详情请参考<a href="./house-rules.html">赌场规则如何改变基本策略</a>。</p>
+
+<div class="note">记住规则之后，接著阅读<a href="./guide.html">什么是基本策略</a>。</div>
+</article>
+<a class="next-card" href="./guide.html"><span class="next-label">下一篇</span><span class="next-title">什么是21点基本策略？ →</span></a>
+</main>
+<p class="disclaimer">本网站仅供学习与娱乐之用，并不鼓励以真钱赌博。</p>
+</div>
+<footer>
+  <p class="footer-links"><a href="./privacy-policy.html">隐私政策</a><a href="./contact.html">联络我们</a></p>
+  <label class="lang-picker" title="Language"><svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2c2.8 2.9 4.2 6.2 4.2 10S14.8 19.1 12 22M12 2C9.2 4.9 7.8 8.2 7.8 12s1.4 7.1 4.2 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select aria-label="Language / 言語" onchange="try{localStorage.setItem('bjLang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="ja" lang="ja" data-href="../blackjack-rules.html">日本語</option><option value="en" lang="en" data-href="../en/blackjack-rules.html">English</option><option value="zh-Hans" lang="zh-Hans" data-href="../zh-hans/blackjack-rules.html" selected>简体中文</option><option value="zh-Hant" lang="zh-Hant" data-href="../zh-hant/blackjack-rules.html">繁體中文</option><option value="ko" lang="ko" data-href="../ko/blackjack-rules.html">한국어</option><option value="es" lang="es" data-href="../es/blackjack-rules.html">Español</option></select></label>
+</footer>
+<script>
+/* 2本指・ダブルタップでの拡大の無効化（文字の大きさはトレーナーの設定画面で変え、ここでは保存された大きさを使う） */
+(function(){
+['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault();},{passive:false});
+/* ダブルタップでの拡大の念のための対策: 素早い2回目のタップは普通のタップとして扱う */
+var lt=0,st=null;document.addEventListener('touchstart',function(e){st=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+document.addEventListener('touchend',function(e){var c=e.changedTouches[0];if(!st||!c||Math.abs(c.clientX-st.x)>=10||Math.abs(c.clientY-st.y)>=10)return;var n=Date.now();if(n-lt<350&&!e.target.closest('select,input,textarea')){e.preventDefault();var t=e.target.closest('button,a,summary,label');if(t)t.click();}lt=n;},{passive:false});})();
+</script>
+</body>
+</html>

@@ -11,7 +11,9 @@
 <link rel="alternate" hreflang="ja" href="https://happytaro0103.github.io/blackjack-trainer/">
 <link rel="alternate" hreflang="en" href="https://happytaro0103.github.io/blackjack-trainer/?lang=en">
 <link rel="alternate" hreflang="es" href="https://happytaro0103.github.io/blackjack-trainer/?lang=es">
+<link rel="alternate" hreflang="zh-Hans" href="https://happytaro0103.github.io/blackjack-trainer/?lang=zh-Hans">
 <link rel="alternate" hreflang="zh-Hant" href="https://happytaro0103.github.io/blackjack-trainer/?lang=zh-Hant">
+<link rel="alternate" hreflang="ko" href="https://happytaro0103.github.io/blackjack-trainer/?lang=ko">
 <link rel="alternate" hreflang="x-default" href="https://happytaro0103.github.io/blackjack-trainer/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ブラックジャック基本戦略トレーナー">
@@ -1358,8 +1360,10 @@ footer .footer-links a:not(:first-child) {
       <select id="langSelect" aria-label="Language / 言語">
         <option value="ja" lang="ja">日本語</option>
         <option value="en" lang="en">English</option>
-        <option value="es" lang="es">Español</option>
+        <option value="zh-Hans" lang="zh-Hans">简体中文</option>
         <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
       </select>
     </label>
   </footer>
@@ -1367,15 +1371,16 @@ footer .footer-links a:not(:first-child) {
 <script>
 // ---------- 言語（日本語 / English / Español / 繁體中文） ----------
 const LANG_KEY = 'bjLang';
-const LANGS = ['ja', 'en', 'es', 'zh-Hant'];
+const LANGS = ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es'];
 // 各言語の解説ページなどが置いてあるフォルダ
-const LANG_DIR = { 'ja': './', 'en': './en/', 'es': './es/', 'zh-Hant': './zh-hant/' };
-// 端末の言語から表示言語を決める（日本語・スペイン語・中国語以外は英語）
+const LANG_DIR = { 'ja': './', 'en': './en/', 'zh-Hans': './zh-hans/', 'zh-Hant': './zh-hant/', 'ko': './ko/', 'es': './es/' };
+// 端末の言語から表示言語を決める（日本語・中国語・韓国語・スペイン語以外は英語。中国語は台湾・香港・マカオと繁体字の指定なら繁体字、それ以外は簡体字）
 function langFromNavigator(){
   const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'ja').toLowerCase();
   if(nav.indexOf('ja') === 0) return 'ja';
   if(nav.indexOf('es') === 0) return 'es';
-  if(nav.indexOf('zh') === 0) return 'zh-Hant';
+  if(nav.indexOf('zh') === 0) return /hant|tw|hk|mo/.test(nav) ? 'zh-Hant' : 'zh-Hans';
+  if(nav.indexOf('ko') === 0) return 'ko';
   return 'en';
 }
 function detectLang(){
@@ -1390,11 +1395,23 @@ function detectLang(){
   return langFromNavigator();
 }
 let LANG = detectLang();
-// L(日本語, English, Español, 繁體中文)。スペイン語・中国語が無いときは英語を使う
-function L(ja, en, es, zh){
+// L(日本語, English, Español, 繁體中文, 한국어)。簡体字中国語は繁體中文を変換して使う。訳が無いときは英語を使う
+// 簡体字中国語は、繁体字中国語の文章を対応表で変換して使う（tools/t2s.py と同じ対応表）
+const T2S_PAIRS = '丟丢並并來来個个們们側侧備备傳传僅仅價价優优儲储內内兩两刪删則则動动務务勝胜勢势勵励區区參参啟启單单嗎吗國国圍围圖图報报場场塗涂夠够夥伙娛娱學学實实寫写將将對对屆届帳帐帶带幾几廠厂廣广張张強强後后從从復复徵征惱恼態态憑凭憶忆應应戰战戲戏擁拥擇择據据擬拟擴扩換换損损撲扑掛挂敗败數数斷断於于時时書书會会極极樂乐標标樣样機机檔档檢检欄栏權权歐欧歡欢決决沒没況况準准濟济瀏浏為为無无營营狀状獲获現现產产畫画異异當当發发盡尽盤盘確确碼码種种稱称積积竅窍範范簡简籌筹紀纪約约純纯細细終终組组結结絕绝絡络給给統统經经網网緒绪線线編编練练縮缩績绩繫系繼继續续聯联聽听腦脑與与處处號号補补裝装裡里複复見见規规視视親亲覺觉覽览計计訊讯訓训記记訝讶訣诀訪访設设許许詢询話话該该詳详認认語语誤误說说調调請请論论謹谨證证識识議议護护讀读變变讓让負负責责買买費费資资賓宾賠赔賭赌贏赢車车軟软較较載载輪轮輸输這这連连進进遊游運运過过違违適适選选遺遗還还郵邮錄录錢钱錯错鍵键長长門门閉闭開开間间閱阅關关際际隨随險险隱隐雖虽離离難难電电響响頁页項项順顺領领題题類类顧顾顯显風风驚惊體体麼么點点鈕钮莊庄歷历殘残嚴严屬属醫医齊齐億亿氣气飛飞減减習习針针階阶佈布別别匯汇問问暫暂棄弃煩烦猶犹維维靜静';
+const T2S = {}; for(let i = 0; i < T2S_PAIRS.length; i += 2) T2S[T2S_PAIRS[i]] = T2S_PAIRS[i + 1];
+const T2S_PHRASES = [["隐私权政策", "隐私政策"], ["档案", "文件"], ["资料", "数据"], ["软体", "软件"], ["照著", "照着"], ["看著", "看着"], ["支援", "支持"], ["设定", "设置"], ["连结", "链接"], ["储存", "保存"], ["汇出", "导出"], ["汇入", "导入"], ["讯息", "信息"], ["使用者", "用户"]];
+function toHans(t){
+  if(typeof t !== 'string') return t;
+  let r = ''; for(const ch of t) r += T2S[ch] || ch;
+  T2S_PHRASES.forEach(([a, b]) => { r = r.split(a).join(b); });
+  return r;
+}
+function L(ja, en, es, zh, ko){
   if(LANG === 'ja') return ja;
   if(LANG === 'es') return es !== undefined ? es : en;
   if(LANG === 'zh-Hant') return zh !== undefined ? zh : en;
+  if(LANG === 'zh-Hans') return zh !== undefined ? toHans(zh) : en;
+  if(LANG === 'ko') return ko !== undefined ? ko : en;
   return en;
 }
 const I18N = {};
@@ -1500,6 +1517,41 @@ I18N['zh-Hant'] = {
   reviewNone: '沒有需要複習的題目。<br>答錯的題目會自動加入這裡。',
   fGuide: '策略指南', fPrivacy: '隱私權政策', fContact: '聯絡我們'
 };
+I18N.ko = {
+  h1: '&spades; 블랙잭 기본 전략 트레이너 &hearts;',
+  storageWarning: '이 기기에서는 저장이 꺼져 있습니다(시크릿 모드 등). 진행 상황이 기록되지 않습니다.',
+  iconAlt: '앱 아이콘',
+  sTotal: '출제 수', sRate: '정답률', sBest: '최고 연속', sStreak: '연속 정답', sToday: '오늘 복습',
+  sHard: '하드', sSoft: '소프트', sPair: '페어',
+  howTo: '사용 방법',
+  mPlay: '랜덤 문제', mPlaySub: '모든 패턴에서 랜덤으로 출제(복습할 문제도 섞임)',
+  mReview: '복습',
+  mPractice: '실전 모드', mPracticeSub: '한 판을 끝까지 플레이',
+  pHands: '판 수', pRecord: '승·패·무', pAcc: '판단 정답률', pDealer: '딜러', pYou: '나', pNext: '다음 판 &#x2192;',
+  mChart: '전략표', mChartSub: '전체 패턴', mGuide: '공략 가이드', mGuideSub: '판단의 이유를 해설',
+  mRules: '설정', mRulesSub: '하우스 룰·백업·초기화',
+  rulesTitle: '하우스 룰', dataTitle: '진행 데이터',
+  dispTitle: '표시', tsLabel: '글자 크기', tsSmall: '글자 작게', tsLarge: '글자 크게', tsNote: '해설·결과 설명·되돌아보기 같은 문장은 선택한 크기로, 버튼과 제목 등은 화면에 들어가는 범위에서 커집니다(카드의 숫자와 무늬는 바뀌지 않습니다). 공략 가이드 등의 해설 페이지에도 같은 크기가 적용됩니다.',
+  dataNote: '성적과 복습 목록은 이 기기의 브라우저에 저장됩니다. 다른 기기로 옮길 때는 여기서 파일을 내보낸 뒤 새 기기에서 가져오세요.',
+  export: '진행 상황 내보내기', import: '진행 상황 가져오기',
+  reset: '통계·복습 기록·설정 초기화',
+  disclaimer: '이 사이트는 학습·오락 목적의 정보 사이트입니다. 실제 돈을 거는 도박을 권장하지 않습니다.',
+  menu: '메뉴',
+  dealerLabel: '딜러의 업카드', playerLabel: '내 손패', question: '어떻게 하시겠습니까?',
+  a_hit: '히트', a_stand: '스탠드', a_double: '더블다운', a_split: '스플릿', a_surrender: '서렌더',
+  kbd: '키보드: H 히트 / S 스탠드 / D 더블 / P 스플릿 / R 서렌더 / Enter 다음',
+  rSoft17: '딜러의 소프트 17', rDas: '스플릿 후 더블(DAS)', rSur: '서렌더(레이트 서렌더)',
+  rDr: '더블다운 제한', rDecks: '덱 수(참고 표시)',
+  tS17: 'S17(스탠드)', tH17: 'H17(히트)', tDasY: 'DAS 가능', tDasN: 'DAS 불가',
+  tSurY: '가능(LS)', tSurN: '불가', tDrAny: '처음 두 장이면 모두', tDr911: '9·10·11만',
+  d4: '4덱', d6: '6덱(일반적)', d8: '8덱',
+  ruleNote: 'S17/H17·DAS·서렌더·더블다운 제한에 따라 판단이 바뀌는 칸이 있습니다. 이 앱의 기본 전략은 4~8덱용입니다(4~8덱 사이에서는 판단이 거의 같으므로 덱 수는 참고 표시입니다). 1~2덱 테이블에서는 일부 판단이 달라지니 주의하세요. 설정 변경은 랜덤 문제·복습·전략표에 모두 반영됩니다.',
+  next: '다음 문제 &#x2192;',
+  close: '닫기',
+  reviewNone: '복습할 문제가 없습니다.<br>틀린 문제는 여기에 자동으로 추가됩니다.',
+  fGuide: '공략 가이드', fPrivacy: '개인정보 처리방침', fContact: '문의'
+};
+I18N['zh-Hans'] = {}; Object.keys(I18N['zh-Hant']).forEach(k => { I18N['zh-Hans'][k] = toHans(I18N['zh-Hant'][k]); });
 const META_JA = { title: document.title, desc: (document.querySelector('meta[name="description"]')||{}).content };
 const META = {
   en: { title: 'Blackjack Basic Strategy Trainer (House Rules Edition)',
@@ -1507,8 +1559,11 @@ const META = {
   es: { title: 'Entrenador de estrategia básica de blackjack (con reglas de la casa)',
         desc: 'Un entrenador gratuito para practicar la estrategia básica del blackjack con preguntas. Admite S17/H17, DAS, rendición y otras reglas de la casa, y repasa automáticamente las manos que fallas.' },
   'zh-Hant': { title: '21點基本策略訓練器（支援賭場規則）',
-        desc: '以問答方式練習21點基本策略的免費訓練器。支援S17/H17、DAS、投降等賭場規則，並會自動複習答錯的牌型。' }
+        desc: '以問答方式練習21點基本策略的免費訓練器。支援S17/H17、DAS、投降等賭場規則，並會自動複習答錯的牌型。' },
+  ko: { title: '블랙잭 기본 전략 트레이너 (하우스 룰 대응)',
+        desc: '블랙잭 기본 전략을 문제 형식으로 연습하는 무료 트레이너. S17/H17, DAS, 서렌더 등 하우스 룰에 대응하며 틀린 손패를 자동으로 복습합니다.' }
 };
+META['zh-Hans'] = { title: toHans(META['zh-Hant'].title), desc: toHans(META['zh-Hant'].desc) };
 function applyStaticI18n(){
   document.documentElement.lang = LANG;
   const dict = I18N[LANG];
@@ -1643,7 +1698,7 @@ function exportProgress(){
     document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(url), 1000);
   }catch(e){
-    alert(L('エクスポートに失敗しました: ', 'Export failed: ', 'Error al exportar: ', '匯出失敗：')+e.message);
+    alert(L('エクスポートに失敗しました: ', 'Export failed: ', 'Error al exportar: ', '匯出失敗：', '내보내기에 실패했습니다: ')+e.message);
   }
 }
 
@@ -1668,9 +1723,9 @@ function importProgress(file){
       updateSurrenderVisibility();
       updateMenuStats();
       updateRulesChips();
-      alert(L('進捗を読み込みました。', 'Progress imported.', 'Progreso importado.', '已匯入進度。'));
+      alert(L('進捗を読み込みました。', 'Progress imported.', 'Progreso importado.', '已匯入進度。', '진행 상황을 가져왔습니다.'));
     }catch(err){
-      alert(L('インポートに失敗しました。ファイル形式を確認してください: ', 'Import failed. Please check the file format: ', 'Error al importar. Revisa el formato del archivo: ', '匯入失敗，請確認檔案格式：')+err.message);
+      alert(L('インポートに失敗しました。ファイル形式を確認してください: ', 'Import failed. Please check the file format: ', 'Error al importar. Revisa el formato del archivo: ', '匯入失敗，請確認檔案格式：', '가져오기에 실패했습니다. 파일 형식을 확인하세요: ')+err.message);
     }
   };
   reader.readAsText(file);
@@ -1744,7 +1799,7 @@ function setLang(lang){
   if(pModalOverlay.classList.contains('show') && pModalShown){ if(pModalShown.all) pShowAllMisses(); else pShowMiss(pModalShown.one); }
   if(rulesModalOverlay.classList.contains('show')) updateRulesChips();
   tsUpdateUI();
-  modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習') : L('ランダム出題', 'Random practice', 'Práctica aleatoria', '隨機練習');
+  modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習', '복습') : L('ランダム出題', 'Random practice', 'Práctica aleatoria', '隨機練習', '랜덤 문제');
   if(reviewEmpty.classList.contains('show')) showReviewEmpty();
 }
 document.getElementById('langSelect').addEventListener('change', (e) => setLang(e.target.value));
@@ -1758,11 +1813,11 @@ function updateSurrenderVisibility(){
 updateSurrenderVisibility();
 
 function ruleSummaryText(){
-  const s17label = rules.soft17 === 'S17' ? L('S17（ソフト17でスタンド）', 'S17 (dealer stands on soft 17)', 'S17 (el crupier se planta con 17 blando)', 'S17（莊家軟17停牌）') : L('H17（ソフト17でもヒット）', 'H17 (dealer hits soft 17)', 'H17 (el crupier pide con 17 blando)', 'H17（莊家軟17要牌）');
-  const dasLabel = rules.das === 'yes' ? L('DASあり', 'DAS', 'con DAS', '可DAS') : L('DASなし', 'no DAS', 'sin DAS', '不可DAS');
-  const srLabel = rules.surrender === 'yes' ? L('サレンダーあり', 'surrender', 'con rendición', '可投降') : L('サレンダーなし', 'no surrender', 'sin rendición', '不可投降');
-  const drLabel = rules.doubleRestriction === '9-11' ? L('ダブルは9-11のみ', 'double on 9-11 only', 'doblar solo con 9-11', '僅9-11可加倍') : L('ダブル制限なし', 'double any two cards', 'doblar con cualquier par inicial', '任意兩張可加倍');
-  return '['+s17label+' / '+dasLabel+' / '+srLabel+' / '+drLabel+' / '+rules.decks+L('デッキ', ' decks', ' barajas', '副牌')+']';
+  const s17label = rules.soft17 === 'S17' ? L('S17（ソフト17でスタンド）', 'S17 (dealer stands on soft 17)', 'S17 (el crupier se planta con 17 blando)', 'S17（莊家軟17停牌）', 'S17 (딜러는 소프트 17에서 스탠드)') : L('H17（ソフト17でもヒット）', 'H17 (dealer hits soft 17)', 'H17 (el crupier pide con 17 blando)', 'H17（莊家軟17要牌）', 'H17 (딜러는 소프트 17에서 히트)');
+  const dasLabel = rules.das === 'yes' ? L('DASあり', 'DAS', 'con DAS', '可DAS', 'DAS 가능') : L('DASなし', 'no DAS', 'sin DAS', '不可DAS', 'DAS 불가');
+  const srLabel = rules.surrender === 'yes' ? L('サレンダーあり', 'surrender', 'con rendición', '可投降', '서렌더 가능') : L('サレンダーなし', 'no surrender', 'sin rendición', '不可投降', '서렌더 불가');
+  const drLabel = rules.doubleRestriction === '9-11' ? L('ダブルは9-11のみ', 'double on 9-11 only', 'doblar solo con 9-11', '僅9-11可加倍', '더블다운은 9·10·11만') : L('ダブル制限なし', 'double any two cards', 'doblar con cualquier par inicial', '任意兩張可加倍', '더블다운 제한 없음');
+  return '['+s17label+' / '+dasLabel+' / '+srLabel+' / '+drLabel+' / '+rules.decks+L('デッキ', ' decks', ' barajas', '副牌', '덱')+']';
 }
 
 // ---------- Basic strategy engine (rule-aware) ----------
@@ -1781,156 +1836,156 @@ function isDoubleAllowed(total){
 
 function correctActionForHard(total, dealerV){
   if(total <= 8){
-    return {action:'hit', rule:L('合計8以下は、ディーラーの見せ札が2〜A（全範囲）のどれでも必ずヒットです。', 'Hard 8 or less: always hit, whatever the dealer\'s upcard (2 through A).', 'Dura 8 o menos: pide siempre, sea cual sea la carta visible del crupier (del 2 al A).', '硬8點以下：無論莊家明牌是什麼（2到A），一律要牌。')};
+    return {action:'hit', rule:L('合計8以下は、ディーラーの見せ札が2〜A（全範囲）のどれでも必ずヒットです。', 'Hard 8 or less: always hit, whatever the dealer\'s upcard (2 through A).', 'Dura 8 o menos: pide siempre, sea cual sea la carta visible del crupier (del 2 al A).', '硬8點以下：無論莊家明牌是什麼（2到A），一律要牌。', '하드 8 이하: 딜러의 업카드(2~A)와 관계없이 항상 히트합니다.')};
   }
   if(total === 9){
-    if(inRange(dealerV,3,6)) return {action:'double', rule:L('合計9は、ディーラーの見せ札が3〜6のときは常にダブルダウンです（同じ根拠で合計9・ディーラー3〜6の全マスがダブルダウンになります）。', 'Hard 9: double down when the dealer shows 3–6.', 'Dura 9: dobla cuando el crupier muestra 3–6.', '硬9點：莊家明牌為3–6時加倍。')};
-    return {action:'hit', rule:L('合計9で、ディーラーの見せ札が2、または7〜Aのときはヒットです（3〜6以外の全マスが同じ根拠でヒット）。', 'Hard 9: hit when the dealer shows 2 or 7–A.', 'Dura 9: pide cuando el crupier muestra 2 o 7–A.', '硬9點：莊家明牌為2或7–A時要牌。')};
+    if(inRange(dealerV,3,6)) return {action:'double', rule:L('合計9は、ディーラーの見せ札が3〜6のときは常にダブルダウンです（同じ根拠で合計9・ディーラー3〜6の全マスがダブルダウンになります）。', 'Hard 9: double down when the dealer shows 3–6.', 'Dura 9: dobla cuando el crupier muestra 3–6.', '硬9點：莊家明牌為3–6時加倍。', '하드 9: 딜러의 업카드가 3~6이면 더블다운합니다.')};
+    return {action:'hit', rule:L('合計9で、ディーラーの見せ札が2、または7〜Aのときはヒットです（3〜6以外の全マスが同じ根拠でヒット）。', 'Hard 9: hit when the dealer shows 2 or 7–A.', 'Dura 9: pide cuando el crupier muestra 2 o 7–A.', '硬9點：莊家明牌為2或7–A時要牌。', '하드 9: 딜러의 업카드가 2 또는 7~A이면 히트합니다.')};
   }
   if(total === 10){
-    if(dealerV!=='A' && inRange(dealerV,2,9)) return {action:'double', rule:L('合計10は、ディーラーの見せ札が2〜9のときは常にダブルダウンです（この範囲の全マスが同一根拠）。', 'Hard 10: double down when the dealer shows 2–9.', 'Dura 10: dobla cuando el crupier muestra 2–9.', '硬10點：莊家明牌為2–9時加倍。')};
-    return {action:'hit', rule:L('合計10で、ディーラーの見せ札が10またはAのときはヒットです。', 'Hard 10: hit when the dealer shows 10 or A.', 'Dura 10: pide cuando el crupier muestra 10 o A.', '硬10點：莊家明牌為10或A時要牌。')};
+    if(dealerV!=='A' && inRange(dealerV,2,9)) return {action:'double', rule:L('合計10は、ディーラーの見せ札が2〜9のときは常にダブルダウンです（この範囲の全マスが同一根拠）。', 'Hard 10: double down when the dealer shows 2–9.', 'Dura 10: dobla cuando el crupier muestra 2–9.', '硬10點：莊家明牌為2–9時加倍。', '하드 10: 딜러의 업카드가 2~9이면 더블다운합니다.')};
+    return {action:'hit', rule:L('合計10で、ディーラーの見せ札が10またはAのときはヒットです。', 'Hard 10: hit when the dealer shows 10 or A.', 'Dura 10: pide cuando el crupier muestra 10 o A.', '硬10點：莊家明牌為10或A時要牌。', '하드 10: 딜러의 업카드가 10 또는 A이면 히트합니다.')};
   }
   if(total === 11){
-    if(dealerV!=='A') return {action:'double', rule:L('合計11は、ディーラーの見せ札がA以外（2〜10）なら常にダブルダウンです（同一根拠で全マスが該当）。', 'Hard 11: double down against any dealer upcard except A (2–10).', 'Dura 11: dobla contra cualquier carta del crupier excepto el A (2–10).', '硬11點：莊家明牌除了A以外（2–10）都加倍。')};
-    if(isH17()) return {action:'double', rule:L('合計11 vs ディーラーAは、H17ルールではダブルダウンが正解です（S17ではヒット）。H17ではディーラーがソフト17でもヒットしてバーストしやすくなるため、Aに対しても強気にダブルダウンします。', 'Hard 11 vs dealer A: double down under H17 (hit under S17). With H17 the dealer also hits soft 17 and busts more often, so you double even against an Ace.', 'Dura 11 contra A del crupier: dobla con H17 (pide con S17). Con H17 el crupier también pide con 17 blando y se pasa más a menudo, así que doblas incluso contra un As.', '硬11點對莊家A：H17規則下加倍（S17下要牌）。H17時莊家軟17也會要牌，更容易爆牌，所以即使對A也要加倍。')};
-    return {action:'hit', rule:L('合計11で、ディーラーの見せ札がAのときはヒットです（S17ルール）。同じ合計11・ディーラーAでもH17ルールに切り替えるとダブルダウンに変わります。', 'Hard 11 vs dealer A: hit under S17. Switch to H17 and the same hand becomes a double down.', 'Dura 11 contra A del crupier: pide con S17. Si cambias a H17, la misma mano pasa a ser doblar.', '硬11點對莊家A：S17規則下要牌。改成H17時，同一手牌就變成加倍。')};
+    if(dealerV!=='A') return {action:'double', rule:L('合計11は、ディーラーの見せ札がA以外（2〜10）なら常にダブルダウンです（同一根拠で全マスが該当）。', 'Hard 11: double down against any dealer upcard except A (2–10).', 'Dura 11: dobla contra cualquier carta del crupier excepto el A (2–10).', '硬11點：莊家明牌除了A以外（2–10）都加倍。', '하드 11: 딜러의 업카드가 A가 아니면(2~10) 항상 더블다운합니다.')};
+    if(isH17()) return {action:'double', rule:L('合計11 vs ディーラーAは、H17ルールではダブルダウンが正解です（S17ではヒット）。H17ではディーラーがソフト17でもヒットしてバーストしやすくなるため、Aに対しても強気にダブルダウンします。', 'Hard 11 vs dealer A: double down under H17 (hit under S17). With H17 the dealer also hits soft 17 and busts more often, so you double even against an Ace.', 'Dura 11 contra A del crupier: dobla con H17 (pide con S17). Con H17 el crupier también pide con 17 blando y se pasa más a menudo, así que doblas incluso contra un As.', '硬11點對莊家A：H17規則下加倍（S17下要牌）。H17時莊家軟17也會要牌，更容易爆牌，所以即使對A也要加倍。', '하드 11 대 딜러 A: H17에서는 더블다운합니다(S17에서는 히트). H17에서는 딜러가 소프트 17에서도 히트해 버스트하기 쉬우므로, A를 상대로도 더블다운합니다.')};
+    return {action:'hit', rule:L('合計11で、ディーラーの見せ札がAのときはヒットです（S17ルール）。同じ合計11・ディーラーAでもH17ルールに切り替えるとダブルダウンに変わります。', 'Hard 11 vs dealer A: hit under S17. Switch to H17 and the same hand becomes a double down.', 'Dura 11 contra A del crupier: pide con S17. Si cambias a H17, la misma mano pasa a ser doblar.', '硬11點對莊家A：S17規則下要牌。改成H17時，同一手牌就變成加倍。', '하드 11 대 딜러 A: S17에서는 히트합니다. H17로 바꾸면 같은 손패가 더블다운으로 바뀝니다.')};
   }
   if(total === 12){
-    if(dealerV!=='A' && inRange(dealerV,4,6)) return {action:'stand', rule:L('合計12は、ディーラーの見せ札が4〜6のときはスタンドです（この範囲の全マスが同一根拠：ディーラーのバースト率が高いため様子見）。', 'Hard 12: stand when the dealer shows 4–6. The dealer\'s bust chance is high, so let them draw.', 'Dura 12: plántate cuando el crupier muestra 4–6. Es probable que el crupier se pase, así que deja que pida él.', '硬12點：莊家明牌為4–6時停牌。莊家爆牌機率高，讓莊家自己要牌。')};
-    return {action:'hit', rule:L('合計12で、ディーラーの見せ札が2〜3または7以上（4〜6以外）のときはヒットです。', 'Hard 12: hit when the dealer shows 2–3 or 7 and above (anything except 4–6).', 'Dura 12: pide cuando el crupier muestra 2–3 o 7 en adelante (cualquier carta salvo 4–6).', '硬12點：莊家明牌為2–3或7以上（4–6以外）時要牌。')};
+    if(dealerV!=='A' && inRange(dealerV,4,6)) return {action:'stand', rule:L('合計12は、ディーラーの見せ札が4〜6のときはスタンドです（この範囲の全マスが同一根拠：ディーラーのバースト率が高いため様子見）。', 'Hard 12: stand when the dealer shows 4–6. The dealer\'s bust chance is high, so let them draw.', 'Dura 12: plántate cuando el crupier muestra 4–6. Es probable que el crupier se pase, así que deja que pida él.', '硬12點：莊家明牌為4–6時停牌。莊家爆牌機率高，讓莊家自己要牌。', '하드 12: 딜러의 업카드가 4~6이면 스탠드합니다. 딜러가 버스트할 확률이 높으므로 딜러가 카드를 뽑게 둡니다.')};
+    return {action:'hit', rule:L('合計12で、ディーラーの見せ札が2〜3または7以上（4〜6以外）のときはヒットです。', 'Hard 12: hit when the dealer shows 2–3 or 7 and above (anything except 4–6).', 'Dura 12: pide cuando el crupier muestra 2–3 o 7 en adelante (cualquier carta salvo 4–6).', '硬12點：莊家明牌為2–3或7以上（4–6以外）時要牌。', '하드 12: 딜러의 업카드가 2~3 또는 7 이상(4~6 이외)이면 히트합니다.')};
   }
   if(inRange(total,13,16)){
     if(hasSurrender()){
       if(total === 16 && dealerV!=='A' && inRange(dealerV,9,10)){
-        return {action:'surrender', rule:L('合計16は、サレンダーが使えるルールでは、ディーラーの見せ札が9・10のときサレンダーが最適です（16 vs 9・10・Aは同一根拠でサレンダー対象、S17/H17を問いません）。', 'Hard 16: when surrender is allowed, surrender against a dealer 9 or 10 (16 vs 9, 10 and A are surrenders under both S17 and H17).', 'Dura 16: si se permite la rendición, ríndete contra un 9 o 10 del crupier (16 contra 9, 10 y A es rendición tanto con S17 como con H17).', '硬16點：可投降的規則下，對莊家9或10投降（16對9、10、A無論S17或H17都投降）。')};
+        return {action:'surrender', rule:L('合計16は、サレンダーが使えるルールでは、ディーラーの見せ札が9・10のときサレンダーが最適です（16 vs 9・10・Aは同一根拠でサレンダー対象、S17/H17を問いません）。', 'Hard 16: when surrender is allowed, surrender against a dealer 9 or 10 (16 vs 9, 10 and A are surrenders under both S17 and H17).', 'Dura 16: si se permite la rendición, ríndete contra un 9 o 10 del crupier (16 contra 9, 10 y A es rendición tanto con S17 como con H17).', '硬16點：可投降的規則下，對莊家9或10投降（16對9、10、A無論S17或H17都投降）。', '하드 16: 서렌더가 가능하면 딜러의 9 또는 10을 상대로 서렌더합니다(16 대 9·10·A는 S17·H17 모두 서렌더).')};
       }
       if(total === 16 && dealerV==='A'){
-        return {action:'surrender', rule:L('合計16は、サレンダーが使えるルールでは、ディーラーの見せ札がAのときサレンダーが最適です（16 vs 9・10・Aは同一根拠でサレンダー対象、S17/H17を問いません）。', 'Hard 16: when surrender is allowed, surrender against a dealer A (16 vs 9, 10 and A are surrenders under both S17 and H17).', 'Dura 16: si se permite la rendición, ríndete contra un A del crupier (16 contra 9, 10 y A es rendición tanto con S17 como con H17).', '硬16點：可投降的規則下，對莊家A投降（16對9、10、A無論S17或H17都投降）。')};
+        return {action:'surrender', rule:L('合計16は、サレンダーが使えるルールでは、ディーラーの見せ札がAのときサレンダーが最適です（16 vs 9・10・Aは同一根拠でサレンダー対象、S17/H17を問いません）。', 'Hard 16: when surrender is allowed, surrender against a dealer A (16 vs 9, 10 and A are surrenders under both S17 and H17).', 'Dura 16: si se permite la rendición, ríndete contra un A del crupier (16 contra 9, 10 y A es rendición tanto con S17 como con H17).', '硬16點：可投降的規則下，對莊家A投降（16對9、10、A無論S17或H17都投降）。', '하드 16: 서렌더가 가능하면 딜러의 A를 상대로 서렌더합니다(16 대 9·10·A는 S17·H17 모두 서렌더).')};
       }
       if(total === 15 && dealerV!=='A' && dealerV===10){
-        return {action:'surrender', rule:L('合計15は、サレンダーが使えるルールでは、ディーラーの見せ札が10のときサレンダーが最適です（S17/H17を問いません）。', 'Hard 15: when surrender is allowed, surrender against a dealer 10 (under both S17 and H17).', 'Dura 15: si se permite la rendición, ríndete contra un 10 del crupier (tanto con S17 como con H17).', '硬15點：可投降的規則下，對莊家10投降（S17、H17皆同）。')};
+        return {action:'surrender', rule:L('合計15は、サレンダーが使えるルールでは、ディーラーの見せ札が10のときサレンダーが最適です（S17/H17を問いません）。', 'Hard 15: when surrender is allowed, surrender against a dealer 10 (under both S17 and H17).', 'Dura 15: si se permite la rendición, ríndete contra un 10 del crupier (tanto con S17 como con H17).', '硬15點：可投降的規則下，對莊家10投降（S17、H17皆同）。', '하드 15: 서렌더가 가능하면 딜러의 10을 상대로 서렌더합니다(S17·H17 모두).')};
       }
       if(total === 15 && dealerV==='A' && isH17()){
-        return {action:'surrender', rule:L('合計15 vs ディーラーAは、H17かつサレンダーが使えるルールでは、サレンダーが最適です（S17では通常ヒット）。H17ではディーラーの強さが増すため、S17より広い範囲でサレンダー対象が拡大します。', 'Hard 15 vs dealer A: surrender when H17 and surrender are both in effect (hit under S17). H17 makes the dealer stronger, so the surrender range widens.', 'Dura 15 contra A del crupier: ríndete cuando rigen H17 y la rendición (con S17 se pide). H17 hace más fuerte al crupier, así que se amplían los casos de rendición.', '硬15點對莊家A：H17且可投降時投降（S17下要牌）。H17讓莊家更強，投降的範圍因此擴大。')};
+        return {action:'surrender', rule:L('合計15 vs ディーラーAは、H17かつサレンダーが使えるルールでは、サレンダーが最適です（S17では通常ヒット）。H17ではディーラーの強さが増すため、S17より広い範囲でサレンダー対象が拡大します。', 'Hard 15 vs dealer A: surrender when H17 and surrender are both in effect (hit under S17). H17 makes the dealer stronger, so the surrender range widens.', 'Dura 15 contra A del crupier: ríndete cuando rigen H17 y la rendición (con S17 se pide). H17 hace más fuerte al crupier, así que se amplían los casos de rendición.', '硬15點對莊家A：H17且可投降時投降（S17下要牌）。H17讓莊家更強，投降的範圍因此擴大。', '하드 15 대 딜러 A: H17이고 서렌더가 가능하면 서렌더합니다(S17에서는 히트). H17에서는 딜러가 더 강해지므로 서렌더하는 범위가 넓어집니다.')};
       }
     }
-    if(dealerV!=='A' && inRange(dealerV,2,6)) return {action:'stand', rule:L('合計13〜16は、ディーラーの見せ札が2〜6のときは常にスタンドです（この範囲の全マスが同一根拠：ディーラーのバースト率が高いため）。', 'Hard 13–16: always stand when the dealer shows 2–6, because the dealer\'s bust chance is high.', 'Dura 13–16: plántate siempre cuando el crupier muestra 2–6, porque es probable que se pase.', '硬13–16點：莊家明牌為2–6時一律停牌，因為莊家爆牌機率高。')};
-    return {action:'hit', rule:L('合計13〜16で、ディーラーの見せ札が7以上（2〜6以外）のときはヒットです。', 'Hard 13–16: hit when the dealer shows 7 or higher (anything except 2–6).', 'Dura 13–16: pide cuando el crupier muestra 7 o más (cualquier carta salvo 2–6).', '硬13–16點：莊家明牌為7以上（2–6以外）時要牌。')};
+    if(dealerV!=='A' && inRange(dealerV,2,6)) return {action:'stand', rule:L('合計13〜16は、ディーラーの見せ札が2〜6のときは常にスタンドです（この範囲の全マスが同一根拠：ディーラーのバースト率が高いため）。', 'Hard 13–16: always stand when the dealer shows 2–6, because the dealer\'s bust chance is high.', 'Dura 13–16: plántate siempre cuando el crupier muestra 2–6, porque es probable que se pase.', '硬13–16點：莊家明牌為2–6時一律停牌，因為莊家爆牌機率高。', '하드 13~16: 딜러의 업카드가 2~6이면 항상 스탠드합니다. 딜러가 버스트할 확률이 높기 때문입니다.')};
+    return {action:'hit', rule:L('合計13〜16で、ディーラーの見せ札が7以上（2〜6以外）のときはヒットです。', 'Hard 13–16: hit when the dealer shows 7 or higher (anything except 2–6).', 'Dura 13–16: pide cuando el crupier muestra 7 o más (cualquier carta salvo 2–6).', '硬13–16點：莊家明牌為7以上（2–6以外）時要牌。', '하드 13~16: 딜러의 업카드가 7 이상(2~6 이외)이면 히트합니다.')};
   }
   if(total === 17){
     if(hasSurrender() && dealerV==='A' && isH17()){
-      return {action:'surrender', rule:L('合計17 vs ディーラーAは、H17かつサレンダーが使えるルールでは、サレンダーが最適です（S17ではこのサレンダーは不要でスタンドが正解）。ハード17でサレンダーが正解になるのはこの組み合わせのみです。', 'Hard 17 vs dealer A: surrender when H17 and surrender are both in effect (under S17 just stand). This is the only hard 17 surrender.', 'Dura 17 contra A del crupier: ríndete cuando rigen H17 y la rendición (con S17 simplemente plántate). Es la única rendición con 17 duro.', '硬17點對莊家A：H17且可投降時投降（S17下停牌即可）。這是硬17點唯一需要投降的情況。')};
+      return {action:'surrender', rule:L('合計17 vs ディーラーAは、H17かつサレンダーが使えるルールでは、サレンダーが最適です（S17ではこのサレンダーは不要でスタンドが正解）。ハード17でサレンダーが正解になるのはこの組み合わせのみです。', 'Hard 17 vs dealer A: surrender when H17 and surrender are both in effect (under S17 just stand). This is the only hard 17 surrender.', 'Dura 17 contra A del crupier: ríndete cuando rigen H17 y la rendición (con S17 simplemente plántate). Es la única rendición con 17 duro.', '硬17點對莊家A：H17且可投降時投降（S17下停牌即可）。這是硬17點唯一需要投降的情況。', '하드 17 대 딜러 A: H17이고 서렌더가 가능하면 서렌더합니다(S17에서는 그냥 스탠드). 하드 17에서 서렌더하는 유일한 경우입니다.')};
     }
-    return {action:'stand', rule:L('合計17は、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスタンドです。ただしH17かつサレンダーが使えるルールで、ディーラーの見せ札がAのときはサレンダーが優先されます。', 'Hard 17: always stand, whatever the dealer\'s upcard (2 through A). Exception: under H17 with surrender allowed, surrender against an Ace.', 'Dura 17: plántate siempre, sea cual sea la carta visible del crupier (del 2 al A). Excepción: con H17 y rendición permitida, ríndete contra un As.', '硬17點：無論莊家明牌是什麼（2到A），一律停牌。例外：H17且可投降時，對A投降。')};
+    return {action:'stand', rule:L('合計17は、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスタンドです。ただしH17かつサレンダーが使えるルールで、ディーラーの見せ札がAのときはサレンダーが優先されます。', 'Hard 17: always stand, whatever the dealer\'s upcard (2 through A). Exception: under H17 with surrender allowed, surrender against an Ace.', 'Dura 17: plántate siempre, sea cual sea la carta visible del crupier (del 2 al A). Excepción: con H17 y rendición permitida, ríndete contra un As.', '硬17點：無論莊家明牌是什麼（2到A），一律停牌。例外：H17且可投降時，對A投降。', '하드 17: 딜러의 업카드(2~A)와 관계없이 항상 스탠드합니다. 예외: H17이고 서렌더가 가능하면 A를 상대로 서렌더합니다.')};
   }
-  return {action:'stand', rule:L('合計18以上は、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスタンドです。', 'Hard 18 or more: always stand, whatever the dealer\'s upcard (2 through A).', 'Dura 18 o más: plántate siempre, sea cual sea la carta visible del crupier (del 2 al A).', '硬18點以上：無論莊家明牌是什麼（2到A），一律停牌。')};
+  return {action:'stand', rule:L('合計18以上は、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスタンドです。', 'Hard 18 or more: always stand, whatever the dealer\'s upcard (2 through A).', 'Dura 18 o más: plántate siempre, sea cual sea la carta visible del crupier (del 2 al A).', '硬18點以上：無論莊家明牌是什麼（2到A），一律停牌。', '하드 18 이상: 딜러의 업카드(2~A)와 관계없이 항상 스탠드합니다.')};
 }
 
 function correctActionForSoft(total, dealerV){
   if(total === 13 || total === 14){
     if(dealerV!=='A' && inRange(dealerV,5,6) && isDoubleAllowed(total)){
-      return {action:'double', rule:L('ソフト13・14（A+2 / A+3）は、ディーラーの見せ札が5〜6のときダブルダウンです（この範囲の全マスが同一根拠）。それ以外はヒットです。', 'Soft 13–14 (A+2 / A+3): double down when the dealer shows 5–6; otherwise hit.', 'Blanda 13–14 (A+2 / A+3): dobla cuando el crupier muestra 5–6; en otro caso, pide.', '軟13–14點（A+2 / A+3）：莊家明牌為5–6時加倍，其他情況要牌。')};
+      return {action:'double', rule:L('ソフト13・14（A+2 / A+3）は、ディーラーの見せ札が5〜6のときダブルダウンです（この範囲の全マスが同一根拠）。それ以外はヒットです。', 'Soft 13–14 (A+2 / A+3): double down when the dealer shows 5–6; otherwise hit.', 'Blanda 13–14 (A+2 / A+3): dobla cuando el crupier muestra 5–6; en otro caso, pide.', '軟13–14點（A+2 / A+3）：莊家明牌為5–6時加倍，其他情況要牌。', '소프트 13~14(A+2 / A+3): 딜러의 업카드가 5~6이면 더블다운하고, 그 외에는 히트합니다.')};
     }
     if(dealerV!=='A' && inRange(dealerV,5,6) && !isDoubleAllowed(total)){
-      return {action:'hit', rule:L('ソフト13・14（A+2 / A+3） vs 5〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 13–14 (A+2 / A+3) vs 5–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 13–14 (A+2 / A+3) contra 5–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟13–14點（A+2 / A+3）對5–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。')};
+      return {action:'hit', rule:L('ソフト13・14（A+2 / A+3） vs 5〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 13–14 (A+2 / A+3) vs 5–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 13–14 (A+2 / A+3) contra 5–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟13–14點（A+2 / A+3）對5–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。', '소프트 13~14(A+2 / A+3) 대 5~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 히트를 합니다.')};
     }
-    return {action:'hit', rule:L('ソフト13・14（A+2 / A+3）で、ディーラーの見せ札が5〜6以外のときはヒットです。', 'Soft 13–14 (A+2 / A+3): hit unless the dealer shows 5–6.', 'Blanda 13–14 (A+2 / A+3): pide salvo que el crupier muestre 5–6.', '軟13–14點（A+2 / A+3）：除非莊家明牌為5–6，否則要牌。')};
+    return {action:'hit', rule:L('ソフト13・14（A+2 / A+3）で、ディーラーの見せ札が5〜6以外のときはヒットです。', 'Soft 13–14 (A+2 / A+3): hit unless the dealer shows 5–6.', 'Blanda 13–14 (A+2 / A+3): pide salvo que el crupier muestre 5–6.', '軟13–14點（A+2 / A+3）：除非莊家明牌為5–6，否則要牌。', '소프트 13~14(A+2 / A+3): 딜러의 업카드가 5~6이 아니면 히트합니다.')};
   }
   if(total === 15 || total === 16){
     if(dealerV!=='A' && inRange(dealerV,4,6) && isDoubleAllowed(total)){
-      return {action:'double', rule:L('ソフト15・16（A+4 / A+5）は、ディーラーの見せ札が4〜6のときダブルダウンです（この範囲の全マスが同一根拠：ディーラーが弱いため強化）。それ以外はヒットです。', 'Soft 15–16 (A+4 / A+5): double down when the dealer shows 4–6 (the dealer is weak); otherwise hit.', 'Blanda 15–16 (A+4 / A+5): dobla cuando el crupier muestra 4–6 (el crupier está débil); en otro caso, pide.', '軟15–16點（A+4 / A+5）：莊家明牌為4–6時加倍（莊家較弱），其他情況要牌。')};
+      return {action:'double', rule:L('ソフト15・16（A+4 / A+5）は、ディーラーの見せ札が4〜6のときダブルダウンです（この範囲の全マスが同一根拠：ディーラーが弱いため強化）。それ以外はヒットです。', 'Soft 15–16 (A+4 / A+5): double down when the dealer shows 4–6 (the dealer is weak); otherwise hit.', 'Blanda 15–16 (A+4 / A+5): dobla cuando el crupier muestra 4–6 (el crupier está débil); en otro caso, pide.', '軟15–16點（A+4 / A+5）：莊家明牌為4–6時加倍（莊家較弱），其他情況要牌。', '소프트 15~16(A+4 / A+5): 딜러의 업카드가 4~6(딜러가 약할 때)이면 더블다운하고, 그 외에는 히트합니다.')};
     }
     if(dealerV!=='A' && inRange(dealerV,4,6) && !isDoubleAllowed(total)){
-      return {action:'hit', rule:L('ソフト15・16（A+4 / A+5） vs 4〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 15–16 (A+4 / A+5) vs 4–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 15–16 (A+4 / A+5) contra 4–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟15–16點（A+4 / A+5）對4–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。')};
+      return {action:'hit', rule:L('ソフト15・16（A+4 / A+5） vs 4〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 15–16 (A+4 / A+5) vs 4–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 15–16 (A+4 / A+5) contra 4–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟15–16點（A+4 / A+5）對4–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。', '소프트 15~16(A+4 / A+5) 대 4~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 히트를 합니다.')};
     }
-    return {action:'hit', rule:L('ソフト15・16（A+4 / A+5）で、ディーラーの見せ札が4〜6以外のときはヒットです。', 'Soft 15–16 (A+4 / A+5): hit unless the dealer shows 4–6.', 'Blanda 15–16 (A+4 / A+5): pide salvo que el crupier muestre 4–6.', '軟15–16點（A+4 / A+5）：除非莊家明牌為4–6，否則要牌。')};
+    return {action:'hit', rule:L('ソフト15・16（A+4 / A+5）で、ディーラーの見せ札が4〜6以外のときはヒットです。', 'Soft 15–16 (A+4 / A+5): hit unless the dealer shows 4–6.', 'Blanda 15–16 (A+4 / A+5): pide salvo que el crupier muestre 4–6.', '軟15–16點（A+4 / A+5）：除非莊家明牌為4–6，否則要牌。', '소프트 15~16(A+4 / A+5): 딜러의 업카드가 4~6이 아니면 히트합니다.')};
   }
   if(total === 17){
     if(dealerV!=='A' && inRange(dealerV,3,6) && isDoubleAllowed(total)){
-      return {action:'double', rule:L('ソフト17（A+6）は、ディーラーの見せ札が3〜6のときダブルダウンです（この範囲の全マスが同一根拠）。それ以外はヒットです。', 'Soft 17 (A+6): double down when the dealer shows 3–6; otherwise hit.', 'Blanda 17 (A+6): dobla cuando el crupier muestra 3–6; en otro caso, pide.', '軟17點（A+6）：莊家明牌為3–6時加倍，其他情況要牌。')};
+      return {action:'double', rule:L('ソフト17（A+6）は、ディーラーの見せ札が3〜6のときダブルダウンです（この範囲の全マスが同一根拠）。それ以外はヒットです。', 'Soft 17 (A+6): double down when the dealer shows 3–6; otherwise hit.', 'Blanda 17 (A+6): dobla cuando el crupier muestra 3–6; en otro caso, pide.', '軟17點（A+6）：莊家明牌為3–6時加倍，其他情況要牌。', '소프트 17(A+6): 딜러의 업카드가 3~6이면 더블다운하고, 그 외에는 히트합니다.')};
     }
     if(dealerV!=='A' && inRange(dealerV,3,6) && !isDoubleAllowed(total)){
-      return {action:'hit', rule:L('ソフト17（A+6） vs 3〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 17 (A+6) vs 3–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 17 (A+6) contra 3–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟17點（A+6）對3–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。')};
+      return {action:'hit', rule:L('ソフト17（A+6） vs 3〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 17 (A+6) vs 3–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 17 (A+6) contra 3–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟17點（A+6）對3–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。', '소프트 17(A+6) 대 3~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 히트를 합니다.')};
     }
-    return {action:'hit', rule:L('ソフト17（A+6）で、ディーラーの見せ札が3〜6以外（2・7〜A）のときはヒットです。', 'Soft 17 (A+6): hit when the dealer shows 2 or 7–A.', 'Blanda 17 (A+6): pide cuando el crupier muestra 2 o 7–A.', '軟17點（A+6）：莊家明牌為2或7–A時要牌。')};
+    return {action:'hit', rule:L('ソフト17（A+6）で、ディーラーの見せ札が3〜6以外（2・7〜A）のときはヒットです。', 'Soft 17 (A+6): hit when the dealer shows 2 or 7–A.', 'Blanda 17 (A+6): pide cuando el crupier muestra 2 o 7–A.', '軟17點（A+6）：莊家明牌為2或7–A時要牌。', '소프트 17(A+6): 딜러의 업카드가 2 또는 7~A이면 히트합니다.')};
   }
   if(total === 18){
     if(dealerV!=='A' && dealerV===2){
       if(isH17()){
-        if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト18（A+7） vs ディーラー2は、H17ルールではダブルダウンが正解です（S17ではスタンド）。H17ではディーラーがバーストしやすい2で、より強気に攻めます。', 'Soft 18 (A+7) vs dealer 2: double down under H17 (stand under S17). H17 makes a dealer 2 bust more often, so you press your advantage.', 'Blanda 18 (A+7) contra 2 del crupier: dobla con H17 (plántate con S17). H17 hace que un 2 del crupier se pase más a menudo, así que aprovechas la ventaja.', '軟18點（A+7）對莊家2：H17規則下加倍（S17下停牌）。H17時莊家2更容易爆牌，所以積極進攻。')};
-        return {action:'stand', rule:L('ソフト18（A+7） vs ディーラー2は、H17ルールでは本来ダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 18 (A+7) vs dealer 2: under H17 doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 18 (A+7) contra 2 del crupier: con H17 doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟18點（A+7）對莊家2：H17下本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。')};
+        if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト18（A+7） vs ディーラー2は、H17ルールではダブルダウンが正解です（S17ではスタンド）。H17ではディーラーがバーストしやすい2で、より強気に攻めます。', 'Soft 18 (A+7) vs dealer 2: double down under H17 (stand under S17). H17 makes a dealer 2 bust more often, so you press your advantage.', 'Blanda 18 (A+7) contra 2 del crupier: dobla con H17 (plántate con S17). H17 hace que un 2 del crupier se pase más a menudo, así que aprovechas la ventaja.', '軟18點（A+7）對莊家2：H17規則下加倍（S17下停牌）。H17時莊家2更容易爆牌，所以積極進攻。', '소프트 18(A+7) 대 딜러 2: H17에서는 더블다운합니다(S17에서는 스탠드). H17에서는 딜러의 2가 버스트하기 쉬우므로 유리한 상황을 살립니다.')};
+        return {action:'stand', rule:L('ソフト18（A+7） vs ディーラー2は、H17ルールでは本来ダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 18 (A+7) vs dealer 2: under H17 doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 18 (A+7) contra 2 del crupier: con H17 doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟18點（A+7）對莊家2：H17下本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。', '소프트 18(A+7) 대 딜러 2: H17에서는 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 스탠드를 합니다.')};
       }
-      return {action:'stand', rule:L('ソフト18（A+7） vs ディーラー2は、S17ルールではスタンドです。同じ組み合わせでもH17ルールに変えるとダブルダウンに変わります。', 'Soft 18 (A+7) vs dealer 2: stand under S17. Switch to H17 and the same hand becomes a double down.', 'Blanda 18 (A+7) contra 2 del crupier: plántate con S17. Si cambias a H17, la misma mano pasa a ser doblar.', '軟18點（A+7）對莊家2：S17規則下停牌。改成H17時，同一手牌就變成加倍。')};
+      return {action:'stand', rule:L('ソフト18（A+7） vs ディーラー2は、S17ルールではスタンドです。同じ組み合わせでもH17ルールに変えるとダブルダウンに変わります。', 'Soft 18 (A+7) vs dealer 2: stand under S17. Switch to H17 and the same hand becomes a double down.', 'Blanda 18 (A+7) contra 2 del crupier: plántate con S17. Si cambias a H17, la misma mano pasa a ser doblar.', '軟18點（A+7）對莊家2：S17規則下停牌。改成H17時，同一手牌就變成加倍。', '소프트 18(A+7) 대 딜러 2: S17에서는 스탠드합니다. H17로 바꾸면 같은 손패가 더블다운으로 바뀝니다.')};
     }
     if(dealerV!=='A' && inRange(dealerV,3,6)){
-      if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト18（A+7）は、ディーラーの見せ札が3〜6のときはダブルダウンです（この範囲の全マスが同一根拠：ディーラーが弱いため強化）。', 'Soft 18 (A+7): double down when the dealer shows 3–6 (the dealer is weak).', 'Blanda 18 (A+7): dobla cuando el crupier muestra 3–6 (el crupier está débil).', '軟18點（A+7）：莊家明牌為3–6時加倍（莊家較弱）。')};
-      return {action:'stand', rule:L('ソフト18（A+7） vs 3〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 18 (A+7) vs 3–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 18 (A+7) contra 3–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟18點（A+7）對3–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。')};
+      if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト18（A+7）は、ディーラーの見せ札が3〜6のときはダブルダウンです（この範囲の全マスが同一根拠：ディーラーが弱いため強化）。', 'Soft 18 (A+7): double down when the dealer shows 3–6 (the dealer is weak).', 'Blanda 18 (A+7): dobla cuando el crupier muestra 3–6 (el crupier está débil).', '軟18點（A+7）：莊家明牌為3–6時加倍（莊家較弱）。', '소프트 18(A+7): 딜러의 업카드가 3~6(딜러가 약할 때)이면 더블다운합니다.')};
+      return {action:'stand', rule:L('ソフト18（A+7） vs 3〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 18 (A+7) vs 3–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 18 (A+7) contra 3–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟18點（A+7）對3–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。', '소프트 18(A+7) 대 3~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 스탠드를 합니다.')};
     }
-    if(dealerV!=='A' && (dealerV===7 || dealerV===8)) return {action:'stand', rule:L('ソフト18（A+7）は、ディーラーの見せ札が7・8のときはスタンドです。', 'Soft 18 (A+7): stand when the dealer shows 7 or 8.', 'Blanda 18 (A+7): plántate cuando el crupier muestra 7 u 8.', '軟18點（A+7）：莊家明牌為7或8時停牌。')};
-    return {action:'hit', rule:L('ソフト18（A+7）で、ディーラーの見せ札が9・10・Aのときはヒットです。', 'Soft 18 (A+7): hit when the dealer shows 9, 10 or A.', 'Blanda 18 (A+7): pide cuando el crupier muestra 9, 10 o A.', '軟18點（A+7）：莊家明牌為9、10或A時要牌。')};
+    if(dealerV!=='A' && (dealerV===7 || dealerV===8)) return {action:'stand', rule:L('ソフト18（A+7）は、ディーラーの見せ札が7・8のときはスタンドです。', 'Soft 18 (A+7): stand when the dealer shows 7 or 8.', 'Blanda 18 (A+7): plántate cuando el crupier muestra 7 u 8.', '軟18點（A+7）：莊家明牌為7或8時停牌。', '소프트 18(A+7): 딜러의 업카드가 7 또는 8이면 스탠드합니다.')};
+    return {action:'hit', rule:L('ソフト18（A+7）で、ディーラーの見せ札が9・10・Aのときはヒットです。', 'Soft 18 (A+7): hit when the dealer shows 9, 10 or A.', 'Blanda 18 (A+7): pide cuando el crupier muestra 9, 10 o A.', '軟18點（A+7）：莊家明牌為9、10或A時要牌。', '소프트 18(A+7): 딜러의 업카드가 9, 10 또는 A이면 히트합니다.')};
   }
   if(total === 19){
     if(dealerV!=='A' && dealerV===6 && isH17()){
-      if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト19（A+8） vs ディーラー6は、H17ルールではダブルダウンが正解です（S17ではスタンド）。H17によりディーラー6のバースト期待が上がるため強化されます。', 'Soft 19 (A+8) vs dealer 6: double down under H17 (stand under S17). H17 raises a dealer 6\'s chance of busting.', 'Blanda 19 (A+8) contra 6 del crupier: dobla con H17 (plántate con S17). H17 aumenta la probabilidad de que un 6 del crupier se pase.', '軟19點（A+8）對莊家6：H17規則下加倍（S17下停牌）。H17讓莊家6爆牌的機率提高。')};
-      return {action:'stand', rule:L('ソフト19（A+8） vs ディーラー6は、H17ルールでは本来ダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 19 (A+8) vs dealer 6: under H17 doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 19 (A+8) contra 6 del crupier: con H17 doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟19點（A+8）對莊家6：H17下本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。')};
+      if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト19（A+8） vs ディーラー6は、H17ルールではダブルダウンが正解です（S17ではスタンド）。H17によりディーラー6のバースト期待が上がるため強化されます。', 'Soft 19 (A+8) vs dealer 6: double down under H17 (stand under S17). H17 raises a dealer 6\'s chance of busting.', 'Blanda 19 (A+8) contra 6 del crupier: dobla con H17 (plántate con S17). H17 aumenta la probabilidad de que un 6 del crupier se pase.', '軟19點（A+8）對莊家6：H17規則下加倍（S17下停牌）。H17讓莊家6爆牌的機率提高。', '소프트 19(A+8) 대 딜러 6: H17에서는 더블다운합니다(S17에서는 스탠드). H17에서는 딜러의 6이 버스트할 확률이 높아집니다.')};
+      return {action:'stand', rule:L('ソフト19（A+8） vs ディーラー6は、H17ルールでは本来ダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 19 (A+8) vs dealer 6: under H17 doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 19 (A+8) contra 6 del crupier: con H17 doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟19點（A+8）對莊家6：H17下本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。', '소프트 19(A+8) 대 딜러 6: H17에서는 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 스탠드를 합니다.')};
     }
-    return {action:'stand', rule:L('ソフト19（A+8）は、ディーラーの見せ札に関わらずスタンドです（H17かつディーラー6の場合のみダブルダウンに変わります）。', 'Soft 19 (A+8): stand against any upcard (the only exception is a double down vs 6 under H17).', 'Blanda 19 (A+8): plántate contra cualquier carta (la única excepción es doblar contra 6 con H17).', '軟19點（A+8）：對任何明牌都停牌（唯一例外是H17下對6加倍）。')};
+    return {action:'stand', rule:L('ソフト19（A+8）は、ディーラーの見せ札に関わらずスタンドです（H17かつディーラー6の場合のみダブルダウンに変わります）。', 'Soft 19 (A+8): stand against any upcard (the only exception is a double down vs 6 under H17).', 'Blanda 19 (A+8): plántate contra cualquier carta (la única excepción es doblar contra 6 con H17).', '軟19點（A+8）：對任何明牌都停牌（唯一例外是H17下對6加倍）。', '소프트 19(A+8): 어떤 업카드에도 스탠드합니다(유일한 예외는 H17에서 6을 상대로 하는 더블다운).')};
   }
-  return {action:'stand', rule:L('ソフト20以上（A+9以上）は、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスタンドです。', 'Soft 20 or more (A+9 and up): always stand, whatever the dealer\'s upcard (2 through A).', 'Blanda 20 o más (A+9 en adelante): plántate siempre, sea cual sea la carta visible del crupier (del 2 al A).', '軟20點以上（A+9以上）：無論莊家明牌是什麼（2到A），一律停牌。')};
+  return {action:'stand', rule:L('ソフト20以上（A+9以上）は、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスタンドです。', 'Soft 20 or more (A+9 and up): always stand, whatever the dealer\'s upcard (2 through A).', 'Blanda 20 o más (A+9 en adelante): plántate siempre, sea cual sea la carta visible del crupier (del 2 al A).', '軟20點以上（A+9以上）：無論莊家明牌是什麼（2到A），一律停牌。', '소프트 20 이상(A+9 이상): 딜러의 업카드(2~A)와 관계없이 항상 스탠드합니다.')};
 }
 
 function correctActionForPair(rankVal, dealerV){
   if(rankVal === 'A'){
-    return {action:'split', rule:L('A・Aは、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスプリットです。', 'A-A: always split, whatever the dealer\'s upcard (2 through A).', 'A-A: separa siempre, sea cual sea la carta visible del crupier (del 2 al A).', 'A-A：無論莊家明牌是什麼（2到A），一律分牌。')};
+    return {action:'split', rule:L('A・Aは、ディーラーの見せ札に関わらず（2〜Aの全範囲）常にスプリットです。', 'A-A: always split, whatever the dealer\'s upcard (2 through A).', 'A-A: separa siempre, sea cual sea la carta visible del crupier (del 2 al A).', 'A-A：無論莊家明牌是什麼（2到A），一律分牌。', 'A-A: 딜러의 업카드(2~A)와 관계없이 항상 스플릿합니다.')};
   }
   if(rankVal === 8){
     if(dealerV==='A' && hasSurrender() && isH17()){
-      return {action:'surrender', rule:L('8・8 vs ディーラーAは、H17かつサレンダーが使えるルールでは、サレンダーが最適です（それ以外の設定・ディーラー見せ札ではスプリット）。', '8-8 vs dealer A: surrender when H17 and surrender are both in effect (split in every other case).', '8-8 contra A del crupier: ríndete cuando rigen H17 y la rendición (en cualquier otro caso, separa).', '8-8對莊家A：H17且可投降時投降（其他情況分牌）。')};
+      return {action:'surrender', rule:L('8・8 vs ディーラーAは、H17かつサレンダーが使えるルールでは、サレンダーが最適です（それ以外の設定・ディーラー見せ札ではスプリット）。', '8-8 vs dealer A: surrender when H17 and surrender are both in effect (split in every other case).', '8-8 contra A del crupier: ríndete cuando rigen H17 y la rendición (en cualquier otro caso, separa).', '8-8對莊家A：H17且可投降時投降（其他情況分牌）。', '8-8 대 딜러 A: H17이고 서렌더가 가능하면 서렌더합니다(그 외에는 모두 스플릿).')};
     }
-    return {action:'split', rule:L('8・8は、ディーラーの見せ札に関わらず常にスプリットです。', '8-8: always split, whatever the dealer\'s upcard.', '8-8: separa siempre, sea cual sea la carta visible del crupier.', '8-8：無論莊家明牌是什麼，一律分牌。')};
+    return {action:'split', rule:L('8・8は、ディーラーの見せ札に関わらず常にスプリットです。', '8-8: always split, whatever the dealer\'s upcard.', '8-8: separa siempre, sea cual sea la carta visible del crupier.', '8-8：無論莊家明牌是什麼，一律分牌。', '8-8: 딜러의 업카드와 관계없이 항상 스플릿합니다.')};
   }
   if(rankVal === 10){
-    return {action:'stand', rule:L('10・10は、ディーラーの見せ札に関わらず絶対にスプリットしません（20はすでに強い手のためスタンド扱い）。', '10-10: never split. 20 is already a strong hand, so stand.', '10-10: nunca separes. 20 ya es una mano fuerte, así que plántate.', '10-10：絕對不分牌。20點已經是很強的牌，停牌。')};
+    return {action:'stand', rule:L('10・10は、ディーラーの見せ札に関わらず絶対にスプリットしません（20はすでに強い手のためスタンド扱い）。', '10-10: never split. 20 is already a strong hand, so stand.', '10-10: nunca separes. 20 ya es una mano fuerte, así que plántate.', '10-10：絕對不分牌。20點已經是很強的牌，停牌。', '10-10: 절대 스플릿하지 않습니다. 20은 이미 강한 손패이므로 스탠드합니다.')};
   }
   if(rankVal === 9){
-    if(dealerV!=='A' && [7,10].includes(dealerV)) return {action:'stand', rule:L('9・9（合計18）は、ディーラーの見せ札が7または10のときはスプリットせず、そのままスタンドします。すでに18という強い手なので、無理にヒットする必要はありません。', '9-9 (18): don\'t split against a dealer 7 or 10. Just stand; 18 is already a strong hand.', '9-9 (18): no separes contra un 7 o 10 del crupier. Plántate; 18 ya es una mano fuerte.', '9-9（18點）：對莊家7或10不分牌，直接停牌；18點已經夠強。')};
-    if(dealerV==='A') return {action:'stand', rule:L('9・9（合計18）は、ディーラーの見せ札がAのときはスプリットせず、そのままスタンドします。', '9-9 (18): don\'t split against a dealer A. Just stand.', '9-9 (18): no separes contra un A del crupier. Plántate.', '9-9（18點）：對莊家A不分牌，直接停牌。')};
-    return {action:'split', rule:L('9・9は、ディーラーの見せ札が7・10・A以外（2〜6・8・9）なら常にスプリットです（同一根拠で該当範囲の全マス）。', '9-9: split against every upcard except 7, 10 and A (2–6, 8, 9).', '9-9: separa contra cualquier carta excepto 7, 10 y A (2–6, 8, 9).', '9-9：除了7、10、A以外（2–6、8、9）都分牌。')};
+    if(dealerV!=='A' && [7,10].includes(dealerV)) return {action:'stand', rule:L('9・9（合計18）は、ディーラーの見せ札が7または10のときはスプリットせず、そのままスタンドします。すでに18という強い手なので、無理にヒットする必要はありません。', '9-9 (18): don\'t split against a dealer 7 or 10. Just stand; 18 is already a strong hand.', '9-9 (18): no separes contra un 7 o 10 del crupier. Plántate; 18 ya es una mano fuerte.', '9-9（18點）：對莊家7或10不分牌，直接停牌；18點已經夠強。', '9-9(18): 딜러의 7 또는 10을 상대로는 스플릿하지 않고 스탠드합니다. 18은 이미 강한 손패입니다.')};
+    if(dealerV==='A') return {action:'stand', rule:L('9・9（合計18）は、ディーラーの見せ札がAのときはスプリットせず、そのままスタンドします。', '9-9 (18): don\'t split against a dealer A. Just stand.', '9-9 (18): no separes contra un A del crupier. Plántate.', '9-9（18點）：對莊家A不分牌，直接停牌。', '9-9(18): 딜러의 A를 상대로는 스플릿하지 않고 스탠드합니다.')};
+    return {action:'split', rule:L('9・9は、ディーラーの見せ札が7・10・A以外（2〜6・8・9）なら常にスプリットです（同一根拠で該当範囲の全マス）。', '9-9: split against every upcard except 7, 10 and A (2–6, 8, 9).', '9-9: separa contra cualquier carta excepto 7, 10 y A (2–6, 8, 9).', '9-9：除了7、10、A以外（2–6、8、9）都分牌。', '9-9: 7·10·A를 제외한 모든 업카드(2~6, 8, 9)를 상대로 스플릿합니다.')};
   }
   if(rankVal === 7){
-    if(dealerV!=='A' && inRange(dealerV,2,7)) return {action:'split', rule:L('7・7は、ディーラーの見せ札が2〜7のときは常にスプリットです（この範囲の全マスが同一根拠）。', '7-7: split when the dealer shows 2–7.', '7-7: separa cuando el crupier muestra 2–7.', '7-7：莊家明牌為2–7時分牌。')};
-    return {action:'hit', rule:L('7・7で、ディーラーの見せ札が8以上・Aのときはスプリットしません（ヒット）。', '7-7: don\'t split against 8 or higher or an Ace. Hit instead.', '7-7: no separes contra 8 o más o un As. Pide.', '7-7：對8以上或A不分牌，改為要牌。')};
+    if(dealerV!=='A' && inRange(dealerV,2,7)) return {action:'split', rule:L('7・7は、ディーラーの見せ札が2〜7のときは常にスプリットです（この範囲の全マスが同一根拠）。', '7-7: split when the dealer shows 2–7.', '7-7: separa cuando el crupier muestra 2–7.', '7-7：莊家明牌為2–7時分牌。', '7-7: 딜러의 업카드가 2~7이면 스플릿합니다.')};
+    return {action:'hit', rule:L('7・7で、ディーラーの見せ札が8以上・Aのときはスプリットしません（ヒット）。', '7-7: don\'t split against 8 or higher or an Ace. Hit instead.', '7-7: no separes contra 8 o más o un As. Pide.', '7-7：對8以上或A不分牌，改為要牌。', '7-7: 8 이상 또는 A를 상대로는 스플릿하지 않고 히트합니다.')};
   }
   if(rankVal === 6){
     const lo = hasDAS() ? 2 : 3;
     if(dealerV!=='A' && inRange(dealerV,lo,6)){
       return {action:'split', rule: hasDAS()
-        ? L('6・6は、DASありのルールでは、ディーラーの見せ札が2〜6のときスプリットです（DASによりスプリット後さらにダブルダウンできるため対象範囲が広がります）。', '6-6: with DAS, split when the dealer shows 2–6 (being able to double after splitting widens the split range).', '6-6: con DAS, separa cuando el crupier muestra 2–6 (poder doblar tras separar amplía los casos de separación).', '6-6：可分牌後加倍（DAS）時，莊家明牌為2–6就分牌（分牌後還能加倍，分牌範圍因此擴大）。')
-        : L('6・6は、DASなしのルールでは、ディーラーの見せ札が3〜6のときのみスプリットです（2は見送りでヒットに変わります）。', '6-6: without DAS, split only when the dealer shows 3–6 (against a 2 you hit instead).', '6-6: sin DAS, separa solo cuando el crupier muestra 3–6 (contra un 2 se pide).', '6-6：不可分牌後加倍時，只在莊家明牌為3–6時分牌（對2改為要牌）。')};
+        ? L('6・6は、DASありのルールでは、ディーラーの見せ札が2〜6のときスプリットです（DASによりスプリット後さらにダブルダウンできるため対象範囲が広がります）。', '6-6: with DAS, split when the dealer shows 2–6 (being able to double after splitting widens the split range).', '6-6: con DAS, separa cuando el crupier muestra 2–6 (poder doblar tras separar amplía los casos de separación).', '6-6：可分牌後加倍（DAS）時，莊家明牌為2–6就分牌（分牌後還能加倍，分牌範圍因此擴大）。', '6-6: DAS가 가능하면 딜러의 업카드가 2~6일 때 스플릿합니다(스플릿 후 더블다운할 수 있어 스플릿하는 범위가 넓어집니다).')
+        : L('6・6は、DASなしのルールでは、ディーラーの見せ札が3〜6のときのみスプリットです（2は見送りでヒットに変わります）。', '6-6: without DAS, split only when the dealer shows 3–6 (against a 2 you hit instead).', '6-6: sin DAS, separa solo cuando el crupier muestra 3–6 (contra un 2 se pide).', '6-6：不可分牌後加倍時，只在莊家明牌為3–6時分牌（對2改為要牌）。', '6-6: DAS가 불가능하면 딜러의 업카드가 3~6일 때만 스플릿합니다(2를 상대로는 히트).')};
     }
     return {action:'hit', rule: hasDAS()
-      ? L('6・6は、DASありのルールでは、ディーラーの見せ札が7以上またはAのときはスプリットせずヒットです。', '6-6: with DAS, hit (don\'t split) when the dealer shows 7 or higher or an Ace.', '6-6: con DAS, pide (no separes) cuando el crupier muestra 7 o más o un As.', '6-6：可分牌後加倍時，莊家明牌為7以上或A就要牌（不分牌）。')
-      : L('6・6は、DASなしのルールでは、ディーラーの見せ札が2、または7以上・Aのときはスプリットせずヒットです（2は6・6では見送り対象です）。', '6-6: without DAS, hit (don\'t split) when the dealer shows 2, 7 or higher, or an Ace.', '6-6: sin DAS, pide (no separes) cuando el crupier muestra 2, 7 o más, o un As.', '6-6：不可分牌後加倍時，莊家明牌為2、7以上或A就要牌（不分牌）。')};
+      ? L('6・6は、DASありのルールでは、ディーラーの見せ札が7以上またはAのときはスプリットせずヒットです。', '6-6: with DAS, hit (don\'t split) when the dealer shows 7 or higher or an Ace.', '6-6: con DAS, pide (no separes) cuando el crupier muestra 7 o más o un As.', '6-6：可分牌後加倍時，莊家明牌為7以上或A就要牌（不分牌）。', '6-6: DAS가 가능하면 딜러의 업카드가 7 이상 또는 A일 때 스플릿하지 않고 히트합니다.')
+      : L('6・6は、DASなしのルールでは、ディーラーの見せ札が2、または7以上・Aのときはスプリットせずヒットです（2は6・6では見送り対象です）。', '6-6: without DAS, hit (don\'t split) when the dealer shows 2, 7 or higher, or an Ace.', '6-6: sin DAS, pide (no separes) cuando el crupier muestra 2, 7 o más, o un As.', '6-6：不可分牌後加倍時，莊家明牌為2、7以上或A就要牌（不分牌）。', '6-6: DAS가 불가능하면 딜러의 업카드가 2, 7 이상 또는 A일 때 스플릿하지 않고 히트합니다.')};
   }
   if(rankVal === 4){
     if(hasDAS() && dealerV!=='A' && (dealerV===5||dealerV===6)){
-      return {action:'split', rule:L('4・4は、DASありのルールで、ディーラーの見せ札が5〜6のときのみスプリットです（DASなしでは常にヒットに変わります）。', '4-4: split only when DAS is allowed and the dealer shows 5–6 (without DAS, always hit).', '4-4: separa solo cuando se permite DAS y el crupier muestra 5–6 (sin DAS, pide siempre).', '4-4：只有可分牌後加倍且莊家明牌為5–6時才分牌（不可分牌後加倍時一律要牌）。')};
+      return {action:'split', rule:L('4・4は、DASありのルールで、ディーラーの見せ札が5〜6のときのみスプリットです（DASなしでは常にヒットに変わります）。', '4-4: split only when DAS is allowed and the dealer shows 5–6 (without DAS, always hit).', '4-4: separa solo cuando se permite DAS y el crupier muestra 5–6 (sin DAS, pide siempre).', '4-4：只有可分牌後加倍且莊家明牌為5–6時才分牌（不可分牌後加倍時一律要牌）。', '4-4: DAS가 가능하고 딜러의 업카드가 5~6일 때만 스플릿합니다(DAS가 불가능하면 항상 히트).')};
     }
     return {action:'hit', rule: hasDAS()
-      ? L('4・4で、ディーラーの見せ札が5〜6以外のときはスプリットせずヒットです。', '4-4: hit (don\'t split) unless the dealer shows 5–6.', '4-4: pide (no separes) salvo que el crupier muestre 5–6.', '4-4：除非莊家明牌為5–6，否則要牌（不分牌）。')
-      : L('4・4は、DASなしのルールでは常にスプリットせずヒットです。', '4-4: without DAS, never split. Always hit.', '4-4: sin DAS, nunca separes. Pide siempre.', '4-4：不可分牌後加倍時，絕對不分牌，一律要牌。')};
+      ? L('4・4で、ディーラーの見せ札が5〜6以外のときはスプリットせずヒットです。', '4-4: hit (don\'t split) unless the dealer shows 5–6.', '4-4: pide (no separes) salvo que el crupier muestre 5–6.', '4-4：除非莊家明牌為5–6，否則要牌（不分牌）。', '4-4: 딜러의 업카드가 5~6이 아니면 스플릿하지 않고 히트합니다.')
+      : L('4・4は、DASなしのルールでは常にスプリットせずヒットです。', '4-4: without DAS, never split. Always hit.', '4-4: sin DAS, nunca separes. Pide siempre.', '4-4：不可分牌後加倍時，絕對不分牌，一律要牌。', '4-4: DAS가 불가능하면 절대 스플릿하지 않고 항상 히트합니다.')};
   }
   if(rankVal === 2 || rankVal === 3){
     const lo = hasDAS() ? 2 : 4;
     if(dealerV!=='A' && inRange(dealerV,lo,7)){
       return {action:'split', rule: hasDAS()
-        ? L((rankVal===2?'2・2':'3・3')+'は、DASありのルールでは、ディーラーの見せ札が2〜7のときスプリットです（DASによりスプリット後さらにダブルダウンできるため対象範囲が広がります）。', (rankVal===2?'2-2':'3-3')+': with DAS, split when the dealer shows 2–7 (being able to double after splitting widens the split range).', (rankVal===2?'2-2':'3-3')+': con DAS, separa cuando el crupier muestra 2–7 (poder doblar tras separar amplía los casos de separación).', (rankVal===2?'2-2':'3-3')+'：可分牌後加倍時，莊家明牌為2–7就分牌（分牌後還能加倍，分牌範圍因此擴大）。')
-        : L((rankVal===2?'2・2':'3・3')+'は、DASなしのルールでは、ディーラーの見せ札が4〜7のときのみスプリットです（2〜3は見送りでヒットに変わります）。', (rankVal===2?'2-2':'3-3')+': without DAS, split only when the dealer shows 4–7 (against 2–3 you hit instead).', (rankVal===2?'2-2':'3-3')+': sin DAS, separa solo cuando el crupier muestra 4–7 (contra 2–3 se pide).', (rankVal===2?'2-2':'3-3')+'：不可分牌後加倍時，只在莊家明牌為4–7時分牌（對2–3改為要牌）。')};
+        ? L((rankVal===2?'2・2':'3・3')+'は、DASありのルールでは、ディーラーの見せ札が2〜7のときスプリットです（DASによりスプリット後さらにダブルダウンできるため対象範囲が広がります）。', (rankVal===2?'2-2':'3-3')+': with DAS, split when the dealer shows 2–7 (being able to double after splitting widens the split range).', (rankVal===2?'2-2':'3-3')+': con DAS, separa cuando el crupier muestra 2–7 (poder doblar tras separar amplía los casos de separación).', (rankVal===2?'2-2':'3-3')+'：可分牌後加倍時，莊家明牌為2–7就分牌（分牌後還能加倍，分牌範圍因此擴大）。', (rankVal===2?'2-2':'3-3')+': DAS가 가능하면 딜러의 업카드가 2~7일 때 스플릿합니다(스플릿 후 더블다운할 수 있어 스플릿하는 범위가 넓어집니다).')
+        : L((rankVal===2?'2・2':'3・3')+'は、DASなしのルールでは、ディーラーの見せ札が4〜7のときのみスプリットです（2〜3は見送りでヒットに変わります）。', (rankVal===2?'2-2':'3-3')+': without DAS, split only when the dealer shows 4–7 (against 2–3 you hit instead).', (rankVal===2?'2-2':'3-3')+': sin DAS, separa solo cuando el crupier muestra 4–7 (contra 2–3 se pide).', (rankVal===2?'2-2':'3-3')+'：不可分牌後加倍時，只在莊家明牌為4–7時分牌（對2–3改為要牌）。', (rankVal===2?'2-2':'3-3')+': DAS가 불가능하면 딜러의 업카드가 4~7일 때만 스플릿합니다(2~3을 상대로는 히트).')};
     }
     return {action:'hit', rule: hasDAS()
-      ? L((rankVal===2?'2・2':'3・3')+'は、DASありのルールでは、ディーラーの見せ札が8以上（8・9・10・A）のときはスプリットせずヒットです。', (rankVal===2?'2-2':'3-3')+': with DAS, hit (don\'t split) when the dealer shows 8 or higher (8, 9, 10, A).', (rankVal===2?'2-2':'3-3')+': con DAS, pide (no separes) cuando el crupier muestra 8 o más (8, 9, 10, A).', (rankVal===2?'2-2':'3-3')+'：可分牌後加倍時，莊家明牌為8以上（8、9、10、A）就要牌（不分牌）。')
-      : L((rankVal===2?'2・2':'3・3')+'は、DASなしのルールでは、ディーラーの見せ札が2〜3、または8以上（8・9・10・A）のときはスプリットせずヒットです（DASなしでは2〜3も見送り対象です）。', (rankVal===2?'2-2':'3-3')+': without DAS, hit (don\'t split) when the dealer shows 2–3 or 8 or higher (8, 9, 10, A).', (rankVal===2?'2-2':'3-3')+': sin DAS, pide (no separes) cuando el crupier muestra 2–3 u 8 o más (8, 9, 10, A).', (rankVal===2?'2-2':'3-3')+'：不可分牌後加倍時，莊家明牌為2–3或8以上（8、9、10、A）就要牌（不分牌）。')};
+      ? L((rankVal===2?'2・2':'3・3')+'は、DASありのルールでは、ディーラーの見せ札が8以上（8・9・10・A）のときはスプリットせずヒットです。', (rankVal===2?'2-2':'3-3')+': with DAS, hit (don\'t split) when the dealer shows 8 or higher (8, 9, 10, A).', (rankVal===2?'2-2':'3-3')+': con DAS, pide (no separes) cuando el crupier muestra 8 o más (8, 9, 10, A).', (rankVal===2?'2-2':'3-3')+'：可分牌後加倍時，莊家明牌為8以上（8、9、10、A）就要牌（不分牌）。', (rankVal===2?'2-2':'3-3')+': DAS가 가능하면 딜러의 업카드가 8 이상(8, 9, 10, A)일 때 스플릿하지 않고 히트합니다.')
+      : L((rankVal===2?'2・2':'3・3')+'は、DASなしのルールでは、ディーラーの見せ札が2〜3、または8以上（8・9・10・A）のときはスプリットせずヒットです（DASなしでは2〜3も見送り対象です）。', (rankVal===2?'2-2':'3-3')+': without DAS, hit (don\'t split) when the dealer shows 2–3 or 8 or higher (8, 9, 10, A).', (rankVal===2?'2-2':'3-3')+': sin DAS, pide (no separes) cuando el crupier muestra 2–3 u 8 o más (8, 9, 10, A).', (rankVal===2?'2-2':'3-3')+'：不可分牌後加倍時，莊家明牌為2–3或8以上（8、9、10、A）就要牌（不分牌）。', (rankVal===2?'2-2':'3-3')+': DAS가 불가능하면 딜러의 업카드가 2~3 또는 8 이상(8, 9, 10, A)일 때 스플릿하지 않고 히트합니다.')};
   }
   if(rankVal === 5){
     return correctActionForHard(10, dealerV);
@@ -2028,11 +2083,11 @@ function evalQuestion(q){
   return correctActionForHard(q.cellValue, q.dealerV);
 }
 function handSummary(q){
-  const cards = q.player.map(c => c.rank).join(L('・', ', ', ', ', '、'));
-  const label = q.category === 'pair' ? L('ペア', 'Pair', 'Pareja', '對子')
-    : q.category === 'soft' ? L('ソフト ', 'Soft ', 'Blanda ', '軟') + q.cellValue
-    : L('ハード ', 'Hard ', 'Dura ', '硬') + q.cellValue;
-  return L('あなた: ', 'You: ', 'Tú: ', '你：') + label + L('（', ' (', ' (', '（') + cards + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：') + q.dealer.rank;
+  const cards = q.player.map(c => c.rank).join(L('・', ', ', ', ', '、', ', '));
+  const label = q.category === 'pair' ? L('ペア', 'Pair', 'Pareja', '對子', '페어')
+    : q.category === 'soft' ? L('ソフト ', 'Soft ', 'Blanda ', '軟', '소프트 ') + q.cellValue
+    : L('ハード ', 'Hard ', 'Dura ', '硬', '하드 ') + q.cellValue;
+  return L('あなた: ', 'You: ', 'Tú: ', '你：', '나: ') + label + L('（', ' (', ' (', '（', ' (') + cards + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：', ') / 딜러: ') + q.dealer.rank;
 }
 
 function genQuestion(){
@@ -2176,7 +2231,7 @@ function scheduleWrong(q){
   return () => L('この問題は復習リストに入り、' + SHORT_GAP + '問後にもう一度出題されます。そこで正解できたら、1日後・3日後・7日後…と間隔を広げて確認します。',
     'This question goes on your review list and comes back ' + SHORT_GAP + ' questions from now. Get it right then, and it will be checked again after 1 day, 3 days, 7 days and so on.',
     'Esta pregunta pasa a tu lista de repaso y volverá dentro de ' + SHORT_GAP + ' preguntas. Si la aciertas entonces, se revisará de nuevo después de 1 día, 3 días, 7 días, etc.',
-    '這題已加入複習清單，' + SHORT_GAP + '題後會再次出題。屆時答對的話，會在1天、3天、7天…後再次確認。');
+    '這題已加入複習清單，' + SHORT_GAP + '題後會再次出題。屆時答對的話，會在1天、3天、7天…後再次確認。', '이 문제는 복습 목록에 들어가며 ' + SHORT_GAP + '문제 뒤에 다시 출제됩니다. 그때 맞히면 1일 후, 3일 후, 7일 후… 간격을 넓혀 가며 다시 확인합니다.');
 }
 // 復習問題に正解したとき: 次の段階へ進める。返り値は案内文
 function scheduleCorrect(it){
@@ -2188,14 +2243,14 @@ function scheduleCorrect(it){
   }
   if(it.level >= LONG_INTERVAL_DAYS.length){
     removeFromQueue(it);
-    return () => L('30日後の確認にも正解しました。この問題は定着したので、復習リストから外れます。', 'Correct again after 30 days. This one is learned, so it leaves your review list.', 'Correcto de nuevo después de 30 días. Ya la dominas, así que sale de tu lista de repaso.', '30天後再次答對。這題已經記住，將從複習清單中移除。');
+    return () => L('30日後の確認にも正解しました。この問題は定着したので、復習リストから外れます。', 'Correct again after 30 days. This one is learned, so it leaves your review list.', 'Correcto de nuevo después de 30 días. Ya la dominas, así que sale de tu lista de repaso.', '30天後再次答對。這題已經記住，將從複習清單中移除。', '30일 후 확인에서도 맞혔습니다. 이 문제는 익혔으므로 복습 목록에서 빠집니다.');
   }
   const days = LONG_INTERVAL_DAYS[it.level], level = it.level;
   it.dueTime = dayStartAfter(days);
   return () => L('次は ' + days + '日後 に確認します（' + (level + 1) + '/' + LONG_INTERVAL_DAYS.length + '段階目）。',
     'Next check in ' + days + (days === 1 ? ' day' : ' days') + ' (step ' + (level + 1) + '/' + LONG_INTERVAL_DAYS.length + ').',
     'Próxima revisión en ' + days + (days === 1 ? ' día' : ' días') + ' (paso ' + (level + 1) + '/' + LONG_INTERVAL_DAYS.length + ').',
-    '下次確認：' + days + '天後（第' + (level + 1) + '/' + LONG_INTERVAL_DAYS.length + '階段）。');
+    '下次確認：' + days + '天後（第' + (level + 1) + '/' + LONG_INTERVAL_DAYS.length + '階段）。', '다음 확인은 ' + days + '일 후입니다(' + (level + 1) + '/' + LONG_INTERVAL_DAYS.length + '단계).');
 }
 
 function nextQuestion(){
@@ -2242,26 +2297,26 @@ function showReviewEmpty(){
     t.innerHTML = L('復習が1周終わりました（' + reviewSessionTotal + '問中 ' + reviewSessionCorrect + '問正解）。<br>',
                     'Review round finished (' + reviewSessionCorrect + ' of ' + reviewSessionTotal + ' correct).<br>',
                     'Ronda de repaso terminada (' + reviewSessionCorrect + ' de ' + reviewSessionTotal + ' correctas).<br>',
-                    '複習一輪結束（' + reviewSessionTotal + '題中答對' + reviewSessionCorrect + '題）。<br>')
+                    '複習一輪結束（' + reviewSessionTotal + '題中答對' + reviewSessionCorrect + '題）。<br>', '복습 한 바퀴가 끝났습니다(' + reviewSessionTotal + '문제 중 ' + reviewSessionCorrect + '문제 정답).<br>')
       + (todayCount() > 0
           ? L('間違えた問題が ' + todayCount() + '問あります。もう一度「復習」を開くか、ランダム出題中に数問後に出題されます。',
               'You missed ' + todayCount() + '. Open "Review" again, or they will come back a few questions into random practice.',
               'Fallaste ' + todayCount() + '. Abre «Repaso» de nuevo o volverán a salir unas preguntas después en la práctica aleatoria.',
-              '有' + todayCount() + '題答錯。可以再次開啟「複習」，或在隨機練習中幾題後再次出題。')
+              '有' + todayCount() + '題答錯。可以再次開啟「複習」，或在隨機練習中幾題後再次出題。', '틀린 문제가 ' + todayCount() + '문제 있습니다. 「복습」을 다시 열거나, 랜덤 문제 중 몇 문제 뒤에 다시 출제됩니다.')
           : (longPendingCount() > 0
               ? L('今日の復習は終わりです。正解した問題は、日をあけて（1日後〜）もう一度確認します。',
                   "That's all for today. Questions you got right will be checked again after a gap (from 1 day).",
                   'Eso es todo por hoy. Las preguntas que acertaste se revisarán de nuevo tras un intervalo (desde 1 día).',
-                  '今天的複習已完成。答對的題目會間隔一段時間（1天起）後再次確認。')
-              : L('復習リストは空になりました。お疲れ様でした！', 'Your review list is empty. Nice work!', '¡Tu lista de repaso está vacía! ¡Buen trabajo!', '複習清單已清空，做得好！')));
+                  '今天的複習已完成。答對的題目會間隔一段時間（1天起）後再次確認。', '오늘 복습은 끝났습니다. 맞힌 문제는 간격을 두고(1일 후부터) 다시 확인합니다.')
+              : L('復習リストは空になりました。お疲れ様でした！', 'Your review list is empty. Nice work!', '¡Tu lista de repaso está vacía! ¡Buen trabajo!', '複習清單已清空，做得好！', '복습 목록이 비었습니다. 수고하셨습니다!')));
   } else {
     t.innerHTML = (longPendingCount() > 0
         ? L('今日の復習はありません。次の確認日になると、ここに問題が出てきます（確認待ち ' + longPendingCount() + '問）。',
             'Nothing to review today. Questions will appear here on their next check date (' + longPendingCount() + ' scheduled).',
             'Hoy no hay nada que repasar. Las preguntas aparecerán aquí en su próxima fecha de revisión (' + longPendingCount() + ' programadas).',
-            '今天沒有需要複習的題目。到了下次確認日，題目會出現在這裡（待確認' + longPendingCount() + '題）。')
-        : L('復習待ちの問題はありません。', 'No questions to review.', 'No hay preguntas para repasar.', '沒有需要複習的題目。'))
-      + L('<br>間違えた問題はここに自動的に追加されます。', '<br>Questions you miss are added here automatically.', '<br>Las preguntas que falles se añaden aquí automáticamente.', '<br>答錯的題目會自動加入這裡。');
+            '今天沒有需要複習的題目。到了下次確認日，題目會出現在這裡（待確認' + longPendingCount() + '題）。', '오늘은 복습할 문제가 없습니다. 다음 확인일이 되면 여기에 문제가 나옵니다(확인 대기 ' + longPendingCount() + '문제).')
+        : L('復習待ちの問題はありません。', 'No questions to review.', 'No hay preguntas para repasar.', '沒有需要複習的題目。', '복습할 문제가 없습니다.'))
+      + L('<br>間違えた問題はここに自動的に追加されます。', '<br>Questions you miss are added here automatically.', '<br>Las preguntas que falles se añaden aquí automáticamente.', '<br>答錯的題目會自動加入這裡。', '<br>틀린 문제는 여기에 자동으로 추가됩니다.');
   }
   modalOverlay.classList.remove('show');
   tableArea.style.display = 'none';
@@ -2312,8 +2367,8 @@ function updateMenuStats(){
   document.getElementById('menuStatRate').textContent = rate + '%';
   document.getElementById('menuStatBestStreak').textContent = bestStreak;
   const pending = longPendingCount();
-  setText('btnReviewSub', L('今日の復習 ' + todayCount() + '問', todayCount() + ' due today', todayCount() + ' para hoy', '今日複習 ' + todayCount() + '題')
-    + (pending > 0 ? L(' ／ 確認待ち ' + pending + '問', ' / ' + pending + ' scheduled', ' / ' + pending + ' programadas', ' ／ 待確認 ' + pending + '題') : ''));
+  setText('btnReviewSub', L('今日の復習 ' + todayCount() + '問', todayCount() + ' due today', todayCount() + ' para hoy', '今日複習 ' + todayCount() + '題', '오늘 복습 ' + todayCount() + '문제')
+    + (pending > 0 ? L(' ／ 確認待ち ' + pending + '問', ' / ' + pending + ' scheduled', ' / ' + pending + ' programadas', ' ／ 待確認 ' + pending + '題', ' / 확인 대기 ' + pending + '문제') : ''));
   ['hard','soft','pair'].forEach(cat => {
     const s = categoryStats[cat];
     setText('menu' + cat.charAt(0).toUpperCase() + cat.slice(1) + 'Rate',
@@ -2368,10 +2423,10 @@ choiceButtons.forEach(btn => {
       modalHand.textContent = handSummary(q);
       modalResult.className = 'modal-result ' + (isCorrect ? 'correct' : 'wrong');
       modalResult.textContent = isCorrect
-        ? L('正解！ ' + actionLabel(meta.action) + ' です。', 'Correct! ' + actionLabel(meta.action) + '.', '¡Correcto! ' + actionLabel(meta.action) + '.', '答對了！正確做法是' + actionLabel(meta.action) + '。')
-        : L('不正解。正解は ' + actionLabel(meta.action) + ' です。', 'Not quite. The right play is ' + actionLabel(meta.action) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(meta.action) + '.', '答錯了。正確做法是' + actionLabel(meta.action) + '。');
+        ? L('正解！ ' + actionLabel(meta.action) + ' です。', 'Correct! ' + actionLabel(meta.action) + '.', '¡Correcto! ' + actionLabel(meta.action) + '.', '答對了！正確做法是' + actionLabel(meta.action) + '。', '정답! ' + actionLabel(meta.action) + '입니다.')
+        : L('不正解。正解は ' + actionLabel(meta.action) + ' です。', 'Not quite. The right play is ' + actionLabel(meta.action) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(meta.action) + '.', '答錯了。正確做法是' + actionLabel(meta.action) + '。', '오답. 정답은 ' + actionLabel(meta.action) + '입니다.');
       modalExplain.innerHTML = meta.rule
-        + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText()
+        + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：', '판정 규칙: ') + ruleSummaryText()
         + (noteFn ? '<br>' + noteFn() : '')
         + '</span>';
     };
@@ -2400,7 +2455,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.getElementById('resetStatsBtn').addEventListener('click', () => {
-  if(confirm(L('保存された統計・復習履歴・ハウスルール設定をリセットしますか？', 'Reset your saved stats, review history and house rules?', '¿Restablecer tus estadísticas, historial de repaso y reglas de la casa guardados?', '要重設已儲存的成績、複習紀錄與賭場規則嗎？'))){
+  if(confirm(L('保存された統計・復習履歴・ハウスルール設定をリセットしますか？', 'Reset your saved stats, review history and house rules?', '¿Restablecer tus estadísticas, historial de repaso y reglas de la casa guardados?', '要重設已儲存的成績、複習紀錄與賭場規則嗎？', '저장된 통계·복습 기록·하우스 룰 설정을 초기화할까요?'))){
     if(storageOK) localStorage.removeItem(STORAGE_KEY);
     location.reload();
   }
@@ -2416,7 +2471,7 @@ function showView(view){
 
 document.getElementById('btnGoPlay').addEventListener('click', () => {
   isReviewMode = false;
-  modeBadge.textContent = L('ランダム出題', 'Random practice', 'Práctica aleatoria', '隨機練習');
+  modeBadge.textContent = L('ランダム出題', 'Random practice', 'Práctica aleatoria', '隨機練習', '랜덤 문제');
   showView('play');
   nextQuestion();
 });
@@ -2427,7 +2482,7 @@ document.getElementById('btnGoReview').addEventListener('click', () => {
     .sort((a,b) => (a.phase === 'long') - (b.phase === 'long'));
   reviewSessionTotal = 0;
   reviewSessionCorrect = 0;
-  modeBadge.textContent = L('復習', 'Review', 'Repaso', '複習');
+  modeBadge.textContent = L('復習', 'Review', 'Repaso', '複習', '복습');
   showView('play');
   nextQuestion();
 });
@@ -2460,8 +2515,8 @@ const actionShortMap = { hit:'H', stand:'S', double:'D', split:'P', surrender:'R
 const dealerCols = [2,3,4,5,6,7,8,9,10,'A'];
 
 function buildChartTable(title, rows, getMeta, cat, guidePage){
-  const guideLink = '<a class="chart-guide-link" href="' + LANG_DIR[LANG] + guidePage + '">' + L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →') + '</a>';
-  let html = '<div class="chart-title">'+title+guideLink+'</div><div class="chart-wrap"><table class="chart-table"><thead><tr><th>'+L('あなたの手', 'Your hand', 'Tu mano', '你的手牌')+'</th>';
+  const guideLink = '<a class="chart-guide-link" href="' + LANG_DIR[LANG] + guidePage + '">' + L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →', '해설 읽기 →') + '</a>';
+  let html = '<div class="chart-title">'+title+guideLink+'</div><div class="chart-wrap"><table class="chart-table"><thead><tr><th>'+L('あなたの手', 'Your hand', 'Tu mano', '你的手牌', '내 손패')+'</th>';
   dealerCols.forEach(c => { html += '<th data-dv="'+c+'">'+c+'</th>'; });
   html += '</tr></thead><tbody>';
   rows.forEach(row => {
@@ -2478,20 +2533,20 @@ function buildChartTable(title, rows, getMeta, cat, guidePage){
 
 function renderChart(){
 
-  const hardRows = [8,9,10,11,12,13,14,15,16,17,18].map(v => ({label: v===8?L('8以下', '8 or less', '8 o menos', '8以下'):(v===18?L('18以上', '18+', '18+', '18以上'):String(v)), value:v}));
-  const softRows = [13,14,15,16,17,18,19,20].map(v => ({label:L('ソフト', 'Soft ', 'Blanda ', '軟')+v+'(A+'+(v-11)+')', value:v}));
-  const pairRows = ['A',2,3,4,5,6,7,8,9,10].map(v => ({label:(v==='A'?L('A・A', 'A-A', 'A-A', 'A-A'):v+L('・', '-', '-', '-')+v), value:v}));
+  const hardRows = [8,9,10,11,12,13,14,15,16,17,18].map(v => ({label: v===8?L('8以下', '8 or less', '8 o menos', '8以下', '8 이하'):(v===18?L('18以上', '18+', '18+', '18以上', '18 이상'):String(v)), value:v}));
+  const softRows = [13,14,15,16,17,18,19,20].map(v => ({label:L('ソフト', 'Soft ', 'Blanda ', '軟', '소프트')+v+'(A+'+(v-11)+')', value:v}));
+  const pairRows = ['A',2,3,4,5,6,7,8,9,10].map(v => ({label:(v==='A'?L('A・A', 'A-A', 'A-A', 'A-A', 'A-A'):v+L('・', '-', '-', '-', '-')+v), value:v}));
 
   let html = '';
-  html += buildChartTable(L('ハードハンド', 'Hard hands', 'Manos duras', '硬牌'), hardRows, (total, col) => {
+  html += buildChartTable(L('ハードハンド', 'Hard hands', 'Manos duras', '硬牌', '하드 핸드'), hardRows, (total, col) => {
     const dv = col==='A' ? 'A' : col;
     return correctActionForHard(total, dv);
   }, 'hard', 'hard-hands.html');
-  html += buildChartTable(L('ソフトハンド', 'Soft hands', 'Manos blandas', '軟牌'), softRows, (total, col) => {
+  html += buildChartTable(L('ソフトハンド', 'Soft hands', 'Manos blandas', '軟牌', '소프트 핸드'), softRows, (total, col) => {
     const dv = col==='A' ? 'A' : col;
     return correctActionForSoft(total, dv);
   }, 'soft', 'soft-hands.html');
-  html += buildChartTable(L('ペア', 'Pairs', 'Parejas', '對子'), pairRows, (rv, col) => {
+  html += buildChartTable(L('ペア', 'Pairs', 'Parejas', '對子', '페어'), pairRows, (rv, col) => {
     const dv = col==='A' ? 'A' : col;
     return correctActionForPair(rv, dv);
   }, 'pair', 'pairs.html');
@@ -2504,7 +2559,7 @@ function renderChart(){
 // 列（ディーラーの見せ札）は3つの表で共通。行は表ごと。マスを直接タップしてもその行と列を選ぶ
 const GUIDE_PAGE = { hard:'hard-hands.html', soft:'soft-hands.html', pair:'pairs.html' };
 let chartSel = { dv: null, cat: null, val: null, label: null };
-function chartHandName(cat, label){ return (cat === 'hard' ? L('ハード ','Hard ','Dura ','硬') : '') + label; }
+function chartHandName(cat, label){ return (cat === 'hard' ? L('ハード ','Hard ','Dura ','硬', '하드 ') : '') + label; }
 function applyChartSelection(){
   const content = document.getElementById('chartContent');
   const hasRow = chartSel.cat !== null, hasCol = chartSel.dv !== null;
@@ -2538,7 +2593,7 @@ function applyChartSelection(){
     rule.textContent = meta.rule + ' ';
     const a = document.createElement('a');
     a.href = LANG_DIR[LANG] + GUIDE_PAGE[chartSel.cat];
-    a.textContent = L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →');
+    a.textContent = L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →', '해설 읽기 →');
     rule.appendChild(a);
     box.append(title, rule);
     box.classList.add('full');
@@ -2547,10 +2602,10 @@ function applyChartSelection(){
     const hint = document.createElement('div');
     hint.className = 'cr-hint';
     hint.textContent = hasCol
-      ? L('ディーラー ' + chartSel.dv + ' を選択中。左の見出しで自分の手を選んでください。', 'Dealer ' + chartSel.dv + ' selected. Now pick your hand on the left.', 'Crupier ' + chartSel.dv + ' seleccionado. Ahora elige tu mano a la izquierda.', '已選擇莊家 ' + chartSel.dv + '。請在左側選擇你的手牌。')
+      ? L('ディーラー ' + chartSel.dv + ' を選択中。左の見出しで自分の手を選んでください。', 'Dealer ' + chartSel.dv + ' selected. Now pick your hand on the left.', 'Crupier ' + chartSel.dv + ' seleccionado. Ahora elige tu mano a la izquierda.', '已選擇莊家 ' + chartSel.dv + '。請在左側選擇你的手牌。', '딜러 ' + chartSel.dv + '을(를) 선택했습니다. 왼쪽에서 내 손패를 고르세요.')
       : hasRow
-        ? L(hand + ' を選択中。上の数字でディーラーの見せ札を選んでください。', hand + ' selected. Now pick the dealer\'s upcard along the top.', hand + ' seleccionada. Ahora elige la carta del crupier arriba.', '已選擇' + hand + '。請在上方選擇莊家明牌。')
-        : L('上の数字（ディーラーの見せ札）と左の見出し（自分の手）をタップすると、交わるマスの判断の理由を表示します。', 'Tap a dealer upcard along the top and your hand on the left to see why that play is right.', 'Toca una carta del crupier arriba y tu mano a la izquierda para ver por qué esa jugada es la correcta.', '點選上方的莊家明牌與左側的手牌，即可查看交叉格子的判斷理由。');
+        ? L(hand + ' を選択中。上の数字でディーラーの見せ札を選んでください。', hand + ' selected. Now pick the dealer\'s upcard along the top.', hand + ' seleccionada. Ahora elige la carta del crupier arriba.', '已選擇' + hand + '。請在上方選擇莊家明牌。', hand + '을(를) 선택했습니다. 위쪽에서 딜러의 업카드를 고르세요.')
+        : L('上の数字（ディーラーの見せ札）と左の見出し（自分の手）をタップすると、交わるマスの判断の理由を表示します。', 'Tap a dealer upcard along the top and your hand on the left to see why that play is right.', 'Toca una carta del crupier arriba y tu mano a la izquierda para ver por qué esa jugada es la correcta.', '點選上方的莊家明牌與左側的手牌，即可查看交叉格子的判斷理由。', '위쪽의 숫자(딜러의 업카드)와 왼쪽의 제목(내 손패)을 탭하면, 만나는 칸의 판단 이유가 표시됩니다.');
     box.appendChild(hint);
   }
 }
@@ -2576,17 +2631,17 @@ document.getElementById('resetStatsBtn').addEventListener('keydown', (e) => {
 
 // ---------- 出題・戦略表の上部の「⚙ルール表示」とハウスルールの小窓 ----------
 function rulesChipText(){
-  const sep = L('・', ' · ', ' · ', '・');
+  const sep = L('・', ' · ', ' · ', '・', ' · ');
   const parts = [rules.soft17];
-  parts.push(rules.das === 'yes' ? 'DAS' : L('DASなし', 'no DAS', 'sin DAS', '無DAS'));
+  parts.push(rules.das === 'yes' ? 'DAS' : L('DASなし', 'no DAS', 'sin DAS', '無DAS', 'DAS 불가'));
   if(rules.surrender === 'yes') parts.push('LS');
-  if(rules.doubleRestriction === '9-11') parts.push(L('ダブル9-11', 'Dbl 9-11', 'Doblar 9-11', '加倍9-11'));
+  if(rules.doubleRestriction === '9-11') parts.push(L('ダブル9-11', 'Dbl 9-11', 'Doblar 9-11', '加倍9-11', '더블 9-11'));
   // デッキ数は正解に影響しない参考表示なので、要約には含めない（小窓・設定画面で確認できる）
   return parts.join(sep);
 }
 function updateRulesChips(){
   const t = rulesChipText();
-  const label = L('ハウスルールを変更（現在: ', 'Change house rules (current: ', 'Cambiar reglas de la casa (actuales: ', '變更賭場規則（目前：') + t + L('）', ')', ')', '）');
+  const label = L('ハウスルールを変更（現在: ', 'Change house rules (current: ', 'Cambiar reglas de la casa (actuales: ', '變更賭場規則（目前：', '하우스 룰 변경 (현재: ') + t + L('）', ')', ')', '）', ')');
   document.querySelectorAll('.rules-chip').forEach(b => {
     b.querySelector('.rules-chip-text').textContent = t;
     b.setAttribute('aria-label', label);
@@ -2663,7 +2718,7 @@ function pCorrectCore(hand, dv, can){
     meta = correctActionForPair(pairKey(hand.cards[0]), dv);
     kind = 'pair';
     if(meta.action === 'surrender' && !can.surrender){
-      return { action:'split', rule: L('8・8は、サレンダーできない場面ではスプリットします。', '8-8: when surrender is not available, split.', '8-8: cuando no se puede rendir, separa.', '8-8：不能投降時就分牌。'), kind: kind };
+      return { action:'split', rule: L('8・8は、サレンダーできない場面ではスプリットします。', '8-8: when surrender is not available, split.', '8-8: cuando no se puede rendir, separa.', '8-8：不能投降時就分牌。', '8-8: 서렌더할 수 없는 상황에서는 스플릿합니다.'), kind: kind };
     }
   } else if(t.soft && t.total >= 13){
     meta = correctActionForSoft(t.total, dv);
@@ -2677,34 +2732,34 @@ function pCorrectCore(hand, dv, can){
     const standInstead = kind === 'soft' && t.total >= 18;
     action = standInstead ? 'stand' : 'hit';
     rule += '<span class="rule-context">' + (hand.fromSplit && hand.cards.length === 2 && !hasDAS()
-      ? L('このルールではスプリット後にダブルダウンできないため、', 'Doubling after a split is not allowed under these rules, so ', 'Con estas reglas no se puede doblar después de separar, así que ', '這個規則下分牌後不能加倍，所以')
-      : L('ダブルダウンは最初の2枚のときだけできるため、', 'You can only double on your first two cards, so ', 'Solo puedes doblar con tus dos primeras cartas, así que ', '只有前兩張牌時才能加倍，所以'))
-      + (standInstead ? L('代わりにスタンドします。', 'stand instead.', 'plántate.', '改為停牌。') : L('代わりにヒットします。', 'hit instead.', 'pide.', '改為要牌。')) + '</span>';
+      ? L('このルールではスプリット後にダブルダウンできないため、', 'Doubling after a split is not allowed under these rules, so ', 'Con estas reglas no se puede doblar después de separar, así que ', '這個規則下分牌後不能加倍，所以', '이 규칙에서는 스플릿 후 더블다운할 수 없으므로 ')
+      : L('ダブルダウンは最初の2枚のときだけできるため、', 'You can only double on your first two cards, so ', 'Solo puedes doblar con tus dos primeras cartas, así que ', '只有前兩張牌時才能加倍，所以', '더블다운은 처음 두 장일 때만 할 수 있으므로 '))
+      + (standInstead ? L('代わりにスタンドします。', 'stand instead.', 'plántate.', '改為停牌。', '대신 스탠드합니다.') : L('代わりにヒットします。', 'hit instead.', 'pide.', '改為要牌。', '대신 히트합니다.')) + '</span>';
   }
   if(action === 'surrender' && !can.surrender){
     action = (kind === 'hard' && t.total >= 17) ? 'stand' : 'hit';
-    rule += '<span class="rule-context">' + L('サレンダーは最初の2枚のときだけできるため、代わりに', 'You can only surrender on your first two cards, so ', 'Solo puedes rendirte con tus dos primeras cartas, así que ', '只有前兩張牌時才能投降，所以')
-      + (action === 'stand' ? L('スタンドします。', 'stand instead.', 'plántate.', '改為停牌。') : L('ヒットします。', 'hit instead.', 'pide.', '改為要牌。')) + '</span>';
+    rule += '<span class="rule-context">' + L('サレンダーは最初の2枚のときだけできるため、代わりに', 'You can only surrender on your first two cards, so ', 'Solo puedes rendirte con tus dos primeras cartas, así que ', '只有前兩張牌時才能投降，所以', '서렌더는 처음 두 장일 때만 할 수 있으므로 ')
+      + (action === 'stand' ? L('スタンドします。', 'stand instead.', 'plántate.', '改為停牌。', '대신 스탠드합니다.') : L('ヒットします。', 'hit instead.', 'pide.', '改為要牌。', '대신 히트합니다.')) + '</span>';
   }
   return { action: action, rule: rule, kind: kind };
 }
 
 function pTotalText(cards){
   const t = handValue(cards);
-  if(isBlackjack(cards)) return L('ブラックジャック', 'Blackjack', 'Blackjack', '21點');
-  if(t.total > 21) return L(t.total + '（バースト）', t.total + ' (bust)', t.total + ' (te pasas)', t.total + '（爆牌）');
-  return (t.soft && t.total < 21 ? L('ソフト ', 'soft ', 'blanda ', '軟') : '') + t.total;
+  if(isBlackjack(cards)) return L('ブラックジャック', 'Blackjack', 'Blackjack', '21點', '블랙잭');
+  if(t.total > 21) return L(t.total + '（バースト）', t.total + ' (bust)', t.total + ' (te pasas)', t.total + '（爆牌）', t.total + ' (버스트)');
+  return (t.soft && t.total < 21 ? L('ソフト ', 'soft ', 'blanda ', '軟', '소프트 ') : '') + t.total;
 }
-function cardBackHTML(){ return '<div class="card back" aria-label="' + L('伏せ札', 'Hole card', 'Carta oculta', '暗牌') + '"></div>'; }
+function cardBackHTML(){ return '<div class="card back" aria-label="' + L('伏せ札', 'Hole card', 'Carta oculta', '暗牌', '뒤집힌 카드') + '"></div>'; }
 function rowHTML(cards){ return cards.map(cardHTML).join(''); }
 
 const OUTCOME_TEXT = {
-  win:  () => L('勝ち', 'Win', 'Ganas', '勝'),
-  bj:   () => L('ブラックジャックで勝ち', 'Blackjack win', 'Ganas con blackjack', '21點勝'),
-  lose: () => L('負け', 'Lose', 'Pierdes', '負'),
-  bust: () => L('バーストで負け', 'Bust', 'Te pasas', '爆牌輸'),
-  push: () => L('引き分け', 'Push', 'Empate', '和局'),
-  surrender: () => L('サレンダー（半分負け）', 'Surrendered (half lost)', 'Te rindes (pierdes la mitad)', '投降（輸一半）')
+  win:  () => L('勝ち', 'Win', 'Ganas', '勝', '승리'),
+  bj:   () => L('ブラックジャックで勝ち', 'Blackjack win', 'Ganas con blackjack', '21點勝', '블랙잭으로 승리'),
+  lose: () => L('負け', 'Lose', 'Pierdes', '負', '패배'),
+  bust: () => L('バーストで負け', 'Bust', 'Te pasas', '爆牌輸', '버스트로 패배'),
+  push: () => L('引き分け', 'Push', 'Empate', '和局', '무승부'),
+  surrender: () => L('サレンダー（半分負け）', 'Surrendered (half lost)', 'Te rindes (pierdes la mitad)', '投降（輸一半）', '서렌더 (절반 패배)')
 };
 
 function pRender(){
@@ -2719,8 +2774,8 @@ function pRender(){
     const cls = ['phand'];
     if(multi && P.phase === 'player' && i === P.active) cls.push('active');
     if(h.result) cls.push('res-' + h.result);
-    const label = (multi ? L('手' + (i + 1), 'Hand ' + (i + 1), 'Mano ' + (i + 1), '第' + (i + 1) + '手') : L('あなた', 'You', 'Tú', '你'))
-      + (h.doubled ? ' <b class="p-total">' + L('ダブル', 'doubled', 'doblada', '加倍') + '</b>' : '');
+    const label = (multi ? L('手' + (i + 1), 'Hand ' + (i + 1), 'Mano ' + (i + 1), '第' + (i + 1) + '手', '핸드 ' + (i + 1)) : L('あなた', 'You', 'Tú', '你', '나'))
+      + (h.doubled ? ' <b class="p-total">' + L('ダブル', 'doubled', 'doblada', '加倍', '더블') + '</b>' : '');
     const res = h.result ? '<div class="p-outcome">' + OUTCOME_TEXT[h.result]() + '</div>' : '';
     return '<div class="' + cls.join(' ') + '"><div class="row-label">' + label + '</div>'
       + '<div class="cards-row' + (h.cards.length >= 4 ? ' tight' : h.cards.length === 3 ? ' c3' : '') + '">' + rowHTML(h.cards) + '</div>' + res + '</div>';
@@ -2746,7 +2801,7 @@ function pUpdateButtons(){
 function pUpdateStats(){
   const s = practiceStats;
   setText('pStatHands', s.hands);
-  setText('pStatRecord', s.wins + L('・', '-', '-', '・') + s.losses + L('・', '-', '-', '・') + s.pushes);
+  setText('pStatRecord', s.wins + L('・', '-', '-', '・', '-') + s.losses + L('・', '-', '-', '・', '-') + s.pushes);
   setText('pStatAcc', s.decisions === 0 ? '-' : Math.round(s.correct / s.decisions * 100) + '%');
 }
 
@@ -2825,7 +2880,7 @@ function pAddToReview(hand, correct){
   if(!original){ q.multi = true; if(hand.fromSplit) q.fromSplit = true; }
   scheduleWrong(q);
   updateMenuStats();
-  return L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。');
+  return L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。', '이 손패를 복습 목록에 추가했습니다.');
 }
 
 function pApply(action){
@@ -2865,28 +2920,28 @@ function pLogDecision(hand, action, correct, ok, note){
   });
 }
 // 記録から、今の言語で文章を作る
-function pMissCards(m){ return m.hc.map(c => c.rank).join(L('・', '-', '-', '・')); }
+function pMissCards(m){ return m.hc.map(c => c.rank).join(L('・', '-', '-', '・', '-')); }
 function pMissHand(m){
-  return L('あなた: ', 'You: ', 'Tú: ', '你：') + pTotalText(m.hc) + L('（', ' (', ' (', '（') + m.hc.map(c => c.rank).join(L('・', ', ', ', ', '、')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：') + m.dealerCard.rank;
+  return L('あなた: ', 'You: ', 'Tú: ', '你：', '나: ') + pTotalText(m.hc) + L('（', ' (', ' (', '（', ' (') + m.hc.map(c => c.rank).join(L('・', ', ', ', ', '、', ', ')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：', ') / 딜러: ') + m.dealerCard.rank;
 }
 function pMissExplain(m){
   const c = pCorrectCore({ cards: m.hc, fromSplit: m.fromSplit }, dealerCode(m.dealerCard), m.can);
-  return c.rule + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText()
-    + (m.reviewAdded ? '<br>' + L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。') : '') + '</span>';
+  return c.rule + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：', '판정 규칙: ') + ruleSummaryText()
+    + (m.reviewAdded ? '<br>' + L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。', '이 손패를 복습 목록에 추가했습니다.') : '') + '</span>';
 }
 function pDecisionTitle(m){
   return m.ok
-    ? L('正解！ ' + actionLabel(m.correct) + ' です。', 'Correct! ' + actionLabel(m.correct) + '.', '¡Correcto! ' + actionLabel(m.correct) + '.', '答對了！正確做法是' + actionLabel(m.correct) + '。')
-    : L('不正解。正解は ' + actionLabel(m.correct) + ' です。', 'Not quite. The right play is ' + actionLabel(m.correct) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(m.correct) + '.', '答錯了。正確做法是' + actionLabel(m.correct) + '。');
+    ? L('正解！ ' + actionLabel(m.correct) + ' です。', 'Correct! ' + actionLabel(m.correct) + '.', '¡Correcto! ' + actionLabel(m.correct) + '.', '答對了！正確做法是' + actionLabel(m.correct) + '。', '정답! ' + actionLabel(m.correct) + '입니다.')
+    : L('不正解。正解は ' + actionLabel(m.correct) + ' です。', 'Not quite. The right play is ' + actionLabel(m.correct) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(m.correct) + '.', '答錯了。正確做法是' + actionLabel(m.correct) + '。', '오답. 정답은 ' + actionLabel(m.correct) + '입니다.');
 }
 function pDecisionLine(m){
-  return '<span class="p-mark">' + (m.ok ? '✓' : '✕') + '</span><span class="p-miss-cards">' + pMissCards(m) + '</span>' + L('：', ': ', ': ', '：') + actionLabel(m.chosen)
-    + (m.ok ? '' : L('（正解は ' + actionLabel(m.correct) + '）', ' (right play: ' + actionLabel(m.correct) + ')', ' (lo correcto: ' + actionLabel(m.correct) + ')', '（正確是' + actionLabel(m.correct) + '）'));
+  return '<span class="p-mark">' + (m.ok ? '✓' : '✕') + '</span><span class="p-miss-cards">' + pMissCards(m) + '</span>' + L('：', ': ', ': ', '：', ': ') + actionLabel(m.chosen)
+    + (m.ok ? '' : L('（正解は ' + actionLabel(m.correct) + '）', ' (right play: ' + actionLabel(m.correct) + ')', ' (lo correcto: ' + actionLabel(m.correct) + ')', '（正確是' + actionLabel(m.correct) + '）', ' (정답: ' + actionLabel(m.correct) + ')'));
 }
 function pMissBanner(i){
   const m = P.mistakes[i];
-  return '<span class="p-miss-banner">✕ ' + L('正解は ' + actionLabel(m.correct), 'Right play: ' + actionLabel(m.correct), 'Lo correcto: ' + actionLabel(m.correct), '正確是' + actionLabel(m.correct))
-    + '<button type="button" class="p-why" data-miss="' + i + '">' + L('理由', 'Why', 'Por qué', '理由') + '</button></span>';
+  return '<span class="p-miss-banner">✕ ' + L('正解は ' + actionLabel(m.correct), 'Right play: ' + actionLabel(m.correct), 'Lo correcto: ' + actionLabel(m.correct), '正確是' + actionLabel(m.correct), '정답: ' + actionLabel(m.correct))
+    + '<button type="button" class="p-why" data-miss="' + i + '">' + L('理由', 'Why', 'Por qué', '理由', '이유') + '</button></span>';
 }
 function pShowMiss(i){
   const m = P && P.mistakes[i];
@@ -2951,9 +3006,9 @@ function pResolve(){
 }
 
 function pNoteText(k){
-  return k === 'peekBJ' ? L('ディーラーが伏せ札を確認したところ、ブラックジャックでした。', 'The dealer checked the hole card: blackjack.', 'El crupier revisó su carta oculta: blackjack.', '莊家檢查暗牌：21點。')
-       : k === 'bothBJ' ? L('ディーラーもブラックジャックでした。', 'The dealer also had blackjack.', 'El crupier también tenía blackjack.', '莊家也是21點。')
-       : k === 'splitAces' ? L('Aのスプリットでは、それぞれ1枚ずつしか引けません。', 'Split aces get one card each.', 'Los ases separados reciben una carta cada uno.', '分牌後的A各只能拿一張牌。')
+  return k === 'peekBJ' ? L('ディーラーが伏せ札を確認したところ、ブラックジャックでした。', 'The dealer checked the hole card: blackjack.', 'El crupier revisó su carta oculta: blackjack.', '莊家檢查暗牌：21點。', '딜러가 뒤집힌 카드를 확인한 결과 블랙잭이었습니다.')
+       : k === 'bothBJ' ? L('ディーラーもブラックジャックでした。', 'The dealer also had blackjack.', 'El crupier también tenía blackjack.', '莊家也是21點。', '딜러도 블랙잭이었습니다.')
+       : k === 'splitAces' ? L('Aのスプリットでは、それぞれ1枚ずつしか引けません。', 'Split aces get one card each.', 'Los ases separados reciben una carta cada uno.', '分牌後的A各只能拿一張牌。', 'A를 스플릿하면 각각 한 장씩만 받을 수 있습니다.')
        : '';
 }
 // 今の状態を、今の言語で表示する（言語を変えたときにも呼ぶ）
@@ -2962,29 +3017,29 @@ function pRenderStatus(){
   if(P.phase === 'player'){
     const next = P.active;
     const turn = P.hands.length > 1
-      ? L('手' + (next + 1) + 'の番です', 'Playing hand ' + (next + 1), 'Juegas la mano ' + (next + 1), '輪到第' + (next + 1) + '手')
-      : L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了');
+      ? L('手' + (next + 1) + 'の番です', 'Playing hand ' + (next + 1), 'Juegas la mano ' + (next + 1), '輪到第' + (next + 1) + '手', '핸드 ' + (next + 1) + ' 차례입니다')
+      : L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了', '당신의 차례입니다');
     if(P.showMiss !== null && P.showMiss !== undefined) pStatusEl.innerHTML = pMissBanner(P.showMiss) + '<span class="p-sub">' + turn + '</span>';
     else pStatusEl.textContent = turn;
     return;
   }
   if(P.phase === 'dealer'){
-    pStatusEl.textContent = P.live ? L('ディーラーの番です', "Dealer's turn", 'Turno del crupier', '輪到莊家') : '';
+    pStatusEl.textContent = P.live ? L('ディーラーの番です', "Dealer's turn", 'Turno del crupier', '輪到莊家', '딜러의 차례입니다') : '';
     return;
   }
   const results = P.hands.map(h => h.result);
   let head;
   if(results.length === 1){
     head = OUTCOME_TEXT[results[0]]() + ((results[0] === 'win' || results[0] === 'bj') ? '！' : '');
-    if((LANG === 'en' || LANG === 'es') && head.endsWith('！')) head = (LANG === 'es' ? '¡' : '') + head.slice(0, -1) + '!';
+    if((LANG === 'en' || LANG === 'es' || LANG === 'ko') && head.endsWith('！')) head = (LANG === 'es' ? '¡' : '') + head.slice(0, -1) + '!';
   } else {
-    head = results.map((r, i) => L('手' + (i + 1) + ': ', 'Hand ' + (i + 1) + ': ', 'Mano ' + (i + 1) + ': ', '第' + (i + 1) + '手：') + OUTCOME_TEXT[r]()).join(L(' ／ ', ' / ', ' / ', '／'));
+    head = results.map((r, i) => L('手' + (i + 1) + ': ', 'Hand ' + (i + 1) + ': ', 'Mano ' + (i + 1) + ': ', '第' + (i + 1) + '手：', '핸드 ' + (i + 1) + ': ') + OUTCOME_TEXT[r]()).join(L(' ／ ', ' / ', ' / ', '／', ' / '));
   }
-  if(handValue(P.dealer).total > 21 && P.hands.some(h => h.result === 'win')) head += L('（ディーラーがバースト）', ' (dealer bust)', ' (el crupier se pasa)', '（莊家爆牌）');
+  if(handValue(P.dealer).total > 21 && P.hands.some(h => h.result === 'win')) head += L('（ディーラーがバースト）', ' (dealer bust)', ' (el crupier se pasa)', '（莊家爆牌）', ' (딜러 버스트)');
   const judge = P.decisions === 0 ? ''
-    : L('この勝負の判断: ' + P.roundCorrect + '/' + P.decisions + ' 正解', 'Decisions this hand: ' + P.roundCorrect + '/' + P.decisions + ' correct', 'Decisiones en esta mano: ' + P.roundCorrect + '/' + P.decisions + ' correctas', '本局判斷：' + P.decisions + '次中答對' + P.roundCorrect + '次');
+    : L('この勝負の判断: ' + P.roundCorrect + '/' + P.decisions + ' 正解', 'Decisions this hand: ' + P.roundCorrect + '/' + P.decisions + ' correct', 'Decisiones en esta mano: ' + P.roundCorrect + '/' + P.decisions + ' correctas', '本局判斷：' + P.decisions + '次中答對' + P.roundCorrect + '次', '이번 판의 판단: ' + P.roundCorrect + '/' + P.decisions + ' 정답');
   // この勝負の判断は画面に一覧を並べず、「振り返る」ボタンから小窓でまとめて見せる（正解・不正解とも理由付き）
-  const review = P.mistakes.length ? '<button type="button" class="p-why p-why-all" data-miss="all">' + L('振り返る', 'Review', 'Repasar', '回顧') + '</button>' : '';
+  const review = P.mistakes.length ? '<button type="button" class="p-why p-why-all" data-miss="all">' + L('振り返る', 'Review', 'Repasar', '回顧', '되돌아보기') + '</button>' : '';
   const good = results.some(r => r === 'win' || r === 'bj');
   pStatusEl.innerHTML = '<span class="p-head' + (good ? ' good' : '') + '">' + head + '</span>'
     + (P.note ? '<span class="p-sub">' + pNoteText(P.note) + '</span>' : '')
@@ -3006,7 +3061,7 @@ function pFinish(){
 function pShowAllMisses(){
   const r = document.getElementById('pModalResult');
   r.className = 'modal-result';
-  r.textContent = L('この勝負の判断（' + P.roundCorrect + '/' + P.decisions + ' 正解）', 'Decisions this hand (' + P.roundCorrect + '/' + P.decisions + ' correct)', 'Decisiones en esta mano (' + P.roundCorrect + '/' + P.decisions + ' correctas)', '本局判斷（' + P.decisions + '次中答對' + P.roundCorrect + '次）');
+  r.textContent = L('この勝負の判断（' + P.roundCorrect + '/' + P.decisions + ' 正解）', 'Decisions this hand (' + P.roundCorrect + '/' + P.decisions + ' correct)', 'Decisiones en esta mano (' + P.roundCorrect + '/' + P.decisions + ' correctas)', '本局判斷（' + P.decisions + '次中答對' + P.roundCorrect + '次）', '이번 판의 판단 (' + P.roundCorrect + '/' + P.decisions + ' 정답)');
   document.getElementById('pModalHand').textContent = '';
   document.getElementById('pModalExplain').innerHTML = P.mistakes.map(m => '<div class="p-miss-item ' + (m.ok ? 'ok' : 'ng') + '"><div class="p-miss-item-head">' + pDecisionLine(m) + '</div>' + pMissExplain(m) + '</div>').join('');
   pModalShown = { all: true };

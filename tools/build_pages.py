@@ -1,12 +1,14 @@
-"""4言語（ja / en / es / zh-Hant）× 8ページの静的ページを生成する。
+"""6言語（ja / en / zh-Hans / zh-Hant / ko / es）× 10ページの静的ページを生成する。
 使い方: python3 tools/build_pages.py（リポジトリのどこからでも実行可）
-本文は tools/ の content_ja_en.json（日本語・英語）、es_content.py、zh_content.py を編集する。
+本文は tools/ の content_ja_en.json（日本語・英語）、es_content.py、zh_content.py（繁体字）、ko_content.py を編集する。
+簡体字中国語（zh-Hans）は、繁体字中国語の文章を t2s.py で変換して作る。
 """
 import sys, os, json, html, datetime
 NS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(NS)
 sys.path.insert(0, NS)
-import es_content, zh_content
+import es_content, zh_content, ko_content
+from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
 CSS_VER = "31"
@@ -14,7 +16,7 @@ ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
 PAGES = ARTICLES + [HUB, HOWTO, "privacy-policy.html", "contact.html"]
-ORDER = ["ja", "en", "es", "zh-Hant"]
+ORDER = ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"]   # 言語の選択肢の並び順
 
 LANG = {
   "ja": dict(dir="", locale="ja_JP", name="日本語", notice=dict(text="あなたの設定（{rules}）では、この記事の表と判断が異なるマスがあります。", link="トレーナーの戦略表で確認する →", sep="・", h17="H17", ls="サレンダーあり", dr="ダブルは9・10・11のみ", nodas="DASなし", h17ls="H17かつサレンダーあり"), menu="メニュー", tsSmall="文字を小さく", tsLarge="文字を大きく", tsGroup="文字の大きさ", howto="使い方", toguide="基本戦略を学ぶなら攻略ガイドへ →", short="ブラックジャック基本戦略トレーナー",
@@ -33,12 +35,17 @@ LANG = {
              site="21點基本策略訓練器", cta="用訓練器練習", series="策略指南（共6篇）", index="指南目錄 →", next="下一篇", chart="在訓練器查看符合目前規則的策略表 →", finish="6篇全部讀完了，用訓練器練習吧 →",
              foot=dict(trainer="訓練器", guide="策略指南", privacy="隱私權政策", contact="聯絡我們"),
              disc="本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。"),
+  "ko": dict(dir="ko/", locale="ko_KR", name="한국어", notice=dict(text="현재 설정({rules})에서는 이 글의 표와 판단이 다른 칸이 있습니다.", link="트레이너의 전략표에서 확인하기 →", sep=", ", h17="H17", ls="서렌더 가능", dr="더블다운은 9·10·11만", nodas="DAS 불가", h17ls="H17이고 서렌더 가능"), menu="메뉴", tsSmall="글자 작게", tsLarge="글자 크게", tsGroup="글자 크기", howto="사용 방법", toguide="기본 전략을 배우려면 공략 가이드로 →", short="블랙잭 트레이너",
+             site="블랙잭 기본 전략 트레이너", cta="트레이너로 연습하기", series="공략 가이드 (전 6편)", index="공략 가이드 목차로 →", next="다음에 읽기", chart="현재 하우스 룰의 전략표를 트레이너에서 보기 →", finish="6편을 모두 읽었습니다. 트레이너로 연습해 보세요 →",
+             foot=dict(trainer="트레이너", guide="공략 가이드", privacy="개인정보 처리방침", contact="문의"),
+             disc="이 사이트는 학습·오락 목적의 정보 사이트입니다. 실제 돈을 거는 도박을 권장하지 않습니다."),
 }
 
 # ---- 本文 ----
 content = json.load(open(os.path.join(NS, "content_ja_en.json")))
 content["es"] = {k: list(v) for k, v in es_content.C.items()}
 content["zh-Hant"] = {k: list(v) for k, v in zh_content.C.items()}
+content["ko"] = {k: list(v) for k, v in ko_content.C.items()}
 for lang in ("ja", "en"):
     # 移転後はお問い合わせ先も blackjack-trainer リポジトリの Issues
     content[lang]["contact.html"][2] = content[lang]["contact.html"][2].replace(
@@ -69,7 +76,22 @@ HUB_TEXT = {
              items=["牌的點數、一局的流程，以及要牌、停牌等用語", "什麼是基本策略、為什麼有效、如何記住",
                     "沒有A的手牌：12–16點的判斷與加倍時機", "A算11點的手牌，包括容易出錯的軟18",
                     "哪些對子要分牌、哪些不分", "S17/H17、DAS、投降如何改變判斷"]),
+  "ko": dict(title="공략 가이드",
+             desc="블랙잭 기본 전략을 배우는 전 6편의 목차: 기본 규칙부터 하드·소프트·페어의 판단, 하우스 룰에 따른 차이까지.",
+             intro="이 가이드는 기본 전략을 6편의 글로 차례대로 설명합니다. 처음이라면 1편부터, 규칙을 알고 있다면 3편부터 읽는 것을 추천합니다.",
+             items=["카드의 점수, 한 판의 흐름, 히트·스탠드 같은 용어", "기본 전략이란 무엇이며 왜 효과가 있는지, 효율적으로 외우는 요령",
+                    "A가 없는 손패: 12~16의 판단과 더블다운하는 때", "A를 11로 세는 손패와 틀리기 쉬운 소프트 18",
+                    "스플릿해야 하는 페어와 하지 않는 페어", "S17/H17·DAS·서렌더에 따라 바뀌는 판단"]),
 }
+def _hans(v):
+    if isinstance(v, str): return to_hans(v)
+    if isinstance(v, dict): return {k: _hans(x) for k, x in v.items()}
+    if isinstance(v, list): return [_hans(x) for x in v]
+    return v
+LANG["zh-Hans"] = _hans(LANG["zh-Hant"])
+LANG["zh-Hans"].update(dir="zh-hans/", locale="zh_CN", name="简体中文")
+HUB_TEXT["zh-Hans"] = _hans(HUB_TEXT["zh-Hant"])
+content["zh-Hans"] = {k: [to_hans(x).replace("lang=zh-Hant", "lang=zh-Hans") for x in v] for k, v in content["zh-Hant"].items()}
 for lang in ORDER:
     h = HUB_TEXT[lang]
     lis = "".join(
@@ -107,12 +129,12 @@ def page(lang, fn):
     alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{BASE + LANG[l]["dir"] + fn}">' for l in ORDER)
     alts += f'\n<link rel="alternate" hreflang="x-default" href="{BASE + fn}">'
     relmap = json.dumps({l: rel(lang, l, fn) for l in ORDER})
-    # 保存済みの言語 → なければ端末の言語（ja / es / zh → zh-Hant / その他 en）。検索ロボットは移動させない
+    # 保存済みの言語 → なければ端末の言語（ja / es / ko / zh は台湾・香港・マカオ・繁体字なら zh-Hant、それ以外は zh-Hans / その他 en）。検索ロボットは移動させない
     redirect = ("<script>(function(){try{var M=" + relmap + ",P='" + lang + "';"
                 "var w=localStorage.getItem('bjLang');"
                 "if(!M[w]){if(/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse/i.test(navigator.userAgent))return;"
                 "var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();"
-                "w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('zh')===0?'zh-Hant':'en';}"
+                "w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('ko')===0?'ko':n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-Hant':'zh-Hans'):'en';}"
                 "if(w!==P)location.replace(M[w]);}catch(e){}})();</script>")
     # トレーナーへ戻るのはヘッダーの「メニュー」ボタン。フッターはトレーナーと同じ3つ（表示中のページは除く）
     links = []
