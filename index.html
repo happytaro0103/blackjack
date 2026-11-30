@@ -2033,51 +2033,6 @@ runSelfTest();
 </script>
 
 <script>
-// ---------- 一時的な診断表示（タイトルを素早く5回タップで表示。原因調査が終わったら削除する） ----------
-(function(){
-  const h1 = document.querySelector('h1');
-  let taps = [];
-  h1.addEventListener('click', async () => {
-    const now = Date.now();
-    taps = taps.filter(t => now - t < 2000); taps.push(now);
-    if(taps.length < 5) return;
-    taps = [];
-    const probe = document.createElement('div');
-    probe.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);';
-    document.body.appendChild(probe);
-    const ps = getComputedStyle(probe);
-    const bs = getComputedStyle(document.body);
-    const r = el => { const b = document.querySelector(el).getBoundingClientRect(); return Math.round(b.top) + '〜' + Math.round(b.bottom); };
-    let cacheKeys = '-';
-    try{ cacheKeys = (await caches.keys()).join(','); }catch(e){}
-    const vv = window.visualViewport;
-    const rows = [
-      ['表示モード', (matchMedia('(display-mode: standalone)').matches ? 'standalone' : 'browser') + ' / navigator.standalone=' + navigator.standalone],
-      ['screen', screen.width + '×' + screen.height + ' (dpr ' + devicePixelRatio + ')'],
-      ['innerHeight', innerHeight + ' / clientHeight ' + document.documentElement.clientHeight],
-      ['visualViewport', vv ? Math.round(vv.height) + ' (top ' + Math.round(vv.offsetTop) + ')' : '-'],
-      ['safe-area 上/下', ps.paddingTop + ' / ' + ps.paddingBottom],
-      ['safe-area 左/右', ps.paddingLeft + ' / ' + ps.paddingRight],
-      ['body', r('body') + ' / position=' + bs.position],
-      ['footer', r('footer') + ' / padding-bottom=' + getComputedStyle(document.querySelector('footer')).paddingBottom],
-      ['キャッシュ', cacheKeys],
-      ['UA', navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 90)]
-    ];
-    probe.remove();
-    let box = document.getElementById('diagBox');
-    if(!box){
-      box = document.createElement('div');
-      box.id = 'diagBox';
-      box.style.cssText = 'position:fixed;left:8px;right:8px;top:30%;z-index:9999;background:#fff;color:#000;font:12px/1.5 monospace;padding:10px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.5);word-break:break-all;';
-      box.addEventListener('click', () => box.remove());
-      document.body.appendChild(box);
-    }
-    box.innerHTML = '<b>診断情報（タップで閉じる）</b><br>' + rows.map(x => x[0] + ': ' + x[1]).join('<br>');
-  });
-})();
-</script>
-
-<script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('./sw.js').catch(function(err){
