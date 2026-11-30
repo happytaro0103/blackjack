@@ -183,9 +183,9 @@ def page(lang, fn):
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}icon-512.jpeg">
+<meta property="og:image" content="{BASE}icon-512.png">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="{up}icon-192.jpeg">
+<link rel="icon" href="{up}icon-192.png">
 <link rel="stylesheet" href="{up}guide.css?v={CSS_VER}">
 {redirect}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
