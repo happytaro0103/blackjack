@@ -30,20 +30,20 @@ header.site .back-btn{ padding:6px 12px; font-size:clamp(0.68rem,1.8vw,0.8rem); 
 header.site .mode-badge{ font-size:clamp(0.68rem,1.8vw,0.8rem); font-weight:bold; color:var(--accent); background:rgba(0,0,0,0.3); padding:5px 10px; border-radius:8px; }
 header.site .cta{ background:var(--accent); color:#0a3d2e; padding:5px 14px; border-radius:8px; font-size:0.82rem; }
 main{ max-width:760px; margin:0 auto; background:var(--card-bg); border-radius:16px; padding:clamp(18px,5vw,36px); box-shadow:0 4px 10px rgba(0,0,0,0.3); }
-h1{ font-size:clamp(1.2rem,4vw,1.6rem); color:var(--accent); margin:0 0 6px; line-height:1.4; }
-.lead{ opacity:0.85; font-size:0.9rem; margin:0 0 20px; }
-h2{ font-size:clamp(1rem,3vw,1.2rem); color:var(--accent); margin:30px 0 10px; padding-bottom:4px; border-bottom:1px solid var(--line); }
-h3{ font-size:1rem; margin:20px 0 6px; }
-p,li{ font-size:0.95rem; }
+h1{ font-size:calc(clamp(1.2rem,4vw,1.6rem) * var(--ts)); color:var(--accent); margin:0 0 6px; line-height:1.4; }
+.lead{ opacity:0.85; font-size:calc(0.9rem * var(--ts)); margin:0 0 20px; }
+h2{ font-size:calc(clamp(1rem,3vw,1.2rem) * var(--ts)); color:var(--accent); margin:30px 0 10px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+h3{ font-size:calc(1rem * var(--ts)); margin:20px 0 6px; }
+p,li{ font-size:calc(0.95rem * var(--ts)); }
 a{ color:var(--link); }
 .table-wrap{ overflow-x:auto; margin:10px 0 16px; }
-table{ border-collapse:collapse; width:100%; font-size:0.88rem; }
+table{ border-collapse:collapse; width:100%; font-size:calc(0.88rem * var(--ts)); }
 th,td{ border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
 th{ background:rgba(0,0,0,0.25); }
-.note{ background:rgba(0,0,0,0.22); border-left:4px solid var(--link); padding:10px 14px; border-radius:6px; font-size:0.9rem; margin:16px 0; }
+.note{ background:rgba(0,0,0,0.22); border-left:4px solid var(--link); padding:10px 14px; border-radius:6px; font-size:calc(0.9rem * var(--ts)); margin:16px 0; }
 nav.related{ margin-top:32px; padding-top:12px; border-top:1px solid var(--line); }
 nav.related ul{ padding-left:1.2em; }
-.disclaimer{ max-width:760px; margin:14px auto 4px; font-size:0.72rem; line-height:1.6; opacity:0.7; text-align:center; }
+.disclaimer{ max-width:760px; margin:14px auto 4px; font-size:calc(0.72rem * var(--ts)); line-height:1.6; opacity:0.7; text-align:center; }
 footer{
   flex-shrink:0; width:100%;
   background:rgba(10,61,46,0.95);
@@ -70,9 +70,9 @@ footer{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center
 /* お問い合わせ・プライバシーポリシー */
 .contact-box{ background:rgba(255,255,255,0.08); border-radius:12px; padding:4px 16px 2px; margin:14px 0; }
 .contact-box h2{ border-bottom:none; margin-top:12px; }
-.enacted-date{ margin-top:24px; font-size:0.8rem; opacity:0.7; text-align:right; }
+.enacted-date{ margin-top:24px; font-size:calc(0.8rem * var(--ts)); opacity:0.7; text-align:right; }
 /* 攻略ガイドの目次（記事の上部）と「次に読む」（記事の最後） */
-details.series{ max-width:760px; margin:0 auto 12px; background:rgba(0,0,0,0.22); border:1px solid var(--line); border-radius:12px; padding:8px 14px; font-size:0.85rem; }
+details.series{ max-width:760px; margin:0 auto 12px; background:rgba(0,0,0,0.22); border:1px solid var(--line); border-radius:12px; padding:8px 14px; font-size:calc(0.85rem * var(--ts)); }
 details.series summary{ cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:10px; list-style:none; }
 details.series summary::-webkit-details-marker{ display:none; }
 details.series summary::before{ content:"▸"; color:var(--link); margin-right:2px; }
@@ -82,19 +82,19 @@ details.series[open] summary::before{ content:"▾"; }
 details.series ol{ margin:8px 0 2px; padding-left:1.6em; line-height:1.9; }
 details.series li.current span{ font-weight:bold; }
 details.series li.current::marker{ color:var(--link); }
-.chart-link{ margin:24px 0 0; font-size:0.9rem; }
+.chart-link{ margin:24px 0 0; font-size:calc(0.9rem * var(--ts)); }
 .next-card{ display:block; margin:16px 0 0; padding:14px 16px; border-radius:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.22); text-decoration:none; color:#fff; }
-.next-card .next-label{ display:block; font-size:0.78rem; opacity:0.8; }
+.next-card .next-label{ display:block; font-size:calc(0.78rem * var(--ts)); opacity:0.8; }
 .next-card .next-title{ display:block; font-weight:bold; color:var(--accent); }
 /* 攻略ガイドの目次ページ */
 ol.guide-index{ list-style:none; padding:0; margin:16px 0 0; display:flex; flex-direction:column; gap:10px; }
 ol.guide-index a{ display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:12px; background:rgba(0,0,0,0.22); border:1px solid var(--line); text-decoration:none; color:#fff; }
-ol.guide-index .gi-num{ flex-shrink:0; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#0a3d2e; font-weight:bold; display:flex; align-items:center; justify-content:center; font-size:0.9rem; }
+ol.guide-index .gi-num{ flex-shrink:0; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#0a3d2e; font-weight:bold; display:flex; align-items:center; justify-content:center; font-size:calc(0.9rem * var(--ts)); }
 ol.guide-index .gi-title{ display:block; font-weight:bold; color:var(--accent); line-height:1.5; }
-ol.guide-index .gi-desc{ display:block; font-size:0.85rem; opacity:0.85; line-height:1.6; }
-details.series .series-index{ display:inline-block; margin-top:4px; font-size:0.82rem; }
+ol.guide-index .gi-desc{ display:block; font-size:calc(0.85rem * var(--ts)); opacity:0.85; line-height:1.6; }
+details.series .series-index{ display:inline-block; margin-top:4px; font-size:calc(0.82rem * var(--ts)); }
 /* 読んでいる人のハウスルール設定が記事の表の前提と違うときの案内 */
-.rules-notice{ margin:16px 0; padding:10px 14px; border-radius:8px; background:rgba(255,255,255,0.06); border-left:4px solid var(--link); font-size:0.9rem; }
+.rules-notice{ margin:16px 0; padding:10px 14px; border-radius:8px; background:rgba(255,255,255,0.06); border-left:4px solid var(--link); font-size:calc(0.9rem * var(--ts)); }
 .rules-notice p{ margin:0 0 4px; }
 .rules-notice[hidden]{ display:none; }
 
@@ -128,3 +128,15 @@ select:focus{ outline:none; }
 
 /* 番号の丸も白の塗りつぶしをやめ、控えめなトーンに */
 ol.guide-index .gi-num{ background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.26); }
+
+/* 文字の大きさ: 本文（記事・目次・注意書き）の文字だけに --ts を掛ける。ヘッダー・フッター・枠の大きさは変えない */
+:root{ --ts:1; }
+html,body{ touch-action:pan-x pan-y; }   /* 2本指・ダブルタップでの拡大はしない（文字の大きさはボタンで変える） */
+main{ overflow-wrap:anywhere; }
+header.site .ts-group{ display:inline-flex; gap:2px; padding:2px; border-radius:999px; background:var(--surface); border:1px solid var(--border); }
+header.site .ts-btn{ font:inherit; font-weight:700; font-size:0.8rem; line-height:1; color:#fff; background:transparent; border:none; border-radius:999px; padding:6px 11px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+header.site .ts-btn span{ font-size:0.75em; margin-left:1px; }
+header.site .ts-btn:active{ background:var(--surface-2); }
+header.site .ts-btn:disabled{ opacity:0.35; cursor:default; }
+main{ font-size:calc(1rem * var(--ts)); }
+ol.guide-index .gi-num{ width:calc(28px * var(--ts)); height:calc(28px * var(--ts)); }
