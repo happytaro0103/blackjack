@@ -334,7 +334,7 @@ C["how-to-use.html"] = ('Cómo usar el entrenador', 'Cómo usar el Entrenador de
 
 <h2>Modo partida real</h2>
 <p>En el «Modo partida real» del menú juegas cada mano hasta el final. Si pides, ves la siguiente carta y vuelves a decidir, y las manos separadas se juegan una tras otra. Al final el crupier pide cartas según las reglas de la casa y ves si ganas, pierdes o empatas.</p>
-<p>Cada decisión se compara con la estrategia básica. Si te equivocas, se muestran en ese momento la jugada correcta y el motivo, pero la mano sigue con la jugada que elegiste, para que veas adónde lleva el error. Al final de la mano se listan tus errores. Las manos que juegues mal con tus dos primeras cartas también se añaden a tu lista de repaso.</p>
+<p>Cada decisión se compara con la estrategia básica. Si te equivocas, se muestra brevemente la jugada correcta (toca «Por qué» para ver el motivo), y la mano sigue con la jugada que elegiste, para que veas adónde lleva el error. Al final de la mano se listan tus errores. Los errores también se añaden a tu lista de repaso con las mismas cartas (las manos de tres o más cartas vuelven tal cual, así que también practicas contar el total).</p>
 <p>Puedes perder jugando bien y ganar tras un error, así que fíjate sobre todo en tus decisiones correctas. No hay fichas ni apuestas: solo se cuentan las victorias, derrotas y empates. No se ofrece el seguro, porque la estrategia básica dice que nunca hay que tomarlo.</p>
 
 <h2>Tabla de estrategia</h2>
