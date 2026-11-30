@@ -2961,26 +2961,15 @@ function pFinish(){
   if(handValue(P.dealer).total > 21 && P.hands.some(h => h.result === 'win')) head += L('（ディーラーがバースト）', ' (dealer bust)', ' (el crupier se pasa)', '（莊家爆牌）');
   const judge = P.decisions === 0 ? ''
     : L('この勝負の判断: ' + P.roundCorrect + '/' + P.decisions + ' 正解', 'Decisions this hand: ' + P.roundCorrect + '/' + P.decisions + ' correct', 'Decisiones en esta mano: ' + P.roundCorrect + '/' + P.decisions + ' correctas', '本局判斷：' + P.decisions + '次中答對' + P.roundCorrect + '次');
-  // 間違えた判断を振り返れるように一覧にする
-  // この勝負の判断を、正解・不正解とも1つずつ行を分けて表示（手札を添え、合計は出さない）
-  const list = P.mistakes.map((m, i) => '<li class="' + (m.ok ? 'ok' : 'ng') + '">' + pDecisionLine(m)
-      + '<button type="button" class="p-why" data-miss="' + i + '">' + L('理由', 'Why', 'Por qué', '理由') + '</button></li>').join('');
-  const missLine = list ? '<ul class="p-miss-list">' + list + '</ul>' : '';
+  // この勝負の判断は画面に一覧を並べず、「振り返る」ボタンから小窓でまとめて見せる（正解・不正解とも理由付き）
+  const review = P.mistakes.length ? '<button type="button" class="p-why p-why-all" data-miss="all">' + L('振り返る', 'Review', 'Repasar', '回顧') + '</button>' : '';
   const good = results.some(r => r === 'win' || r === 'bj');
   pStatusEl.innerHTML = '<span class="p-head' + (good ? ' good' : '') + '">' + head + '</span>'
     + (P.note ? '<span class="p-sub">' + P.note + '</span>' : '')
-    + (judge ? '<span class="p-sub">' + judge + '</span>' : '')
-    + missLine;
+    + (judge ? '<span class="p-sub">' + judge + review + '</span>' : '');
   saveState();
   pUpdateStats();
   pRender();
-  if(P.mistakes.length && pStatusEl.scrollHeight > pStatusEl.clientHeight + 2){
-    // 収まらないときは「この勝負の判断」の行に「振り返る」ボタンをまとめ、一覧は小窓で見せる
-    pStatusEl.querySelectorAll('.p-miss-list').forEach(el => el.remove());
-    const subs = pStatusEl.querySelectorAll('.p-sub');
-    const judgeEl = subs[subs.length - 1];
-    if(judgeEl) judgeEl.insertAdjacentHTML('beforeend', '<button type="button" class="p-why p-why-all" data-miss="all">' + L('振り返る', 'Review', 'Repasar', '回顧') + '</button>');
-  }
 }
 function pShowAllMisses(){
   const r = document.getElementById('pModalResult');
