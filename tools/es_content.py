@@ -75,7 +75,7 @@ C["guide.html"] = ("¿Qué es la estrategia básica del blackjack?", "Qué es la
 <li><strong>Responde preguntas en lugar de mirar la tabla</strong>: responder una y otra vez en situaciones parecidas a las reales ayuda a fijarla.</li>
 </ol>
 
-<h2>Cómo usar el entrenador</h2>
+<h2 id="how-to-use">Cómo usar el entrenador</h2>
 <p>En el <a href="../?lang=es">Entrenador de estrategia básica de blackjack</a>, miras una mano aleatoria y la carta visible del crupier y eliges la acción correcta.</p>
 <ul>
 <li>Después de cada respuesta ves si acertaste y por qué.</li>

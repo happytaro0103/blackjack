@@ -150,6 +150,7 @@
   }
   .menu-stats .info-link{
     background:transparent;
+    color:#fff;
     text-decoration:underline;
     opacity:0.75;
     cursor:pointer;
@@ -682,7 +683,7 @@ footer .footer-links a:not(:first-child) {
     <span><span data-i18n="sTotal">出題数</span>: <b id="menuStatTotal">0</b></span>
     <span><span data-i18n="sRate">正答率</span>: <b id="menuStatRate">0%</b></span>
     <span><span data-i18n="sBest">最高連続</span>: <b id="menuStatBestStreak">0</b></span>
-    <span class="info-link" id="infoTrigger" role="button" tabindex="0" data-i18n="about">アプリについて</span>
+    <a class="info-link" id="howToLink" href="./guide.html#how-to-use" data-page="guide.html#how-to-use" data-i18n="howTo">使い方</a>
   </div>
   <div class="menu-stats menu-stats-sub">
     <span><span data-i18n="sHard">ハード</span>: <b id="menuHardRate">-</b></span>
@@ -865,18 +866,6 @@ footer .footer-links a:not(:first-child) {
   </div>
 </div>
 
-<div class="modal-overlay" id="infoModalOverlay">
-  <div class="modal-box">
-    <div class="modal-title" data-i18n="about">アプリについて</div>
-    <div class="modal-explain" data-i18n="aboutText">
-      基本戦略はハードハンド・ソフトハンド・ペアの3種類です。<br><br>
-      間違えた問題は、エビングハウスの忘却曲線の考え方に基づいて復習します。まず数問後にもう一度出題してその場で覚え直し、正解できたら1日後→3日後→7日後→14日後→30日後と、日をあけて間隔を広げながら確認します。途中で間違えたら最初からやり直し、30日後の確認にも正解したら「定着」としてリストから外れます。<br><br>
-      期日が来た問題はランダム出題に自然に混ざり、メニューの「復習」ではその日の分をまとめて練習できます。正解は常に現在のハウスルール設定で判定されます。
-    </div>
-    <button class="modal-close-btn" id="infoModalCloseBtn" data-i18n="close">閉じる</button>
-  </div>
-</div>
-
   <footer>
     <p class="footer-links">
       <a href="./privacy-policy.html" data-i18n="fPrivacy" data-page="privacy-policy.html">プライバシーポリシー</a>
@@ -933,7 +922,7 @@ I18N.en = {
   iconAlt: 'App icon',
   sTotal: 'Played', sRate: 'Accuracy', sBest: 'Best streak', sStreak: 'Streak', sToday: 'Due today',
   sHard: 'Hard', sSoft: 'Soft', sPair: 'Pairs',
-  about: 'About',
+  howTo: 'How to use',
   mPlay: 'Random practice', mPlaySub: 'Random questions from every pattern (due reviews mixed in)',
   mReview: 'Review',
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
@@ -955,7 +944,6 @@ I18N.en = {
   d4: '4 decks', d6: '6 decks (common)', d8: '8 decks',
   ruleNote: 'Some decisions change with S17/H17, DAS, surrender and the double down restriction. The strategy in this app is for 4–8 decks (decisions are almost identical across 4–8 decks, so the deck count is for reference only). Some decisions differ at 1–2 deck tables. Changes apply to random practice, review and the strategy chart.',
   next: 'Next question &#x2192;',
-  aboutText: 'Basic strategy covers three kinds of hands: hard hands, soft hands and pairs.<br><br>Questions you miss are reviewed using the idea behind the Ebbinghaus forgetting curve. A missed question comes back a few questions later so you can fix it on the spot. Once you get it right, it is checked again after 1 day → 3 days → 7 days → 14 days → 30 days, with the gap growing each time. A miss along the way starts it over; getting it right after 30 days marks it as learned and removes it from the list.<br><br>Due questions are mixed into random practice, and "Review" on the menu lets you work through the day\'s reviews in one go. Answers are always judged with your current house rules.',
   close: 'Close',
   reviewNone: 'No questions to review.<br>Questions you miss are added here automatically.',
   fGuide: 'Strategy guide', fPrivacy: 'Privacy policy', fContact: 'Contact'
@@ -966,7 +954,7 @@ I18N.es = {
   iconAlt: 'Icono de la app',
   sTotal: 'Jugadas', sRate: 'Aciertos', sBest: 'Mejor racha', sStreak: 'Racha', sToday: 'Para hoy',
   sHard: 'Duras', sSoft: 'Blandas', sPair: 'Parejas',
-  about: 'Acerca de',
+  howTo: 'Cómo usar',
   mPlay: 'Práctica aleatoria', mPlaySub: 'Preguntas aleatorias de todos los casos (incluye repasos pendientes)',
   mReview: 'Repaso',
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
@@ -988,7 +976,6 @@ I18N.es = {
   d4: '4 barajas', d6: '6 barajas (habitual)', d8: '8 barajas',
   ruleNote: 'Algunas decisiones cambian con S17/H17, DAS, la rendición y la restricción para doblar. La estrategia de esta app es para 4–8 barajas (las decisiones son casi iguales entre 4 y 8 barajas, así que el número de barajas es solo de referencia). En mesas de 1–2 barajas algunas decisiones cambian. Los cambios se aplican a la práctica aleatoria, al repaso y a la tabla de estrategia.',
   next: 'Siguiente pregunta &#x2192;',
-  aboutText: 'La estrategia básica cubre tres tipos de manos: manos duras, manos blandas y parejas.<br><br>Las preguntas que falles se repasan siguiendo la idea de la curva del olvido de Ebbinghaus. Una pregunta fallada vuelve unas preguntas después para que la corrijas en el momento. Cuando la aciertas, se revisa de nuevo tras 1 día → 3 días → 7 días → 14 días → 30 días, y el intervalo crece cada vez. Un fallo en el camino la reinicia; acertarla después de 30 días la marca como aprendida y la quita de la lista.<br><br>Las preguntas pendientes se mezclan en la práctica aleatoria, y «Repaso» en el menú te permite hacer los repasos del día de una vez. Las respuestas siempre se evalúan con tus reglas de la casa actuales.',
   close: 'Cerrar',
   reviewNone: 'No hay preguntas para repasar.<br>Las preguntas que falles se añaden aquí automáticamente.',
   fGuide: 'Guía de estrategia', fPrivacy: 'Política de privacidad', fContact: 'Contacto'
@@ -999,7 +986,7 @@ I18N['zh-Hant'] = {
   iconAlt: '應用程式圖示',
   sTotal: '題數', sRate: '正確率', sBest: '最高連勝', sStreak: '連續答對', sToday: '今日複習',
   sHard: '硬牌', sSoft: '軟牌', sPair: '對子',
-  about: '關於',
+  howTo: '使用方法',
   mPlay: '隨機練習', mPlaySub: '從所有牌型隨機出題（也會混入到期的複習題）',
   mReview: '複習',
   mChart: '策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
@@ -1021,7 +1008,6 @@ I18N['zh-Hant'] = {
   d4: '4副牌', d6: '6副牌（常見）', d8: '8副牌',
   ruleNote: '部分判斷會因S17/H17、DAS、投降與加倍限制而改變。本程式的基本策略適用於4–8副牌（4到8副牌之間判斷幾乎相同，因此牌副數僅供參考）。1–2副牌的牌桌有些判斷會不同，請留意。設定變更會套用到隨機練習、複習與策略表。',
   next: '下一題 &#x2192;',
-  aboutText: '基本策略分為三種手牌：硬牌、軟牌與對子。<br><br>答錯的題目會依照艾賓浩斯遺忘曲線的概念複習。答錯的題目會在幾題後再次出題，讓你當場記住。答對之後，會在1天 → 3天 → 7天 → 14天 → 30天後再次確認，間隔逐次拉長。途中答錯會從頭開始；30天後再答對就視為已記住，並從清單中移除。<br><br>到期的題目會自然混入隨機練習，選單中的「複習」可以一次完成當天的複習。答案一律依照你目前的賭場規則判定。',
   close: '關閉',
   reviewNone: '沒有需要複習的題目。<br>答錯的題目會自動加入這裡。',
   fGuide: '策略指南', fPrivacy: '隱私權政策', fContact: '聯絡我們'
@@ -1241,21 +1227,6 @@ document.getElementById('deckSelect').addEventListener('change', (e) => {
 });
 refreshToggleUI();
 
-// ---------- Info modal (アプリについて) ----------
-const infoTrigger = document.getElementById('infoTrigger');
-const infoModalOverlay = document.getElementById('infoModalOverlay');
-const infoModalCloseBtn = document.getElementById('infoModalCloseBtn');
-function openInfoModal(){ infoModalOverlay.classList.add('show'); }
-function closeInfoModal(){ infoModalOverlay.classList.remove('show'); }
-infoTrigger.addEventListener('click', openInfoModal);
-infoTrigger.addEventListener('keydown', (e) => {
-  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openInfoModal(); }
-});
-infoModalCloseBtn.addEventListener('click', closeInfoModal);
-document.addEventListener('keydown', (e) => {
-  if(e.key === 'Escape' && infoModalOverlay.classList.contains('show')) closeInfoModal();
-});
-
 function setLang(lang){
   LANG = lang;
   try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
@@ -1269,9 +1240,6 @@ function setLang(lang){
   if(reviewEmpty.classList.contains('show')) showReviewEmpty();
 }
 document.getElementById('langSelect').addEventListener('change', (e) => setLang(e.target.value));
-infoModalOverlay.addEventListener('click', (e) => {
-  if(e.target === infoModalOverlay) closeInfoModal();
-});
 
 const surrenderBtn = document.getElementById('surrenderBtn');
 function hasSurrender(){ return rules.surrender === 'yes'; }
