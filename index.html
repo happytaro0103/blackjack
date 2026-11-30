@@ -1045,6 +1045,9 @@ footer .footer-links a:not(:first-child) {
     #chartView .play-header::after, #chartView .chart-top::after{ display:none; }
     #menuView{ padding-bottom:0; -webkit-mask-image:none; mask-image:none; }   /* 横向きのメニューはスクロールしないので、下の余白と消える効果は付けない */
   }
+
+  /* メニューのアイコンは背景を透明にした画像（icon-menu.png）を使い、画面の背景にそのままなじませる */
+  .menu-icon{ border-radius:0 !important; background:transparent; }
 </style>
 </head>
 <body>
@@ -1055,7 +1058,7 @@ footer .footer-links a:not(:first-child) {
 
 <div class="view active" id="menuView">
   <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><span aria-hidden="true">&#9881;</span><span class="gear-label" aria-hidden="true" data-i18n="mRules">設定</span></button>
-  <img class="menu-icon" src="./icon-512.jpeg" alt="アプリアイコン" data-i18n-alt="iconAlt">
+  <img class="menu-icon" src="./icon-menu.png" alt="アプリアイコン" data-i18n-alt="iconAlt">
 
   <div class="stat-card">
     <div class="stat-main">
