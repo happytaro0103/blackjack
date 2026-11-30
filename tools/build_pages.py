@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "11"
+CSS_VER = "12"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 PAGES = ARTICLES + ["privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "es", "zh-Hant"]
@@ -124,11 +124,11 @@ def page(lang, fn):
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
 </head>
 <body>
-<div class="page-content">
 <header class="site">
   <a class="site-title" href="{trainer_rel(lang)}">&spades; {L['site']} &hearts;</a>
   <a class="cta" href="{trainer_rel(lang)}">{L['cta']}</a>
 </header>
+<div class="page-content">
 <main>
 {series}<article>
 <h1>{title}</h1>
