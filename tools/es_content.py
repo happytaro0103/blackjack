@@ -332,6 +332,11 @@ C["how-to-use.html"] = ('Cómo usar el entrenador', 'Cómo usar el Entrenador de
 <h2>Repaso de las preguntas falladas</h2>
 <p>Las preguntas que falles se repasan siguiendo la idea de la curva del olvido de Ebbinghaus. Una pregunta fallada vuelve unas preguntas después para que la corrijas en el momento. Cuando la aciertas, se revisa de nuevo tras 1, 3, 7, 14 y 30 días, y el intervalo crece cada vez. Acertarla después de 30 días la marca como aprendida y la quita de la lista de repaso.</p>
 
+<h2>Modo partida real</h2>
+<p>En el «Modo partida real» del menú juegas cada mano hasta el final. Si pides, ves la siguiente carta y vuelves a decidir, y las manos separadas se juegan una tras otra. Al final el crupier pide cartas según las reglas de la casa y ves si ganas, pierdes o empatas.</p>
+<p>Cada decisión se compara con la estrategia básica. Si te equivocas, se muestran en ese momento la jugada correcta y el motivo, y la mano sigue con la jugada correcta. Las manos que juegues mal con tus dos primeras cartas también se añaden a tu lista de repaso.</p>
+<p>Puedes perder jugando bien y ganar tras un error, así que fíjate sobre todo en tus decisiones correctas. No hay fichas ni apuestas: solo se cuentan las victorias, derrotas y empates. No se ofrece el seguro, porque la estrategia básica dice que nunca hay que tomarlo.</p>
+
 <h2>Tabla de estrategia</h2>
 <p>«Tabla de estrategia» en el menú muestra en cualquier momento la tabla completa para tus reglas actuales. Toca una casilla para ver el porqué.</p>
 
