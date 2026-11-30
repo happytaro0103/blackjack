@@ -77,7 +77,7 @@
     padding-right:calc(env(safe-area-inset-right) + 10px);
   }
   h1{
-    font-size:clamp(0.85rem,2.2vw,1.15rem);
+    font-size:calc(clamp(0.85rem,2.2vw,1.15rem) * var(--ts-head));
     margin:0 0 6px 0;
     text-align:center;
     flex-shrink:0;
@@ -101,7 +101,7 @@
     border:1px solid rgba(232,99,95,0.6);
     border-radius:8px;
     padding:5px 10px;
-    font-size:clamp(0.62rem,1.6vw,0.75rem);
+    font-size:calc(clamp(0.62rem,1.6vw,0.75rem) * var(--ts-head));
     text-align:center;
     margin-bottom:6px;
     flex-shrink:0;
@@ -120,7 +120,7 @@
   .menu-stats{
     display:flex;
     gap:6px;
-    font-size:clamp(0.62rem,1.6vw,0.75rem);
+    font-size:calc(clamp(0.62rem,1.6vw,0.75rem) * var(--ts-ui));
     margin-bottom:12px;
     flex-wrap:wrap;
     justify-content:center;
@@ -129,14 +129,14 @@
   .disclaimer{
     margin:10px 0 2px;
     padding:0 8px;
-    font-size:clamp(0.62rem,1.6vw,0.72rem);
+    font-size:calc(clamp(0.62rem,1.6vw,0.72rem) * var(--ts-menu));
     line-height:1.6;
     opacity:0.6;
     text-align:center;
   }
   .menu-stats-sub{ margin-top:-6px; opacity:0.85; }
   .modal-hand{
-    font-size:clamp(0.78rem,2vw,0.88rem);
+    font-size:calc(clamp(0.78rem,2vw,0.88rem) * var(--ts-ui));
     text-align:center;
     opacity:0.85;
     margin:-4px 0 10px 0;
@@ -173,7 +173,7 @@
   }
   .menu-btn{
     padding:14px 10px;
-    font-size:clamp(0.9rem,2.4vw,1.05rem);
+    font-size:calc(clamp(0.9rem,2.4vw,1.05rem) * var(--ts-menu));
     border:none;
     border-radius:14px;
     background:var(--accent);
@@ -189,7 +189,7 @@
     color:#fff;
   }
   /* 出題・戦略表の上部の「⚙ルール表示」ボタン（今のルールを常に表示し、押すとハウスルールの小窓を開く） */
-  .rules-chip{ flex:0 1 auto; min-width:0; margin:0 6px; display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.3); background:rgba(0,0,0,0.25); color:#fff; font-size:clamp(0.62rem,1.7vw,0.74rem); font-weight:bold; cursor:pointer; font-family:inherit; }
+  .rules-chip{ flex:0 1 auto; min-width:0; margin:0 6px; display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.3); background:rgba(0,0,0,0.25); color:#fff; font-size:calc(clamp(0.62rem,1.7vw,0.74rem) * var(--ts-head)); font-weight:bold; cursor:pointer; font-family:inherit; }
   .rules-chip .gear{ font-size:1.15em; line-height:1; }
   .play-header .mode-badge{ white-space:nowrap; }
   .rules-chip .rules-chip-text{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -197,21 +197,21 @@
   #rulesSheetBody #rulesBlock{ display:flex; flex-direction:column; gap:10px; margin:6px 0 12px; text-align:left; }
   /* メニュー画面の右上の歯車（設定画面を開く） */
   #menuView{ position:relative; }
-  .menu-gear{ position:absolute; top:0; right:0; z-index:2; width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.12); color:#fff; font-size:1.25rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .menu-gear{ position:absolute; top:0; right:0; z-index:2; width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.12); color:#fff; font-size:calc(1.25rem * var(--ts-menu)); line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
   .menu-gear:active{ transform:scale(0.95); }
   .menu-row{ display:grid; grid-template-columns:1fr 1fr; gap:inherit; }
   a.menu-btn{ display:block; text-decoration:none; }
-  .settings-title{ font-weight:bold; color:var(--accent); font-size:clamp(0.8rem,2vw,0.92rem); margin-top:6px; }
+  .settings-title{ font-weight:bold; color:var(--accent); font-size:calc(clamp(0.8rem,2vw,0.92rem) * var(--ts-ui)); margin-top:6px; }
   .rules-panel-page .menu-backup-row{ margin-bottom:0; }
   .rules-panel-page p.rule-note{ margin:0; }
   .rules-panel-page .menu-reset{ align-self:center; }
-  .chart-hint{ font-size:clamp(0.62rem,1.6vw,0.72rem); opacity:0.7; text-align:center; margin:2px 0 4px; }
-  .chart-guide-link{ font-size:0.72rem; font-weight:normal; color:#fff; opacity:0.85; margin-left:8px; }
+  .chart-hint{ font-size:calc(clamp(0.62rem,1.6vw,0.72rem) * var(--ts-ui)); opacity:0.7; text-align:center; margin:2px 0 4px; }
+  .chart-guide-link{ font-size:calc(0.72rem * var(--ts-ui)); font-weight:normal; color:#fff; opacity:0.85; margin-left:8px; }
   /* 戦略表: 上に残す部分（メニューの行・凡例・選択中の結果） */
   .chart-top{ position:sticky; top:0; z-index:6; width:100%; background:#0a3d2e; padding-bottom:6px; }
   .chart-top .play-header{ position:static; padding-bottom:0; }
   .chart-top .chart-legend{ margin-bottom:6px; }
-  .chart-result{ background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:6px 10px; font-size:clamp(0.66rem,1.8vw,0.78rem); line-height:1.45; max-height:6.8em; overflow-y:auto; }
+  .chart-result{ background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:6px 10px; font-size:calc(clamp(0.66rem,1.8vw,0.78rem) * var(--ts-ui)); line-height:1.45; max-height:6.8em; overflow-y:auto; }
   .chart-result.full{ border-color:var(--accent); }
   .chart-result .cr-title{ font-weight:bold; color:var(--accent); margin-bottom:2px; }
   .chart-result .cr-hint{ opacity:0.8; }
@@ -249,7 +249,7 @@
     opacity:0.85;
   }
   .menu-reset{
-    font-size:clamp(0.62rem,1.6vw,0.72rem);
+    font-size:calc(clamp(0.62rem,1.6vw,0.72rem) * var(--ts-ui));
     text-decoration:underline;
     opacity:0.7;
     cursor:pointer;
@@ -264,7 +264,7 @@
   .menu-backup-btn{
     flex:1;
     padding:9px 6px;
-    font-size:clamp(0.62rem,1.6vw,0.75rem);
+    font-size:calc(clamp(0.62rem,1.6vw,0.75rem) * var(--ts-ui));
     box-shadow:none;
   }
 
@@ -280,7 +280,7 @@
     justify-content:space-between;
     align-items:center;
     gap:8px;
-    font-size:clamp(0.7rem,1.8vw,0.82rem);
+    font-size:calc(clamp(0.7rem,1.8vw,0.82rem) * var(--ts-ui));
     flex-wrap:wrap;
   }
   .rule-label{ opacity:0.9; }
@@ -293,7 +293,7 @@
   }
   .toggle-btn{
     padding:5px 8px;
-    font-size:clamp(0.65rem,1.7vw,0.78rem);
+    font-size:calc(clamp(0.65rem,1.7vw,0.78rem) * var(--ts-ui));
     border:none;
     border-radius:6px;
     background:transparent;
@@ -311,10 +311,10 @@
     border:none;
     background:rgba(255,255,255,0.12);
     color:#fff;
-    font-size:clamp(0.65rem,1.7vw,0.78rem);
+    font-size:calc(clamp(0.65rem,1.7vw,0.78rem) * var(--ts-ui));
   }
   .rule-note{
-    font-size:clamp(0.6rem,1.5vw,0.7rem);
+    font-size:calc(clamp(0.6rem,1.5vw,0.7rem) * var(--ts-ui));
     opacity:0.6;
     line-height:1.3;
   }
@@ -335,7 +335,7 @@
   }
   .back-btn{
     padding:6px 12px;
-    font-size:clamp(0.68rem,1.8vw,0.8rem);
+    font-size:calc(clamp(0.68rem,1.8vw,0.8rem) * var(--ts-head));
     border:none;
     border-radius:8px;
     background:rgba(255,255,255,0.15);
@@ -344,7 +344,7 @@
     font-weight:bold;
   }
   .mode-badge{
-    font-size:clamp(0.68rem,1.8vw,0.8rem);
+    font-size:calc(clamp(0.68rem,1.8vw,0.8rem) * var(--ts-head));
     font-weight:bold;
     color:var(--accent);
     background:rgba(0,0,0,0.3);
@@ -354,7 +354,7 @@
   .stats{
     display:flex;
     gap:6px;
-    font-size:clamp(0.6rem,1.45vw,0.72rem);
+    font-size:calc(clamp(0.6rem,1.45vw,0.72rem) * var(--ts-head));
     margin-bottom:4px;
     flex-wrap:wrap;
     justify-content:center;
@@ -378,7 +378,7 @@
     justify-content:space-around;
   }
   .row-label{
-    font-size:clamp(0.75rem,1.9vw,0.9rem);
+    font-size:calc(clamp(0.75rem,1.9vw,0.9rem) * var(--ts-ui));
     opacity:0.85;
     margin-bottom:4px;
     text-align:center;
@@ -409,7 +409,7 @@
   .card .rank-bottom{font-size:clamp(1.05rem,3.4vw,1.55rem);align-self:flex-end;transform:rotate(180deg);line-height:1;}
   .total-badge{
     text-align:center;
-    font-size:clamp(0.8rem,2vw,1rem);
+    font-size:calc(clamp(0.8rem,2vw,1rem) * var(--ts-ui));
     margin-top:4px;
     font-weight:bold;
     color:var(--accent);
@@ -417,7 +417,7 @@
   }
   .question-text{
     text-align:center;
-    font-size:clamp(0.85rem,2.2vw,1.05rem);
+    font-size:calc(clamp(0.85rem,2.2vw,1.05rem) * var(--ts-ui));
     margin:2px 0;
   }
   .choices{
@@ -428,7 +428,7 @@
   }
   button.choice{
     padding:10px 4px;
-    font-size:clamp(0.78rem,2.1vw,0.95rem);
+    font-size:calc(clamp(0.78rem,2.1vw,0.95rem) * var(--ts-ui));
     border:none;
     border-radius:10px;
     background:var(--accent);
@@ -455,7 +455,7 @@
   }
   .review-empty.show{ display:flex; }
   .review-empty p{
-    font-size:clamp(0.85rem,2.2vw,1rem);
+    font-size:calc(clamp(0.85rem,2.2vw,1rem) * var(--ts-ui));
     line-height:1.6;
   }
 
@@ -481,7 +481,7 @@
     box-shadow:0 8px 24px rgba(0,0,0,0.5);
   }
   .modal-result{
-    font-size:clamp(1rem,2.8vw,1.25rem);
+    font-size:calc(clamp(1rem,2.8vw,1.25rem) * var(--ts-ui));
     font-weight:bold;
     margin-bottom:8px;
     text-align:center;
@@ -489,7 +489,7 @@
   .modal-result.correct{ color:var(--correct); }
   .modal-result.wrong{ color:var(--wrong); }
   .modal-explain{
-    font-size:clamp(0.82rem,2.2vw,0.95rem);
+    font-size:calc(clamp(0.82rem,2.2vw,0.95rem) * var(--ts-ui));
     line-height:1.6;
     background:rgba(0,0,0,0.25);
     border-radius:10px;
@@ -499,13 +499,13 @@
   .modal-explain .rule-context{
     display:block;
     margin-top:8px;
-    font-size:clamp(0.7rem,1.9vw,0.8rem);
+    font-size:calc(clamp(0.7rem,1.9vw,0.8rem) * var(--ts-ui));
     opacity:0.75;
     border-top:1px solid rgba(255,255,255,0.15);
     padding-top:6px;
   }
   .modal-title{
-    font-size:clamp(0.95rem,2.6vw,1.15rem);
+    font-size:calc(clamp(0.95rem,2.6vw,1.15rem) * var(--ts-ui));
     font-weight:bold;
     margin-bottom:10px;
     text-align:center;
@@ -515,7 +515,7 @@
   .modal-close-btn{
     width:100%;
     padding:14px 10px;
-    font-size:clamp(0.9rem,2.4vw,1.05rem);
+    font-size:calc(clamp(0.9rem,2.4vw,1.05rem) * var(--ts-ui));
     border:none;
     border-radius:14px;
     background:rgba(255,255,255,0.12);
@@ -528,7 +528,7 @@
   .next-btn{
     width:100%;
     padding:12px;
-    font-size:1rem;
+    font-size:calc(1rem * var(--ts-ui));
     border:none;
     border-radius:10px;
     background:#fff;
@@ -546,7 +546,7 @@ footer {
   padding: 8px 12px;
   /* iPhone のホームインジケーター用の領域を、フッターの下の余白として使う */
   padding-bottom: max(16px, env(safe-area-inset-bottom));
-  font-size: clamp(0.65rem, 1.7vw, 0.75rem);
+  font-size:calc(clamp(0.65rem, 1.7vw, 0.75rem) * var(--ts-foot));
   text-align: center;
   margin-top: 6px;
 }
@@ -577,14 +577,14 @@ footer .footer-links a:not(:first-child) {
     margin-bottom:14px;
   }
   .chart-title{
-    font-size:clamp(0.82rem,2.1vw,0.98rem);
+    font-size:calc(clamp(0.82rem,2.1vw,0.98rem) * var(--ts-ui));
     font-weight:bold;
     color:var(--accent);
     margin:10px 0 6px 0;
     text-align:center;
   }
   .chart-rule-summary{
-    font-size:clamp(0.6rem,1.5vw,0.7rem);
+    font-size:calc(clamp(0.6rem,1.5vw,0.7rem) * var(--ts-ui));
     opacity:0.7;
     text-align:center;
     margin-bottom:10px;
@@ -592,7 +592,7 @@ footer .footer-links a:not(:first-child) {
   table.chart-table{
     width:100%;
     border-collapse:collapse;
-    font-size:clamp(0.58rem,1.6vw,0.72rem);
+    font-size:calc(clamp(0.58rem,1.6vw,0.72rem) * var(--ts-tight));
   }
   table.chart-table th, table.chart-table td{
     border:1px solid rgba(255,255,255,0.25);
@@ -613,7 +613,7 @@ footer .footer-links a:not(:first-child) {
     gap:10px;
     flex-wrap:wrap;
     justify-content:center;
-    font-size:clamp(0.62rem,1.6vw,0.74rem);
+    font-size:calc(clamp(0.62rem,1.6vw,0.74rem) * var(--ts-tight));
     margin-bottom:14px;
   }
   .chart-legend span{
@@ -671,7 +671,7 @@ footer .footer-links a:not(:first-child) {
     #menuView > .menu-icon{ grid-area:icon; justify-self:center; width:56px; height:56px; margin:0 0 4px 0; }
     #menuView > .stat-card{ grid-area:stats; margin-bottom:4px; }
     #menuView > .info-link{ grid-area:sub; margin:2px 0 0; }
-    #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0 0; font-size:0.6rem; }
+    #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0 0; font-size:calc(0.6rem * var(--ts-menu)); }
     #menuView > .menu-buttons{ grid-area:buttons; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
     #menuView .menu-btn{ padding:8px 6px; }
     #menuView .menu-row{ display:contents; }
@@ -699,19 +699,19 @@ footer .footer-links a:not(:first-child) {
     footer .footer-links a:not(:first-child){ padding-left:10px; margin-left:10px; }
   }
   @media (orientation: landscape) and (max-height: 520px){
-    h1{ font-size:0.78rem; margin-bottom:4px; }
+    h1{ font-size:calc(0.78rem * var(--ts-head)); margin-bottom:4px; }
     .menu-icon{ width:80px; height:80px; margin-bottom:8px; border-radius:0; box-shadow:none; }
-    .stats{ font-size:0.58rem; gap:4px; }
+    .stats{ font-size:calc(0.58rem * var(--ts-head)); gap:4px; }
     .table-area{ padding:6px; gap:4px; }
-    .row-label{ font-size:0.68rem; margin-bottom:2px; }
+    .row-label{ font-size:calc(0.68rem * var(--ts-ui)); margin-bottom:2px; }
     .card .suit-mid{ font-size:clamp(1.2rem,4vw,1.9rem); }
-    .question-text{ font-size:0.78rem; margin:1px 0; }
-    button.choice{ padding:7px 4px; font-size:0.75rem; }
+    .question-text{ font-size:calc(0.78rem * var(--ts-ui)); margin:1px 0; }
+    button.choice{ padding:7px 4px; font-size:calc(0.75rem * var(--ts-ui)); }
   }
-  footer .footer-links, footer .footer-links a{ font-size:0.8rem; }
+  footer .footer-links, footer .footer-links a{ font-size:calc(0.8rem * var(--ts-foot)); }
   footer{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:18px; row-gap:4px; }
-  .lang-picker{ display:inline-flex; align-items:center; gap:5px; color:rgba(255,255,255,0.85); font-size:0.8rem; cursor:pointer; }
-  .lang-picker select{ background:rgba(0,0,0,0.25); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:6px; padding:3px 6px; font-size:0.8rem; font-family:inherit; }
+  .lang-picker{ display:inline-flex; align-items:center; gap:5px; color:rgba(255,255,255,0.85); font-size:calc(0.8rem * var(--ts-foot)); cursor:pointer; }
+  .lang-picker select{ background:rgba(0,0,0,0.25); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:6px; padding:3px 6px; font-size:calc(0.8rem * var(--ts-foot)); font-family:inherit; }
   .lang-picker select option{ color:#000; }
 
   /* ===== デザインの調整（シンプル・スマホ向け）=====
@@ -749,14 +749,14 @@ footer .footer-links a:not(:first-child) {
 
   /* メニュー */
   .menu-icon{ width:clamp(96px,28vw,140px); height:clamp(96px,28vw,140px); border-radius:24px; margin:6px 0 14px; }
-  .menu-gear{ width:40px; height:40px; background:var(--surface); border-color:var(--border); font-size:1.15rem; }
+  .menu-gear{ width:40px; height:40px; background:var(--surface); border-color:var(--border); font-size:calc(1.15rem * var(--ts-menu)); }
   .stat-card{ width:100%; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 8px 10px; margin-bottom:14px; }
   .stat-main{ display:grid; grid-template-columns:repeat(3,1fr); text-align:center; }
   .stat-main .stat{ display:flex; flex-direction:column; align-items:center; gap:2px; }
   .stat-main .stat + .stat{ border-left:1px solid var(--border); }
-  .stat-main b{ font-size:clamp(1.25rem,5.4vw,1.6rem); font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums; }
-  .stat-main span{ font-size:0.7rem; color:var(--muted); }
-  .stat-sub{ display:flex; justify-content:center; flex-wrap:wrap; gap:4px 16px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:0.72rem; color:var(--muted); }
+  .stat-main b{ font-size:calc(clamp(1.25rem,5.4vw,1.6rem) * var(--ts-menu)); font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .stat-main span{ font-size:calc(0.7rem * var(--ts-menu)); color:var(--muted); }
+  .stat-sub{ display:flex; justify-content:center; flex-wrap:wrap; gap:4px 16px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:calc(0.72rem * var(--ts-menu)); color:var(--muted); }
   .stat-sub b{ color:#fff; font-weight:600; margin-left:2px; font-variant-numeric:tabular-nums; }
   .menu-buttons{ gap:10px; margin-bottom:10px; }
   .menu-btn{ border-radius:var(--radius); box-shadow:none; font-weight:700; padding:15px 12px; }
@@ -764,7 +764,7 @@ footer .footer-links a:not(:first-child) {
   .menu-btn.secondary{ background:var(--surface); border:1px solid var(--border); }
   .menu-btn-sub{ opacity:0.72; }
   .menu-btn:not(.secondary) .menu-btn-sub{ opacity:0.75; }
-  #menuView > .info-link{ color:var(--muted); font-size:0.78rem; text-decoration:none; padding:6px 10px; }
+  #menuView > .info-link{ color:var(--muted); font-size:calc(0.78rem * var(--ts-menu)); text-decoration:none; padding:6px 10px; }
   #menuView > .info-link::after{ content:" ›"; }
   .disclaimer{ opacity:0.5; }
 
@@ -774,13 +774,13 @@ footer .footer-links a:not(:first-child) {
   .stats > span + span{ border-left:1px solid var(--border); }
   .stats b{ color:#fff; font-weight:600; font-variant-numeric:tabular-nums; }
   .table-area{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:12px; }
-  .row-label{ font-size:0.75rem; color:var(--muted); opacity:1; letter-spacing:0.04em; }
+  .row-label{ font-size:calc(0.75rem * var(--ts-ui)); color:var(--muted); opacity:1; letter-spacing:0.04em; }
   .card{ border:none; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.28); color:#1f2a2e; }
   .card.red{ color:#c8382f; }
   .total-badge{ font-weight:600; }
-  .question-text{ font-size:0.85rem; color:var(--muted); }
+  .question-text{ font-size:calc(0.85rem * var(--ts-ui)); color:var(--muted); }
   .choices{ gap:10px; }
-  button.choice{ min-height:52px; border-radius:14px; background:#f7f4ec; color:#123d2f; font-weight:700; font-size:clamp(0.85rem,2.3vw,1rem); box-shadow:0 2px 0 rgba(0,0,0,0.18); }
+  button.choice{ min-height:52px; border-radius:14px; background:#f7f4ec; color:#123d2f; font-weight:700; font-size:calc(clamp(0.85rem,2.3vw,1rem) * var(--ts-ui)); box-shadow:0 2px 0 rgba(0,0,0,0.18); }
   button.choice:disabled{ opacity:0.5; }
 
   /* 結果・ハウスルールの小窓: スマホ縦向きでは画面の下からせり上がるシート（親指で「次の問題」を押しやすく） */
@@ -810,7 +810,7 @@ footer .footer-links a:not(:first-child) {
   .chart-legend .swatch{ border-radius:4px; }
 
   /* 設定画面: 項目ごとにまとめたカード */
-  .settings-title{ color:var(--muted); font-size:0.75rem; letter-spacing:0.06em; margin:10px 4px -2px; }
+  .settings-title{ color:var(--muted); font-size:calc(0.75rem * var(--ts-ui)); letter-spacing:0.06em; margin:10px 4px -2px; }
   .rules-panel-page > #rulesBlock{ display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:4px 14px; }
   .rules-panel-page > #rulesBlock .rule-row{ padding:10px 0; }
   .rules-panel-page > #rulesBlock .rule-row + .rule-row{ border-top:1px solid var(--border); }
@@ -825,7 +825,7 @@ footer .footer-links a:not(:first-child) {
   /* フッター: 1行にまとめて控えめに */
   footer{ background:transparent; backdrop-filter:none; border-top:1px solid var(--border); padding-top:8px; column-gap:14px; }
   footer a{ text-decoration:none; color:var(--muted); }
-  footer .footer-links, footer .footer-links a, .lang-picker, .lang-picker select{ font-size:0.75rem; }
+  footer .footer-links, footer .footer-links a, .lang-picker, .lang-picker select{ font-size:calc(0.75rem * var(--ts-foot)); }
   footer .footer-links a:not(:first-child){ border-left-color:var(--border); padding-left:12px; margin-left:12px; }
   .lang-picker{ color:var(--muted); }
   .lang-picker select{ background:var(--surface); border-color:var(--border); border-radius:8px; color:#fff; }
@@ -866,16 +866,16 @@ footer .footer-links a:not(:first-child) {
     .table-area > .hand{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:8px 12px 10px; border-radius:16px; background:var(--surface); border:1px solid var(--border); min-height:0; }
     .table-area > .hand-dealer{ grid-area:dealer; }
     .table-area > .hand-player{ grid-area:player; background:transparent; border-color:transparent; }
-    .table-area .row-label{ font-size:0.72rem; font-weight:600; margin:0; }
+    .table-area .row-label{ font-size:calc(0.72rem * var(--ts-ui)); font-weight:600; margin:0; }
     .table-area > .hand-player .row-label{ color:var(--accent); }
-    .table-area > .question-text{ grid-area:question; margin:0 0 6px; font-size:0.75rem; }
+    .table-area > .question-text{ grid-area:question; margin:0 0 6px; font-size:calc(0.75rem * var(--ts-ui)); }
     .table-area > .choices{ grid-area:choices; gap:8px; margin:0; }
     .table-area > .kbd-hint{ display:none; }
     .cards-row{ flex-wrap:nowrap; gap:8px; }
     .card{ width:auto; height:min(36vh,150px); aspect-ratio:68/98; padding:5px 7px; }
     .card .rank-top, .card .rank-bottom{ font-size:clamp(1rem,5.4vh,1.5rem); }
     .card .suit-mid{ font-size:clamp(1.4rem,9vh,2.4rem); }
-    button.choice{ min-height:38px; padding:4px; font-size:0.78rem; border-radius:11px; }
+    button.choice{ min-height:38px; padding:4px; font-size:calc(0.78rem * var(--ts-ui)); border-radius:11px; }
   }
 
   /* メニューの歯車の文字（横向きのときだけ表示） */
@@ -898,15 +898,15 @@ footer .footer-links a:not(:first-child) {
     }
     #menuView > .menu-icon{ grid-area:icon; justify-self:center; width:min(24vh,96px); height:min(24vh,96px); border-radius:18px; margin:0 0 8px; }
     #menuView > .stat-card{ grid-area:stats; margin:0 0 6px; }
-    #menuView > .info-link, #menuView > .menu-gear{ align-self:start; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:32px; padding:0 14px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:#fff; font-size:0.78rem; font-weight:600; text-decoration:none; width:auto; margin:0; }
+    #menuView > .info-link, #menuView > .menu-gear{ align-self:start; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:32px; padding:0 14px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:#fff; font-size:calc(0.78rem * var(--ts-menu)); font-weight:600; text-decoration:none; width:auto; margin:0; }
     #menuView > .info-link{ grid-area:link; justify-self:end; }
     #menuView > .info-link::after{ content:""; }
     #menuView > .menu-gear{ grid-area:gear; justify-self:start; position:static; }
-    #menuView > .menu-gear .gear-label{ display:inline; font-size:0.78rem; }
+    #menuView > .menu-gear .gear-label{ display:inline; font-size:calc(0.78rem * var(--ts-menu)); }
     #menuView > .menu-buttons{ grid-area:buttons; align-self:center; grid-template-columns:1fr 1fr; gap:8px; margin:0; }
     #menuView > .menu-buttons > #btnGoPlay{ grid-column:1 / -1; }
     #menuView .menu-btn{ padding:10px 8px; }
-    #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0; font-size:0.6rem; }
+    #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0; font-size:calc(0.6rem * var(--ts-menu)); }
   }
 
   /* ===== 実践モード ===== */
@@ -926,13 +926,13 @@ footer .footer-links a:not(:first-child) {
   .phands.split .card .rank-top, .phands.split .card .rank-bottom{ font-size:0.9rem; }
   .phands.split .card .suit-mid{ font-size:1.3rem; }
   .phands.split .cards-row .card + .card{ margin-left:-18px; }
-  .p-outcome{ font-size:0.72rem; font-weight:700; padding:2px 10px; border-radius:999px; background:var(--surface-2); }
+  .p-outcome{ font-size:calc(0.72rem * var(--ts-ui)); font-weight:700; padding:2px 10px; border-radius:999px; background:var(--surface-2); }
   .phand.res-win .p-outcome, .phand.res-bj .p-outcome{ background:var(--correct); color:#08301c; }
   .phand.res-lose .p-outcome, .phand.res-bust .p-outcome, .phand.res-surrender .p-outcome{ background:rgba(232,99,95,0.85); color:#fff; }
   .p-status{ min-height:2.6em; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
-  .p-status .p-head{ font-size:1.05rem; font-weight:700; color:#fff; }
+  .p-status .p-head{ font-size:calc(1.05rem * var(--ts-ui)); font-weight:700; color:#fff; }
   .p-status .p-head.good{ color:var(--correct); }
-  .p-status .p-sub{ font-size:0.72rem; color:var(--muted); }
+  .p-status .p-sub{ font-size:calc(0.72rem * var(--ts-ui)); color:var(--muted); }
   .p-status .p-miss{ color:#ff9a94; }
   #pChoices .p-next{ grid-column:1 / -1; }
   #pChoices button.choice:disabled{ opacity:0.35; }
@@ -941,8 +941,8 @@ footer .footer-links a:not(:first-child) {
     .phands{ gap:8px; }
     .phands.split .card{ width:auto; height:min(26vh,96px); aspect-ratio:68/98; }
     .p-status{ min-height:0; }
-    .p-status .p-head{ font-size:0.9rem; }
-    .p-status .p-sub{ font-size:0.62rem; }
+    .p-status .p-head{ font-size:calc(0.9rem * var(--ts-ui)); }
+    .p-status .p-sub{ font-size:calc(0.62rem * var(--ts-ui)); }
     #pChoices .p-next{ min-height:44px; }
   }
 
@@ -954,7 +954,7 @@ footer .footer-links a:not(:first-child) {
   }
   @media (orientation:landscape) and (max-height:520px){
     :is(#practiceView,#playView) .hand-dealer{ overflow:hidden; }
-    :is(#practiceView,#playView) .row-label{ white-space:nowrap; font-size:0.68rem; }
+    :is(#practiceView,#playView) .row-label{ white-space:nowrap; font-size:calc(0.68rem * var(--ts-ui)); }
     :is(#practiceView,#playView) .cards-row.c3 .card + .card{ margin-left:-40px; }
     :is(#practiceView,#playView) .cards-row.tight .card + .card{ margin-left:-52px; }
   }
@@ -973,10 +973,10 @@ footer .footer-links a:not(:first-child) {
   /* サレンダーありで回答ボタンが5つのとき（縦向き）: 上の段に2つ、下の段に3つ並べて、2段に収める */
   @media (orientation:portrait){
     .choices.five{ grid-template-columns:repeat(6,1fr); }
-    .choices.five > button.choice{ grid-column:span 2; font-size:clamp(0.74rem,3.4vw,0.95rem); padding:6px 2px; }
+    .choices.five > button.choice{ grid-column:span 2; font-size:calc(clamp(0.74rem,3.4vw,0.95rem) * var(--ts-ui)); padding:6px 2px; }
     /* よく使うヒット・スタンドは上の段に大きく、ダブルダウン・スプリット・サレンダーは下の段に3つ */
     .choices.five > button.choice[data-action="hit"], .choices.five > button.choice[data-action="stand"],
-    .choices.five > button.choice[data-paction="hit"], .choices.five > button.choice[data-paction="stand"]{ grid-column:span 3; font-size:clamp(0.85rem,2.3vw,1rem); }
+    .choices.five > button.choice[data-paction="hit"], .choices.five > button.choice[data-paction="stand"]{ grid-column:span 3; font-size:calc(clamp(0.85rem,2.3vw,1rem) * var(--ts-ui)); }
   }
 
   /* プルダウンを押したときの青い枠（ブラウザ標準のフォーカス表示）を出さない。
@@ -986,8 +986,8 @@ footer .footer-links a:not(:first-child) {
   @media (hover:hover) and (pointer:fine){ select:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; } }
 
   /* 実践モード: 間違えたときの短い表示と「理由」ボタン */
-  .p-status .p-miss-banner{ display:inline-flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:700; color:#ff9a94; }
-  .p-why{ white-space:nowrap; font:inherit; font-size:0.72rem; font-weight:600; color:#ff9a94; background:transparent; border:1px solid rgba(255,154,148,0.5); border-radius:999px; padding:1px 9px; margin-left:4px; cursor:pointer; }
+  .p-status .p-miss-banner{ display:inline-flex; align-items:center; gap:8px; font-size:calc(0.9rem * var(--ts-ui)); font-weight:700; color:#ff9a94; }
+  .p-why{ white-space:nowrap; font:inherit; font-size:calc(0.72rem * var(--ts-ui)); font-weight:600; color:#ff9a94; background:transparent; border:1px solid rgba(255,154,148,0.5); border-radius:999px; padding:1px 9px; margin-left:4px; cursor:pointer; }
   .p-why:active{ background:rgba(255,154,148,0.15); }
 
   /* ボタンの塗りつぶしを控えめに: 白の塗りつぶしは「選択中」の表示（設定の選択肢・戦略表の見出し）だけに使い、
@@ -1002,9 +1002,9 @@ footer .footer-links a:not(:first-child) {
 
   /* 勝負の最後の「間違えた判断」: 1つずつ行を分けて表示 */
   .p-miss-list{ list-style:none; margin:2px 0 0; padding:0; display:flex; flex-direction:column; align-items:center; gap:3px; }
-  .p-miss-list li{ font-size:0.74rem; color:#ff9a94; line-height:1.4; }
+  .p-miss-list li{ font-size:calc(0.74rem * var(--ts-ui)); color:#ff9a94; line-height:1.4; }
   .p-miss-list .p-miss-cards{ color:#fff; font-weight:600; }
-  @media (orientation:landscape) and (max-height:520px){ .p-miss-list li{ font-size:0.64rem; } }
+  @media (orientation:landscape) and (max-height:520px){ .p-miss-list li{ font-size:calc(0.64rem * var(--ts-ui)); } }
 
   /* 小さい画面で一覧が長いときは、結果の欄の中だけスクロールさせ、ほかの部品に重ならないようにする */
   .practice-table > *{ flex-shrink:0; }
@@ -1059,7 +1059,12 @@ footer .footer-links a:not(:first-child) {
 
   /* 文字の大きさ: 文章の部分だけに --ts を掛ける（ボタン・カード・戦略表のマスは変えない）。
      1画面に収める画面の部品（メニューの注意書き、実践モードの結果の欄）は、はみ出さないよう対象外。詳しい振り返りは小窓で大きく表示される */
-  :root{ --ts:1; }
+  /* 場所ごとの上限: 設定の大きさ（--ts）に合わせて大きくし、それぞれの上限で止める（1画面に収めるため） */
+  :root{ --ts:1; --ts-ui:min(var(--ts),1.25); --ts-menu:min(var(--ts),1.2); --ts-head:min(var(--ts),1.15); --ts-tight:min(var(--ts),1.15); --ts-foot:min(var(--ts),1.1); }
+  /* 高さに余裕のない画面では上限を下げる */
+  @media (orientation:portrait) and (max-height:700px){ :root{ --ts-ui:min(var(--ts),1.15); --ts-menu:min(var(--ts),1.1); --ts-head:min(var(--ts),1.1); --ts-foot:min(var(--ts),1); } }
+  @media (orientation:portrait) and (max-height:640px){ :root{ --ts-menu:1; } }
+  @media (orientation:landscape) and (max-height:520px){ :root{ --ts-ui:min(var(--ts),1.05); --ts-menu:1; --ts-head:min(var(--ts),1.05); --ts-foot:1; } }
   .modal-result{ font-size:calc(clamp(1rem,2.8vw,1.25rem) * var(--ts)); }
   .modal-hand{ font-size:calc(clamp(0.78rem,2vw,0.88rem) * var(--ts)); }
   .modal-explain{ font-size:calc(clamp(0.82rem,2.2vw,0.95rem) * var(--ts)); }
@@ -1073,14 +1078,24 @@ footer .footer-links a:not(:first-child) {
   .settings-card .rule-row{ padding:10px 0; }
   .settings-card .rule-note{ border-top:1px solid var(--border); padding:10px 0; margin:0; }
   .ts-control{ display:inline-flex; align-items:center; gap:2px; background:rgba(0,0,0,0.22); border-radius:10px; padding:3px; }
-  .ts-step{ font:inherit; font-weight:700; font-size:0.8rem; color:#fff; background:transparent; border:none; border-radius:8px; padding:6px 12px; cursor:pointer; }
+  .ts-step{ font:inherit; font-weight:700; font-size:calc(0.8rem * var(--ts-ui)); color:#fff; background:transparent; border:none; border-radius:8px; padding:6px 12px; cursor:pointer; }
   .ts-step span{ font-size:0.75em; margin-left:1px; }
   .ts-step:active{ background:var(--surface-2); }
   .ts-step:disabled{ opacity:0.35; cursor:default; }
-  .ts-value{ min-width:3.2em; text-align:center; font-size:0.78rem; font-weight:600; font-variant-numeric:tabular-nums; }
+  .ts-value{ min-width:3.2em; text-align:center; font-size:calc(0.78rem * var(--ts-ui)); font-weight:600; font-variant-numeric:tabular-nums; }
 
   /* 小さい画面（iPhone SE など）のメニューは、下の余白と消える効果を付けず、1画面に収める */
   @media (orientation:portrait) and (max-height:640px){ #menuView{ padding-bottom:0; -webkit-mask-image:none; mask-image:none; } }
+
+  /* 横向きの回答ボタンは幅が狭く、文字を大きくすると2行に折り返して収まらなくなるため、大きさを変えない */
+  @media (orientation:landscape) and (max-height:520px){ .table-area > .choices > button.choice{ font-size:0.78rem; } }
+
+  /* 横向きは高さに余裕がないため、いちばん上のサイト名は大きさを変えない */
+  @media (orientation:landscape) and (max-height:520px){ h1{ font-size:0.78rem; } }
+
+  /* いちばん上のサイト名は、長い言語（スペイン語など）で2行にならないよう大きさを変えない */
+  h1{ font-size:clamp(0.85rem,2.2vw,1.15rem); }
+  @media (orientation:landscape) and (max-height:520px){ h1{ font-size:0.78rem; } }
 </style>
 </head>
 <body>
@@ -1293,7 +1308,7 @@ footer .footer-links a:not(:first-child) {
           <button type="button" class="ts-step" data-ts="1" data-i18n-label="tsLarge" aria-label="文字を大きく">A<span aria-hidden="true">+</span></button>
         </div>
       </div>
-      <p class="rule-note" data-i18n="tsNote">解説・結果の説明・振り返りなど、文章の文字の大きさを変えます（ボタンやカードの大きさは変わりません）。攻略ガイドなどの解説ページにも同じ大きさが使われます。</p>
+      <p class="rule-note" data-i18n="tsNote">文章（解説・結果の説明・振り返りなど）は選んだ大きさに、ボタンや見出しなどは画面に収まる範囲で大きくなります（カードの数字・マークは変わりません）。攻略ガイドなどの解説ページにも同じ大きさが使われます。</p>
     </div>
 
     <div class="settings-title" data-i18n="dataTitle">進捗データ</div>
@@ -1397,7 +1412,7 @@ I18N.en = {
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Progress data',
-  dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Changes the size of text such as explanations, results and reviews (buttons and cards stay the same size). The strategy guide pages use the same size.',
+  dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Text such as explanations, results and reviews uses the size you choose; buttons and headings grow as far as the screen allows (card numbers and suits stay the same). The strategy guide pages use the same size.',
   dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
   export: 'Export progress', import: 'Import progress',
   reset: 'Reset stats, review history and settings',
@@ -1431,7 +1446,7 @@ I18N.es = {
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
   rulesTitle: 'Reglas de la casa', dataTitle: 'Datos de progreso',
-  dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Cambia el tamaño de textos como explicaciones, resultados y repasos (los botones y las cartas no cambian). Las páginas de la guía usan el mismo tamaño.',
+  dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Los textos como explicaciones, resultados y repasos usan el tamaño elegido; los botones y títulos crecen hasta donde cabe la pantalla (los números y palos de las cartas no cambian). Las páginas de la guía usan el mismo tamaño.',
   dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
   export: 'Exportar progreso', import: 'Importar progreso',
   reset: 'Restablecer estadísticas, historial de repaso y ajustes',
@@ -1465,7 +1480,7 @@ I18N['zh-Hant'] = {
   mChart: '策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
   rulesTitle: '賭場規則', dataTitle: '進度資料',
-  dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '調整說明、結果與回顧等文字的大小（按鈕與牌的大小不變）。策略指南等頁面也會使用相同大小。',
+  dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '說明、結果與回顧等文字會使用所選大小；按鈕與標題會在畫面容得下的範圍內放大（牌上的數字與花色不變）。策略指南等頁面也會使用相同大小。',
   dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
   export: '匯出進度', import: '匯入進度',
   reset: '重設成績、複習紀錄與設定',

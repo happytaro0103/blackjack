@@ -26,9 +26,9 @@ header.site .site-title{ font-size:clamp(0.85rem,2.2vw,1.15rem); line-height:nor
 @media (orientation:landscape) and (max-height:520px){ header.site{ gap:4px; } header.site .site-title{ font-size:0.78rem; } }
 /* 「メニュー」ボタンとページ名（トレーナーの戦略表・設定などの画面と同じ見た目） */
 header.site .play-header{ width:100%; display:flex; align-items:center; justify-content:space-between; line-height:normal; }
-header.site .back-btn{ padding:6px 12px; font-size:clamp(0.68rem,1.8vw,0.8rem); border-radius:8px; background:rgba(255,255,255,0.15); color:#fff; font-weight:bold; text-decoration:none; }
-header.site .mode-badge{ font-size:clamp(0.68rem,1.8vw,0.8rem); font-weight:bold; color:var(--accent); background:rgba(0,0,0,0.3); padding:5px 10px; border-radius:8px; }
-header.site .cta{ background:var(--accent); color:#0a3d2e; padding:5px 14px; border-radius:8px; font-size:0.82rem; }
+header.site .back-btn{ padding:6px 12px; font-size:calc(clamp(0.68rem,1.8vw,0.8rem) * var(--ts-chrome)); border-radius:8px; background:rgba(255,255,255,0.15); color:#fff; font-weight:bold; text-decoration:none; }
+header.site .mode-badge{ font-size:calc(clamp(0.68rem,1.8vw,0.8rem) * var(--ts-chrome)); font-weight:bold; color:var(--accent); background:rgba(0,0,0,0.3); padding:5px 10px; border-radius:8px; }
+header.site .cta{ background:var(--accent); color:#0a3d2e; padding:5px 14px; border-radius:8px; font-size:calc(0.82rem * var(--ts-chrome)); }
 main{ max-width:760px; margin:0 auto; background:var(--card-bg); border-radius:16px; padding:clamp(18px,5vw,36px); box-shadow:0 4px 10px rgba(0,0,0,0.3); }
 h1{ font-size:calc(clamp(1.2rem,4vw,1.6rem) * var(--ts)); color:var(--accent); margin:0 0 6px; line-height:1.4; }
 .lead{ opacity:0.85; font-size:calc(0.9rem * var(--ts)); margin:0 0 20px; }
@@ -52,7 +52,7 @@ footer{
   padding-bottom:max(16px, env(safe-area-inset-bottom));   /* トレーナーのフッターと同じ余白 */
   line-height:normal;
 }
-footer .footer-links{ display:flex; justify-content:center; align-items:center; flex-wrap:wrap; row-gap:4px; margin:0; font-size:0.8rem; line-height:normal; }
+footer .footer-links{ display:flex; justify-content:center; align-items:center; flex-wrap:wrap; row-gap:4px; margin:0; font-size:calc(0.8rem * var(--ts-chrome)); line-height:normal; }
 footer .footer-links a{ color:rgba(255,255,255,0.85); text-decoration:underline; white-space:nowrap; }
 footer .footer-links a:not(:first-child){ border-left:1px solid rgba(255,255,255,0.35); padding-left:14px; margin-left:14px; }
 @media (max-width:400px){
@@ -64,8 +64,8 @@ footer .footer-links a:not(:first-child){ border-left:1px solid rgba(255,255,255
 }
 /* フッター: リンクと言語の選択 */
 footer{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:18px; row-gap:4px; }
-.lang-picker{ display:inline-flex; align-items:center; gap:5px; color:rgba(255,255,255,0.85); font-size:0.8rem; cursor:pointer; }
-.lang-picker select{ background:rgba(0,0,0,0.25); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:6px; padding:3px 6px; font-size:0.8rem; font-family:inherit; }
+.lang-picker{ display:inline-flex; align-items:center; gap:5px; color:rgba(255,255,255,0.85); font-size:calc(0.8rem * var(--ts-chrome)); cursor:pointer; }
+.lang-picker select{ background:rgba(0,0,0,0.25); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:6px; padding:3px 6px; font-size:calc(0.8rem * var(--ts-chrome)); font-family:inherit; }
 .lang-picker select option{ color:#000; }
 /* お問い合わせ・プライバシーポリシー */
 .contact-box{ background:rgba(255,255,255,0.08); border-radius:12px; padding:4px 16px 2px; margin:14px 0; }
@@ -114,7 +114,7 @@ details.series{ background:var(--surface); border-color:var(--border); }
 ol.guide-index a{ background:var(--surface); border-color:var(--border); }
 .disclaimer{ opacity:0.5; }
 footer{ background:transparent; border-top:1px solid var(--border); column-gap:14px; }
-footer .footer-links, .lang-picker, .lang-picker select{ font-size:0.75rem; }
+footer .footer-links, .lang-picker, .lang-picker select{ font-size:calc(0.75rem * var(--ts-chrome)); }
 footer .footer-links a{ text-decoration:none; color:var(--muted); }
 footer .footer-links a:not(:first-child){ border-left-color:var(--border); padding-left:12px; margin-left:12px; }
 .lang-picker{ color:var(--muted); }
@@ -130,7 +130,7 @@ select:focus{ outline:none; }
 ol.guide-index .gi-num{ background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.26); }
 
 /* 文字の大きさ: トレーナーの設定画面で選んだ大きさ（--ts）を、本文（記事・目次・注意書き）の文字だけに掛ける。ヘッダー・フッター・枠の大きさは変えない */
-:root{ --ts:1; }
+:root{ --ts:1; --ts-chrome:min(var(--ts),1.15); }   /* ヘッダー・フッターは上限 115% まで */
 html,body,*{ touch-action:manipulation; }   /* ダブルタップでの拡大をしない（ピンチはスクリプトで止める。文字の大きさはボタンで変える） */
 main{ overflow-wrap:anywhere; }
 main{ font-size:calc(1rem * var(--ts)); }
