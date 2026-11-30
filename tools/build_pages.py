@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "10"
+CSS_VER = "11"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 PAGES = ARTICLES + ["privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "es", "zh-Hant"]
@@ -126,7 +126,7 @@ def page(lang, fn):
 <body>
 <div class="page-content">
 <header class="site">
-  <a href="{trainer_rel(lang)}">{L['site']}</a>
+  <a class="site-title" href="{trainer_rel(lang)}">&spades; {L['site']} &hearts;</a>
   <a class="cta" href="{trainer_rel(lang)}">{L['cta']}</a>
 </header>
 <main>
