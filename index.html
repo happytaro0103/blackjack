@@ -1048,6 +1048,13 @@ footer .footer-links a:not(:first-child) {
 
   /* メニューのアイコンは背景を透明にした画像（icon-menu.png）を使い、画面の背景にそのままなじませる */
   .menu-icon{ border-radius:0 !important; background:transparent; }
+
+  /* 小窓は「スクロールする説明の部分」と「動かないボタンの部分」に分ける。
+     一番下で引っ張ったときに伸びるのは説明の部分だけで、ボタンとスクロールバーは下に残る */
+  .modal-box, .rules-modal-box{ display:flex; flex-direction:column; overflow:hidden; }
+  .modal-box > *{ flex-shrink:0; }
+  .modal-box > .modal-explain, .modal-box > #rulesSheetBody{ flex:0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  .modal-box .next-btn, .modal-box .modal-close-btn{ position:static; box-shadow:none; margin-top:2px; }
 </style>
 </head>
 <body>

@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "28"
+CSS_VER = "29"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
@@ -193,7 +193,7 @@ def page(lang, fn):
 <body>
 <header class="site">
   <div class="site-title">&spades; {L['site']} &hearts;</div>
-  <div class="play-header"><a class="back-btn" href="{trainer_rel(lang)}">{L['menu']}</a><span class="ts-group" role="group" aria-label="{L['tsGroup']}"><button type="button" class="ts-btn" data-ts="-1" aria-label="{L['tsSmall']}" title="{L['tsSmall']}">A<span aria-hidden="true">−</span></button><button type="button" class="ts-btn" data-ts="1" aria-label="{L['tsLarge']}" title="{L['tsLarge']}">A<span aria-hidden="true">+</span></button></span><span class="mode-badge">{badge}</span></div>
+  <div class="play-header"><a class="back-btn" href="{trainer_rel(lang)}">{L['menu']}</a><span class="mode-badge">{badge}</span></div>
 </header>
 <div class="page-content">
 <main>
@@ -207,6 +207,7 @@ def page(lang, fn):
 <footer>
   <p class="footer-links">{"".join(links)}</p>
   <label class="lang-picker" title="Language">{GLOBE}<select aria-label="Language / 言語" onchange="try{{localStorage.setItem('bjLang',this.value)}}catch(e){{}}location.href=this.options[this.selectedIndex].dataset.href">{options}</select></label>
+  <span class="ts-group" role="group" aria-label="{L['tsGroup']}"><button type="button" class="ts-btn" data-ts="-1" aria-label="{L['tsSmall']}" title="{L['tsSmall']}">A<span aria-hidden="true">−</span></button><button type="button" class="ts-btn" data-ts="1" aria-label="{L['tsLarge']}" title="{L['tsLarge']}">A<span aria-hidden="true">+</span></button></span>
 </footer>
 {notice_script}<script>
 /* 文字の大きさの切り替え（本文の文字だけを大きくし、画面の幅に合わせて改行する）と、2本指での拡大の無効化 */
