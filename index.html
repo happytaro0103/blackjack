@@ -2243,7 +2243,7 @@ choiceButtons.forEach(btn => {
         reviewNote = '<br>' + scheduleCorrect(currentItem.refItem);
       }
 
-      btn.classList.add('flash-correct');
+      // ランダム出題・復習では結果の小窓で伝えるので、ボタンの色は変えない（すぐ小窓に隠れ、閉じるときに残像になるため）
       modalResult.className = 'modal-result correct';
       modalResult.textContent = L('正解！ ' + actionLabel(correctAction) + ' です。', 'Correct! ' + actionLabel(correctAction) + '.', '¡Correcto! ' + actionLabel(correctAction) + '.', '答對了！正確做法是' + actionLabel(correctAction) + '。');
       modalExplain.innerHTML = meta.rule
@@ -2255,10 +2255,6 @@ choiceButtons.forEach(btn => {
 
       const reviewNote = scheduleWrong(q);
 
-      btn.classList.add('flash-wrong');
-      choiceButtons.forEach(b => {
-        if(b.dataset.action === correctAction) b.classList.add('flash-answer');
-      });
       modalResult.className = 'modal-result wrong';
       modalResult.textContent = L('不正解。正解は ' + actionLabel(correctAction) + ' です。', 'Not quite. The right play is ' + actionLabel(correctAction) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(correctAction) + '.', '答錯了。正確做法是' + actionLabel(correctAction) + '。');
       modalExplain.innerHTML = meta.rule
