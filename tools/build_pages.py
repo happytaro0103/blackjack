@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "7"
+CSS_VER = "8"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 PAGES = ARTICLES + ["privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "es", "zh-Hant"]
@@ -52,6 +52,8 @@ def rel(from_lang, to_lang, fn):
 def trainer_rel(lang):
     up = "./" if LANG[lang]["dir"] == "" else "../"
     return up if lang == "ja" else up + "?lang=" + lang
+
+PWA_GAP = "<script>/* iPhone のホーム画面アプリでは、表示領域が画面の高さより上の安全領域ぶん短く用意され、画面下に余白が残る。その差の分だけページを下に伸ばす（Safari では何もしない） */(function(){function f(){var r=document.documentElement;var s=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(!s){r.style.setProperty('--pwa-gap','0px');return;}var full=innerHeight>innerWidth?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);var g=full-innerHeight;r.style.setProperty('--pwa-gap',(g>0&&g<80?g:0)+'px');}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300);});})();</script>"
 
 GLOBE = ('<svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
          '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/>'
@@ -105,6 +107,7 @@ def page(lang, fn):
 <link rel="icon" href="{up}icon-192.jpeg">
 <link rel="stylesheet" href="{up}guide.css?v={CSS_VER}">
 {redirect}
+{PWA_GAP}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
 </head>
 <body>
