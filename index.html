@@ -982,6 +982,11 @@ footer .footer-links a:not(:first-child) {
   select{ -webkit-tap-highlight-color:transparent; }
   select:focus{ outline:none; }
   @media (hover:hover) and (pointer:fine){ select:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; } }
+
+  /* 実践モード: 間違えたときの短い表示と「理由」ボタン */
+  .p-status .p-miss-banner{ display:inline-flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:700; color:#ff9a94; }
+  .p-why{ white-space:nowrap; font:inherit; font-size:0.72rem; font-weight:600; color:#ff9a94; background:transparent; border:1px solid rgba(255,154,148,0.5); border-radius:999px; padding:1px 9px; margin-left:4px; cursor:pointer; }
+  .p-why:active{ background:rgba(255,154,148,0.15); }
 </style>
 </head>
 <body>
@@ -1209,7 +1214,7 @@ footer .footer-links a:not(:first-child) {
     <div class="modal-result wrong" id="pModalResult"></div>
     <div class="modal-hand" id="pModalHand"></div>
     <div class="modal-explain" id="pModalExplain"></div>
-    <button class="next-btn" id="pContinueBtn"></button>
+    <button class="modal-close-btn" id="pContinueBtn" data-i18n="close">閉じる</button>
   </div>
 </div>
 
@@ -2617,7 +2622,7 @@ function pNewRound(){
   pToken++;
   pModalOverlay.classList.remove('show');
   P = { dealer:[drawCard(), drawCard()], hands:[{ cards:[drawCard(), drawCard()], fromSplit:false, doubled:false, done:false, result:null }],
-        active:0, phase:'player', decisions:0, roundCorrect:0, mistakes:[], note:'' };
+        active:0, phase:'player', decisions:0, roundCorrect:0, mistakes:[], showMiss:null, note:'' };
   pBusy = false;
   const dealerBJ = isBlackjack(P.dealer);
   const playerBJ = isBlackjack(P.hands[0].cards);
@@ -2642,6 +2647,7 @@ function pAct(action){
   if(!P || P.phase !== 'player' || pBusy) return;
   const hand = pActive();
   if(!pAllowed(hand)[action]) return;
+  P.showMiss = null;
   const correct = pCorrect(hand);
   const isCorrect = action === correct.action;
   practiceStats.decisions++;
@@ -2661,34 +2667,57 @@ function pAct(action){
     const ans = document.querySelector('#pChoices button.choice[data-paction="' + correct.action + '"]');
     if(ans) ans.classList.add('flash-answer');
     const note = pAddToReview(hand, correct);
-    document.getElementById('pModalResult').textContent = L('不正解。正解は ' + actionLabel(correct.action) + ' です。', 'Not quite. The right play is ' + actionLabel(correct.action) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(correct.action) + '.', '答錯了。正確做法是' + actionLabel(correct.action) + '。');
-    document.getElementById('pModalHand').textContent = L('あなた: ', 'You: ', 'Tú: ', '你：') + pTotalText(hand.cards) + L('（', ' (', ' (', '（') + hand.cards.map(c => c.rank).join(L('・', ', ', ', ', '、')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：') + P.dealer[0].rank;
-    document.getElementById('pModalExplain').innerHTML = correct.rule
-      + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText() + (note ? '<br>' + note : '') + '</span>';
-    const cont = document.getElementById('pContinueBtn');
-    cont.textContent = L('このまま ' + actionLabel(action) + ' で続ける →', 'Keep going with ' + actionLabel(action) + ' →', 'Seguir con ' + actionLabel(action) + ' →', '照原本的' + actionLabel(action) + '繼續 →');
-    cont.dataset.action = action;
-    P.mistakes.push({ chosen: action, correct: correct.action });
-    pModalOverlay.classList.add('show');
+    P.mistakes.push({
+      chosen: action, correct: correct.action,
+      hand: L('あなた: ', 'You: ', 'Tú: ', '你：') + pTotalText(hand.cards) + L('（', ' (', ' (', '（') + hand.cards.map(c => c.rank).join(L('・', ', ', ', ', '、')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：') + P.dealer[0].rank,
+      explain: correct.rule + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText() + (note ? '<br>' + note : '') + '</span>'
+    });
+    P.showMiss = P.mistakes.length - 1;
+    const tok = pToken;
+    setTimeout(() => { if(tok !== pToken) return; pBusy = false; pApply(action); }, 650);
   }
   saveState();
   pUpdateStats();
 }
 
-// 最初の2枚の判断を間違えたときは、ランダム出題・復習と同じ復習リストに入れる
+// 間違えた判断を、ランダム出題・復習と同じ復習リストに入れる
+// ・最初の2枚の手はそのまま
+// ・3枚以上の手・スプリット後の手は、同じ合計・同じディーラーの見せ札の「2枚の問題」に置き換える
+//   （ただし、2枚の問題としての正解が今の場面の正解と違うとき＝ダブルダウン・サレンダーができないための次善の手のときは入れない）
+function pTwoCardHard(total){
+  const minV = Math.max(2, total - 10), maxV = Math.min(10, total - 2);
+  let v1, v2;
+  do{ v1 = randInt(minV, maxV); v2 = total - v1; } while(v1 === v2 || v2 < 2 || v2 > 10);
+  return [makeCard(v1 === 10 ? randomRankValue10() : String(v1)), makeCard(v2 === 10 ? randomRankValue10() : String(v2))];
+}
 function pAddToReview(hand, correct){
-  if(hand.cards.length !== 2 || hand.fromSplit) return '';
   const t = handValue(hand.cards);
-  let category, cellValue;
-  if(correct.kind === 'pair'){ category = 'pair'; cellValue = pairKey(hand.cards[0]); }
+  const dv = pDealerV();
+  const original = hand.cards.length === 2 && !hand.fromSplit;
+  let category, cellValue, player;
+  if(original && correct.kind === 'pair'){ category = 'pair'; cellValue = pairKey(hand.cards[0]); player = hand.cards.slice(); }
   else if(t.soft && t.total >= 13 && t.total <= 20){ category = 'soft'; cellValue = t.total; }
   else if(!t.soft && t.total >= 8 && t.total <= 18){ category = 'hard'; cellValue = t.total; }
   else return '';
-  const q = { dealer: P.dealer[0], player: hand.cards.slice(), category: category, cellValue: cellValue, dealerV: pDealerV(),
+  const replaced = !player && !(original && hand.cards[0].value !== hand.cards[1].value);
+  if(!player){
+    if(!replaced) player = hand.cards.slice();
+    else{
+      const twoCard = category === 'soft' ? correctActionForSoft(cellValue, dv) : correctActionForHard(cellValue, dv);
+      if(twoCard.action !== correct.action) return '';
+      player = category === 'soft' ? [makeCard('A'), makeCard(String(cellValue - 11))] : pTwoCardHard(cellValue);
+    }
+  }
+  const q = { dealer: P.dealer[0], player: player, category: category, cellValue: cellValue, dealerV: dv,
               totalLabel: '', correct: correct.action, rule: '', rulesSnapshot: ruleSummaryText() };
   scheduleWrong(q);
   updateMenuStats();
-  return L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。');
+  if(!replaced) return L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。');
+  const label = (category === 'soft' ? L('ソフト ', 'soft ', 'blanda ', '軟') : L('ハード ', 'hard ', 'dura ', '硬')) + cellValue;
+  return L('この場面は、同じ合計の2枚の問題（' + label + ' ／ ディーラー ' + P.dealer[0].rank + '）として復習リストに入りました。',
+    'This spot was added to your review list as a two-card question (' + label + ' vs dealer ' + P.dealer[0].rank + ').',
+    'Esta situación se añadió a tu lista de repaso como una pregunta de dos cartas (' + label + ' contra ' + P.dealer[0].rank + ' del crupier).',
+    '這個情況已以兩張牌的題目（' + label + '／莊家' + P.dealer[0].rank + '）加入複習清單。');
 }
 
 function pApply(action){
@@ -2719,14 +2748,30 @@ function pApply(action){
   pNextHand();
 }
 
+function pMissBanner(i){
+  const m = P.mistakes[i];
+  return '<span class="p-miss-banner">✕ ' + L('正解は ' + actionLabel(m.correct), 'Right play: ' + actionLabel(m.correct), 'Lo correcto: ' + actionLabel(m.correct), '正確是' + actionLabel(m.correct))
+    + '<button type="button" class="p-why" data-miss="' + i + '">' + L('理由', 'Why', 'Por qué', '理由') + '</button></span>';
+}
+function pShowMiss(i){
+  const m = P && P.mistakes[i];
+  if(!m) return;
+  document.getElementById('pModalResult').textContent = L('不正解。正解は ' + actionLabel(m.correct) + ' です。', 'Not quite. The right play is ' + actionLabel(m.correct) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(m.correct) + '.', '答錯了。正確做法是' + actionLabel(m.correct) + '。');
+  document.getElementById('pModalHand').textContent = m.hand;
+  document.getElementById('pModalExplain').innerHTML = m.explain;
+  pModalOverlay.classList.add('show');
+}
+
 function pNextHand(){
   P.hands.forEach(h => { if(!h.done && handValue(h.cards).total === 21) h.done = true; });
   const next = P.hands.findIndex(h => !h.done);
   if(next >= 0){
     P.active = next;
-    pStatusEl.textContent = P.hands.length > 1
+    const turn = P.hands.length > 1
       ? L('手' + (next + 1) + 'の番です', 'Playing hand ' + (next + 1), 'Juegas la mano ' + (next + 1), '輪到第' + (next + 1) + '手')
       : L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了');
+    if(P.showMiss !== null) pStatusEl.innerHTML = pMissBanner(P.showMiss) + '<span class="p-sub">' + turn + '</span>';
+    else pStatusEl.textContent = turn;
     pRender();
     return;
   }
@@ -2790,7 +2835,8 @@ function pFinish(){
   const judge = P.decisions === 0 ? ''
     : L('この勝負の判断: ' + P.roundCorrect + '/' + P.decisions + ' 正解', 'Decisions this hand: ' + P.roundCorrect + '/' + P.decisions + ' correct', 'Decisiones en esta mano: ' + P.roundCorrect + '/' + P.decisions + ' correctas', '本局判斷：' + P.decisions + '次中答對' + P.roundCorrect + '次');
   // 間違えた判断を振り返れるように一覧にする
-  const miss = P.mistakes.map(m => L(actionLabel(m.chosen) + '（正解は ' + actionLabel(m.correct) + '）', actionLabel(m.chosen) + ' (right play: ' + actionLabel(m.correct) + ')', actionLabel(m.chosen) + ' (lo correcto: ' + actionLabel(m.correct) + ')', actionLabel(m.chosen) + '（正確是' + actionLabel(m.correct) + '）'))
+  const miss = P.mistakes.map((m, i) => L(actionLabel(m.chosen) + '（正解は ' + actionLabel(m.correct) + '）', actionLabel(m.chosen) + ' (right play: ' + actionLabel(m.correct) + ')', actionLabel(m.chosen) + ' (lo correcto: ' + actionLabel(m.correct) + ')', actionLabel(m.chosen) + '（正確是' + actionLabel(m.correct) + '）')
+      + '<button type="button" class="p-why" data-miss="' + i + '">' + L('理由', 'Why', 'Por qué', '理由') + '</button>')
     .join(L('、', ', ', ', ', '、'));
   const missLine = miss ? L('間違えた判断: ', 'Mistakes: ', 'Errores: ', '判斷錯誤：') + miss : '';
   const good = results.some(r => r === 'win' || r === 'bj');
@@ -2805,10 +2851,11 @@ function pFinish(){
 
 pChoiceButtons.forEach(b => b.addEventListener('click', () => pAct(b.dataset.paction)));
 pNextBtn.addEventListener('click', pNewRound);
-document.getElementById('pContinueBtn').addEventListener('click', (e) => {
-  pModalOverlay.classList.remove('show');
-  pBusy = false;
-  pApply(e.currentTarget.dataset.action);
+document.getElementById('pContinueBtn').addEventListener('click', () => pModalOverlay.classList.remove('show'));
+pModalOverlay.addEventListener('click', (e) => { if(e.target === pModalOverlay) pModalOverlay.classList.remove('show'); });
+pStatusEl.addEventListener('click', (e) => {
+  const b = e.target.closest('.p-why');
+  if(b) pShowMiss(Number(b.dataset.miss));
 });
 document.getElementById('btnGoPractice').addEventListener('click', () => {
   showView('practice');
