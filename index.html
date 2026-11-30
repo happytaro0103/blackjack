@@ -30,6 +30,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="BJ&#x6226;&#x7565;">
 <meta name="theme-color" content="#0a3d2e">
+<script>/* 文字の大きさ（解説ページと共通の設定）を表示前に反映 */try{var t=parseFloat(localStorage.getItem('bjTextScale'));if(t>=0.85&&t<=1.8)document.documentElement.style.setProperty('--ts',t);}catch(e){}</script>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
 
@@ -1055,6 +1056,31 @@ footer .footer-links a:not(:first-child) {
   .modal-box > *{ flex-shrink:0; }
   .modal-box > .modal-explain, .modal-box > #rulesSheetBody{ flex:0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
   .modal-box .next-btn, .modal-box .modal-close-btn{ position:static; box-shadow:none; margin-top:2px; }
+
+  /* 文字の大きさ: 文章の部分だけに --ts を掛ける（ボタン・カード・戦略表のマスは変えない）。
+     1画面に収める画面の部品（メニューの注意書き、実践モードの結果の欄）は、はみ出さないよう対象外。詳しい振り返りは小窓で大きく表示される */
+  :root{ --ts:1; }
+  .modal-result{ font-size:calc(clamp(1rem,2.8vw,1.25rem) * var(--ts)); }
+  .modal-hand{ font-size:calc(clamp(0.78rem,2vw,0.88rem) * var(--ts)); }
+  .modal-explain{ font-size:calc(clamp(0.82rem,2.2vw,0.95rem) * var(--ts)); }
+  .modal-explain .rule-context{ font-size:calc(clamp(0.7rem,1.9vw,0.8rem) * var(--ts)); }
+  .rule-note, .rules-panel-page p.rule-note{ font-size:calc(clamp(0.6rem,1.5vw,0.7rem) * var(--ts)); }
+  .rule-label{ font-size:calc(clamp(0.7rem,1.8vw,0.82rem) * var(--ts)); }
+  .review-empty p{ font-size:calc(clamp(0.85rem,2.2vw,1rem) * var(--ts)); }
+  .chart-result{ font-size:calc(clamp(0.66rem,1.8vw,0.78rem) * var(--ts)); }
+  /* 設定画面の「表示」のカードと、文字の大きさの切り替え */
+  .settings-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:4px 14px; }
+  .settings-card .rule-row{ padding:10px 0; }
+  .settings-card .rule-note{ border-top:1px solid var(--border); padding:10px 0; margin:0; }
+  .ts-control{ display:inline-flex; align-items:center; gap:2px; background:rgba(0,0,0,0.22); border-radius:10px; padding:3px; }
+  .ts-step{ font:inherit; font-weight:700; font-size:0.8rem; color:#fff; background:transparent; border:none; border-radius:8px; padding:6px 12px; cursor:pointer; }
+  .ts-step span{ font-size:0.75em; margin-left:1px; }
+  .ts-step:active{ background:var(--surface-2); }
+  .ts-step:disabled{ opacity:0.35; cursor:default; }
+  .ts-value{ min-width:3.2em; text-align:center; font-size:0.78rem; font-weight:600; font-variant-numeric:tabular-nums; }
+
+  /* 小さい画面（iPhone SE など）のメニューは、下の余白と消える効果を付けず、1画面に収める */
+  @media (orientation:portrait) and (max-height:640px){ #menuView{ padding-bottom:0; -webkit-mask-image:none; mask-image:none; } }
 </style>
 </head>
 <body>
@@ -1257,6 +1283,19 @@ footer .footer-links a:not(:first-child) {
     </div>
     </div>
 
+    <div class="settings-title" data-i18n="dispTitle">表示</div>
+    <div class="settings-card">
+      <div class="rule-row">
+        <span class="rule-label" data-i18n="tsLabel">文字の大きさ</span>
+        <div class="ts-control" role="group" data-i18n-label="tsLabel" aria-label="文字の大きさ">
+          <button type="button" class="ts-step" data-ts="-1" data-i18n-label="tsSmall" aria-label="文字を小さく">A<span aria-hidden="true">−</span></button>
+          <span class="ts-value" id="tsValue">100%</span>
+          <button type="button" class="ts-step" data-ts="1" data-i18n-label="tsLarge" aria-label="文字を大きく">A<span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <p class="rule-note" data-i18n="tsNote">解説・結果の説明・振り返りなど、文章の文字の大きさを変えます（ボタンやカードの大きさは変わりません）。攻略ガイドなどの解説ページにも同じ大きさが使われます。</p>
+    </div>
+
     <div class="settings-title" data-i18n="dataTitle">進捗データ</div>
     <p class="rule-note" data-i18n="dataNote">成績と復習リストは、この端末のブラウザに保存されています。機種変更などで別の端末に移すときは、エクスポートしたファイルを新しい端末でインポートしてください。</p>
     <div class="menu-backup-row">
@@ -1358,6 +1397,7 @@ I18N.en = {
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Progress data',
+  dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Changes the size of text such as explanations, results and reviews (buttons and cards stay the same size). The strategy guide pages use the same size.',
   dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
   export: 'Export progress', import: 'Import progress',
   reset: 'Reset stats, review history and settings',
@@ -1391,6 +1431,7 @@ I18N.es = {
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
   rulesTitle: 'Reglas de la casa', dataTitle: 'Datos de progreso',
+  dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Cambia el tamaño de textos como explicaciones, resultados y repasos (los botones y las cartas no cambian). Las páginas de la guía usan el mismo tamaño.',
   dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
   export: 'Exportar progreso', import: 'Importar progreso',
   reset: 'Restablecer estadísticas, historial de repaso y ajustes',
@@ -1424,6 +1465,7 @@ I18N['zh-Hant'] = {
   mChart: '策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
   rulesTitle: '賭場規則', dataTitle: '進度資料',
+  dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '調整說明、結果與回顧等文字的大小（按鈕與牌的大小不變）。策略指南等頁面也會使用相同大小。',
   dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
   export: '匯出進度', import: '匯入進度',
   reset: '重設成績、複習紀錄與設定',
@@ -2993,6 +3035,26 @@ document.addEventListener('touchend', e => {
   }
   lastTapEnd = now;
 }, { passive:false });
+
+// ---------- 文字の大きさ（設定画面。解説ページと共通の設定 bjTextScale） ----------
+const TS_STEPS = [0.9, 1, 1.15, 1.3, 1.5, 1.7];
+function tsIndex(){
+  const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ts')) || 1;
+  let i = 0; TS_STEPS.forEach((x, k) => { if(Math.abs(x - v) < Math.abs(TS_STEPS[i] - v)) i = k; });
+  return i;
+}
+function tsUpdateUI(){
+  const i = tsIndex();
+  setText('tsValue', Math.round(TS_STEPS[i] * 100) + '%');
+  document.querySelectorAll('.ts-step').forEach(b => { b.disabled = (b.dataset.ts < 0 && i === 0) || (b.dataset.ts > 0 && i === TS_STEPS.length - 1); });
+}
+document.querySelectorAll('.ts-step').forEach(b => b.addEventListener('click', () => {
+  const i = Math.max(0, Math.min(TS_STEPS.length - 1, tsIndex() + Number(b.dataset.ts)));
+  document.documentElement.style.setProperty('--ts', TS_STEPS[i]);
+  try{ localStorage.setItem('bjTextScale', TS_STEPS[i]); }catch(e){}
+  tsUpdateUI();
+}));
+tsUpdateUI();
 
 refreshToggleUI();
 updateSurrenderVisibility();
