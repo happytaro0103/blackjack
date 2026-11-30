@@ -966,6 +966,14 @@ footer .footer-links a:not(:first-child) {
     .table-area > .hand, .table-area > .hand-player{ background:transparent; border:none; padding:4px 6px; }
     .table-area > .hand-player .row-label{ color:var(--muted); }
   }
+
+  /* サレンダーありで回答ボタンが5つのとき（縦向き）: 上の段に3つ、下の段に2つ並べて、2段に収める */
+  @media (orientation:portrait){
+    .choices.five{ grid-template-columns:repeat(6,1fr); }
+    .choices.five > button.choice{ grid-column:span 2; font-size:clamp(0.78rem,3.4vw,0.95rem); padding:6px 2px; }
+    .choices.five > button.choice[data-action="split"], .choices.five > button.choice[data-action="surrender"],
+    .choices.five > button.choice[data-paction="split"], .choices.five > button.choice[data-paction="surrender"]{ grid-column:span 3; }
+  }
 </style>
 </head>
 <body>
@@ -1601,6 +1609,7 @@ const surrenderBtn = document.getElementById('surrenderBtn');
 function hasSurrender(){ return rules.surrender === 'yes'; }
 function updateSurrenderVisibility(){
   surrenderBtn.style.display = hasSurrender() ? 'block' : 'none';
+  document.getElementById('choicesArea').classList.toggle('five', hasSurrender());
 }
 updateSurrenderVisibility();
 
@@ -2577,6 +2586,7 @@ function pRender(){
 function pUpdateButtons(){
   const surBtn = document.getElementById('pSurrenderBtn');
   surBtn.style.display = hasSurrender() ? 'block' : 'none';
+  document.getElementById('pChoices').classList.toggle('five', hasSurrender() && !(P && P.phase === 'done'));
   const playing = P && P.phase === 'player';
   const can = playing ? pAllowed(pActive()) : null;
   pChoiceButtons.forEach(b => {
