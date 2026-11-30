@@ -1738,6 +1738,12 @@ function setLang(lang){
   updateRulesChips();
   updateStats();
   if(currentView === 'chart') renderChart();
+  // 開いている結果の小窓・実践モードの表示も、今の言語で作り直す
+  if(modalOverlay.classList.contains('show') && lastResultRender) lastResultRender();
+  if(currentView === 'practice' && P){ pRender(); pRenderStatus(); pUpdateStats(); }
+  if(pModalOverlay.classList.contains('show') && pModalShown){ if(pModalShown.all) pShowAllMisses(); else pShowMiss(pModalShown.one); }
+  if(rulesModalOverlay.classList.contains('show')) updateRulesChips();
+  tsUpdateUI();
   modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習') : L('ランダム出題', 'Random practice', 'Práctica aleatoria', '隨機練習');
   if(reviewEmpty.classList.contains('show')) showReviewEmpty();
 }
@@ -2167,7 +2173,7 @@ function scheduleWrong(q){
   it.phase = 'short';
   it.dueAt = questionCounter + SHORT_GAP;
   delete it.level; delete it.dueTime;
-  return L('この問題は復習リストに入り、' + SHORT_GAP + '問後にもう一度出題されます。そこで正解できたら、1日後・3日後・7日後…と間隔を広げて確認します。',
+  return () => L('この問題は復習リストに入り、' + SHORT_GAP + '問後にもう一度出題されます。そこで正解できたら、1日後・3日後・7日後…と間隔を広げて確認します。',
     'This question goes on your review list and comes back ' + SHORT_GAP + ' questions from now. Get it right then, and it will be checked again after 1 day, 3 days, 7 days and so on.',
     'Esta pregunta pasa a tu lista de repaso y volverá dentro de ' + SHORT_GAP + ' preguntas. Si la aciertas entonces, se revisará de nuevo después de 1 día, 3 días, 7 días, etc.',
     '這題已加入複習清單，' + SHORT_GAP + '題後會再次出題。屆時答對的話，會在1天、3天、7天…後再次確認。');
@@ -2182,14 +2188,14 @@ function scheduleCorrect(it){
   }
   if(it.level >= LONG_INTERVAL_DAYS.length){
     removeFromQueue(it);
-    return L('30日後の確認にも正解しました。この問題は定着したので、復習リストから外れます。', 'Correct again after 30 days. This one is learned, so it leaves your review list.', 'Correcto de nuevo después de 30 días. Ya la dominas, así que sale de tu lista de repaso.', '30天後再次答對。這題已經記住，將從複習清單中移除。');
+    return () => L('30日後の確認にも正解しました。この問題は定着したので、復習リストから外れます。', 'Correct again after 30 days. This one is learned, so it leaves your review list.', 'Correcto de nuevo después de 30 días. Ya la dominas, así que sale de tu lista de repaso.', '30天後再次答對。這題已經記住，將從複習清單中移除。');
   }
-  const days = LONG_INTERVAL_DAYS[it.level];
+  const days = LONG_INTERVAL_DAYS[it.level], level = it.level;
   it.dueTime = dayStartAfter(days);
-  return L('次は ' + days + '日後 に確認します（' + (it.level + 1) + '/' + LONG_INTERVAL_DAYS.length + '段階目）。',
-    'Next check in ' + days + (days === 1 ? ' day' : ' days') + ' (step ' + (it.level + 1) + '/' + LONG_INTERVAL_DAYS.length + ').',
-    'Próxima revisión en ' + days + (days === 1 ? ' día' : ' días') + ' (paso ' + (it.level + 1) + '/' + LONG_INTERVAL_DAYS.length + ').',
-    '下次確認：' + days + '天後（第' + (it.level + 1) + '/' + LONG_INTERVAL_DAYS.length + '階段）。');
+  return () => L('次は ' + days + '日後 に確認します（' + (level + 1) + '/' + LONG_INTERVAL_DAYS.length + '段階目）。',
+    'Next check in ' + days + (days === 1 ? ' day' : ' days') + ' (step ' + (level + 1) + '/' + LONG_INTERVAL_DAYS.length + ').',
+    'Próxima revisión en ' + days + (days === 1 ? ' día' : ' días') + ' (paso ' + (level + 1) + '/' + LONG_INTERVAL_DAYS.length + ').',
+    '下次確認：' + days + '天後（第' + (level + 1) + '/' + LONG_INTERVAL_DAYS.length + '階段）。');
 }
 
 function nextQuestion(){
@@ -2221,6 +2227,7 @@ const playerCardsEl = document.getElementById('playerCards');
 const playerTotalEl = document.getElementById('playerTotal');
 const choiceButtons = document.querySelectorAll('#choicesArea button.choice');
 const modalOverlay = document.getElementById('modalOverlay');
+let lastResultRender = null;   // 結果の小窓の中身を作る処理（言語を変えたときに呼び直す）
 const modalResult = document.getElementById('modalResult');
 const modalExplain = document.getElementById('modalExplain');
 const modalHand = document.getElementById('modalHand');
@@ -2334,7 +2341,6 @@ choiceButtons.forEach(btn => {
     const q = currentItem.question;
     const meta = evalQuestion(q);
     const correctAction = meta.action;
-    const rulesNow = ruleSummaryText();
     statTotal++;
     if(isReviewMode) reviewSessionTotal++;
     choiceButtons.forEach(b => b.disabled = true);
@@ -2343,39 +2349,33 @@ choiceButtons.forEach(btn => {
     cat.total++;
 
     const isCorrect = action === correctAction;
-    modalHand.textContent = handSummary(q);
     recordCellResult(q.category, q.cellValue, q.dealerV, isCorrect);
+    let noteFn = null;
     if(isCorrect){
       statCorrect++;
       cat.correct++;
       currentStreak++;
       if(currentStreak > bestStreak) bestStreak = currentStreak;
       if(isReviewMode) reviewSessionCorrect++;
-
-      let reviewNote = '';
-      if(currentItem.fromReview){
-        reviewNote = '<br>' + scheduleCorrect(currentItem.refItem);
-      }
-
-      // ランダム出題・復習では結果の小窓で伝えるので、ボタンの色は変えない（すぐ小窓に隠れ、閉じるときに残像になるため）
-      modalResult.className = 'modal-result correct';
-      modalResult.textContent = L('正解！ ' + actionLabel(correctAction) + ' です。', 'Correct! ' + actionLabel(correctAction) + '.', '¡Correcto! ' + actionLabel(correctAction) + '.', '答對了！正確做法是' + actionLabel(correctAction) + '。');
-      modalExplain.innerHTML = meta.rule
-        + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + rulesNow
-        + reviewNote
-        + '</span>';
+      if(currentItem.fromReview) noteFn = scheduleCorrect(currentItem.refItem);
     } else {
       currentStreak = 0;
-
-      const reviewNote = scheduleWrong(q);
-
-      modalResult.className = 'modal-result wrong';
-      modalResult.textContent = L('不正解。正解は ' + actionLabel(correctAction) + ' です。', 'Not quite. The right play is ' + actionLabel(correctAction) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(correctAction) + '.', '答錯了。正確做法是' + actionLabel(correctAction) + '。');
-      modalExplain.innerHTML = meta.rule
-        + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + rulesNow
-        + '<br>' + reviewNote
-        + '</span>';
+      noteFn = scheduleWrong(q);
     }
+    // 小窓の中身（今の言語で作る。言語を変えたときにも呼び直す）
+    lastResultRender = () => {
+      const meta = evalQuestion(q);
+      modalHand.textContent = handSummary(q);
+      modalResult.className = 'modal-result ' + (isCorrect ? 'correct' : 'wrong');
+      modalResult.textContent = isCorrect
+        ? L('正解！ ' + actionLabel(meta.action) + ' です。', 'Correct! ' + actionLabel(meta.action) + '.', '¡Correcto! ' + actionLabel(meta.action) + '.', '答對了！正確做法是' + actionLabel(meta.action) + '。')
+        : L('不正解。正解は ' + actionLabel(meta.action) + ' です。', 'Not quite. The right play is ' + actionLabel(meta.action) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(meta.action) + '.', '答錯了。正確做法是' + actionLabel(meta.action) + '。');
+      modalExplain.innerHTML = meta.rule
+        + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText()
+        + (noteFn ? '<br>' + noteFn() : '')
+        + '</span>';
+    };
+    lastResultRender();
     updateStats();
     saveState();
     modalOverlay.classList.add('show');
@@ -2516,7 +2516,7 @@ function applyChartSelection(){
   }
   if(hasRow){
     const rowTh = content.querySelector('tbody th[data-cat="' + chartSel.cat + '"][data-val="' + chartSel.val + '"]');
-    if(rowTh){ rowTh.classList.add('sel'); rowTh.parentElement.querySelectorAll('td').forEach(td => td.classList.add('row-sel')); }
+    if(rowTh){ rowTh.classList.add('sel'); rowTh.parentElement.querySelectorAll('td').forEach(td => td.classList.add('row-sel')); chartSel.label = rowTh.dataset.label; }   // 言語を変えたときも、今の言語の名前にする
   }
   if(hasRow && hasCol){
     const td = content.querySelector('td[data-cat="' + chartSel.cat + '"][data-val="' + chartSel.val + '"][data-dv="' + chartSel.dv + '"]');
@@ -2626,7 +2626,8 @@ const pChoiceButtons = document.querySelectorAll('#pChoices button.choice');
 const pModalOverlay = document.getElementById('pModalOverlay');
 let P = null;          // 今の勝負の状態
 let pBusy = false;     // カードを配っている途中・小窓を表示中は操作できない
-let pToken = 0;        // 画面を離れたら、進行中のディーラーの処理を止めるための番号
+let pToken = 0;
+let pModalShown = null;   // 開いている振り返りの小窓（言語を変えたときに作り直すため）        // 画面を離れたら、進行中のディーラーの処理を止めるための番号
 
 function drawCard(){ return genDealerCard(); }
 function handValue(cards){
@@ -2759,18 +2760,18 @@ function pNewRound(){
   const playerBJ = isBlackjack(P.hands[0].cards);
   const peek = P.dealer[0].rank === 'A' || P.dealer[0].value === 10;
   if(dealerBJ && peek){
-    P.note = L('ディーラーが伏せ札を確認したところ、ブラックジャックでした。', 'The dealer checked the hole card: blackjack.', 'El crupier revisó su carta oculta: blackjack.', '莊家檢查暗牌：21點。');
+    P.note = 'peekBJ';
     P.hands[0].result = playerBJ ? 'push' : 'lose';
     pFinish();
     return;
   }
   if(playerBJ){
     P.hands[0].result = dealerBJ ? 'push' : 'bj';
-    if(dealerBJ) P.note = L('ディーラーもブラックジャックでした。', 'The dealer also had blackjack.', 'El crupier también tenía blackjack.', '莊家也是21點。');
+    if(dealerBJ) P.note = 'bothBJ';
     pFinish();
     return;
   }
-  pStatusEl.textContent = L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了');
+  pRenderStatus();
   pRender();
 }
 
@@ -2847,7 +2848,7 @@ function pApply(action){
     const h2 = { cards:[hand.cards[1], drawCard()], fromSplit:true, doubled:false, done:aces, result:null };
     P.hands = [h1, h2];
     P.active = 0;
-    if(aces) P.note = L('Aのスプリットでは、それぞれ1枚ずつしか引けません。', 'Split aces get one card each.', 'Los ases separados reciben una carta cada uno.', '分牌後的A各只能拿一張牌。');
+    if(aces) P.note = 'splitAces';
   } else if(action === 'surrender'){
     hand.done = true;
     hand.result = 'surrender';
@@ -2859,10 +2860,19 @@ function pApply(action){
 function pLogDecision(hand, action, correct, ok, note){
   P.mistakes.push({
     ok: ok, chosen: action, correct: correct.action,
-    cards: hand.cards.map(c => c.rank).join(L('・', '-', '-', '・')),
-    hand: L('あなた: ', 'You: ', 'Tú: ', '你：') + pTotalText(hand.cards) + L('（', ' (', ' (', '（') + hand.cards.map(c => c.rank).join(L('・', ', ', ', ', '、')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：') + P.dealer[0].rank,
-    explain: correct.rule + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText() + (note ? '<br>' + note : '') + '</span>'
+    hc: hand.cards.slice(), fromSplit: !!hand.fromSplit, can: Object.assign({}, pAllowed(hand)),
+    dealerCard: P.dealer[0], reviewAdded: !!note
   });
+}
+// 記録から、今の言語で文章を作る
+function pMissCards(m){ return m.hc.map(c => c.rank).join(L('・', '-', '-', '・')); }
+function pMissHand(m){
+  return L('あなた: ', 'You: ', 'Tú: ', '你：') + pTotalText(m.hc) + L('（', ' (', ' (', '（') + m.hc.map(c => c.rank).join(L('・', ', ', ', ', '、')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：') + m.dealerCard.rank;
+}
+function pMissExplain(m){
+  const c = pCorrectCore({ cards: m.hc, fromSplit: m.fromSplit }, dealerCode(m.dealerCard), m.can);
+  return c.rule + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText()
+    + (m.reviewAdded ? '<br>' + L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。') : '') + '</span>';
 }
 function pDecisionTitle(m){
   return m.ok
@@ -2870,7 +2880,7 @@ function pDecisionTitle(m){
     : L('不正解。正解は ' + actionLabel(m.correct) + ' です。', 'Not quite. The right play is ' + actionLabel(m.correct) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(m.correct) + '.', '答錯了。正確做法是' + actionLabel(m.correct) + '。');
 }
 function pDecisionLine(m){
-  return '<span class="p-mark">' + (m.ok ? '✓' : '✕') + '</span><span class="p-miss-cards">' + m.cards + '</span>' + L('：', ': ', ': ', '：') + actionLabel(m.chosen)
+  return '<span class="p-mark">' + (m.ok ? '✓' : '✕') + '</span><span class="p-miss-cards">' + pMissCards(m) + '</span>' + L('：', ': ', ': ', '：') + actionLabel(m.chosen)
     + (m.ok ? '' : L('（正解は ' + actionLabel(m.correct) + '）', ' (right play: ' + actionLabel(m.correct) + ')', ' (lo correcto: ' + actionLabel(m.correct) + ')', '（正確是' + actionLabel(m.correct) + '）'));
 }
 function pMissBanner(i){
@@ -2884,8 +2894,9 @@ function pShowMiss(i){
   const r = document.getElementById('pModalResult');
   r.className = 'modal-result ' + (m.ok ? 'correct' : 'wrong');
   r.textContent = pDecisionTitle(m);
-  document.getElementById('pModalHand').textContent = m.hand;
-  document.getElementById('pModalExplain').innerHTML = m.explain;
+  document.getElementById('pModalHand').textContent = pMissHand(m);
+  document.getElementById('pModalExplain').innerHTML = pMissExplain(m);
+  pModalShown = { one: i };
   pModalOverlay.classList.add('show');
 }
 
@@ -2894,11 +2905,7 @@ function pNextHand(){
   const next = P.hands.findIndex(h => !h.done);
   if(next >= 0){
     P.active = next;
-    const turn = P.hands.length > 1
-      ? L('手' + (next + 1) + 'の番です', 'Playing hand ' + (next + 1), 'Juegas la mano ' + (next + 1), '輪到第' + (next + 1) + '手')
-      : L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了');
-    if(P.showMiss !== null) pStatusEl.innerHTML = pMissBanner(P.showMiss) + '<span class="p-sub">' + turn + '</span>';
-    else pStatusEl.textContent = turn;
+    pRenderStatus();
     pRender();
     return;
   }
@@ -2909,7 +2916,8 @@ function pDealerPlay(){
   P.phase = 'dealer';
   pBusy = true;
   const live = P.hands.some(h => h.result !== 'bust' && h.result !== 'surrender');
-  pStatusEl.textContent = live ? L('ディーラーの番です', "Dealer's turn", 'Turno del crupier', '輪到莊家') : '';
+  P.live = live;
+  pRenderStatus();
   pRender();
   const tok = pToken;
   const step = () => {
@@ -2942,14 +2950,28 @@ function pResolve(){
   pFinish();
 }
 
-function pFinish(){
-  P.phase = 'done';
-  P.hands.forEach(h => {
-    practiceStats.hands++;
-    if(h.result === 'win' || h.result === 'bj') practiceStats.wins++;
-    else if(h.result === 'push') practiceStats.pushes++;
-    else practiceStats.losses++;
-  });
+function pNoteText(k){
+  return k === 'peekBJ' ? L('ディーラーが伏せ札を確認したところ、ブラックジャックでした。', 'The dealer checked the hole card: blackjack.', 'El crupier revisó su carta oculta: blackjack.', '莊家檢查暗牌：21點。')
+       : k === 'bothBJ' ? L('ディーラーもブラックジャックでした。', 'The dealer also had blackjack.', 'El crupier también tenía blackjack.', '莊家也是21點。')
+       : k === 'splitAces' ? L('Aのスプリットでは、それぞれ1枚ずつしか引けません。', 'Split aces get one card each.', 'Los ases separados reciben una carta cada uno.', '分牌後的A各只能拿一張牌。')
+       : '';
+}
+// 今の状態を、今の言語で表示する（言語を変えたときにも呼ぶ）
+function pRenderStatus(){
+  if(!P) return;
+  if(P.phase === 'player'){
+    const next = P.active;
+    const turn = P.hands.length > 1
+      ? L('手' + (next + 1) + 'の番です', 'Playing hand ' + (next + 1), 'Juegas la mano ' + (next + 1), '輪到第' + (next + 1) + '手')
+      : L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了');
+    if(P.showMiss !== null && P.showMiss !== undefined) pStatusEl.innerHTML = pMissBanner(P.showMiss) + '<span class="p-sub">' + turn + '</span>';
+    else pStatusEl.textContent = turn;
+    return;
+  }
+  if(P.phase === 'dealer'){
+    pStatusEl.textContent = P.live ? L('ディーラーの番です', "Dealer's turn", 'Turno del crupier', '輪到莊家') : '';
+    return;
+  }
   const results = P.hands.map(h => h.result);
   let head;
   if(results.length === 1){
@@ -2965,8 +2987,18 @@ function pFinish(){
   const review = P.mistakes.length ? '<button type="button" class="p-why p-why-all" data-miss="all">' + L('振り返る', 'Review', 'Repasar', '回顧') + '</button>' : '';
   const good = results.some(r => r === 'win' || r === 'bj');
   pStatusEl.innerHTML = '<span class="p-head' + (good ? ' good' : '') + '">' + head + '</span>'
-    + (P.note ? '<span class="p-sub">' + P.note + '</span>' : '')
+    + (P.note ? '<span class="p-sub">' + pNoteText(P.note) + '</span>' : '')
     + (judge ? '<span class="p-sub">' + judge + review + '</span>' : '');
+}
+function pFinish(){
+  P.phase = 'done';
+  P.hands.forEach(h => {
+    practiceStats.hands++;
+    if(h.result === 'win' || h.result === 'bj') practiceStats.wins++;
+    else if(h.result === 'push') practiceStats.pushes++;
+    else practiceStats.losses++;
+  });
+  pRenderStatus();
   saveState();
   pUpdateStats();
   pRender();
@@ -2976,14 +3008,15 @@ function pShowAllMisses(){
   r.className = 'modal-result';
   r.textContent = L('この勝負の判断（' + P.roundCorrect + '/' + P.decisions + ' 正解）', 'Decisions this hand (' + P.roundCorrect + '/' + P.decisions + ' correct)', 'Decisiones en esta mano (' + P.roundCorrect + '/' + P.decisions + ' correctas)', '本局判斷（' + P.decisions + '次中答對' + P.roundCorrect + '次）');
   document.getElementById('pModalHand').textContent = '';
-  document.getElementById('pModalExplain').innerHTML = P.mistakes.map(m => '<div class="p-miss-item ' + (m.ok ? 'ok' : 'ng') + '"><div class="p-miss-item-head">' + pDecisionLine(m) + '</div>' + m.explain + '</div>').join('');
+  document.getElementById('pModalExplain').innerHTML = P.mistakes.map(m => '<div class="p-miss-item ' + (m.ok ? 'ok' : 'ng') + '"><div class="p-miss-item-head">' + pDecisionLine(m) + '</div>' + pMissExplain(m) + '</div>').join('');
+  pModalShown = { all: true };
   pModalOverlay.classList.add('show');
 }
 
 pChoiceButtons.forEach(b => b.addEventListener('click', () => pAct(b.dataset.paction)));
 pNextBtn.addEventListener('click', pNewRound);
-document.getElementById('pContinueBtn').addEventListener('click', () => pModalOverlay.classList.remove('show'));
-pModalOverlay.addEventListener('click', (e) => { if(e.target === pModalOverlay) pModalOverlay.classList.remove('show'); });
+document.getElementById('pContinueBtn').addEventListener('click', () => { pModalOverlay.classList.remove('show'); pModalShown = null; });
+pModalOverlay.addEventListener('click', (e) => { if(e.target === pModalOverlay){ pModalOverlay.classList.remove('show'); pModalShown = null; } });
 pStatusEl.addEventListener('click', (e) => {
   const b = e.target.closest('.p-why');
   if(b) (b.dataset.miss === 'all' ? pShowAllMisses() : pShowMiss(Number(b.dataset.miss)));
