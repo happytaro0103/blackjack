@@ -87,3 +87,7 @@ ol.guide-index .gi-num{ flex-shrink:0; width:28px; height:28px; border-radius:50
 ol.guide-index .gi-title{ display:block; font-weight:bold; color:var(--accent); line-height:1.5; }
 ol.guide-index .gi-desc{ display:block; font-size:0.85rem; opacity:0.85; line-height:1.6; }
 details.series .series-index{ display:inline-block; margin-top:4px; font-size:0.82rem; }
+/* フッターの「トレーナー」: トレーナーへ戻るボタンとして強調する */
+footer .footer-links a.footer-trainer{ background:var(--accent); color:#0a3d2e; font-weight:bold; text-decoration:none; padding:2px 12px; border-radius:999px; }
+footer .footer-links a.footer-trainer + a{ border-left:none; }
+footer .footer-links a.footer-trainer{ justify-self:center; }

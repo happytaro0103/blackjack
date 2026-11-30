@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "13"
+CSS_VER = "14"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 PAGES = ARTICLES + [HUB, "privacy-policy.html", "contact.html"]
@@ -110,7 +110,8 @@ def page(lang, fn):
                 "var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();"
                 "w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('zh')===0?'zh-Hant':'en';}"
                 "if(w!==P)location.replace(M[w]);}catch(e){}})();</script>")
-    links = [f'<a href="{trainer_rel(lang)}">{L["foot"]["trainer"]}</a>']
+    # トレーナーへ戻るリンクはフッターのボタン（ヘッダーには置かない）
+    links = [f'<a class="footer-trainer" href="{trainer_rel(lang)}">{L["foot"]["trainer"]}</a>']
     if fn != HUB: links.append(f'<a href="./{HUB}">{L["foot"]["guide"]}</a>')
     if fn != "privacy-policy.html": links.append(f'<a href="./privacy-policy.html">{L["foot"]["privacy"]}</a>')
     if fn != "contact.html": links.append(f'<a href="./contact.html">{L["foot"]["contact"]}</a>')
@@ -162,7 +163,6 @@ def page(lang, fn):
 <body>
 <header class="site">
   <a class="site-title" href="{trainer_rel(lang)}">&spades; {L['site']} &hearts;</a>
-  <a class="cta" href="{trainer_rel(lang)}">{L['cta']}</a>
 </header>
 <div class="page-content">
 <main>
