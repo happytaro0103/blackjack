@@ -1098,6 +1098,22 @@ footer .footer-links a:not(:first-child) {
   /* いちばん上のサイト名は、長い言語（スペイン語など）で2行にならないよう大きさを変えない */
   h1{ font-size:clamp(0.85rem,2.2vw,1.15rem); }
   @media (orientation:landscape) and (max-height:520px){ h1{ font-size:0.78rem; } }
+
+  /* メニューの注意書き（長い文）を1画面に収めるため、高さに余裕のない画面では余白を詰める */
+  @media (orientation:portrait) and (max-height:820px){
+    #menuView > .disclaimer{ margin:4px 0 0; line-height:1.45; }
+    #menuView > .info-link{ padding:2px 10px; }
+    .menu-buttons{ margin-bottom:6px; }
+  }
+  @media (orientation:portrait) and (max-height:640px){
+    .menu-icon{ width:46px; height:46px; margin:0 0 6px; }
+    .stat-card{ margin-bottom:8px; }
+    .menu-buttons{ margin-bottom:6px; }
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    #menuView > .menu-icon{ width:min(18vh,64px); height:min(18vh,64px); margin:0 0 6px; }
+    #menuView > .disclaimer{ margin:4px 0 0; line-height:1.4; }
+  }
 </style>
 </head>
 <body>
@@ -1152,7 +1168,7 @@ footer .footer-links a:not(:first-child) {
   </div>
   <a class="info-link" id="howToLink" href="./how-to-use.html" data-page="how-to-use.html" data-i18n="howTo">使い方</a>
 
-  <p class="disclaimer" data-i18n="disclaimer">当サイトは学習・娯楽目的です。ギャンブルを推奨せず、情報の利用結果について一切の責任を負いません。</p>
+  <p class="disclaimer" data-i18n="disclaimer">当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。基本戦略は勝利を保証するものではなく、当サイトの情報を利用した結果について一切の責任を負いません。</p>
 
 </div>
 
@@ -1433,7 +1449,7 @@ I18N.en = {
   dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
   export: 'Export progress', import: 'Import progress',
   reset: 'Reset stats, review history and settings',
-  disclaimer: 'For learning and entertainment only. We do not encourage gambling and accept no responsibility for any results.',
+  disclaimer: 'This site is for learning and entertainment only. It does not encourage gambling with real money. Basic strategy does not guarantee winning, and we accept no responsibility for any results of using the information on this site.',
   menu: 'Menu',
   dealerLabel: "Dealer's upcard", playerLabel: 'Your hand', question: "What's your call?",
   a_hit: 'Hit', a_stand: 'Stand', a_double: 'Double down', a_split: 'Split', a_surrender: 'Surrender',
@@ -1467,7 +1483,7 @@ I18N.es = {
   dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
   export: 'Exportar progreso', import: 'Importar progreso',
   reset: 'Restablecer estadísticas, historial de repaso y ajustes',
-  disclaimer: 'Solo para aprender y entretenerse. No fomenta las apuestas ni se responsabiliza de los resultados.',
+  disclaimer: 'Este sitio es solo para aprendizaje y entretenimiento. No fomenta las apuestas con dinero real. La estrategia básica no garantiza ganar y no nos hacemos responsables de ningún resultado derivado del uso de la información de este sitio.',
   menu: 'Menú',
   dealerLabel: 'Carta visible del crupier', playerLabel: 'Tu mano', question: '¿Cuál es tu jugada?',
   a_hit: 'Pedir', a_stand: 'Plantarse', a_double: 'Doblar', a_split: 'Separar', a_surrender: 'Rendirse',
@@ -1501,7 +1517,7 @@ I18N['zh-Hant'] = {
   dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
   export: '匯出進度', import: '匯入進度',
   reset: '重設成績、複習紀錄與設定',
-  disclaimer: '本網站僅供學習與娛樂，不鼓勵賭博，對使用結果概不負責。',
+  disclaimer: '本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。基本策略並不保證獲勝，對於使用本網站資訊所產生的任何結果，本網站概不負責。',
   menu: '選單',
   dealerLabel: '莊家明牌', playerLabel: '你的手牌', question: '你要怎麼做？',
   a_hit: '要牌', a_stand: '停牌', a_double: '加倍', a_split: '分牌', a_surrender: '投降',
@@ -1535,7 +1551,7 @@ I18N.ko = {
   dataNote: '성적과 복습 목록은 이 기기의 브라우저에 저장됩니다. 다른 기기로 옮길 때는 여기서 파일을 내보낸 뒤 새 기기에서 가져오세요.',
   export: '진행 상황 내보내기', import: '진행 상황 가져오기',
   reset: '통계·복습 기록·설정 초기화',
-  disclaimer: '학습·오락 목적의 사이트입니다. 도박을 권장하지 않으며, 이용 결과에 대해 일절 책임지지 않습니다.',
+  disclaimer: '이 사이트는 학습·오락 목적의 정보 사이트입니다. 실제 돈을 거는 도박을 권장하지 않습니다. 기본 전략은 승리를 보장하지 않으며, 이 사이트의 정보를 이용한 결과에 대해 일절 책임지지 않습니다.',
   menu: '메뉴',
   dealerLabel: '딜러의 업카드', playerLabel: '내 손패', question: '어떻게 하시겠습니까?',
   a_hit: '히트', a_stand: '스탠드', a_double: '더블다운', a_split: '스플릿', a_surrender: '서렌더',
