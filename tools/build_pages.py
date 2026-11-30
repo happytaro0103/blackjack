@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "15"
+CSS_VER = "16"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 PAGES = ARTICLES + [HUB, "privacy-policy.html", "contact.html"]
@@ -116,7 +116,7 @@ def page(lang, fn):
     # トレーナーへ戻るのはヘッダーの「メニュー」ボタン。フッターはトレーナーと同じ3つ（表示中のページは除く）
     links = []
     badge = L["foot"]["privacy"] if fn == "privacy-policy.html" else L["foot"]["contact"] if fn == "contact.html" else L["foot"]["guide"]
-    if fn != HUB: links.append(f'<a href="./{HUB}">{L["foot"]["guide"]}</a>')
+    # 攻略ガイドの入口はトレーナーのメニューと記事上部の目次にあるため、フッターには置かない
     if fn != "privacy-policy.html": links.append(f'<a href="./privacy-policy.html">{L["foot"]["privacy"]}</a>')
     if fn != "contact.html": links.append(f'<a href="./contact.html">{L["foot"]["contact"]}</a>')
     options = "".join(
