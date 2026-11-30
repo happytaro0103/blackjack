@@ -912,7 +912,8 @@ footer .footer-links a:not(:first-child) {
   #practiceView .cards-row{ flex-wrap:nowrap; gap:0; }
   #practiceView .cards-row .card + .card{ margin-left:-22px; }
   #practiceView .cards-row.tight .card + .card{ margin-left:-40px; }
-  #practiceView .cards-row .card{ box-shadow:-2px 4px 12px rgba(0,0,0,0.3); }
+  /* 重ねたカードは後のカードが必ず手前に来るようにする（下のカードの逆さ文字が透けて見えないように） */
+  #practiceView .cards-row .card{ position:relative; box-shadow:-2px 4px 12px rgba(0,0,0,0.3); }
   .p-total{ color:#fff; font-weight:700; margin-left:4px; }
   .phands{ display:flex; justify-content:center; gap:14px; }
   .phand{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:4px 6px 6px; border-radius:14px; border:1px solid transparent; transition:opacity .2s; }
