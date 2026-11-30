@@ -131,7 +131,7 @@ ol.guide-index .gi-num{ background:rgba(255,255,255,0.15); color:#fff; border:1p
 
 /* 文字の大きさ: 本文（記事・目次・注意書き）の文字だけに --ts を掛ける。ヘッダー・フッター・枠の大きさは変えない */
 :root{ --ts:1; }
-html,body{ touch-action:pan-x pan-y; }   /* 2本指・ダブルタップでの拡大はしない（文字の大きさはボタンで変える） */
+html,body,*{ touch-action:manipulation; }   /* ダブルタップでの拡大をしない（ピンチはスクリプトで止める。文字の大きさはボタンで変える） */
 main{ overflow-wrap:anywhere; }
 header.site .ts-group{ display:inline-flex; gap:2px; padding:2px; border-radius:999px; background:var(--surface); border:1px solid var(--border); }
 header.site .ts-btn{ font:inherit; font-weight:700; font-size:0.8rem; line-height:1; color:#fff; background:transparent; border:none; border-radius:999px; padding:6px 11px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
