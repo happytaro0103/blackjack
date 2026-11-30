@@ -88,3 +88,7 @@ ol.guide-index .gi-num{ flex-shrink:0; width:28px; height:28px; border-radius:50
 ol.guide-index .gi-title{ display:block; font-weight:bold; color:var(--accent); line-height:1.5; }
 ol.guide-index .gi-desc{ display:block; font-size:0.85rem; opacity:0.85; line-height:1.6; }
 details.series .series-index{ display:inline-block; margin-top:4px; font-size:0.82rem; }
+/* 読んでいる人のハウスルール設定が記事の表の前提と違うときの案内 */
+.rules-notice{ margin:16px 0; padding:10px 14px; border-radius:8px; background:rgba(242,193,78,0.12); border-left:4px solid var(--accent); font-size:0.9rem; }
+.rules-notice p{ margin:0 0 4px; }
+.rules-notice[hidden]{ display:none; }

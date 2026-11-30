@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.jpeg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../icon-192.jpeg">
-<link rel="stylesheet" href="../guide.css?v=17">
+<link rel="stylesheet" href="../guide.css?v=18">
 <script>(function(){try{var M={"ja": "../hard-hands.html", "en": "../en/hard-hands.html", "es": "../es/hard-hands.html", "zh-Hant": "../zh-hant/hard-hands.html"},P='zh-Hant';var w=localStorage.getItem('bjLang');if(!M[w]){if(/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse/i.test(navigator.userAgent))return;var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('zh')===0?'zh-Hant':'en';}if(w!==P)location.replace(M[w]);}catch(e){}})();</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
 </head>
@@ -37,6 +37,7 @@
 <p class="lead">硬牌是指沒有A，或A只能算1點的手牌。硬牌是遊戲中最常出現的手牌，所以請先確實記住。</p>
 <p>以下以常見規則為前提：多副牌、莊家軟17停牌（S17）、不可投降。規則造成的差異請參考<a href="./house-rules.html">賭場規則如何改變基本策略</a>。</p>
 
+<div class="rules-notice" data-assume="hard" hidden><p>在你的設定（<span class="rn-rules"></span>）下，有些判斷與本文的表格不同。</p><a href="../?lang=zh-Hant#chart">在訓練器查看策略表 →</a></div>
 <h2>硬牌基本策略表（S17）</h2>
 <div class="table-wrap"><table>
 <tr><th>你的點數</th><th>依莊家明牌的正確動作</th></tr>
@@ -95,5 +96,6 @@
   <p class="footer-links"><a href="./privacy-policy.html">隱私權政策</a><a href="./contact.html">聯絡我們</a></p>
   <label class="lang-picker" title="Language"><svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2c2.8 2.9 4.2 6.2 4.2 10S14.8 19.1 12 22M12 2C9.2 4.9 7.8 8.2 7.8 12s1.4 7.1 4.2 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select aria-label="Language / 言語" onchange="try{localStorage.setItem('bjLang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="ja" lang="ja" data-href="../hard-hands.html">日本語</option><option value="en" lang="en" data-href="../en/hard-hands.html">English</option><option value="es" lang="es" data-href="../es/hard-hands.html">Español</option><option value="zh-Hant" lang="zh-Hant" data-href="../zh-hant/hard-hands.html" selected>繁體中文</option></select></label>
 </footer>
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('bjTrainerState_v1')||'null');var r=s&&s.rules,el=document.querySelector('.rules-notice');if(!r||!el)return;var k=el.dataset.assume,d=[];if(k==='hard'){if(r.soft17==='H17')d.push('h17');if(r.surrender==='yes')d.push('ls');}if(k==='soft'){if(r.soft17==='H17')d.push('h17');if(r.doubleRestriction==='9-11')d.push('dr');}if(k==='pair'){if(r.das==='no')d.push('nodas');if(r.soft17==='H17'&&r.surrender==='yes')d.push('h17ls');}if(!d.length)return;var T={"h17": "H17", "ls": "可投降", "dr": "僅9-11可加倍", "nodas": "不可DAS", "h17ls": "H17且可投降"};el.querySelector('.rn-rules').textContent=d.map(function(x){return T[x];}).join("、");el.hidden=false;}catch(e){}})();</script>
 </body>
 </html>
