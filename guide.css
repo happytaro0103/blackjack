@@ -58,3 +58,18 @@ footer{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center
 .contact-box{ background:rgba(255,255,255,0.08); border-radius:12px; padding:4px 16px 2px; margin:14px 0; }
 .contact-box h2{ border-bottom:none; margin-top:12px; }
 .enacted-date{ margin-top:24px; font-size:0.8rem; opacity:0.7; text-align:right; }
+/* 攻略ガイドの目次（記事の上部）と「次に読む」（記事の最後） */
+details.series{ max-width:760px; margin:0 auto 12px; background:rgba(0,0,0,0.22); border:1px solid var(--line); border-radius:12px; padding:8px 14px; font-size:0.85rem; }
+details.series summary{ cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:10px; list-style:none; }
+details.series summary::-webkit-details-marker{ display:none; }
+details.series summary::before{ content:"▸"; color:var(--accent); margin-right:2px; }
+details.series[open] summary::before{ content:"▾"; }
+.series-title{ font-weight:bold; color:var(--accent); }
+.series-pos{ opacity:0.85; }
+details.series ol{ margin:8px 0 2px; padding-left:1.6em; line-height:1.9; }
+details.series li.current span{ font-weight:bold; }
+details.series li.current::marker{ color:var(--accent); }
+.chart-link{ margin:24px 0 0; font-size:0.9rem; }
+.next-card{ display:block; margin:16px 0 0; padding:14px 16px; border-radius:12px; background:rgba(242,193,78,0.12); border:1px solid rgba(242,193,78,0.5); text-decoration:none; color:#fff; }
+.next-card .next-label{ display:block; font-size:0.78rem; opacity:0.8; }
+.next-card .next-title{ display:block; font-weight:bold; color:var(--accent); }

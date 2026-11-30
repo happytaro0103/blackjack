@@ -9,26 +9,26 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "9"
+CSS_VER = "10"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 PAGES = ARTICLES + ["privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "es", "zh-Hant"]
 
 LANG = {
   "ja": dict(dir="", locale="ja_JP", name="日本語",
-             site="ブラックジャック基本戦略トレーナー", cta="トレーナーで練習する", related="関連する解説",
+             site="ブラックジャック基本戦略トレーナー", cta="トレーナーで練習する", series="攻略ガイド（全6記事）", next="次に読む", chart="現在のハウスルールの戦略表をトレーナーで見る →", finish="全6記事を読み終えました。トレーナーで練習しましょう →",
              foot=dict(trainer="トレーナー", guide="攻略ガイド", privacy="プライバシーポリシー", contact="お問い合わせ"),
              disc="当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。"),
   "en": dict(dir="en/", locale="en_US", name="English",
-             site="Blackjack Basic Strategy Trainer", cta="Practice with the trainer", related="Related guides",
+             site="Blackjack Basic Strategy Trainer", cta="Practice with the trainer", series="Strategy guide (6 articles)", next="Read next", chart="See the chart for your house rules in the trainer →", finish="You\'ve finished all 6 articles. Practice with the trainer →",
              foot=dict(trainer="Trainer", guide="Strategy guide", privacy="Privacy policy", contact="Contact"),
              disc="This site is for learning and entertainment only. It does not encourage gambling with real money."),
   "es": dict(dir="es/", locale="es_ES", name="Español",
-             site="Entrenador de estrategia básica de blackjack", cta="Practicar con el entrenador", related="Guías relacionadas",
+             site="Entrenador de estrategia básica de blackjack", cta="Practicar con el entrenador", series="Guía de estrategia (6 artículos)", next="Siguiente lectura", chart="Ver la tabla con tus reglas en el entrenador →", finish="Has terminado los 6 artículos. Practica con el entrenador →",
              foot=dict(trainer="Entrenador", guide="Guía de estrategia", privacy="Política de privacidad", contact="Contacto"),
              disc="Este sitio es solo para aprendizaje y entretenimiento. No fomenta las apuestas con dinero real."),
   "zh-Hant": dict(dir="zh-hant/", locale="zh_TW", name="繁體中文",
-             site="21點基本策略訓練器", cta="用訓練器練習", related="相關說明",
+             site="21點基本策略訓練器", cta="用訓練器練習", series="策略指南（共6篇）", next="下一篇", chart="在訓練器查看符合目前規則的策略表 →", finish="6篇全部讀完了，用訓練器練習吧 →",
              foot=dict(trainer="訓練器", guide="策略指南", privacy="隱私權政策", contact="聯絡我們"),
              disc="本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。"),
 }
@@ -81,10 +81,26 @@ def page(lang, fn):
     options = "".join(
         f'<option value="{l}" lang="{l}" data-href="{rel(lang, l, fn)}"{" selected" if l == lang else ""}>{LANG[l]["name"]}</option>'
         for l in ORDER)
-    related = ""
+    series = ""
+    after = ""
     if fn in ARTICLES:
-        items = "".join(f'<li><a href="./{f}">{content[lang][f][0]}</a></li>' for f in ARTICLES if f != fn)
-        related = f'\n<nav class="related">\n  <h2>{L["related"]}</h2>\n  <ul>{items}</ul>\n</nav>'
+        # 記事の上部: 全6記事の目次（学ぶ順、現在地つき）。スマホで本文を押し下げないよう普段は1行に折りたたむ
+        idx = ARTICLES.index(fn)
+        items = "".join(
+            (f'<li class="current" aria-current="page"><span>{content[lang][f][0]}</span></li>' if f == fn
+             else f'<li><a href="./{f}">{content[lang][f][0]}</a></li>') for f in ARTICLES)
+        opened = " open" if fn == "guide.html" else ""
+        series = (f'<details class="series"{opened}><summary><span class="series-title">{L["series"]}</span>'
+                  f'<span class="series-pos">{idx + 1}/{len(ARTICLES)} {title}</span></summary><ol>{items}</ol></details>\n')
+        # 記事の最後: 戦略表へのリンク（該当記事のみ）と「次に読む」
+        if fn in ("hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"):
+            after += f'\n<p class="chart-link"><a href="{trainer_rel(lang)}#chart">{L["chart"]}</a></p>'
+        if idx + 1 < len(ARTICLES):
+            nf = ARTICLES[idx + 1]
+            after += (f'\n<a class="next-card" href="./{nf}"><span class="next-label">{L["next"]}</span>'
+                      f'<span class="next-title">{content[lang][nf][0]} →</span></a>')
+        else:
+            after += f'\n<a class="next-card" href="{trainer_rel(lang)}"><span class="next-title">{L["finish"]}</span></a>'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -114,10 +130,10 @@ def page(lang, fn):
   <a class="cta" href="{trainer_rel(lang)}">{L['cta']}</a>
 </header>
 <main>
-<article>
+{series}<article>
 <h1>{title}</h1>
 {body.strip()}
-</article>{related}
+</article>{after}
 </main>
 <p class="disclaimer">{L['disc']}</p>
 </div>

@@ -182,6 +182,17 @@
     background:rgba(255,255,255,0.12);
     color:#fff;
   }
+  .menu-row{ display:grid; grid-template-columns:1fr 1fr; gap:inherit; }
+  a.menu-btn{ display:block; text-decoration:none; }
+  .settings-title{ font-weight:bold; color:var(--accent); font-size:clamp(0.8rem,2vw,0.92rem); margin-top:6px; }
+  .rules-panel-page .menu-backup-row{ margin-bottom:0; }
+  .rules-panel-page p.rule-note{ margin:0; }
+  .rules-panel-page .menu-reset{ align-self:center; }
+  .chart-hint{ font-size:clamp(0.62rem,1.6vw,0.72rem); opacity:0.7; text-align:center; margin:2px 0 4px; }
+  .chart-guide-link{ font-size:0.72rem; font-weight:normal; color:#fff; opacity:0.85; margin-left:8px; }
+  table.chart-table td{ cursor:pointer; }
+  table.chart-table td:active{ outline:2px solid #fff; outline-offset:-2px; }
+  .modal-explain .guide-link{ display:inline-block; margin-top:8px; color:var(--accent); }
   .menu-btn-sub{
     display:block;
     margin-top:4px;
@@ -598,9 +609,8 @@ footer .footer-links a:not(:first-child) {
         "icon   buttons"
         "stats  buttons"
         "sub    buttons"
-        "disc   backup"
-        "reset  backup";
-      grid-template-rows:auto auto 1fr auto auto;
+        "disc   buttons";
+      grid-template-rows:auto auto auto 1fr;
       column-gap:18px;
       align-content:start;
       align-items:start;
@@ -609,10 +619,10 @@ footer .footer-links a:not(:first-child) {
     #menuView > .menu-stats{ grid-area:stats; margin-bottom:4px; }
     #menuView > .menu-stats-sub{ grid-area:sub; margin-top:0; margin-bottom:0; }
     #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0 0; font-size:0.6rem; }
-    #menuView > .menu-reset{ grid-area:reset; justify-self:center; margin:4px 0 0 0; }
     #menuView > .menu-buttons{ grid-area:buttons; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
-    #menuView > .menu-backup-row{ grid-area:backup; margin-bottom:0; }
     #menuView .menu-btn{ padding:8px 6px; }
+    #menuView .menu-row{ display:contents; }
+    #menuView #btnGoRules{ grid-column:1 / -1; }
     #menuView .menu-btn-sub{ font-size:0.66em; margin-top:2px; }
   }
   /* 横向きのスマホ: 手札と回答ボタンを横に並べる */
@@ -682,24 +692,22 @@ footer .footer-links a:not(:first-child) {
       <span data-i18n="mReview">復習</span>
       <span class="menu-btn-sub" id="btnReviewSub">今日の復習 0問</span>
     </button>
-    <button class="menu-btn secondary" id="btnGoChart">
-      <span data-i18n="mChart">戦略表</span>
-      <span class="menu-btn-sub" data-i18n="mChartSub">基本戦略の全パターン一覧</span>
-    </button>
+    <!-- 「調べる・学ぶ」: アプリ内の早見表と、理由を読む解説ページを横に並べる -->
+    <div class="menu-row">
+      <button class="menu-btn secondary" id="btnGoChart">
+        <span data-i18n="mChart">戦略表</span>
+        <span class="menu-btn-sub" data-i18n="mChartSub">全パターン一覧</span>
+      </button>
+      <a class="menu-btn secondary" id="btnGoGuide" href="./guide.html" data-page="guide.html">
+        <span data-i18n="mGuide">攻略ガイド</span>
+        <span class="menu-btn-sub" data-i18n="mGuideSub">判断の理由を解説</span>
+      </a>
+    </div>
     <button class="menu-btn secondary" id="btnGoRules">
-      <span data-i18n="mRules">ハウスルール設定</span>
-      <span class="menu-btn-sub" data-i18n="mRulesSub">S17/H17・DAS・サレンダーなどのルールを変更</span>
+      <span data-i18n="mRules">設定</span>
+      <span class="menu-btn-sub" data-i18n="mRulesSub">ハウスルール・進捗の保存とリセット</span>
     </button>
   </div>
-
-
-  <div class="menu-backup-row">
-    <button class="menu-btn secondary menu-backup-btn" id="exportProgressBtn" data-i18n="export">進捗をエクスポート</button>
-    <button class="menu-btn secondary menu-backup-btn" id="importProgressBtn" data-i18n="import">進捗をインポート</button>
-    <input type="file" id="importFileInput" accept="application/json" style="display:none;">
-  </div>
-
-  <div class="menu-reset" id="resetStatsBtn" data-i18n="reset">統計・復習履歴・設定をリセット</div>
 
   <p class="disclaimer" data-i18n="disclaimer">当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。</p>
 
@@ -759,15 +767,17 @@ footer .footer-links a:not(:first-child) {
     <span><i class="swatch" style="background:#8a4fc4">P</i><span data-i18n="a_split">スプリット</span></span>
     <span><i class="swatch" style="background:#6b6b6b">R</i><span data-i18n="a_surrender">サレンダー</span></span>
   </div>
+  <div class="chart-hint" data-i18n="chartHint">マスをタップすると、その判断の理由を表示します</div>
   <div id="chartContent"></div>
 </div>
 
 <div class="view" id="rulesView">
   <div class="play-header">
     <button class="back-btn" id="backFromRules" data-i18n="menu">メニュー</button>
-    <span class="mode-badge" data-i18n="mRules">ハウスルール設定</span>
+    <span class="mode-badge" data-i18n="mRules">設定</span>
   </div>
   <div class="rules-panel-page">
+    <div class="settings-title" data-i18n="rulesTitle">ハウスルール</div>
     <div class="rule-row">
       <span class="rule-label" data-i18n="rSoft17">ディーラーのソフト17</span>
       <div class="toggle-group" data-rule="soft17">
@@ -807,6 +817,15 @@ footer .footer-links a:not(:first-child) {
     <div class="rule-note" data-i18n="ruleNote">
       S17/H17・DAS・サレンダー・ダブルダウン制限の有無で判断が変わるマスがあります。このアプリの基本戦略は4〜8デッキ用です（4〜8デッキの間では判断はほぼ同じため、デッキ数は参考表示です）。1〜2デッキのテーブルでは一部の判断が変わるのでご注意ください。設定変更はランダム出題・復習・戦略表すべてに反映されます。
     </div>
+
+    <div class="settings-title" data-i18n="dataTitle">進捗データ</div>
+    <p class="rule-note" data-i18n="dataNote">成績と復習リストは、この端末のブラウザに保存されています。機種変更などで別の端末に移すときは、エクスポートしたファイルを新しい端末でインポートしてください。</p>
+    <div class="menu-backup-row">
+      <button class="menu-btn secondary menu-backup-btn" id="exportProgressBtn" data-i18n="export">進捗をエクスポート</button>
+      <button class="menu-btn secondary menu-backup-btn" id="importProgressBtn" data-i18n="import">進捗をインポート</button>
+      <input type="file" id="importFileInput" accept="application/json" style="display:none;">
+    </div>
+    <div class="menu-reset" id="resetStatsBtn" role="button" tabindex="0" data-i18n="reset">統計・復習履歴・設定をリセット</div>
   </div>
 </div>
 
@@ -816,6 +835,14 @@ footer .footer-links a:not(:first-child) {
     <div class="modal-hand" id="modalHand"></div>
     <div class="modal-explain" id="modalExplain"></div>
     <button class="next-btn" id="nextBtn" data-i18n="next">次の問題 &#x2192;</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cellModalOverlay">
+  <div class="modal-box">
+    <div class="modal-title" id="cellModalTitle"></div>
+    <div class="modal-explain" id="cellModalExplain"></div>
+    <button class="modal-close-btn" id="cellModalClose" data-i18n="close">閉じる</button>
   </div>
 </div>
 
@@ -891,8 +918,11 @@ I18N.en = {
   about: 'About',
   mPlay: 'Random practice', mPlaySub: 'Random questions from every pattern (due reviews mixed in)',
   mReview: 'Review',
-  mChart: 'Strategy chart', mChartSub: 'Every basic strategy decision at a glance',
-  mRules: 'House rules', mRulesSub: 'Change S17/H17, DAS, surrender and more',
+  mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
+  mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
+  rulesTitle: 'House rules', dataTitle: 'Progress data',
+  dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
+  chartHint: 'Tap a cell to see why',
   export: 'Export progress', import: 'Import progress',
   reset: 'Reset stats, review history and settings',
   disclaimer: 'This site is for learning and entertainment only. It does not encourage gambling with real money.',
@@ -921,8 +951,11 @@ I18N.es = {
   about: 'Acerca de',
   mPlay: 'Práctica aleatoria', mPlaySub: 'Preguntas aleatorias de todos los casos (incluye repasos pendientes)',
   mReview: 'Repaso',
-  mChart: 'Tabla de estrategia', mChartSub: 'Todas las decisiones de la estrategia básica de un vistazo',
-  mRules: 'Reglas de la casa', mRulesSub: 'Cambia S17/H17, DAS, rendición y más',
+  mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
+  mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
+  rulesTitle: 'Reglas de la casa', dataTitle: 'Datos de progreso',
+  dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
+  chartHint: 'Toca una casilla para ver el porqué',
   export: 'Exportar progreso', import: 'Importar progreso',
   reset: 'Restablecer estadísticas, historial de repaso y ajustes',
   disclaimer: 'Este sitio es solo para aprendizaje y entretenimiento. No fomenta las apuestas con dinero real.',
@@ -951,8 +984,11 @@ I18N['zh-Hant'] = {
   about: '關於',
   mPlay: '隨機練習', mPlaySub: '從所有牌型隨機出題（也會混入到期的複習題）',
   mReview: '複習',
-  mChart: '策略表', mChartSub: '一覽基本策略的所有判斷',
-  mRules: '賭場規則設定', mRulesSub: '變更S17/H17、DAS、投降等規則',
+  mChart: '策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
+  mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
+  rulesTitle: '賭場規則', dataTitle: '進度資料',
+  dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
+  chartHint: '點選格子即可查看判斷理由',
   export: '匯出進度', import: '匯入進度',
   reset: '重設成績、複習紀錄與設定',
   disclaimer: '本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。',
@@ -1922,15 +1958,16 @@ const actionClassMap = { hit:'act-hit', stand:'act-stand', double:'act-double', 
 const actionShortMap = { hit:'H', stand:'S', double:'D', split:'P', surrender:'R' };
 const dealerCols = [2,3,4,5,6,7,8,9,10,'A'];
 
-function buildChartTable(title, rows, getMeta){
-  let html = '<div class="chart-title">'+title+'</div><div class="chart-wrap"><table class="chart-table"><thead><tr><th>'+L('あなたの手', 'Your hand', 'Tu mano', '你的手牌')+'</th>';
+function buildChartTable(title, rows, getMeta, cat, guidePage){
+  const guideLink = '<a class="chart-guide-link" href="' + LANG_DIR[LANG] + guidePage + '">' + L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →') + '</a>';
+  let html = '<div class="chart-title">'+title+guideLink+'</div><div class="chart-wrap"><table class="chart-table"><thead><tr><th>'+L('あなたの手', 'Your hand', 'Tu mano', '你的手牌')+'</th>';
   dealerCols.forEach(c => { html += '<th>'+c+'</th>'; });
   html += '</tr></thead><tbody>';
   rows.forEach(row => {
     html += '<tr><th>'+row.label+'</th>';
     dealerCols.forEach(c => {
       const meta = getMeta(row.value, c);
-      html += '<td class="'+actionClassMap[meta.action]+'">'+actionShortMap[meta.action]+'</td>';
+      html += '<td class="'+actionClassMap[meta.action]+'" data-cat="'+cat+'" data-val="'+row.value+'" data-dv="'+c+'" data-label="'+row.label+'">'+actionShortMap[meta.action]+'</td>';
     });
     html += '</tr>';
   });
@@ -1949,22 +1986,59 @@ function renderChart(){
   html += buildChartTable(L('ハードハンド', 'Hard hands', 'Manos duras', '硬牌'), hardRows, (total, col) => {
     const dv = col==='A' ? 'A' : col;
     return correctActionForHard(total, dv);
-  });
+  }, 'hard', 'hard-hands.html');
   html += buildChartTable(L('ソフトハンド', 'Soft hands', 'Manos blandas', '軟牌'), softRows, (total, col) => {
     const dv = col==='A' ? 'A' : col;
     return correctActionForSoft(total, dv);
-  });
+  }, 'soft', 'soft-hands.html');
   html += buildChartTable(L('ペア', 'Pairs', 'Parejas', '對子'), pairRows, (rv, col) => {
     const dv = col==='A' ? 'A' : col;
     return correctActionForPair(rv, dv);
-  });
+  }, 'pair', 'pairs.html');
 
   document.getElementById('chartContent').innerHTML = html;
 }
 
+// ---------- 戦略表のマスをタップしたときの理由表示 ----------
+const cellModalOverlay = document.getElementById('cellModalOverlay');
+const GUIDE_PAGE = { hard:'hard-hands.html', soft:'soft-hands.html', pair:'pairs.html' };
+document.getElementById('chartContent').addEventListener('click', (e) => {
+  const td = e.target.closest('td[data-cat]');
+  if(!td) return;
+  const cat = td.dataset.cat;
+  const val = (td.dataset.val === 'A') ? 'A' : parseInt(td.dataset.val, 10);
+  const dv = (td.dataset.dv === 'A') ? 'A' : parseInt(td.dataset.dv, 10);
+  const meta = cat === 'pair' ? correctActionForPair(val, dv) : cat === 'soft' ? correctActionForSoft(val, dv) : correctActionForHard(val, dv);
+  const handName = (cat === 'hard' ? L('ハード ','Hard ','Dura ','硬') : '') + td.dataset.label;
+  document.getElementById('cellModalTitle').textContent =
+    handName + ' vs ' + td.dataset.dv + ' → ' + actionLabel(meta.action);
+  const expl = document.getElementById('cellModalExplain');
+  expl.innerHTML = '';
+  expl.appendChild(document.createTextNode(meta.rule));
+  const ctx = document.createElement('span');
+  ctx.className = 'rule-context';
+  ctx.textContent = L('判定ルール: ','Rules: ','Reglas: ','規則：') + ruleSummaryText();
+  expl.appendChild(ctx);
+  const a = document.createElement('a');
+  a.className = 'guide-link';
+  a.href = LANG_DIR[LANG] + GUIDE_PAGE[cat];
+  a.textContent = L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →');
+  expl.appendChild(a);
+  cellModalOverlay.classList.add('show');
+});
+document.getElementById('cellModalClose').addEventListener('click', () => cellModalOverlay.classList.remove('show'));
+cellModalOverlay.addEventListener('click', (e) => { if(e.target === cellModalOverlay) cellModalOverlay.classList.remove('show'); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') cellModalOverlay.classList.remove('show'); });
+document.getElementById('resetStatsBtn').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.target.click(); }
+});
+
 refreshToggleUI();
 updateSurrenderVisibility();
 updateMenuStats();
+
+// 解説ページなどから「#chart」付きで開かれたときは、戦略表を直接表示する
+if(location.hash === '#chart'){ showView('chart'); renderChart(); }
 
 // ---------- Export / Import wiring ----------
 const exportBtn = document.getElementById('exportProgressBtn');
