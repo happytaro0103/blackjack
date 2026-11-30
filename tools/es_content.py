@@ -290,6 +290,7 @@ C["privacy-policy.html"] = ("Política de privacidad", "Política de privacidad 
 <h2>7. Descargo de responsabilidad</h2>
 <p>Procuramos que la información de este sitio sea correcta, pero no garantizamos su exactitud ni que esté completa.</p>
 <p>El responsable de este sitio no acepta ninguna responsabilidad por los daños derivados de su uso.</p>
+<p>La estrategia básica que se explica en este sitio es una forma de reducir las pérdidas a largo plazo; no garantiza ganar ni obtener beneficios. El responsable de este sitio no se hace responsable de los resultados de apuestas u otras actividades basadas en la información de este sitio, incluidas las pérdidas económicas.</p>
 
 <h2>8. Enlaces externos</h2>
 <p>Este sitio puede contener enlaces a sitios externos. No somos responsables de la información ni de los servicios que ofrezcan.</p>
@@ -300,7 +301,7 @@ C["privacy-policy.html"] = ("Política de privacidad", "Política de privacidad 
 <h2>10. Contacto</h2>
 <p>Para preguntas sobre esta política, usa el medio de contacto (GitHub Issues) indicado en la <a href="./contact.html">página de contacto</a>. Las publicaciones en GitHub Issues son públicas y se gestionan según la política de privacidad de GitHub.</p>
 
-<p class="enacted-date">Establecida: 11 de julio de 2026<br>Última actualización: 29 de noviembre de 2026</p>
+<p class="enacted-date">Establecida: 11 de julio de 2026<br>Última actualización: 30 de noviembre de 2026</p>
 """)
 
 C["contact.html"] = ("Contacto", "Cómo contactar con el Entrenador de estrategia básica de blackjack. Los informes de errores y comentarios son bienvenidos en GitHub Issues.", """
