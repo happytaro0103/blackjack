@@ -968,12 +968,13 @@ footer .footer-links a:not(:first-child) {
     .table-area > .hand-player .row-label{ color:var(--muted); }
   }
 
-  /* サレンダーありで回答ボタンが5つのとき（縦向き）: 上の段に3つ、下の段に2つ並べて、2段に収める */
+  /* サレンダーありで回答ボタンが5つのとき（縦向き）: 上の段に2つ、下の段に3つ並べて、2段に収める */
   @media (orientation:portrait){
     .choices.five{ grid-template-columns:repeat(6,1fr); }
-    .choices.five > button.choice{ grid-column:span 2; font-size:clamp(0.78rem,3.4vw,0.95rem); padding:6px 2px; }
-    .choices.five > button.choice[data-action="split"], .choices.five > button.choice[data-action="surrender"],
-    .choices.five > button.choice[data-paction="split"], .choices.five > button.choice[data-paction="surrender"]{ grid-column:span 3; }
+    .choices.five > button.choice{ grid-column:span 2; font-size:clamp(0.74rem,3.4vw,0.95rem); padding:6px 2px; }
+    /* よく使うヒット・スタンドは上の段に大きく、ダブルダウン・スプリット・サレンダーは下の段に3つ */
+    .choices.five > button.choice[data-action="hit"], .choices.five > button.choice[data-action="stand"],
+    .choices.five > button.choice[data-paction="hit"], .choices.five > button.choice[data-paction="stand"]{ grid-column:span 3; font-size:clamp(0.85rem,2.3vw,1rem); }
   }
 </style>
 </head>
