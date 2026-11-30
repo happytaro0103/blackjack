@@ -5,8 +5,7 @@ body{
   background:var(--bg); color:#fff; line-height:1.85;
   font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
   /* 画面の高さを数値で指定せず、画面の四辺に合わせる（ホーム画面から開いたときの余白対策） */
-  position:fixed; top:0; right:0; left:0; height:auto;
-  bottom:calc(0px - var(--pwa-gap, 0px)); /* ホーム画面アプリで画面下まで伸ばす（各ページの head の script を参照） */
+  position:fixed; top:0; right:0; bottom:0; left:0; height:auto;
   display:flex; flex-direction:column;
   padding:8px 10px;
   padding-top:calc(env(safe-area-inset-top) + 8px);
