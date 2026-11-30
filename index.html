@@ -1114,6 +1114,7 @@ footer .footer-links a:not(:first-child) {
     #menuView > .menu-icon{ width:min(18vh,64px); height:min(18vh,64px); margin:0 0 6px; }
     #menuView > .disclaimer{ margin:4px 0 0; line-height:1.4; }
   }
+  .p-miss-item-hand{ font-size:0.85em; color:var(--muted); margin:-2px 0 6px; }
 </style>
 </head>
 <body>
@@ -2937,8 +2938,13 @@ function pLogDecision(hand, action, correct, ok, note){
 }
 // 記録から、今の言語で文章を作る
 function pMissCards(m){ return m.hc.map(c => c.rank).join(L('・', '-', '-', '・', '-')); }
+// ランダム出題の結果と同じ形（あなた: ハード 12（10・2） ／ ディーラー: 6）
 function pMissHand(m){
-  return L('あなた: ', 'You: ', 'Tú: ', '你：', '나: ') + pTotalText(m.hc) + L('（', ' (', ' (', '（', ' (') + m.hc.map(c => c.rank).join(L('・', ', ', ', ', '、', ', ')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：', ') / 딜러: ') + m.dealerCard.rank;
+  const t = handValue(m.hc);
+  const label = m.can.split ? L('ペア', 'Pair', 'Pareja', '對子', '페어')
+    : (t.soft && t.total >= 13) ? L('ソフト ', 'Soft ', 'Blanda ', '軟', '소프트 ') + t.total
+    : L('ハード ', 'Hard ', 'Dura ', '硬', '하드 ') + t.total;
+  return L('あなた: ', 'You: ', 'Tú: ', '你：', '나: ') + label + L('（', ' (', ' (', '（', ' (') + m.hc.map(c => c.rank).join(L('・', ', ', ', ', '、', ', ')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：', ') / 딜러: ') + m.dealerCard.rank;
 }
 function pMissExplain(m){
   const c = pCorrectCore({ cards: m.hc, fromSplit: m.fromSplit }, dealerCode(m.dealerCard), m.can);
@@ -3079,7 +3085,7 @@ function pShowAllMisses(){
   r.className = 'modal-result';
   r.textContent = L('この勝負の判断（' + P.roundCorrect + '/' + P.decisions + ' 正解）', 'Decisions this hand (' + P.roundCorrect + '/' + P.decisions + ' correct)', 'Decisiones en esta mano (' + P.roundCorrect + '/' + P.decisions + ' correctas)', '本局判斷（' + P.decisions + '次中答對' + P.roundCorrect + '次）', '이번 판의 판단 (' + P.roundCorrect + '/' + P.decisions + ' 정답)');
   document.getElementById('pModalHand').textContent = '';
-  document.getElementById('pModalExplain').innerHTML = P.mistakes.map(m => '<div class="p-miss-item ' + (m.ok ? 'ok' : 'ng') + '"><div class="p-miss-item-head">' + pDecisionLine(m) + '</div>' + pMissExplain(m) + '</div>').join('');
+  document.getElementById('pModalExplain').innerHTML = P.mistakes.map(m => '<div class="p-miss-item ' + (m.ok ? 'ok' : 'ng') + '"><div class="p-miss-item-head">' + pDecisionLine(m) + '</div><div class="p-miss-item-hand">' + pMissHand(m) + '</div>' + pMissExplain(m) + '</div>').join('');
   pModalShown = { all: true };
   pModalOverlay.classList.add('show');
 }
