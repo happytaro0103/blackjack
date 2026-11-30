@@ -19,7 +19,9 @@ body{
 header.site{ flex-shrink:0; width:100%; max-width:720px; margin:0 auto 6px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
 
 header.site a{ color:#fff; text-decoration:none; font-weight:bold; }
-header.site .site-title{ font-size:clamp(0.85rem,2.2vw,1.15rem); line-height:1.4; font-weight:bold; }
+header.site .site-title{ font-size:clamp(0.85rem,2.2vw,1.15rem); line-height:normal; font-weight:bold; }
+@media (orientation:portrait) and (max-height:640px){ header.site{ gap:4px; } }
+@media (orientation:landscape) and (max-height:520px){ header.site{ gap:4px; } header.site .site-title{ font-size:0.78rem; } }
 /* 「メニュー」ボタンとページ名（トレーナーの戦略表・設定などの画面と同じ見た目） */
 header.site .play-header{ width:100%; display:flex; align-items:center; justify-content:space-between; line-height:normal; }
 header.site .back-btn{ padding:6px 12px; font-size:clamp(0.68rem,1.8vw,0.8rem); border-radius:8px; background:rgba(255,255,255,0.15); color:#fff; font-weight:bold; text-decoration:none; }
@@ -44,10 +46,11 @@ footer{
   flex-shrink:0; width:100%;
   background:rgba(10,61,46,0.95);
   border-top:1px solid rgba(255,255,255,0.15);
-  padding:10px 16px; margin-top:8px; text-align:center;
-  padding-bottom:max(18px, env(safe-area-inset-bottom));
+  padding:8px 12px; margin-top:6px; text-align:center;
+  padding-bottom:max(16px, env(safe-area-inset-bottom));   /* トレーナーのフッターと同じ余白 */
+  line-height:normal;
 }
-footer .footer-links{ display:flex; justify-content:center; align-items:center; flex-wrap:wrap; row-gap:4px; margin:0; font-size:0.8rem; line-height:1.6; }
+footer .footer-links{ display:flex; justify-content:center; align-items:center; flex-wrap:wrap; row-gap:4px; margin:0; font-size:0.8rem; line-height:normal; }
 footer .footer-links a{ color:rgba(255,255,255,0.85); text-decoration:underline; white-space:nowrap; }
 footer .footer-links a:not(:first-child){ border-left:1px solid rgba(255,255,255,0.35); padding-left:14px; margin-left:14px; }
 @media (max-width:400px){
@@ -58,7 +61,7 @@ footer .footer-links a:not(:first-child){ border-left:1px solid rgba(255,255,255
   footer .footer-links:has(a:nth-child(4)) a{ border-left:none; padding-left:0; margin-left:0; text-align:center; }
 }
 /* フッター: リンクと言語の選択 */
-footer{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:18px; row-gap:6px; }
+footer{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:18px; row-gap:4px; }
 .lang-picker{ display:inline-flex; align-items:center; gap:5px; color:rgba(255,255,255,0.85); font-size:0.8rem; cursor:pointer; }
 .lang-picker select{ background:rgba(0,0,0,0.25); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:6px; padding:3px 6px; font-size:0.8rem; font-family:inherit; }
 .lang-picker select option{ color:#000; }

@@ -286,6 +286,12 @@
     justify-content:space-between;
     margin-bottom:6px;
     flex-shrink:0;
+    /* 戦略表・設定などをスクロールしても「メニュー」と画面名の行は上に残す（解説ページなどのヘッダーと同じ） */
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:#0a3d2e;
+    padding-bottom:4px;
   }
   .back-btn{
     padding:6px 12px;
