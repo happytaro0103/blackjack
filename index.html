@@ -988,6 +988,16 @@ footer .footer-links a:not(:first-child) {
   .p-status .p-miss-banner{ display:inline-flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:700; color:#ff9a94; }
   .p-why{ white-space:nowrap; font:inherit; font-size:0.72rem; font-weight:600; color:#ff9a94; background:transparent; border:1px solid rgba(255,154,148,0.5); border-radius:999px; padding:1px 9px; margin-left:4px; cursor:pointer; }
   .p-why:active{ background:rgba(255,154,148,0.15); }
+
+  /* ボタンの塗りつぶしを控えめに: 白の塗りつぶしは「選択中」の表示（設定の選択肢・戦略表の見出し）だけに使い、
+     ほかのボタンは半透明の白を重ねたトーンでそろえる（暗い画面で眩しくならないように）。
+     いちばん使うボタン（ランダム出題・次の問題・次の勝負）は、少しだけ濃くして区別する */
+  .menu-btn:not(.secondary), .next-btn{ background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.26); box-shadow:none; }
+  .menu-btn:not(.secondary) .menu-btn-sub{ opacity:0.75; }
+  button.choice{ background:rgba(255,255,255,0.11); color:#fff; border:1px solid rgba(255,255,255,0.2); box-shadow:none; }
+  button.choice:active, .next-btn:active, .menu-btn:active{ background:rgba(255,255,255,0.22); }
+  /* 小窓の中の「次の問題」は、下の文字が透けないよう同じ見た目の不透明な色にする */
+  .modal-box .next-btn{ background:#30604f; border-color:rgba(255,255,255,0.26); }
 </style>
 </head>
 <body>
