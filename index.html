@@ -931,6 +931,7 @@ footer .footer-links a:not(:first-child) {
   .p-status .p-head{ font-size:1.05rem; font-weight:700; color:#fff; }
   .p-status .p-head.good{ color:var(--correct); }
   .p-status .p-sub{ font-size:0.72rem; color:var(--muted); }
+  .p-status .p-miss{ color:#ff9a94; }
   #pChoices .p-next{ grid-column:1 / -1; }
   #pChoices button.choice:disabled{ opacity:0.35; }
   @media (orientation:landscape) and (max-height:520px){
@@ -2470,7 +2471,7 @@ document.getElementById('deckSelect').addEventListener('change', updateRulesChip
 
 // ---------- 実践モード（1回の勝負を最後までプレイする） ----------
 // ・カードは毎回ランダムに引く（4〜8デッキに近い確率）。チップ・賭け金は扱わず、勝ち負けの回数だけを記録する
-// ・判断のたびに基本戦略と照らし合わせ、間違えたらその場で正解を見せて、正しい手で続ける
+// ・判断のたびに基本戦略と照らし合わせ、間違えたらその場で正解を見せる。勝負は自分が選んだ手のまま続ける（間違えた結果どうなるかも分かるように）
 // ・ディーラーは表向きのカードがA・10のとき、伏せ札でブラックジャックかどうかを先に確認する（ピーク）。インシュランスは扱わない
 const pDealerCardsEl = document.getElementById('pDealerCards');
 const pDealerTotalEl = document.getElementById('pDealerTotal');
@@ -2609,7 +2610,7 @@ function pNewRound(){
   pToken++;
   pModalOverlay.classList.remove('show');
   P = { dealer:[drawCard(), drawCard()], hands:[{ cards:[drawCard(), drawCard()], fromSplit:false, doubled:false, done:false, result:null }],
-        active:0, phase:'player', decisions:0, roundCorrect:0, note:'' };
+        active:0, phase:'player', decisions:0, roundCorrect:0, mistakes:[], note:'' };
   pBusy = false;
   const dealerBJ = isBlackjack(P.dealer);
   const playerBJ = isBlackjack(P.hands[0].cards);
@@ -2658,8 +2659,9 @@ function pAct(action){
     document.getElementById('pModalExplain').innerHTML = correct.rule
       + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText() + (note ? '<br>' + note : '') + '</span>';
     const cont = document.getElementById('pContinueBtn');
-    cont.textContent = L(actionLabel(correct.action) + ' で続ける →', 'Continue with ' + actionLabel(correct.action) + ' →', 'Seguir con ' + actionLabel(correct.action) + ' →', '以' + actionLabel(correct.action) + '繼續 →');
-    cont.dataset.action = correct.action;
+    cont.textContent = L('このまま ' + actionLabel(action) + ' で続ける →', 'Keep going with ' + actionLabel(action) + ' →', 'Seguir con ' + actionLabel(action) + ' →', '照原本的' + actionLabel(action) + '繼續 →');
+    cont.dataset.action = action;
+    P.mistakes.push({ chosen: action, correct: correct.action });
     pModalOverlay.classList.add('show');
   }
   saveState();
@@ -2780,10 +2782,15 @@ function pFinish(){
   if(handValue(P.dealer).total > 21 && P.hands.some(h => h.result === 'win')) head += L('（ディーラーがバースト）', ' (dealer bust)', ' (el crupier se pasa)', '（莊家爆牌）');
   const judge = P.decisions === 0 ? ''
     : L('この勝負の判断: ' + P.roundCorrect + '/' + P.decisions + ' 正解', 'Decisions this hand: ' + P.roundCorrect + '/' + P.decisions + ' correct', 'Decisiones en esta mano: ' + P.roundCorrect + '/' + P.decisions + ' correctas', '本局判斷：' + P.decisions + '次中答對' + P.roundCorrect + '次');
+  // 間違えた判断を振り返れるように一覧にする
+  const miss = P.mistakes.map(m => L(actionLabel(m.chosen) + '（正解は ' + actionLabel(m.correct) + '）', actionLabel(m.chosen) + ' (right play: ' + actionLabel(m.correct) + ')', actionLabel(m.chosen) + ' (lo correcto: ' + actionLabel(m.correct) + ')', actionLabel(m.chosen) + '（正確是' + actionLabel(m.correct) + '）'))
+    .join(L('、', ', ', ', ', '、'));
+  const missLine = miss ? L('間違えた判断: ', 'Mistakes: ', 'Errores: ', '判斷錯誤：') + miss : '';
   const good = results.some(r => r === 'win' || r === 'bj');
   pStatusEl.innerHTML = '<span class="p-head' + (good ? ' good' : '') + '">' + head + '</span>'
     + (P.note ? '<span class="p-sub">' + P.note + '</span>' : '')
-    + (judge ? '<span class="p-sub">' + judge + '</span>' : '');
+    + (judge ? '<span class="p-sub">' + judge + '</span>' : '')
+    + (missLine ? '<span class="p-sub p-miss">' + missLine + '</span>' : '');
   saveState();
   pUpdateStats();
   pRender();
