@@ -119,3 +119,9 @@ footer .footer-links a{ text-decoration:none; color:var(--muted); }
 footer .footer-links a:not(:first-child){ border-left-color:var(--border); padding-left:12px; margin-left:12px; }
 .lang-picker{ color:var(--muted); }
 .lang-picker select{ background:var(--surface); border-color:var(--border); border-radius:8px; }
+
+/* プルダウンを押したときの青い枠（ブラウザ標準のフォーカス表示）を出さない。
+   キーボードで操作できるパソコンでは、金色の控えめな枠で今の位置を示す */
+select{ -webkit-tap-highlight-color:transparent; }
+select:focus{ outline:none; }
+@media (hover:hover) and (pointer:fine){ select:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; } }
