@@ -902,9 +902,61 @@ footer .footer-links a:not(:first-child) {
     #menuView > .menu-gear{ grid-area:gear; justify-self:start; position:static; }
     #menuView > .menu-gear .gear-label{ display:inline; font-size:0.78rem; }
     #menuView > .menu-buttons{ grid-area:buttons; align-self:center; grid-template-columns:1fr 1fr; gap:8px; margin:0; }
-    #menuView > .menu-buttons > #btnGoPlay, #menuView > .menu-buttons > #btnGoReview{ grid-column:1 / -1; }
+    #menuView > .menu-buttons > #btnGoPlay{ grid-column:1 / -1; }
     #menuView .menu-btn{ padding:10px 8px; }
     #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0; font-size:0.6rem; }
+  }
+
+  /* ===== 実践モード ===== */
+  .card.back{ background:repeating-linear-gradient(45deg,#1f6d53 0 6px,#185a43 6px 12px); border:4px solid #f7f4ec; box-sizing:border-box; }
+  #practiceView .cards-row{ flex-wrap:nowrap; gap:0; }
+  #practiceView .cards-row .card + .card{ margin-left:-22px; }
+  #practiceView .cards-row.tight .card + .card{ margin-left:-40px; }
+  #practiceView .cards-row .card{ box-shadow:-2px 4px 12px rgba(0,0,0,0.3); }
+  .p-total{ color:#fff; font-weight:700; margin-left:4px; }
+  .phands{ display:flex; justify-content:center; gap:14px; }
+  .phand{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:4px 6px 6px; border-radius:14px; border:1px solid transparent; transition:opacity .2s; }
+  .phands.split .phand{ opacity:0.6; }
+  .phands.split .phand.active{ opacity:1; border-color:var(--accent); background:rgba(242,193,78,0.08); }
+  .phands.split .phand[class*="res-"]{ opacity:1; }
+  .phands.split .card{ width:52px; height:76px; padding:3px 5px; }
+  .phands.split .card .rank-top, .phands.split .card .rank-bottom{ font-size:0.9rem; }
+  .phands.split .card .suit-mid{ font-size:1.3rem; }
+  .phands.split .cards-row .card + .card{ margin-left:-18px; }
+  .p-outcome{ font-size:0.72rem; font-weight:700; padding:2px 10px; border-radius:999px; background:var(--surface-2); }
+  .phand.res-win .p-outcome, .phand.res-bj .p-outcome{ background:var(--correct); color:#08301c; }
+  .phand.res-lose .p-outcome, .phand.res-bust .p-outcome, .phand.res-surrender .p-outcome{ background:rgba(232,99,95,0.85); color:#fff; }
+  .p-status{ min-height:2.6em; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+  .p-status .p-head{ font-size:1.05rem; font-weight:700; color:#fff; }
+  .p-status .p-head.good{ color:var(--correct); }
+  .p-status .p-sub{ font-size:0.72rem; color:var(--muted); }
+  #pChoices .p-next{ grid-column:1 / -1; }
+  #pChoices button.choice:disabled{ opacity:0.35; }
+  @media (orientation:landscape) and (max-height:520px){
+    #practiceView .hand-player{ overflow:hidden; }
+    .phands{ gap:8px; }
+    .phands.split .card{ width:auto; height:min(26vh,96px); aspect-ratio:68/98; }
+    .p-status{ min-height:0; }
+    .p-status .p-head{ font-size:0.9rem; }
+    .p-status .p-sub{ font-size:0.62rem; }
+    #pChoices .p-next{ min-height:44px; }
+  }
+
+  /* 実践モード: 小さい画面・横向きの調整 */
+  @media (orientation:portrait) and (max-height:640px){
+    #practiceView .table-area{ gap:2px; }
+    .p-status{ min-height:1.6em; }
+    #practiceView .row-label{ margin-bottom:0; }
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    #practiceView .hand-dealer{ overflow:hidden; }
+    #practiceView .row-label{ white-space:nowrap; font-size:0.68rem; }
+    #practiceView .cards-row.c3 .card + .card{ margin-left:-40px; }
+    #practiceView .cards-row.tight .card + .card{ margin-left:-52px; }
+  }
+  /* 横向きで幅が狭いとき（小さいスマホ・長い言語）: 小さいボタンの説明文を省いて高さを抑える */
+  @media (orientation:landscape) and (max-height:520px) and (max-width:700px){
+    #menuView .menu-row .menu-btn-sub{ display:none; }
   }
 </style>
 </head>
@@ -936,10 +988,16 @@ footer .footer-links a:not(:first-child) {
       <span data-i18n="mPlay">ランダム出題</span>
       <span class="menu-btn-sub" data-i18n="mPlaySub">全パターンからランダムに出題（復習期日の問題も混在）</span>
     </button>
-    <button class="menu-btn secondary" id="btnGoReview">
-      <span data-i18n="mReview">復習</span>
-      <span class="menu-btn-sub" id="btnReviewSub">今日の復習 0問</span>
-    </button>
+    <div class="menu-row">
+      <button class="menu-btn secondary" id="btnGoPractice">
+        <span data-i18n="mPractice">実践モード</span>
+        <span class="menu-btn-sub" data-i18n="mPracticeSub">勝負の最後までプレイ</span>
+      </button>
+      <button class="menu-btn secondary" id="btnGoReview">
+        <span data-i18n="mReview">復習</span>
+        <span class="menu-btn-sub" id="btnReviewSub">今日の復習 0問</span>
+      </button>
+    </div>
     <!-- 「調べる・学ぶ」: アプリ内の早見表と、理由を読む解説ページを横に並べる -->
     <div class="menu-row">
       <button class="menu-btn secondary" id="btnGoChart">
@@ -997,6 +1055,39 @@ footer .footer-links a:not(:first-child) {
   <div class="review-empty" id="reviewEmpty">
     <p id="reviewEmptyText" data-i18n="reviewNone">復習待ちの問題はありません。<br>間違えた問題はここに自動的に追加されます。</p>
     <button class="next-btn" id="reviewEmptyBackBtn" style="max-width:280px;" data-i18n="menu">メニュー</button>
+  </div>
+</div>
+
+<div class="view" id="practiceView">
+  <div class="play-header">
+    <button class="back-btn" id="backFromPractice" data-i18n="menu">メニュー</button>
+    <button class="rules-chip" type="button" data-open-rules><span class="gear" aria-hidden="true">&#9881;</span><span class="rules-chip-text"></span></button>
+    <span class="mode-badge" data-i18n="mPractice">実践モード</span>
+  </div>
+
+  <div class="stats">
+    <span><span data-i18n="pHands">勝負</span>: <b id="pStatHands">0</b></span>
+    <span><span data-i18n="pRecord">勝・負・分</span>: <b id="pStatRecord">0・0・0</b></span>
+    <span><span data-i18n="pAcc">判断の正解率</span>: <b id="pStatAcc">-</b></span>
+  </div>
+
+  <div class="table-area practice-table" id="pTable">
+    <div class="hand hand-dealer">
+      <div class="row-label"><span data-i18n="pDealer">ディーラー</span> <b class="p-total" id="pDealerTotal"></b></div>
+      <div class="cards-row" id="pDealerCards"></div>
+    </div>
+    <div class="hand hand-player">
+      <div class="phands" id="pHands"></div>
+    </div>
+    <div class="question-text p-status" id="pStatus" aria-live="polite"></div>
+    <div class="choices" id="pChoices">
+      <button class="choice" data-paction="hit" data-i18n="a_hit">ヒット</button>
+      <button class="choice" data-paction="stand" data-i18n="a_stand">スタンド</button>
+      <button class="choice" data-paction="double" data-i18n="a_double">ダブルダウン</button>
+      <button class="choice" data-paction="split" data-i18n="a_split">スプリット</button>
+      <button class="choice" data-paction="surrender" id="pSurrenderBtn" style="display:none;" data-i18n="a_surrender">サレンダー</button>
+      <button class="next-btn p-next" id="pNextBtn" style="display:none;" data-i18n="pNext">次の勝負 &#x2192;</button>
+    </div>
   </div>
 </div>
 
@@ -1089,6 +1180,15 @@ footer .footer-links a:not(:first-child) {
   </div>
 </div>
 
+<div class="modal-overlay" id="pModalOverlay">
+  <div class="modal-box">
+    <div class="modal-result wrong" id="pModalResult"></div>
+    <div class="modal-hand" id="pModalHand"></div>
+    <div class="modal-explain" id="pModalExplain"></div>
+    <button class="next-btn" id="pContinueBtn"></button>
+  </div>
+</div>
+
 <div class="modal-overlay" id="rulesModalOverlay">
   <div class="modal-box rules-modal-box">
     <div class="modal-title" data-i18n="rulesTitle">ハウスルール</div>
@@ -1156,6 +1256,8 @@ I18N.en = {
   howTo: 'How to use',
   mPlay: 'Random practice', mPlaySub: 'Random questions from every pattern (due reviews mixed in)',
   mReview: 'Review',
+  mPractice: 'Real-game mode', mPracticeSub: 'Play each hand to the end',
+  pHands: 'Hands', pRecord: 'W-L-P', pAcc: 'Decision accuracy', pDealer: 'Dealer', pNext: 'Next hand &#x2192;',
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Progress data',
@@ -1186,6 +1288,8 @@ I18N.es = {
   sHard: 'Duras', sSoft: 'Blandas', sPair: 'Parejas',
   howTo: 'Cómo usar',
   mPlay: 'Práctica aleatoria', mPlaySub: 'Preguntas aleatorias de todos los casos (incluye repasos pendientes)',
+  mPractice: 'Modo partida real', mPracticeSub: 'Juega cada mano hasta el final',
+  pHands: 'Manos', pRecord: 'G-P-E', pAcc: 'Decisiones correctas', pDealer: 'Crupier', pNext: 'Siguiente mano &#x2192;',
   mReview: 'Repaso',
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
@@ -1217,6 +1321,8 @@ I18N['zh-Hant'] = {
   sHard: '硬牌', sSoft: '軟牌', sPair: '對子',
   howTo: '使用方法',
   mPlay: '隨機練習', mPlaySub: '從所有牌型隨機出題（也會混入到期的複習題）',
+  mPractice: '實戰模式', mPracticeSub: '把每一局玩到最後',
+  pHands: '局數', pRecord: '勝・負・和', pAcc: '判斷正確率', pDealer: '莊家', pNext: '下一局 &#x2192;',
   mReview: '複習',
   mChart: '策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
@@ -1354,7 +1460,8 @@ function buildStateObject(){
     categoryStats: categoryStats,
     cellStats: cellStats,
     currentStreak: currentStreak,
-    bestStreak: bestStreak
+    bestStreak: bestStreak,
+    practiceStats: practiceStats
   };
 }
 
@@ -1401,6 +1508,7 @@ function importProgress(file){
       if(data.cellStats) Object.assign(cellStats, data.cellStats);
       if(typeof data.currentStreak === 'number') currentStreak = data.currentStreak;
       if(typeof data.bestStreak === 'number') bestStreak = data.bestStreak;
+      mergePracticeStats(data.practiceStats);
       saveState();
       refreshToggleUI();
       updateSurrenderVisibility();
@@ -1424,6 +1532,13 @@ const rules = {
 };
 
 const savedState = loadState();
+// 実践モードの成績（勝負の数・勝ち負け・判断の正解数）
+let practiceStats = { hands:0, wins:0, losses:0, pushes:0, decisions:0, correct:0 };
+function mergePracticeStats(src){
+  if(!src || typeof src !== 'object') return;
+  Object.keys(practiceStats).forEach(k => { if(typeof src[k] === 'number' && src[k] >= 0) practiceStats[k] = Math.floor(src[k]); });
+}
+if(savedState) mergePracticeStats(savedState.practiceStats);
 if(savedState && savedState.rules){
   Object.assign(rules, savedState.rules);
 }
@@ -1943,7 +2058,7 @@ function nextQuestion(){
 const dealerCardsEl = document.getElementById('dealerCards');
 const playerCardsEl = document.getElementById('playerCards');
 const playerTotalEl = document.getElementById('playerTotal');
-const choiceButtons = document.querySelectorAll('button.choice');
+const choiceButtons = document.querySelectorAll('#choicesArea button.choice');
 const modalOverlay = document.getElementById('modalOverlay');
 const modalResult = document.getElementById('modalResult');
 const modalExplain = document.getElementById('modalExplain');
@@ -2116,7 +2231,7 @@ document.addEventListener('keydown', (e) => {
   }
   const action = keyActionMap[e.key.toLowerCase()];
   if(!action) return;
-  const btn = document.querySelector('button.choice[data-action="'+action+'"]');
+  const btn = document.querySelector('#choicesArea button.choice[data-action="'+action+'"]');
   if(btn && btn.style.display !== 'none' && !btn.disabled){ e.preventDefault(); btn.click(); }
 });
 
@@ -2325,6 +2440,7 @@ function closeRulesModal(){
   document.getElementById('rulesHome').after(rulesBlock);              // 設定画面の元の場所へ戻す
   rulesModalOverlay.classList.remove('show');
   if(currentView === 'chart') renderChart();
+  if(currentView === 'practice') pUpdateButtons();
 }
 document.querySelectorAll('[data-open-rules]').forEach(b => b.addEventListener('click', openRulesModal));
 document.getElementById('rulesModalClose').addEventListener('click', closeRulesModal);
@@ -2332,6 +2448,362 @@ rulesModalOverlay.addEventListener('click', (e) => { if(e.target === rulesModalO
 document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeRulesModal(); });
 document.querySelectorAll('.toggle-btn').forEach(b => b.addEventListener('click', updateRulesChips));
 document.getElementById('deckSelect').addEventListener('change', updateRulesChips);
+
+// ---------- 実践モード（1回の勝負を最後までプレイする） ----------
+// ・カードは毎回ランダムに引く（4〜8デッキに近い確率）。チップ・賭け金は扱わず、勝ち負けの回数だけを記録する
+// ・判断のたびに基本戦略と照らし合わせ、間違えたらその場で正解を見せて、正しい手で続ける
+// ・ディーラーは表向きのカードがA・10のとき、伏せ札でブラックジャックかどうかを先に確認する（ピーク）。インシュランスは扱わない
+const pDealerCardsEl = document.getElementById('pDealerCards');
+const pDealerTotalEl = document.getElementById('pDealerTotal');
+const pHandsEl = document.getElementById('pHands');
+const pStatusEl = document.getElementById('pStatus');
+const pNextBtn = document.getElementById('pNextBtn');
+const pChoiceButtons = document.querySelectorAll('#pChoices button.choice');
+const pModalOverlay = document.getElementById('pModalOverlay');
+let P = null;          // 今の勝負の状態
+let pBusy = false;     // カードを配っている途中・小窓を表示中は操作できない
+let pToken = 0;        // 画面を離れたら、進行中のディーラーの処理を止めるための番号
+
+function drawCard(){ return genDealerCard(); }
+function handValue(cards){
+  let total = 0, aces = 0;
+  cards.forEach(c => { total += c.value; if(c.rank === 'A') aces++; });
+  while(total > 21 && aces > 0){ total -= 10; aces--; }
+  return { total: total, soft: aces > 0 };
+}
+function isBlackjack(cards){ return cards.length === 2 && handValue(cards).total === 21; }
+function pairKey(card){ return card.rank === 'A' ? 'A' : (card.value === 10 ? 10 : card.value); }
+function pActive(){ return P && P.hands[P.active]; }
+function pDealerV(){ return dealerCode(P.dealer[0]); }
+
+// 今の手で選べる行動
+function pAllowed(hand){
+  const two = hand.cards.length === 2;
+  const t = handValue(hand.cards);
+  return {
+    hit: true,
+    stand: true,
+    double: two && (!hand.fromSplit || hasDAS()) && isDoubleAllowed(t.total),
+    split: two && P.hands.length === 1 && hand.cards[0].value === hand.cards[1].value,
+    surrender: hasSurrender() && two && P.hands.length === 1 && P.decisions === 0
+  };
+}
+
+// 今の手の正しい行動（基本戦略）。選べない行動が最適なときは、次善の行動と理由を返す
+function pCorrect(hand){
+  const dv = pDealerV();
+  const can = pAllowed(hand);
+  const t = handValue(hand.cards);
+  let meta, kind;
+  if(can.split){
+    meta = correctActionForPair(pairKey(hand.cards[0]), dv);
+    kind = 'pair';
+    if(meta.action === 'surrender' && !can.surrender){
+      return { action:'split', rule: L('8・8は、サレンダーできない場面ではスプリットします。', '8-8: when surrender is not available, split.', '8-8: cuando no se puede rendir, separa.', '8-8：不能投降時就分牌。'), kind: kind };
+    }
+  } else if(t.soft && t.total >= 13){
+    meta = correctActionForSoft(t.total, dv);
+    kind = 'soft';
+  } else {
+    meta = correctActionForHard(t.total, dv);
+    kind = 'hard';
+  }
+  let action = meta.action, rule = meta.rule;
+  if(action === 'double' && !can.double){
+    const standInstead = kind === 'soft' && t.total >= 18;
+    action = standInstead ? 'stand' : 'hit';
+    rule += '<span class="rule-context">' + (hand.fromSplit && hand.cards.length === 2 && !hasDAS()
+      ? L('このルールではスプリット後にダブルダウンできないため、', 'Doubling after a split is not allowed under these rules, so ', 'Con estas reglas no se puede doblar después de separar, así que ', '這個規則下分牌後不能加倍，所以')
+      : L('ダブルダウンは最初の2枚のときだけできるため、', 'You can only double on your first two cards, so ', 'Solo puedes doblar con tus dos primeras cartas, así que ', '只有前兩張牌時才能加倍，所以'))
+      + (standInstead ? L('代わりにスタンドします。', 'stand instead.', 'plántate.', '改為停牌。') : L('代わりにヒットします。', 'hit instead.', 'pide.', '改為要牌。')) + '</span>';
+  }
+  if(action === 'surrender' && !can.surrender){
+    action = (kind === 'hard' && t.total >= 17) ? 'stand' : 'hit';
+    rule += '<span class="rule-context">' + L('サレンダーは最初の2枚のときだけできるため、代わりに', 'You can only surrender on your first two cards, so ', 'Solo puedes rendirte con tus dos primeras cartas, así que ', '只有前兩張牌時才能投降，所以')
+      + (action === 'stand' ? L('スタンドします。', 'stand instead.', 'plántate.', '改為停牌。') : L('ヒットします。', 'hit instead.', 'pide.', '改為要牌。')) + '</span>';
+  }
+  return { action: action, rule: rule, kind: kind };
+}
+
+function pTotalText(cards){
+  const t = handValue(cards);
+  if(isBlackjack(cards)) return L('ブラックジャック', 'Blackjack', 'Blackjack', '21點');
+  if(t.total > 21) return L(t.total + '（バースト）', t.total + ' (bust)', t.total + ' (te pasas)', t.total + '（爆牌）');
+  return (t.soft && t.total < 21 ? L('ソフト ', 'soft ', 'blanda ', '軟') : '') + t.total;
+}
+function cardBackHTML(){ return '<div class="card back" aria-label="' + L('伏せ札', 'Hole card', 'Carta oculta', '暗牌') + '"></div>'; }
+function rowHTML(cards){ return cards.map(cardHTML).join(''); }
+
+const OUTCOME_TEXT = {
+  win:  () => L('勝ち', 'Win', 'Ganas', '勝'),
+  bj:   () => L('ブラックジャックで勝ち', 'Blackjack win', 'Ganas con blackjack', '21點勝'),
+  lose: () => L('負け', 'Lose', 'Pierdes', '負'),
+  bust: () => L('バーストで負け', 'Bust', 'Te pasas', '爆牌輸'),
+  push: () => L('引き分け', 'Push', 'Empate', '和局'),
+  surrender: () => L('サレンダー（半分負け）', 'Surrendered (half lost)', 'Te rindes (pierdes la mitad)', '投降（輸一半）')
+};
+
+function pRender(){
+  const showHole = P.phase !== 'player';
+  pDealerCardsEl.innerHTML = showHole ? rowHTML(P.dealer) : cardHTML(P.dealer[0]) + cardBackHTML();
+  pDealerCardsEl.classList.toggle('tight', P.dealer.length >= 4);
+  pDealerCardsEl.classList.toggle('c3', P.dealer.length === 3);
+  pDealerTotalEl.textContent = showHole ? pTotalText(P.dealer) : '';
+  const multi = P.hands.length > 1;
+  pHandsEl.classList.toggle('split', multi);
+  pHandsEl.innerHTML = P.hands.map((h, i) => {
+    const cls = ['phand'];
+    if(multi && P.phase === 'player' && i === P.active) cls.push('active');
+    if(h.result) cls.push('res-' + h.result);
+    const label = (multi ? L('手' + (i + 1), 'Hand ' + (i + 1), 'Mano ' + (i + 1), '第' + (i + 1) + '手') : L('あなた', 'You', 'Tú', '你'))
+      + ' <b class="p-total">' + pTotalText(h.cards) + (h.doubled ? L('（ダブル）', ' (doubled)', ' (doblada)', '（加倍）') : '') + '</b>';
+    const res = h.result ? '<div class="p-outcome">' + OUTCOME_TEXT[h.result]() + '</div>' : '';
+    return '<div class="' + cls.join(' ') + '"><div class="row-label">' + label + '</div>'
+      + '<div class="cards-row' + (h.cards.length >= 4 ? ' tight' : h.cards.length === 3 ? ' c3' : '') + '">' + rowHTML(h.cards) + '</div>' + res + '</div>';
+  }).join('');
+  pUpdateButtons();
+}
+
+function pUpdateButtons(){
+  const surBtn = document.getElementById('pSurrenderBtn');
+  surBtn.style.display = hasSurrender() ? 'block' : 'none';
+  const playing = P && P.phase === 'player';
+  const can = playing ? pAllowed(pActive()) : null;
+  pChoiceButtons.forEach(b => {
+    b.style.visibility = playing ? '' : 'hidden';
+    b.disabled = !playing || pBusy || !can[b.dataset.paction];
+    b.classList.remove('flash-correct', 'flash-wrong', 'flash-answer');
+  });
+  pNextBtn.style.display = (P && P.phase === 'done') ? 'block' : 'none';
+  pChoiceButtons.forEach(b => { if(P && P.phase === 'done') b.style.display = 'none'; else if(b.id !== 'pSurrenderBtn') b.style.display = ''; });
+}
+
+function pUpdateStats(){
+  const s = practiceStats;
+  setText('pStatHands', s.hands);
+  setText('pStatRecord', s.wins + L('・', '-', '-', '・') + s.losses + L('・', '-', '-', '・') + s.pushes);
+  setText('pStatAcc', s.decisions === 0 ? '-' : Math.round(s.correct / s.decisions * 100) + '%');
+}
+
+function pNewRound(){
+  pToken++;
+  pModalOverlay.classList.remove('show');
+  P = { dealer:[drawCard(), drawCard()], hands:[{ cards:[drawCard(), drawCard()], fromSplit:false, doubled:false, done:false, result:null }],
+        active:0, phase:'player', decisions:0, roundCorrect:0, note:'' };
+  pBusy = false;
+  const dealerBJ = isBlackjack(P.dealer);
+  const playerBJ = isBlackjack(P.hands[0].cards);
+  const peek = P.dealer[0].rank === 'A' || P.dealer[0].value === 10;
+  if(dealerBJ && peek){
+    P.note = L('ディーラーが伏せ札を確認したところ、ブラックジャックでした。', 'The dealer checked the hole card: blackjack.', 'El crupier revisó su carta oculta: blackjack.', '莊家檢查暗牌：21點。');
+    P.hands[0].result = playerBJ ? 'push' : 'lose';
+    pFinish();
+    return;
+  }
+  if(playerBJ){
+    P.hands[0].result = dealerBJ ? 'push' : 'bj';
+    if(dealerBJ) P.note = L('ディーラーもブラックジャックでした。', 'The dealer also had blackjack.', 'El crupier también tenía blackjack.', '莊家也是21點。');
+    pFinish();
+    return;
+  }
+  pStatusEl.textContent = L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了');
+  pRender();
+}
+
+function pAct(action){
+  if(!P || P.phase !== 'player' || pBusy) return;
+  const hand = pActive();
+  if(!pAllowed(hand)[action]) return;
+  const correct = pCorrect(hand);
+  const isCorrect = action === correct.action;
+  practiceStats.decisions++;
+  if(isCorrect){ practiceStats.correct++; P.roundCorrect++; }
+  P.decisions++;
+  const btn = document.querySelector('#pChoices button.choice[data-paction="' + action + '"]');
+  if(isCorrect){
+    pBusy = true;
+    pChoiceButtons.forEach(b => b.disabled = true);
+    btn.classList.add('flash-correct');
+    const tok = pToken;
+    setTimeout(() => { if(tok !== pToken) return; pBusy = false; pApply(action); }, 260);
+  } else {
+    pBusy = true;
+    pChoiceButtons.forEach(b => b.disabled = true);
+    btn.classList.add('flash-wrong');
+    const ans = document.querySelector('#pChoices button.choice[data-paction="' + correct.action + '"]');
+    if(ans) ans.classList.add('flash-answer');
+    const note = pAddToReview(hand, correct);
+    document.getElementById('pModalResult').textContent = L('不正解。正解は ' + actionLabel(correct.action) + ' です。', 'Not quite. The right play is ' + actionLabel(correct.action) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(correct.action) + '.', '答錯了。正確做法是' + actionLabel(correct.action) + '。');
+    document.getElementById('pModalHand').textContent = L('あなた: ', 'You: ', 'Tú: ', '你：') + pTotalText(hand.cards) + L('（', ' (', ' (', '（') + hand.cards.map(c => c.rank).join(L('・', ', ', ', ', '、')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：') + P.dealer[0].rank;
+    document.getElementById('pModalExplain').innerHTML = correct.rule
+      + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText() + (note ? '<br>' + note : '') + '</span>';
+    const cont = document.getElementById('pContinueBtn');
+    cont.textContent = L(actionLabel(correct.action) + ' で続ける →', 'Continue with ' + actionLabel(correct.action) + ' →', 'Seguir con ' + actionLabel(correct.action) + ' →', '以' + actionLabel(correct.action) + '繼續 →');
+    cont.dataset.action = correct.action;
+    pModalOverlay.classList.add('show');
+  }
+  saveState();
+  pUpdateStats();
+}
+
+// 最初の2枚の判断を間違えたときは、ランダム出題・復習と同じ復習リストに入れる
+function pAddToReview(hand, correct){
+  if(hand.cards.length !== 2 || hand.fromSplit) return '';
+  const t = handValue(hand.cards);
+  let category, cellValue;
+  if(correct.kind === 'pair'){ category = 'pair'; cellValue = pairKey(hand.cards[0]); }
+  else if(t.soft && t.total >= 13 && t.total <= 20){ category = 'soft'; cellValue = t.total; }
+  else if(!t.soft && t.total >= 8 && t.total <= 18){ category = 'hard'; cellValue = t.total; }
+  else return '';
+  const q = { dealer: P.dealer[0], player: hand.cards.slice(), category: category, cellValue: cellValue, dealerV: pDealerV(),
+              totalLabel: '', correct: correct.action, rule: '', rulesSnapshot: ruleSummaryText() };
+  scheduleWrong(q);
+  updateMenuStats();
+  return L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。');
+}
+
+function pApply(action){
+  const hand = pActive();
+  if(action === 'hit'){
+    hand.cards.push(drawCard());
+    const t = handValue(hand.cards).total;
+    if(t > 21){ hand.done = true; hand.result = 'bust'; }
+    else if(t === 21){ hand.done = true; }
+  } else if(action === 'stand'){
+    hand.done = true;
+  } else if(action === 'double'){
+    hand.cards.push(drawCard());
+    hand.doubled = true;
+    hand.done = true;
+    if(handValue(hand.cards).total > 21) hand.result = 'bust';
+  } else if(action === 'split'){
+    const aces = hand.cards[0].rank === 'A';
+    const h1 = { cards:[hand.cards[0], drawCard()], fromSplit:true, doubled:false, done:aces, result:null };
+    const h2 = { cards:[hand.cards[1], drawCard()], fromSplit:true, doubled:false, done:aces, result:null };
+    P.hands = [h1, h2];
+    P.active = 0;
+    if(aces) P.note = L('Aのスプリットでは、それぞれ1枚ずつしか引けません。', 'Split aces get one card each.', 'Los ases separados reciben una carta cada uno.', '分牌後的A各只能拿一張牌。');
+  } else if(action === 'surrender'){
+    hand.done = true;
+    hand.result = 'surrender';
+  }
+  pNextHand();
+}
+
+function pNextHand(){
+  P.hands.forEach(h => { if(!h.done && handValue(h.cards).total === 21) h.done = true; });
+  const next = P.hands.findIndex(h => !h.done);
+  if(next >= 0){
+    P.active = next;
+    pStatusEl.textContent = P.hands.length > 1
+      ? L('手' + (next + 1) + 'の番です', 'Playing hand ' + (next + 1), 'Juegas la mano ' + (next + 1), '輪到第' + (next + 1) + '手')
+      : L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了');
+    pRender();
+    return;
+  }
+  pDealerPlay();
+}
+
+function pDealerPlay(){
+  P.phase = 'dealer';
+  pBusy = true;
+  const live = P.hands.some(h => h.result !== 'bust' && h.result !== 'surrender');
+  pStatusEl.textContent = live ? L('ディーラーの番です', "Dealer's turn", 'Turno del crupier', '輪到莊家') : '';
+  pRender();
+  const tok = pToken;
+  const step = () => {
+    if(tok !== pToken) return;
+    const t = handValue(P.dealer);
+    const mustHit = live && (t.total < 17 || (t.total === 17 && t.soft && isH17()));
+    if(mustHit){
+      P.dealer.push(drawCard());
+      pRender();
+      setTimeout(step, 450);
+    } else {
+      pBusy = false;
+      pResolve();
+    }
+  };
+  setTimeout(step, 450);
+}
+
+function pResolve(){
+  const d = handValue(P.dealer).total;
+  const dealerBJ = isBlackjack(P.dealer);
+  P.hands.forEach(h => {
+    if(h.result) return;
+    const t = handValue(h.cards).total;
+    if(dealerBJ) h.result = 'lose';
+    else if(d > 21 || t > d) h.result = 'win';
+    else if(t < d) h.result = 'lose';
+    else h.result = 'push';
+  });
+  pFinish();
+}
+
+function pFinish(){
+  P.phase = 'done';
+  P.hands.forEach(h => {
+    practiceStats.hands++;
+    if(h.result === 'win' || h.result === 'bj') practiceStats.wins++;
+    else if(h.result === 'push') practiceStats.pushes++;
+    else practiceStats.losses++;
+  });
+  const results = P.hands.map(h => h.result);
+  let head;
+  if(results.length === 1){
+    head = OUTCOME_TEXT[results[0]]() + ((results[0] === 'win' || results[0] === 'bj') ? '！' : '');
+    if((LANG === 'en' || LANG === 'es') && head.endsWith('！')) head = (LANG === 'es' ? '¡' : '') + head.slice(0, -1) + '!';
+  } else {
+    head = results.map((r, i) => L('手' + (i + 1) + ': ', 'Hand ' + (i + 1) + ': ', 'Mano ' + (i + 1) + ': ', '第' + (i + 1) + '手：') + OUTCOME_TEXT[r]()).join(L(' ／ ', ' / ', ' / ', '／'));
+  }
+  if(handValue(P.dealer).total > 21 && P.hands.some(h => h.result === 'win')) head += L('（ディーラーがバースト）', ' (dealer bust)', ' (el crupier se pasa)', '（莊家爆牌）');
+  const judge = P.decisions === 0 ? ''
+    : L('この勝負の判断: ' + P.roundCorrect + '/' + P.decisions + ' 正解', 'Decisions this hand: ' + P.roundCorrect + '/' + P.decisions + ' correct', 'Decisiones en esta mano: ' + P.roundCorrect + '/' + P.decisions + ' correctas', '本局判斷：' + P.decisions + '次中答對' + P.roundCorrect + '次');
+  const good = results.some(r => r === 'win' || r === 'bj');
+  pStatusEl.innerHTML = '<span class="p-head' + (good ? ' good' : '') + '">' + head + '</span>'
+    + (P.note ? '<span class="p-sub">' + P.note + '</span>' : '')
+    + (judge ? '<span class="p-sub">' + judge + '</span>' : '');
+  saveState();
+  pUpdateStats();
+  pRender();
+}
+
+pChoiceButtons.forEach(b => b.addEventListener('click', () => pAct(b.dataset.paction)));
+pNextBtn.addEventListener('click', pNewRound);
+document.getElementById('pContinueBtn').addEventListener('click', (e) => {
+  pModalOverlay.classList.remove('show');
+  pBusy = false;
+  pApply(e.currentTarget.dataset.action);
+});
+document.getElementById('btnGoPractice').addEventListener('click', () => {
+  showView('practice');
+  pUpdateStats();
+  pNewRound();
+});
+document.getElementById('backFromPractice').addEventListener('click', () => {
+  pToken++;
+  pModalOverlay.classList.remove('show');
+  showView('menu');
+  updateMenuStats();
+});
+document.addEventListener('keydown', (e) => {
+  if(currentView !== 'practice' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(rulesModalOverlay.classList.contains('show')) return;
+  const enter = e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight';
+  if(pModalOverlay.classList.contains('show')){
+    if(enter){ e.preventDefault(); document.getElementById('pContinueBtn').click(); }
+    return;
+  }
+  if(P && P.phase === 'done'){
+    if(enter){ e.preventDefault(); pNewRound(); }
+    return;
+  }
+  const action = keyActionMap[e.key.toLowerCase()];
+  if(!action) return;
+  const btn = document.querySelector('#pChoices button.choice[data-paction="' + action + '"]');
+  if(btn && btn.style.display !== 'none' && !btn.disabled){ e.preventDefault(); btn.click(); }
+});
 
 refreshToggleUI();
 updateSurrenderVisibility();
