@@ -190,6 +190,10 @@
   .rules-chip .rules-chip-text{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .rules-modal-box{ max-height:90%; overflow-y:auto; }
   #rulesSheetBody #rulesBlock{ display:flex; flex-direction:column; gap:10px; margin:6px 0 12px; text-align:left; }
+  /* メニュー画面の右上の歯車（設定画面を開く） */
+  #menuView{ position:relative; }
+  .menu-gear{ position:absolute; top:0; right:0; z-index:2; width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.12); color:#fff; font-size:1.25rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .menu-gear:active{ transform:scale(0.95); }
   .menu-row{ display:grid; grid-template-columns:1fr 1fr; gap:inherit; }
   a.menu-btn{ display:block; text-decoration:none; }
   .settings-title{ font-weight:bold; color:var(--accent); font-size:clamp(0.8rem,2vw,0.92rem); margin-top:6px; }
@@ -198,8 +202,39 @@
   .rules-panel-page .menu-reset{ align-self:center; }
   .chart-hint{ font-size:clamp(0.62rem,1.6vw,0.72rem); opacity:0.7; text-align:center; margin:2px 0 4px; }
   .chart-guide-link{ font-size:0.72rem; font-weight:normal; color:#fff; opacity:0.85; margin-left:8px; }
+  /* 戦略表: 上に残す部分（メニューの行・凡例・選択中の結果） */
+  .chart-top{ position:sticky; top:0; z-index:6; width:100%; background:#0a3d2e; padding-bottom:6px; }
+  .chart-top .play-header{ position:static; padding-bottom:0; }
+  .chart-top .chart-legend{ margin-bottom:6px; }
+  .chart-result{ background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:6px 10px; font-size:clamp(0.66rem,1.8vw,0.78rem); line-height:1.45; max-height:6.8em; overflow-y:auto; }
+  .chart-result.full{ border-color:var(--accent); }
+  .chart-result .cr-title{ font-weight:bold; color:var(--accent); margin-bottom:2px; }
+  .chart-result .cr-hint{ opacity:0.8; }
+  .chart-result a{ color:var(--accent); white-space:nowrap; }
+  /* 見出し（列＝ディーラーの見せ札、行＝自分の手）を押して選ぶ */
+  table.chart-table thead th[data-dv], table.chart-table tbody th[data-cat]{ cursor:pointer; }
   table.chart-table td{ cursor:pointer; }
-  table.chart-table td:active{ outline:2px solid #fff; outline-offset:-2px; }
+  table.chart-table th.sel{ background:var(--accent); color:#0a3d2e; }
+  #chartContent.has-sel td{ opacity:0.45; }
+  #chartContent.has-sel td.row-sel, #chartContent.has-sel td.col-sel{ opacity:1; }
+  table.chart-table td.cross{ opacity:1; outline:3px solid #fff; outline-offset:-3px; font-size:1.15em; font-weight:bold; }
+  /* 横向き（高さが小さい）: 上は「メニュー」の行だけ。左に表（ここだけスクロール）、右に凡例と結果欄 */
+  @media (orientation: landscape) and (max-height: 520px){
+    #chartView.active{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(210px,38%);
+      grid-template-rows:auto auto minmax(0,1fr);
+      grid-template-areas:"head head" "content legend" "content result";
+      column-gap:12px;
+      align-items:stretch;
+      overflow:hidden;
+    }
+    #chartView .chart-top{ display:contents; }
+    #chartView .play-header{ grid-area:head; }
+    #chartView .chart-legend{ grid-area:legend; margin:0 0 6px; gap:4px 8px; justify-content:flex-start; align-self:start; }
+    #chartView .chart-result{ grid-area:result; max-height:none; overflow-y:auto; align-self:stretch; margin-bottom:4px; }
+    #chartContent{ grid-area:content; overflow-y:auto; min-height:0; }
+  }
   .modal-explain .guide-link{ display:inline-block; margin-top:8px; color:var(--accent); }
   .menu-btn-sub{
     display:block;
@@ -286,6 +321,12 @@
     justify-content:space-between;
     margin-bottom:6px;
     flex-shrink:0;
+    /* 戦略表・設定などをスクロールしても「メニュー」と画面名の行は上に残す（解説ページなどのヘッダーと同じ） */
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:#0a3d2e;
+    padding-bottom:4px;
   }
   .back-btn{
     padding:6px 12px;
@@ -630,7 +671,7 @@ footer .footer-links a:not(:first-child) {
     #menuView > .menu-buttons{ grid-area:buttons; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
     #menuView .menu-btn{ padding:8px 6px; }
     #menuView .menu-row{ display:contents; }
-    #menuView #btnGoRules{ grid-column:1 / -1; }
+    #menuView > .menu-gear{ position:static; grid-area:icon; justify-self:end; align-self:start; }
     #menuView .menu-btn-sub{ font-size:0.66em; margin-top:2px; }
   }
   /* 横向きのスマホ: 手札と回答ボタンを横に並べる */
@@ -677,6 +718,7 @@ footer .footer-links a:not(:first-child) {
 <div class="storage-warning" id="storageWarning" data-i18n="storageWarning">この端末ではデータ保存が無効になっています（プライベートブラウズ中など）。進捗は記録されません。</div>
 
 <div class="view active" id="menuView">
+  <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><span aria-hidden="true">&#9881;</span></button>
   <img class="menu-icon" src="./icon-512.jpeg" alt="アプリアイコン" data-i18n-alt="iconAlt">
 
   <div class="menu-stats">
@@ -711,10 +753,6 @@ footer .footer-links a:not(:first-child) {
         <span class="menu-btn-sub" data-i18n="mGuideSub">判断の理由を解説</span>
       </a>
     </div>
-    <button class="menu-btn secondary" id="btnGoRules">
-      <span data-i18n="mRules">設定</span>
-      <span class="menu-btn-sub" data-i18n="mRulesSub">ハウスルール・進捗の保存とリセット</span>
-    </button>
   </div>
 
   <p class="disclaimer" data-i18n="disclaimer">当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。</p>
@@ -764,6 +802,7 @@ footer .footer-links a:not(:first-child) {
 </div>
 
 <div class="view" id="chartView">
+  <div class="chart-top">
   <div class="play-header">
     <button class="back-btn" id="backFromChart" data-i18n="menu">メニュー</button>
     <button class="rules-chip" type="button" data-open-rules><span class="gear" aria-hidden="true">&#9881;</span><span class="rules-chip-text"></span></button>
@@ -776,7 +815,8 @@ footer .footer-links a:not(:first-child) {
     <span><i class="swatch" style="background:#8a4fc4">P</i><span data-i18n="a_split">スプリット</span></span>
     <span><i class="swatch" style="background:#6b6b6b">R</i><span data-i18n="a_surrender">サレンダー</span></span>
   </div>
-  <div class="chart-hint" data-i18n="chartHint">マスをタップすると、その判断の理由を表示します</div>
+  <div class="chart-result" id="chartResult" aria-live="polite"></div>
+  </div>
   <div id="chartContent"></div>
 </div>
 
@@ -858,14 +898,6 @@ footer .footer-links a:not(:first-child) {
   </div>
 </div>
 
-<div class="modal-overlay" id="cellModalOverlay">
-  <div class="modal-box">
-    <div class="modal-title" id="cellModalTitle"></div>
-    <div class="modal-explain" id="cellModalExplain"></div>
-    <button class="modal-close-btn" id="cellModalClose" data-i18n="close">閉じる</button>
-  </div>
-</div>
-
   <footer>
     <p class="footer-links">
       <a href="./privacy-policy.html" data-i18n="fPrivacy" data-page="privacy-policy.html">プライバシーポリシー</a>
@@ -929,7 +961,6 @@ I18N.en = {
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Progress data',
   dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
-  chartHint: 'Tap a cell to see why',
   export: 'Export progress', import: 'Import progress',
   reset: 'Reset stats, review history and settings',
   disclaimer: 'This site is for learning and entertainment only. It does not encourage gambling with real money.',
@@ -961,7 +992,6 @@ I18N.es = {
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
   rulesTitle: 'Reglas de la casa', dataTitle: 'Datos de progreso',
   dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
-  chartHint: 'Toca una casilla para ver el porqué',
   export: 'Exportar progreso', import: 'Importar progreso',
   reset: 'Restablecer estadísticas, historial de repaso y ajustes',
   disclaimer: 'Este sitio es solo para aprendizaje y entretenimiento. No fomenta las apuestas con dinero real.',
@@ -993,7 +1023,6 @@ I18N['zh-Hant'] = {
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
   rulesTitle: '賭場規則', dataTitle: '進度資料',
   dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
-  chartHint: '點選格子即可查看判斷理由',
   export: '匯出進度', import: '匯入進度',
   reset: '重設成績、複習紀錄與設定',
   disclaimer: '本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。',
@@ -1032,6 +1061,11 @@ function applyStaticI18n(){
   document.querySelectorAll('[data-i18n-alt]').forEach(el => {
     if(el.dataset.jaAlt === undefined) el.dataset.jaAlt = el.alt;
     el.alt = (dict && dict[el.dataset.i18nAlt]) || el.dataset.jaAlt;
+  });
+  document.querySelectorAll('[data-i18n-label]').forEach(el => {
+    if(el.dataset.jaLabel === undefined) el.dataset.jaLabel = el.getAttribute('aria-label');
+    const t = (dict && dict[el.dataset.i18nLabel]) || el.dataset.jaLabel;
+    el.setAttribute('aria-label', t); el.title = t;
   });
   // フッターのリンク先を、表示中の言語のページにする
   document.querySelectorAll('[data-page]').forEach(el => {
@@ -1950,10 +1984,10 @@ const dealerCols = [2,3,4,5,6,7,8,9,10,'A'];
 function buildChartTable(title, rows, getMeta, cat, guidePage){
   const guideLink = '<a class="chart-guide-link" href="' + LANG_DIR[LANG] + guidePage + '">' + L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →') + '</a>';
   let html = '<div class="chart-title">'+title+guideLink+'</div><div class="chart-wrap"><table class="chart-table"><thead><tr><th>'+L('あなたの手', 'Your hand', 'Tu mano', '你的手牌')+'</th>';
-  dealerCols.forEach(c => { html += '<th>'+c+'</th>'; });
+  dealerCols.forEach(c => { html += '<th data-dv="'+c+'">'+c+'</th>'; });
   html += '</tr></thead><tbody>';
   rows.forEach(row => {
-    html += '<tr><th>'+row.label+'</th>';
+    html += '<tr><th data-cat="'+cat+'" data-val="'+row.value+'" data-label="'+row.label+'">'+row.label+'</th>';
     dealerCols.forEach(c => {
       const meta = getMeta(row.value, c);
       html += '<td class="'+actionClassMap[meta.action]+'" data-cat="'+cat+'" data-val="'+row.value+'" data-dv="'+c+'" data-label="'+row.label+'">'+actionShortMap[meta.action]+'</td>';
@@ -1985,38 +2019,79 @@ function renderChart(){
   }, 'pair', 'pairs.html');
 
   document.getElementById('chartContent').innerHTML = html;
+  applyChartSelection();
 }
 
-// ---------- 戦略表のマスをタップしたときの理由表示 ----------
-const cellModalOverlay = document.getElementById('cellModalOverlay');
+// ---------- 戦略表: 見出し（ディーラーの見せ札・自分の手）を選んで、交わるマスの理由を表示 ----------
+// 列（ディーラーの見せ札）は3つの表で共通。行は表ごと。マスを直接タップしてもその行と列を選ぶ
 const GUIDE_PAGE = { hard:'hard-hands.html', soft:'soft-hands.html', pair:'pairs.html' };
+let chartSel = { dv: null, cat: null, val: null, label: null };
+function chartHandName(cat, label){ return (cat === 'hard' ? L('ハード ','Hard ','Dura ','硬') : '') + label; }
+function applyChartSelection(){
+  const content = document.getElementById('chartContent');
+  const hasRow = chartSel.cat !== null, hasCol = chartSel.dv !== null;
+  content.classList.toggle('has-sel', hasRow || hasCol);
+  content.querySelectorAll('.sel,.row-sel,.col-sel,.cross').forEach(el => el.classList.remove('sel','row-sel','col-sel','cross'));
+  if(hasCol){
+    content.querySelectorAll('thead th[data-dv="' + chartSel.dv + '"]').forEach(th => th.classList.add('sel'));
+    content.querySelectorAll('td[data-dv="' + chartSel.dv + '"]').forEach(td => td.classList.add('col-sel'));
+  }
+  if(hasRow){
+    const rowTh = content.querySelector('tbody th[data-cat="' + chartSel.cat + '"][data-val="' + chartSel.val + '"]');
+    if(rowTh){ rowTh.classList.add('sel'); rowTh.parentElement.querySelectorAll('td').forEach(td => td.classList.add('row-sel')); }
+  }
+  if(hasRow && hasCol){
+    const td = content.querySelector('td[data-cat="' + chartSel.cat + '"][data-val="' + chartSel.val + '"][data-dv="' + chartSel.dv + '"]');
+    if(td) td.classList.add('cross');
+  }
+  // 選択中の結果
+  const box = document.getElementById('chartResult');
+  box.innerHTML = '';
+  const hand = hasRow ? chartHandName(chartSel.cat, chartSel.label) : '';
+  if(hasRow && hasCol){
+    const val = chartSel.val === 'A' ? 'A' : parseInt(chartSel.val, 10);
+    const dv = chartSel.dv === 'A' ? 'A' : parseInt(chartSel.dv, 10);
+    const meta = chartSel.cat === 'pair' ? correctActionForPair(val, dv) : chartSel.cat === 'soft' ? correctActionForSoft(val, dv) : correctActionForHard(val, dv);
+    const title = document.createElement('div');
+    title.className = 'cr-title';
+    title.textContent = hand + ' vs ' + chartSel.dv + ' → ' + actionLabel(meta.action);
+    const rule = document.createElement('div');
+    rule.className = 'cr-rule';
+    rule.textContent = meta.rule + ' ';
+    const a = document.createElement('a');
+    a.href = LANG_DIR[LANG] + GUIDE_PAGE[chartSel.cat];
+    a.textContent = L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →');
+    rule.appendChild(a);
+    box.append(title, rule);
+    box.classList.add('full');
+  } else {
+    box.classList.remove('full');
+    const hint = document.createElement('div');
+    hint.className = 'cr-hint';
+    hint.textContent = hasCol
+      ? L('ディーラー ' + chartSel.dv + ' を選択中。左の見出しで自分の手を選んでください。', 'Dealer ' + chartSel.dv + ' selected. Now pick your hand on the left.', 'Crupier ' + chartSel.dv + ' seleccionado. Ahora elige tu mano a la izquierda.', '已選擇莊家 ' + chartSel.dv + '。請在左側選擇你的手牌。')
+      : hasRow
+        ? L(hand + ' を選択中。上の数字でディーラーの見せ札を選んでください。', hand + ' selected. Now pick the dealer\'s upcard along the top.', hand + ' seleccionada. Ahora elige la carta del crupier arriba.', '已選擇' + hand + '。請在上方選擇莊家明牌。')
+        : L('上の数字（ディーラーの見せ札）と左の見出し（自分の手）をタップすると、交わるマスの判断の理由を表示します。', 'Tap a dealer upcard along the top and your hand on the left to see why that play is right.', 'Toca una carta del crupier arriba y tu mano a la izquierda para ver por qué esa jugada es la correcta.', '點選上方的莊家明牌與左側的手牌，即可查看交叉格子的判斷理由。');
+    box.appendChild(hint);
+  }
+}
 document.getElementById('chartContent').addEventListener('click', (e) => {
+  const colTh = e.target.closest('thead th[data-dv]');
+  const rowTh = e.target.closest('tbody th[data-cat]');
   const td = e.target.closest('td[data-cat]');
-  if(!td) return;
-  const cat = td.dataset.cat;
-  const val = (td.dataset.val === 'A') ? 'A' : parseInt(td.dataset.val, 10);
-  const dv = (td.dataset.dv === 'A') ? 'A' : parseInt(td.dataset.dv, 10);
-  const meta = cat === 'pair' ? correctActionForPair(val, dv) : cat === 'soft' ? correctActionForSoft(val, dv) : correctActionForHard(val, dv);
-  const handName = (cat === 'hard' ? L('ハード ','Hard ','Dura ','硬') : '') + td.dataset.label;
-  document.getElementById('cellModalTitle').textContent =
-    handName + ' vs ' + td.dataset.dv + ' → ' + actionLabel(meta.action);
-  const expl = document.getElementById('cellModalExplain');
-  expl.innerHTML = '';
-  expl.appendChild(document.createTextNode(meta.rule));
-  const ctx = document.createElement('span');
-  ctx.className = 'rule-context';
-  ctx.textContent = L('判定ルール: ','Rules: ','Reglas: ','規則：') + ruleSummaryText();
-  expl.appendChild(ctx);
-  const a = document.createElement('a');
-  a.className = 'guide-link';
-  a.href = LANG_DIR[LANG] + GUIDE_PAGE[cat];
-  a.textContent = L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →');
-  expl.appendChild(a);
-  cellModalOverlay.classList.add('show');
+  if(colTh){
+    chartSel.dv = (chartSel.dv === colTh.dataset.dv) ? null : colTh.dataset.dv;
+  } else if(rowTh){
+    const same = chartSel.cat === rowTh.dataset.cat && chartSel.val === rowTh.dataset.val;
+    chartSel.cat = same ? null : rowTh.dataset.cat;
+    chartSel.val = same ? null : rowTh.dataset.val;
+    chartSel.label = same ? null : rowTh.dataset.label;
+  } else if(td){
+    chartSel = { dv: td.dataset.dv, cat: td.dataset.cat, val: td.dataset.val, label: td.dataset.label };
+  } else return;
+  applyChartSelection();
 });
-document.getElementById('cellModalClose').addEventListener('click', () => cellModalOverlay.classList.remove('show'));
-cellModalOverlay.addEventListener('click', (e) => { if(e.target === cellModalOverlay) cellModalOverlay.classList.remove('show'); });
-document.addEventListener('keydown', (e) => { if(e.key === 'Escape') cellModalOverlay.classList.remove('show'); });
 document.getElementById('resetStatsBtn').addEventListener('keydown', (e) => {
   if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.target.click(); }
 });
