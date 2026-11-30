@@ -140,3 +140,6 @@ header.site .ts-btn:active{ background:var(--surface-2); }
 header.site .ts-btn:disabled{ opacity:0.35; cursor:default; }
 main{ font-size:calc(1rem * var(--ts)); }
 ol.guide-index .gi-num{ width:calc(28px * var(--ts)); height:calc(28px * var(--ts)); }
+
+/* スクロールの端の動きを外側に伝えない（スクロールバーが2本出ないように） */
+.page-content, .table-wrap{ overscroll-behavior:contain; }

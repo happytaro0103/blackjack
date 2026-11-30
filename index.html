@@ -1025,6 +1025,10 @@ footer .footer-links a:not(:first-child) {
 
   /* iPhone の Safari は、タップした部品自体の指定でダブルタップの拡大を判断するため、すべての部品に指定する */
   *{ touch-action:manipulation; }
+
+  /* スクロールの端まで行ったとき、その動きを後ろの画面に伝えない（伸びる動きはその場所の中だけで起き、
+     後ろの画面のスクロールバーが一緒に出て2本にならないように） */
+  .view, .modal-overlay, .modal-box, .chart-result, .p-status, #chartContent, .chart-wrap{ overscroll-behavior:contain; }
 </style>
 </head>
 <body>
