@@ -190,6 +190,10 @@
   .rules-chip .rules-chip-text{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .rules-modal-box{ max-height:90%; overflow-y:auto; }
   #rulesSheetBody #rulesBlock{ display:flex; flex-direction:column; gap:10px; margin:6px 0 12px; text-align:left; }
+  /* メニュー画面の右上の歯車（設定画面を開く） */
+  #menuView{ position:relative; }
+  .menu-gear{ position:absolute; top:0; right:0; z-index:2; width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.12); color:#fff; font-size:1.25rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .menu-gear:active{ transform:scale(0.95); }
   .menu-row{ display:grid; grid-template-columns:1fr 1fr; gap:inherit; }
   a.menu-btn{ display:block; text-decoration:none; }
   .settings-title{ font-weight:bold; color:var(--accent); font-size:clamp(0.8rem,2vw,0.92rem); margin-top:6px; }
@@ -214,12 +218,22 @@
   #chartContent.has-sel td{ opacity:0.45; }
   #chartContent.has-sel td.row-sel, #chartContent.has-sel td.col-sel{ opacity:1; }
   table.chart-table td.cross{ opacity:1; outline:3px solid #fff; outline-offset:-3px; font-size:1.15em; font-weight:bold; }
-  /* 横向き（高さが小さい）: 凡例と結果欄を横に並べて、上に残る部分を低くする */
+  /* 横向き（高さが小さい）: 上は「メニュー」の行だけ。左に表（ここだけスクロール）、右に凡例と結果欄 */
   @media (orientation: landscape) and (max-height: 520px){
-    .chart-top{ display:grid; grid-template-columns:minmax(0,44%) 1fr; column-gap:10px; align-items:start; padding-bottom:4px; }
-    .chart-top .play-header{ grid-column:1 / -1; }
-    .chart-top .chart-legend{ margin:0; gap:4px 8px; justify-content:flex-start; }
-    .chart-result{ max-height:calc(4.05em + 12px); padding:4px 8px; font-size:0.66rem; line-height:1.35; }
+    #chartView.active{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(210px,38%);
+      grid-template-rows:auto auto minmax(0,1fr);
+      grid-template-areas:"head head" "content legend" "content result";
+      column-gap:12px;
+      align-items:stretch;
+      overflow:hidden;
+    }
+    #chartView .chart-top{ display:contents; }
+    #chartView .play-header{ grid-area:head; }
+    #chartView .chart-legend{ grid-area:legend; margin:0 0 6px; gap:4px 8px; justify-content:flex-start; align-self:start; }
+    #chartView .chart-result{ grid-area:result; max-height:none; overflow-y:auto; align-self:stretch; margin-bottom:4px; }
+    #chartContent{ grid-area:content; overflow-y:auto; min-height:0; }
   }
   .modal-explain .guide-link{ display:inline-block; margin-top:8px; color:var(--accent); }
   .menu-btn-sub{
@@ -657,7 +671,7 @@ footer .footer-links a:not(:first-child) {
     #menuView > .menu-buttons{ grid-area:buttons; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
     #menuView .menu-btn{ padding:8px 6px; }
     #menuView .menu-row{ display:contents; }
-    #menuView #btnGoRules{ grid-column:1 / -1; }
+    #menuView > .menu-gear{ position:static; grid-area:icon; justify-self:end; align-self:start; }
     #menuView .menu-btn-sub{ font-size:0.66em; margin-top:2px; }
   }
   /* 横向きのスマホ: 手札と回答ボタンを横に並べる */
@@ -704,6 +718,7 @@ footer .footer-links a:not(:first-child) {
 <div class="storage-warning" id="storageWarning" data-i18n="storageWarning">この端末ではデータ保存が無効になっています（プライベートブラウズ中など）。進捗は記録されません。</div>
 
 <div class="view active" id="menuView">
+  <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><span aria-hidden="true">&#9881;</span></button>
   <img class="menu-icon" src="./icon-512.jpeg" alt="アプリアイコン" data-i18n-alt="iconAlt">
 
   <div class="menu-stats">
@@ -738,10 +753,6 @@ footer .footer-links a:not(:first-child) {
         <span class="menu-btn-sub" data-i18n="mGuideSub">判断の理由を解説</span>
       </a>
     </div>
-    <button class="menu-btn secondary" id="btnGoRules">
-      <span data-i18n="mRules">設定</span>
-      <span class="menu-btn-sub" data-i18n="mRulesSub">ハウスルール・進捗の保存とリセット</span>
-    </button>
   </div>
 
   <p class="disclaimer" data-i18n="disclaimer">当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。</p>
@@ -1050,6 +1061,11 @@ function applyStaticI18n(){
   document.querySelectorAll('[data-i18n-alt]').forEach(el => {
     if(el.dataset.jaAlt === undefined) el.dataset.jaAlt = el.alt;
     el.alt = (dict && dict[el.dataset.i18nAlt]) || el.dataset.jaAlt;
+  });
+  document.querySelectorAll('[data-i18n-label]').forEach(el => {
+    if(el.dataset.jaLabel === undefined) el.dataset.jaLabel = el.getAttribute('aria-label');
+    const t = (dict && dict[el.dataset.i18nLabel]) || el.dataset.jaLabel;
+    el.setAttribute('aria-label', t); el.title = t;
   });
   // フッターのリンク先を、表示中の言語のページにする
   document.querySelectorAll('[data-page]').forEach(el => {
