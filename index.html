@@ -909,10 +909,11 @@ footer .footer-links a:not(:first-child) {
 
   /* ===== 実践モード ===== */
   .card.back{ background:repeating-linear-gradient(45deg,#1f6d53 0 6px,#185a43 6px 12px); border:4px solid #f7f4ec; box-sizing:border-box; }
-  #practiceView .cards-row{ flex-wrap:nowrap; gap:0; }
-  #practiceView .cards-row .card + .card{ margin-left:-22px; }
-  #practiceView .cards-row.tight .card + .card{ margin-left:-40px; }
-  #practiceView .cards-row .card{ box-shadow:-2px 4px 12px rgba(0,0,0,0.3); }
+  :is(#practiceView,#playView) .cards-row{ flex-wrap:nowrap; gap:0; }
+  :is(#practiceView,#playView) .cards-row .card + .card{ margin-left:-22px; }
+  :is(#practiceView,#playView) .cards-row.tight .card + .card{ margin-left:-40px; }
+  /* 重ねたカードは後のカードが必ず手前に来るようにする（下のカードの逆さ文字が透けて見えないように） */
+  :is(#practiceView,#playView) .cards-row .card{ position:relative; box-shadow:-2px 4px 12px rgba(0,0,0,0.3); }
   .p-total{ color:#fff; font-weight:700; margin-left:4px; }
   .phands{ display:flex; justify-content:center; gap:14px; }
   .phand{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:4px 6px 6px; border-radius:14px; border:1px solid transparent; transition:opacity .2s; }
@@ -933,7 +934,7 @@ footer .footer-links a:not(:first-child) {
   #pChoices .p-next{ grid-column:1 / -1; }
   #pChoices button.choice:disabled{ opacity:0.35; }
   @media (orientation:landscape) and (max-height:520px){
-    #practiceView .hand-player{ overflow:hidden; }
+    :is(#practiceView,#playView) .hand-player{ overflow:hidden; }
     .phands{ gap:8px; }
     .phands.split .card{ width:auto; height:min(26vh,96px); aspect-ratio:68/98; }
     .p-status{ min-height:0; }
@@ -944,19 +945,26 @@ footer .footer-links a:not(:first-child) {
 
   /* 実践モード: 小さい画面・横向きの調整 */
   @media (orientation:portrait) and (max-height:640px){
-    #practiceView .table-area{ gap:2px; }
+    :is(#practiceView,#playView) .table-area{ gap:2px; }
     .p-status{ min-height:1.6em; }
-    #practiceView .row-label{ margin-bottom:0; }
+    :is(#practiceView,#playView) .row-label{ margin-bottom:0; }
   }
   @media (orientation:landscape) and (max-height:520px){
-    #practiceView .hand-dealer{ overflow:hidden; }
-    #practiceView .row-label{ white-space:nowrap; font-size:0.68rem; }
-    #practiceView .cards-row.c3 .card + .card{ margin-left:-40px; }
-    #practiceView .cards-row.tight .card + .card{ margin-left:-52px; }
+    :is(#practiceView,#playView) .hand-dealer{ overflow:hidden; }
+    :is(#practiceView,#playView) .row-label{ white-space:nowrap; font-size:0.68rem; }
+    :is(#practiceView,#playView) .cards-row.c3 .card + .card{ margin-left:-40px; }
+    :is(#practiceView,#playView) .cards-row.tight .card + .card{ margin-left:-52px; }
   }
   /* 横向きで幅が狭いとき（小さいスマホ・長い言語）: 小さいボタンの説明文を省いて高さを抑える */
   @media (orientation:landscape) and (max-height:520px) and (max-width:700px){
     #menuView .menu-row .menu-btn-sub{ display:none; }
+  }
+
+  /* 横向きの出題画面・実践モード: 縦向きと同じく全体を1つの枠で囲む（ディーラーと自分の枠分けはしない） */
+  @media (orientation:landscape) and (max-height:520px){
+    .table-area{ background:var(--surface); border:1px solid var(--border); padding:10px; }
+    .table-area > .hand, .table-area > .hand-player{ background:transparent; border:none; padding:4px 6px; }
+    .table-area > .hand-player .row-label{ color:var(--muted); }
   }
 </style>
 </head>
@@ -1032,11 +1040,11 @@ footer .footer-links a:not(:first-child) {
 
   <div class="table-area" id="tableArea">
     <div class="hand hand-dealer">
-      <div class="row-label" data-i18n="dealerLabel">ディーラーの見せ札</div>
+      <div class="row-label"><span data-i18n="pDealer">ディーラー</span></div>
       <div class="cards-row" id="dealerCards"></div>
     </div>
     <div class="hand hand-player">
-      <div class="row-label" data-i18n="playerLabel">あなたの手札</div>
+      <div class="row-label"><span data-i18n="pYou">あなた</span></div>
       <div class="cards-row" id="playerCards"></div>
       <div class="total-badge" id="playerTotal"></div>
     </div>
@@ -1257,7 +1265,7 @@ I18N.en = {
   mPlay: 'Random practice', mPlaySub: 'Random questions from every pattern (due reviews mixed in)',
   mReview: 'Review',
   mPractice: 'Real-game mode', mPracticeSub: 'Play each hand to the end',
-  pHands: 'Hands', pRecord: 'W-L-P', pAcc: 'Decision accuracy', pDealer: 'Dealer', pNext: 'Next hand &#x2192;',
+  pHands: 'Hands', pRecord: 'W-L-P', pAcc: 'Decision accuracy', pDealer: 'Dealer', pYou: 'You', pNext: 'Next hand &#x2192;',
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Progress data',
@@ -1289,7 +1297,7 @@ I18N.es = {
   howTo: 'Cómo usar',
   mPlay: 'Práctica aleatoria', mPlaySub: 'Preguntas aleatorias de todos los casos (incluye repasos pendientes)',
   mPractice: 'Modo partida real', mPracticeSub: 'Juega cada mano hasta el final',
-  pHands: 'Manos', pRecord: 'G-P-E', pAcc: 'Decisiones correctas', pDealer: 'Crupier', pNext: 'Siguiente mano &#x2192;',
+  pHands: 'Manos', pRecord: 'G-P-E', pAcc: 'Decisiones correctas', pDealer: 'Crupier', pYou: 'Tú', pNext: 'Siguiente mano &#x2192;',
   mReview: 'Repaso',
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
@@ -1322,7 +1330,7 @@ I18N['zh-Hant'] = {
   howTo: '使用方法',
   mPlay: '隨機練習', mPlaySub: '從所有牌型隨機出題（也會混入到期的複習題）',
   mPractice: '實戰模式', mPracticeSub: '把每一局玩到最後',
-  pHands: '局數', pRecord: '勝・負・和', pAcc: '判斷正確率', pDealer: '莊家', pNext: '下一局 &#x2192;',
+  pHands: '局數', pRecord: '勝・負・和', pAcc: '判斷正確率', pDealer: '莊家', pYou: '你', pNext: '下一局 &#x2192;',
   mReview: '複習',
   mChart: '策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
@@ -2113,7 +2121,9 @@ function renderQuestion(){
   });
 
   const q = currentItem.question;
-  dealerCardsEl.innerHTML = cardHTML(q.dealer);
+  // 実践モードと同じ見せ方: ディーラーは見せ札と伏せ札、自分のカードは少し重ねる。
+  // 合計は表示しない（実際のテーブルと同じく、自分で数える練習にするため）
+  dealerCardsEl.innerHTML = cardHTML(q.dealer) + cardBackHTML();
   playerCardsEl.innerHTML = q.player.map(cardHTML).join('');
   playerTotalEl.textContent = '';
 
@@ -2548,7 +2558,7 @@ function pRender(){
   pDealerCardsEl.innerHTML = showHole ? rowHTML(P.dealer) : cardHTML(P.dealer[0]) + cardBackHTML();
   pDealerCardsEl.classList.toggle('tight', P.dealer.length >= 4);
   pDealerCardsEl.classList.toggle('c3', P.dealer.length === 3);
-  pDealerTotalEl.textContent = showHole ? pTotalText(P.dealer) : '';
+  pDealerTotalEl.textContent = '';   // 合計は表示しない（自分で数える練習にするため）
   const multi = P.hands.length > 1;
   pHandsEl.classList.toggle('split', multi);
   pHandsEl.innerHTML = P.hands.map((h, i) => {
@@ -2556,7 +2566,7 @@ function pRender(){
     if(multi && P.phase === 'player' && i === P.active) cls.push('active');
     if(h.result) cls.push('res-' + h.result);
     const label = (multi ? L('手' + (i + 1), 'Hand ' + (i + 1), 'Mano ' + (i + 1), '第' + (i + 1) + '手') : L('あなた', 'You', 'Tú', '你'))
-      + ' <b class="p-total">' + pTotalText(h.cards) + (h.doubled ? L('（ダブル）', ' (doubled)', ' (doblada)', '（加倍）') : '') + '</b>';
+      + (h.doubled ? ' <b class="p-total">' + L('ダブル', 'doubled', 'doblada', '加倍') + '</b>' : '');
     const res = h.result ? '<div class="p-outcome">' + OUTCOME_TEXT[h.result]() + '</div>' : '';
     return '<div class="' + cls.join(' ') + '"><div class="row-label">' + label + '</div>'
       + '<div class="cards-row' + (h.cards.length >= 4 ? ' tight' : h.cards.length === 3 ? ' c3' : '') + '">' + rowHTML(h.cards) + '</div>' + res + '</div>';
