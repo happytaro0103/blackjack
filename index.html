@@ -23,6 +23,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ブラックジャック基本戦略トレーナー（ハウスルール対応版）</title>
 <link rel="manifest" href="./manifest.webmanifest">
+<script>/* iPhone のホーム画面アプリでは、表示領域が画面の高さより上の安全領域ぶん短く用意され、画面下に余白が残る。その差の分だけページを下に伸ばす（Safari では何もしない） */(function(){function f(){var r=document.documentElement;var s=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(!s){r.style.setProperty('--pwa-gap','0px');return;}var full=innerHeight>innerWidth?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);var g=full-innerHeight;r.style.setProperty('--pwa-gap',(g>0&&g<80?g:0)+'px');}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300);});})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -59,7 +60,8 @@
        iPhone のホーム画面から開いたとき、100dvh がステータスバーの分だけ短く計算され
        下に余白ができるため */
     position:fixed;
-    top:0; right:0; bottom:0; left:0;
+    top:0; right:0; left:0;
+    bottom:calc(0px - var(--pwa-gap, 0px)); /* ホーム画面アプリで画面下まで伸ばす（上の script を参照） */
     height:auto;
     display:flex;
     flex-direction:column;
@@ -2057,6 +2059,7 @@ runSelfTest();
       ['visualViewport', vv ? Math.round(vv.height) + ' (top ' + Math.round(vv.offsetTop) + ')' : '-'],
       ['safe-area 上/下', ps.paddingTop + ' / ' + ps.paddingBottom],
       ['safe-area 左/右', ps.paddingLeft + ' / ' + ps.paddingRight],
+      ['--pwa-gap', getComputedStyle(document.documentElement).getPropertyValue('--pwa-gap') || '(なし)'],
       ['body', r('body') + ' / position=' + bs.position],
       ['footer', r('footer') + ' / padding-bottom=' + getComputedStyle(document.querySelector('footer')).paddingBottom],
       ['キャッシュ', cacheKeys],
