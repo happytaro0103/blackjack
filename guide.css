@@ -1,5 +1,7 @@
 :root{ --bg:#0a3d2e; --card-bg:#12463a; --accent:#f2c14e; --line:rgba(255,255,255,0.18); }
 *{ box-sizing:border-box; }
+/* iPhone で横向き→縦向きに戻したとき、Safari が文字を自動で拡大したままにしないように */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 html,body{ margin:0; height:100%; overflow:hidden; }
 body{
   background:var(--bg); color:#fff; line-height:1.85;
