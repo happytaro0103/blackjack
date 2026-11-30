@@ -2,33 +2,33 @@
 使い方: python3 tools/build_pages.py（リポジトリのどこからでも実行可）
 本文は tools/ の content_ja_en.json（日本語・英語）、es_content.py、zh_content.py を編集する。
 """
-import sys, os, json, html
+import sys, os, json, html, datetime
 NS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(NS)
 sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "14"
+CSS_VER = "15"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 PAGES = ARTICLES + [HUB, "privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "es", "zh-Hant"]
 
 LANG = {
-  "ja": dict(dir="", locale="ja_JP", name="日本語",
+  "ja": dict(dir="", locale="ja_JP", name="日本語", menu="メニュー", short="ブラックジャック基本戦略トレーナー",
              site="ブラックジャック基本戦略トレーナー", cta="トレーナーで練習する", series="攻略ガイド（全6記事）", index="攻略ガイドの目次へ →", next="次に読む", chart="現在のハウスルールの戦略表をトレーナーで見る →", finish="全6記事を読み終えました。トレーナーで練習しましょう →",
              foot=dict(trainer="トレーナー", guide="攻略ガイド", privacy="プライバシーポリシー", contact="お問い合わせ"),
              disc="当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。"),
-  "en": dict(dir="en/", locale="en_US", name="English",
+  "en": dict(dir="en/", locale="en_US", name="English", menu="Menu", short="Blackjack Trainer",
              site="Blackjack Basic Strategy Trainer", cta="Practice with the trainer", series="Strategy guide (6 articles)", index="Guide contents →", next="Read next", chart="See the chart for your house rules in the trainer →", finish="You\'ve finished all 6 articles. Practice with the trainer →",
              foot=dict(trainer="Trainer", guide="Strategy guide", privacy="Privacy policy", contact="Contact"),
              disc="This site is for learning and entertainment only. It does not encourage gambling with real money."),
-  "es": dict(dir="es/", locale="es_ES", name="Español",
+  "es": dict(dir="es/", locale="es_ES", name="Español", menu="Menú", short="Entrenador de blackjack",
              site="Entrenador de estrategia básica de blackjack", cta="Practicar con el entrenador", series="Guía de estrategia (6 artículos)", index="Índice de la guía →", next="Siguiente lectura", chart="Ver la tabla con tus reglas en el entrenador →", finish="Has terminado los 6 artículos. Practica con el entrenador →",
              foot=dict(trainer="Entrenador", guide="Guía de estrategia", privacy="Política de privacidad", contact="Contacto"),
              disc="Este sitio es solo para aprendizaje y entretenimiento. No fomenta las apuestas con dinero real."),
-  "zh-Hant": dict(dir="zh-hant/", locale="zh_TW", name="繁體中文",
+  "zh-Hant": dict(dir="zh-hant/", locale="zh_TW", name="繁體中文", menu="選單", short="21點基本策略訓練器",
              site="21點基本策略訓練器", cta="用訓練器練習", series="策略指南（共6篇）", index="指南目錄 →", next="下一篇", chart="在訓練器查看符合目前規則的策略表 →", finish="6篇全部讀完了，用訓練器練習吧 →",
              foot=dict(trainer="訓練器", guide="策略指南", privacy="隱私權政策", contact="聯絡我們"),
              disc="本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。"),
@@ -97,7 +97,10 @@ GLOBE = ('<svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hid
 def page(lang, fn):
     L = LANG[lang]
     title, desc, body = content[lang][fn]
-    full_title = f"{title} | {L['site']}"
+    # 検索結果で記事名が切れないよう、後ろのサイト名は短い名前にし、長くなるときは付けない
+    full_title = f"{title} | {L['short']}"
+    if len(full_title) > 65:
+        full_title = title
     url = BASE + L["dir"] + fn
     up = "./" if L["dir"] == "" else "../"
     alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{BASE + LANG[l]["dir"] + fn}">' for l in ORDER)
@@ -110,8 +113,9 @@ def page(lang, fn):
                 "var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();"
                 "w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('zh')===0?'zh-Hant':'en';}"
                 "if(w!==P)location.replace(M[w]);}catch(e){}})();</script>")
-    # トレーナーへ戻るリンクはフッターのボタン（ヘッダーには置かない）
-    links = [f'<a class="footer-trainer" href="{trainer_rel(lang)}">{L["foot"]["trainer"]}</a>']
+    # トレーナーへ戻るのはヘッダーの「メニュー」ボタン。フッターはトレーナーと同じ3つ（表示中のページは除く）
+    links = []
+    badge = L["foot"]["privacy"] if fn == "privacy-policy.html" else L["foot"]["contact"] if fn == "contact.html" else L["foot"]["guide"]
     if fn != HUB: links.append(f'<a href="./{HUB}">{L["foot"]["guide"]}</a>')
     if fn != "privacy-policy.html": links.append(f'<a href="./privacy-policy.html">{L["foot"]["privacy"]}</a>')
     if fn != "contact.html": links.append(f'<a href="./contact.html">{L["foot"]["contact"]}</a>')
@@ -162,7 +166,8 @@ def page(lang, fn):
 </head>
 <body>
 <header class="site">
-  <a class="site-title" href="{trainer_rel(lang)}">&spades; {L['site']} &hearts;</a>
+  <div class="site-title">&spades; {L['site']} &hearts;</div>
+  <div class="play-header"><a class="back-btn" href="{trainer_rel(lang)}">{L['menu']}</a><span class="mode-badge">{badge}</span></div>
 </header>
 <div class="page-content">
 <main>
@@ -190,12 +195,13 @@ for lang in ORDER:
 # ---- sitemap ----
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+TODAY = datetime.date.today().isoformat()   # サイトマップの更新日は生成した日
 def trainer_url(l): return BASE + ("" if l == "ja" else "?lang=" + l)
 groups = [[trainer_url(l) for l in ORDER]] + [[BASE + LANG[l]["dir"] + fn for l in ORDER] for fn in PAGES]
 for g in groups:
     alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{u.replace("&", "&amp;")}"/>' for l, u in zip(ORDER, g))
     for u in g:
-        sm.append(f"  <url>\n    <loc>{u.replace('&', '&amp;')}</loc>\n    <lastmod>2026-11-29</lastmod>{alt}\n  </url>")
+        sm.append(f"  <url>\n    <loc>{u.replace('&', '&amp;')}</loc>\n    <lastmod>{TODAY}</lastmod>{alt}\n  </url>")
 sm.append("</urlset>\n")
 open(os.path.join(REPO, "sitemap.xml"), "w").write("\n".join(sm))
 print("generated", len(ORDER) * len(PAGES), "pages,", len(groups) * len(ORDER), "sitemap urls")
