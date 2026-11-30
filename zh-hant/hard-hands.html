@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../icon-192.png">
-<link rel="stylesheet" href="../guide.css?v=29">
+<link rel="stylesheet" href="../guide.css?v=30">
 <script>(function(){try{var M={"ja": "../hard-hands.html", "en": "../en/hard-hands.html", "es": "../es/hard-hands.html", "zh-Hant": "../zh-hant/hard-hands.html"},P='zh-Hant';var w=localStorage.getItem('bjLang');if(!M[w]){if(/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse/i.test(navigator.userAgent))return;var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('zh')===0?'zh-Hant':'en';}if(w!==P)location.replace(M[w]);}catch(e){}})();</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
 </head>
@@ -97,16 +97,11 @@
 <footer>
   <p class="footer-links"><a href="./privacy-policy.html">隱私權政策</a><a href="./contact.html">聯絡我們</a></p>
   <label class="lang-picker" title="Language"><svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2c2.8 2.9 4.2 6.2 4.2 10S14.8 19.1 12 22M12 2C9.2 4.9 7.8 8.2 7.8 12s1.4 7.1 4.2 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select aria-label="Language / 言語" onchange="try{localStorage.setItem('bjLang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="ja" lang="ja" data-href="../hard-hands.html">日本語</option><option value="en" lang="en" data-href="../en/hard-hands.html">English</option><option value="es" lang="es" data-href="../es/hard-hands.html">Español</option><option value="zh-Hant" lang="zh-Hant" data-href="../zh-hant/hard-hands.html" selected>繁體中文</option></select></label>
-  <span class="ts-group" role="group" aria-label="文字大小"><button type="button" class="ts-btn" data-ts="-1" aria-label="縮小文字" title="縮小文字">A<span aria-hidden="true">−</span></button><button type="button" class="ts-btn" data-ts="1" aria-label="放大文字" title="放大文字">A<span aria-hidden="true">+</span></button></span>
 </footer>
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('bjTrainerState_v1')||'null');var r=s&&s.rules,el=document.querySelector('.rules-notice');if(!r||!el)return;var k=el.dataset.assume,d=[];if(k==='hard'){if(r.soft17==='H17')d.push('h17');if(r.surrender==='yes')d.push('ls');}if(k==='soft'){if(r.soft17==='H17')d.push('h17');if(r.doubleRestriction==='9-11')d.push('dr');}if(k==='pair'){if(r.das==='no')d.push('nodas');if(r.soft17==='H17'&&r.surrender==='yes')d.push('h17ls');}if(!d.length)return;var T={"h17": "H17", "ls": "可投降", "dr": "僅9-11可加倍", "nodas": "不可DAS", "h17ls": "H17且可投降"};el.querySelector('.rn-rules').textContent=d.map(function(x){return T[x];}).join("、");el.hidden=false;}catch(e){}})();</script>
 <script>
-/* 文字の大きさの切り替え（本文の文字だけを大きくし、画面の幅に合わせて改行する）と、2本指での拡大の無効化 */
-(function(){var S=[0.9,1,1.15,1.3,1.5,1.7],r=document.documentElement;
-function cur(){var v=parseFloat(getComputedStyle(r).getPropertyValue('--ts'))||1,i=0;S.forEach(function(x,k){if(Math.abs(x-v)<Math.abs(S[i]-v))i=k;});return i;}
-function upd(){var i=cur();document.querySelectorAll('.ts-btn').forEach(function(b){b.disabled=(b.dataset.ts<0&&i===0)||(b.dataset.ts>0&&i===S.length-1);});}
-document.querySelectorAll('.ts-btn').forEach(function(b){b.addEventListener('click',function(){var i=Math.max(0,Math.min(S.length-1,cur()+Number(b.dataset.ts)));r.style.setProperty('--ts',S[i]);try{localStorage.setItem('bjTextScale',S[i]);}catch(e){}upd();});});
-upd();
+/* 2本指・ダブルタップでの拡大の無効化（文字の大きさはトレーナーの設定画面で変え、ここでは保存された大きさを使う） */
+(function(){
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
 document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault();},{passive:false});
 /* ダブルタップでの拡大の念のための対策: 素早い2回目のタップは普通のタップとして扱う */

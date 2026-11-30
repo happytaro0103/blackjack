@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "29"
+CSS_VER = "30"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
@@ -207,15 +207,10 @@ def page(lang, fn):
 <footer>
   <p class="footer-links">{"".join(links)}</p>
   <label class="lang-picker" title="Language">{GLOBE}<select aria-label="Language / 言語" onchange="try{{localStorage.setItem('bjLang',this.value)}}catch(e){{}}location.href=this.options[this.selectedIndex].dataset.href">{options}</select></label>
-  <span class="ts-group" role="group" aria-label="{L['tsGroup']}"><button type="button" class="ts-btn" data-ts="-1" aria-label="{L['tsSmall']}" title="{L['tsSmall']}">A<span aria-hidden="true">−</span></button><button type="button" class="ts-btn" data-ts="1" aria-label="{L['tsLarge']}" title="{L['tsLarge']}">A<span aria-hidden="true">+</span></button></span>
 </footer>
 {notice_script}<script>
-/* 文字の大きさの切り替え（本文の文字だけを大きくし、画面の幅に合わせて改行する）と、2本指での拡大の無効化 */
-(function(){{var S=[0.9,1,1.15,1.3,1.5,1.7],r=document.documentElement;
-function cur(){{var v=parseFloat(getComputedStyle(r).getPropertyValue('--ts'))||1,i=0;S.forEach(function(x,k){{if(Math.abs(x-v)<Math.abs(S[i]-v))i=k;}});return i;}}
-function upd(){{var i=cur();document.querySelectorAll('.ts-btn').forEach(function(b){{b.disabled=(b.dataset.ts<0&&i===0)||(b.dataset.ts>0&&i===S.length-1);}});}}
-document.querySelectorAll('.ts-btn').forEach(function(b){{b.addEventListener('click',function(){{var i=Math.max(0,Math.min(S.length-1,cur()+Number(b.dataset.ts)));r.style.setProperty('--ts',S[i]);try{{localStorage.setItem('bjTextScale',S[i]);}}catch(e){{}}upd();}});}});
-upd();
+/* 2本指・ダブルタップでの拡大の無効化（文字の大きさはトレーナーの設定画面で変え、ここでは保存された大きさを使う） */
+(function(){{
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){{document.addEventListener(t,function(e){{e.preventDefault();}},{{passive:false}});}});
 document.addEventListener('touchmove',function(e){{if(e.touches.length>1)e.preventDefault();}},{{passive:false}});
 /* ダブルタップでの拡大の念のための対策: 素早い2回目のタップは普通のタップとして扱う */
