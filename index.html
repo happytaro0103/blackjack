@@ -1885,7 +1885,13 @@ const SOFT_X_CANDIDATES = [2,3,4,5,6,7,8,9];
 const PAIR_RANK_CANDIDATES = ['A',2,3,4,5,6,7,8,9,10];
 
 // 正解は出題時ではなく「回答時点のハウスルール」で判定する（設定変更後の復習問題で古い正解が出ないように）
+function multiAllowed(q){
+  const two = q.player.length === 2;
+  return { hit:true, stand:true, split:false, surrender:false,
+           double: two && !!q.fromSplit && hasDAS() && isDoubleAllowed(handValue(q.player).total) };
+}
 function evalQuestion(q){
+  if(q.multi) return pCorrectCore({ cards: q.player, fromSplit: !!q.fromSplit }, q.dealerV, multiAllowed(q));
   if(q.category === 'pair') return correctActionForPair(q.cellValue, q.dealerV);
   if(q.category === 'soft') return correctActionForSoft(q.cellValue, q.dealerV);
   return correctActionForHard(q.cellValue, q.dealerV);
@@ -1983,7 +1989,7 @@ function dayStartAfter(n){
   d.setDate(d.getDate() + n);
   return d.getTime();
 }
-function questionKey(q){ return q.category + '|' + q.cellValue + '|' + q.dealerV; }
+function questionKey(q){ return q.category + '|' + q.cellValue + '|' + q.dealerV + (q.multi ? '|' + (q.fromSplit ? 's' : '') + (q.player || []).map(c => c.rank).join('') : ''); }
 
 // 旧形式（{question, box, dueAt}）のデータは短期復習として引き継ぐ。重複する問題は1つにまとめる
 function normalizeQueue(list){
@@ -2143,6 +2149,11 @@ function renderQuestion(){
   });
 
   const q = currentItem.question;
+  // 3枚以上の手・スプリット後の手の問題では、その場面で選べない行動（ダブルダウン・スプリット・サレンダー）は押せない
+  if(q.multi){
+    const can = multiAllowed(q);
+    choiceButtons.forEach(b => { if(!can[b.dataset.action]) b.disabled = true; });
+  }
   // 実践モードと同じ見せ方: ディーラーは見せ札と伏せ札、自分のカードは少し重ねる。
   // 合計は表示しない（実際のテーブルと同じく、自分で数える練習にするため）
   dealerCardsEl.innerHTML = cardHTML(q.dealer) + cardBackHTML();
@@ -2499,7 +2510,7 @@ let pToken = 0;        // 画面を離れたら、進行中のディーラーの
 function drawCard(){ return genDealerCard(); }
 function handValue(cards){
   let total = 0, aces = 0;
-  cards.forEach(c => { total += c.value; if(c.rank === 'A') aces++; });
+  cards.forEach(c => { total += rankValue(String(c.rank)) || 0; if(c.rank === 'A') aces++; });
   while(total > 21 && aces > 0){ total -= 10; aces--; }
   return { total: total, soft: aces > 0 };
 }
@@ -2522,9 +2533,8 @@ function pAllowed(hand){
 }
 
 // 今の手の正しい行動（基本戦略）。選べない行動が最適なときは、次善の行動と理由を返す
-function pCorrect(hand){
-  const dv = pDealerV();
-  const can = pAllowed(hand);
+function pCorrect(hand){ return pCorrectCore(hand, pDealerV(), pAllowed(hand)); }
+function pCorrectCore(hand, dv, can){
   const t = handValue(hand.cards);
   let meta, kind;
   if(can.split){
@@ -2681,43 +2691,22 @@ function pAct(action){
 }
 
 // 間違えた判断を、ランダム出題・復習と同じ復習リストに入れる
-// ・最初の2枚の手はそのまま
-// ・3枚以上の手・スプリット後の手は、同じ合計・同じディーラーの見せ札の「2枚の問題」に置き換える
-//   （ただし、2枚の問題としての正解が今の場面の正解と違うとき＝ダブルダウン・サレンダーができないための次善の手のときは入れない）
-function pTwoCardHard(total){
-  const minV = Math.max(2, total - 10), maxV = Math.min(10, total - 2);
-  let v1, v2;
-  do{ v1 = randInt(minV, maxV); v2 = total - v1; } while(v1 === v2 || v2 < 2 || v2 > 10);
-  return [makeCard(v1 === 10 ? randomRankValue10() : String(v1)), makeCard(v2 === 10 ? randomRankValue10() : String(v2))];
-}
+// 3枚以上の手・スプリット後の手も、その手札のまま入れる（合計を数える練習にもなるように）。
+// その場合、復習問題でもその場面で選べない行動は押せず、正解も同じ条件で判定する
 function pAddToReview(hand, correct){
   const t = handValue(hand.cards);
-  const dv = pDealerV();
   const original = hand.cards.length === 2 && !hand.fromSplit;
-  let category, cellValue, player;
-  if(original && correct.kind === 'pair'){ category = 'pair'; cellValue = pairKey(hand.cards[0]); player = hand.cards.slice(); }
+  let category, cellValue;
+  if(original && correct.kind === 'pair'){ category = 'pair'; cellValue = pairKey(hand.cards[0]); }
   else if(t.soft && t.total >= 13 && t.total <= 20){ category = 'soft'; cellValue = t.total; }
-  else if(!t.soft && t.total >= 8 && t.total <= 18){ category = 'hard'; cellValue = t.total; }
+  else if(!t.soft && t.total <= 20){ category = 'hard'; cellValue = t.total; }
   else return '';
-  const replaced = !player && !(original && hand.cards[0].value !== hand.cards[1].value);
-  if(!player){
-    if(!replaced) player = hand.cards.slice();
-    else{
-      const twoCard = category === 'soft' ? correctActionForSoft(cellValue, dv) : correctActionForHard(cellValue, dv);
-      if(twoCard.action !== correct.action) return '';
-      player = category === 'soft' ? [makeCard('A'), makeCard(String(cellValue - 11))] : pTwoCardHard(cellValue);
-    }
-  }
-  const q = { dealer: P.dealer[0], player: player, category: category, cellValue: cellValue, dealerV: dv,
+  const q = { dealer: P.dealer[0], player: hand.cards.slice(), category: category, cellValue: cellValue, dealerV: pDealerV(),
               totalLabel: '', correct: correct.action, rule: '', rulesSnapshot: ruleSummaryText() };
+  if(!original){ q.multi = true; if(hand.fromSplit) q.fromSplit = true; }
   scheduleWrong(q);
   updateMenuStats();
-  if(!replaced) return L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。');
-  const label = (category === 'soft' ? L('ソフト ', 'soft ', 'blanda ', '軟') : L('ハード ', 'hard ', 'dura ', '硬')) + cellValue;
-  return L('この場面は、同じ合計の2枚の問題（' + label + ' ／ ディーラー ' + P.dealer[0].rank + '）として復習リストに入りました。',
-    'This spot was added to your review list as a two-card question (' + label + ' vs dealer ' + P.dealer[0].rank + ').',
-    'Esta situación se añadió a tu lista de repaso como una pregunta de dos cartas (' + label + ' contra ' + P.dealer[0].rank + ' del crupier).',
-    '這個情況已以兩張牌的題目（' + label + '／莊家' + P.dealer[0].rank + '）加入複習清單。');
+  return L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。');
 }
 
 function pApply(action){
