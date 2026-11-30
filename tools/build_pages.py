@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "27"
+CSS_VER = "28"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
@@ -183,9 +183,9 @@ def page(lang, fn):
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}icon-512.jpeg">
+<meta property="og:image" content="{BASE}icon-512.png">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="{up}icon-192.jpeg">
+<link rel="icon" href="{up}icon-192.png">
 <link rel="stylesheet" href="{up}guide.css?v={CSS_VER}">
 {redirect}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>

@@ -19,7 +19,7 @@
 <meta property="og:title" content="ブラックジャック基本戦略トレーナー（ハウスルール対応版）">
 <meta property="og:description" content="ブラックジャックの基本戦略（ベーシックストラテジー）を問題形式で練習できる無料トレーナー。S17/H17・DAS・サレンダーなどハウスルールに対応し、間違えた問題は自動で復習できます。">
 <meta property="og:url" content="https://happytaro0103.github.io/blackjack-trainer/">
-<meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.jpeg">
+<meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.png">
 <meta name="twitter:card" content="summary">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>ブラックジャック基本戦略トレーナー（ハウスルール対応版）</title>
@@ -30,8 +30,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="BJ&#x6226;&#x7565;">
 <meta name="theme-color" content="#0a3d2e">
-<link rel="apple-touch-icon" href="./icon-192.jpeg">
-<link rel="icon" href="./icon-192.jpeg">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
 
 <style>
   :root{
@@ -1029,6 +1029,25 @@ footer .footer-links a:not(:first-child) {
   /* スクロールの端まで行ったとき、その動きを後ろの画面に伝えない（伸びる動きはその場所の中だけで起き、
      後ろの画面のスクロールバーが一緒に出て2本にならないように） */
   .view, .modal-overlay, .modal-box, .chart-result, .p-status, #chartContent, .chart-wrap{ overscroll-behavior:contain; }
+
+  /* スクロールした中身が上の行（メニュー・画面名）に重ならないようにする:
+     上の行の後ろは背景色で塗り、そのすぐ下で中身がだんだん消えていくようにする（戦略表の上部と同じ見え方） */
+  .play-header{ background:var(--bg); }
+  .play-header::after{ content:""; position:absolute; left:0; right:0; top:100%; height:14px; pointer-events:none;
+                       background:linear-gradient(180deg,var(--bg),rgba(10,61,46,0)); }
+  .chart-top .play-header::after{ display:none; }
+  .chart-top{ background:var(--bg); }
+  .chart-top::after{ content:""; position:absolute; left:0; right:0; top:100%; height:14px; pointer-events:none;
+                     background:linear-gradient(180deg,var(--bg),rgba(10,61,46,0)); }
+  /* 下のフッターの手前でも、中身がだんだん消えていくようにする */
+  .view{ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent); mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent); padding-bottom:14px; }
+  @media (orientation:landscape) and (max-height:520px){
+    #chartView .play-header::after, #chartView .chart-top::after{ display:none; }
+    #menuView{ padding-bottom:0; -webkit-mask-image:none; mask-image:none; }   /* 横向きのメニューはスクロールしないので、下の余白と消える効果は付けない */
+  }
+
+  /* メニューのアイコンは背景を透明にした画像（icon-menu.png）を使い、画面の背景にそのままなじませる */
+  .menu-icon{ border-radius:0 !important; background:transparent; }
 </style>
 </head>
 <body>
@@ -1039,7 +1058,7 @@ footer .footer-links a:not(:first-child) {
 
 <div class="view active" id="menuView">
   <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><span aria-hidden="true">&#9881;</span><span class="gear-label" aria-hidden="true" data-i18n="mRules">設定</span></button>
-  <img class="menu-icon" src="./icon-512.jpeg" alt="アプリアイコン" data-i18n-alt="iconAlt">
+  <img class="menu-icon" src="./icon-menu.png" alt="アプリアイコン" data-i18n-alt="iconAlt">
 
   <div class="stat-card">
     <div class="stat-main">

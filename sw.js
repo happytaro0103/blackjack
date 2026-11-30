@@ -1,14 +1,16 @@
 // オフライン対応用の Service Worker
 // - 自サイトのファイルは「ネットワーク優先」: 常に最新を取得し、オフライン時だけ保存済みのものを使う
 // - 広告など外部サイトへのリクエストには関与しない（古い広告スクリプトを使い回さないため）
-const CACHE_NAME = 'bj-trainer-cache-v49';
+const CACHE_NAME = 'bj-trainer-cache-v52';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './guide.css',
   './manifest.webmanifest',
-  './icon-192.jpeg',
-  './icon-512.jpeg'
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
+  './icon-menu.png'
 ];
 
 self.addEventListener('install', (event) => {
