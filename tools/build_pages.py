@@ -7,15 +7,17 @@ import sys, os, json, html, datetime
 NS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(NS)
 sys.path.insert(0, NS)
-import es_content, zh_content, ko_content
+import es_content, zh_content, ko_content, chart_page
 from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "31"
+CSS_VER = "32"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
-PAGES = ARTICLES + [HUB, HOWTO, "privacy-policy.html", "contact.html"]
+TODAY = datetime.date.today().isoformat()   # サイトマップ・構造化データの更新日は生成した日
+CHART = "strategy-chart.html"   # 基本戦略表（ハード・ソフト・ペアの表を1ページに）
+PAGES = ARTICLES + [HUB, CHART, HOWTO, "privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"]   # 言語の選択肢の並び順
 
 LANG = {
@@ -98,7 +100,12 @@ for lang in ORDER:
         f'<li><a href="./{f}"><span class="gi-num">{i + 1}</span><span class="gi-body">'
         f'<span class="gi-title">{content[lang][f][0]}</span><span class="gi-desc">{h["items"][i]}</span></span></a></li>'
         for i, f in enumerate(ARTICLES))
-    content[lang][HUB] = [h["title"], h["desc"], f'<p class="lead">{h["intro"]}</p>\n<ol class="guide-index">{lis}</ol>']
+    ct = chart_page.T[lang]
+    content[lang][HUB] = [h["title"], h["desc"], f'<p class="lead">{h["intro"]}</p>\n<ol class="guide-index">{lis}</ol>'
+                          f'\n<a class="next-card" href="./{CHART}"><span class="next-title">{ct["badge"]} →</span></a>']
+    # 基本戦略表のページ
+    _up = "./" if LANG[lang]["dir"] == "" else "../"
+    content[lang][CHART] = [ct["title"], ct["desc"], chart_page.body(lang, _up if lang == "ja" else _up + "?lang=" + lang)]
 
 for lang in ORDER:
     assert set(content[lang]) == set(PAGES), (lang, set(PAGES) ^ set(content[lang]))
@@ -139,7 +146,7 @@ def page(lang, fn):
     # トレーナーへ戻るのはヘッダーの「メニュー」ボタン。フッターはトレーナーと同じ3つ（表示中のページは除く）
     links = []
     badge = (L["foot"]["privacy"] if fn == "privacy-policy.html" else L["foot"]["contact"] if fn == "contact.html"
-             else L["howto"] if fn == HOWTO else L["foot"]["guide"])
+             else L["howto"] if fn == HOWTO else chart_page.T[lang]["badge"] if fn == CHART else L["foot"]["guide"])
     # 攻略ガイドの入口はトレーナーのメニューと記事上部の目次にあるため、フッターには置かない
     if fn != "privacy-policy.html": links.append(f'<a href="./privacy-policy.html">{L["foot"]["privacy"]}</a>')
     if fn != "contact.html": links.append(f'<a href="./contact.html">{L["foot"]["contact"]}</a>')
@@ -159,7 +166,8 @@ def page(lang, fn):
              else f'<li><a href="./{f}">{content[lang][f][0]}</a></li>') for f in ARTICLES)
         series = (f'<details class="series"><summary><span class="series-title">{L["series"]}</span>'
                   f'<span class="series-pos">{idx + 1}/{len(ARTICLES)} {title}</span></summary><ol>{items}</ol>'
-                  f'<a class="series-index" href="./{HUB}">{L["index"]}</a></details>\n')
+                  f'<a class="series-index" href="./{HUB}">{L["index"]}</a>'
+                  f'<a class="series-index" href="./{CHART}">{chart_page.T[lang]["badge"]} →</a></details>\n')
         # 記事の最後: 戦略表へのリンク（該当記事のみ）と「次に読む」
         if fn in ("hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"):
             after += f'\n<p class="chart-link"><a href="{trainer_rel(lang)}#chart">{L["chart"]}</a></p>'
@@ -188,6 +196,22 @@ def page(lang, fn):
                          "if(!d.length)return;var T=" + labels + ";"
                          "el.querySelector('.rn-rules').textContent=d.map(function(x){return T[x];}).join(" + json.dumps(N["sep"], ensure_ascii=False) + ");"
                          "el.hidden=false;}catch(e){}})();</script>\n")
+    # 構造化データ: ページの位置（トレーナー > 攻略ガイド > 記事）と、記事としての情報
+    trainer_abs = BASE + ("" if lang == "ja" else "?lang=" + lang)
+    crumbs = [(L["foot"]["trainer"], trainer_abs)]
+    if fn != HUB and fn not in ("privacy-policy.html", "contact.html"):
+        crumbs.append((L["foot"]["guide"], BASE + L["dir"] + HUB))
+    crumbs.append((title, url))
+    graph = [{"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}]
+    if fn in ARTICLES or fn in (CHART, HOWTO):
+        person = {"@type": "Person", "name": "happytaro0103", "url": "https://github.com/happytaro0103"}
+        graph.append({"@type": "Article", "headline": title, "description": desc, "inLanguage": lang, "url": url,
+                      "mainEntityOfPage": url, "image": BASE + "icon-512.png", "datePublished": "2026-07-11",
+                      "dateModified": TODAY, "author": person, "publisher": person})
+    elif fn == HUB:
+        graph.append({"@type": "CollectionPage", "name": title, "description": desc, "inLanguage": lang, "url": url})
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -209,6 +233,7 @@ def page(lang, fn):
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{up}icon-192.png">
 <link rel="stylesheet" href="{up}guide.css?v={CSS_VER}">
+<script type="application/ld+json">{ld}</script>
 {redirect}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
 </head>
@@ -252,7 +277,6 @@ for lang in ORDER:
 # ---- sitemap ----
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-TODAY = datetime.date.today().isoformat()   # サイトマップの更新日は生成した日
 def trainer_url(l): return BASE + ("" if l == "ja" else "?lang=" + l)
 groups = [[trainer_url(l) for l in ORDER]] + [[BASE + LANG[l]["dir"] + fn for l in ORDER] for fn in PAGES]
 for g in groups:
