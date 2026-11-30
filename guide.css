@@ -133,11 +133,11 @@ ol.guide-index .gi-num{ background:rgba(255,255,255,0.15); color:#fff; border:1p
 :root{ --ts:1; }
 html,body,*{ touch-action:manipulation; }   /* ダブルタップでの拡大をしない（ピンチはスクリプトで止める。文字の大きさはボタンで変える） */
 main{ overflow-wrap:anywhere; }
-header.site .ts-group{ display:inline-flex; gap:2px; padding:2px; border-radius:999px; background:var(--surface); border:1px solid var(--border); }
-header.site .ts-btn{ font:inherit; font-weight:700; font-size:0.8rem; line-height:1; color:#fff; background:transparent; border:none; border-radius:999px; padding:6px 11px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-header.site .ts-btn span{ font-size:0.75em; margin-left:1px; }
-header.site .ts-btn:active{ background:var(--surface-2); }
-header.site .ts-btn:disabled{ opacity:0.35; cursor:default; }
+footer .ts-group{ display:inline-flex; gap:2px; padding:2px; border-radius:999px; background:var(--surface); border:1px solid var(--border); }
+footer .ts-btn{ font:inherit; font-weight:700; font-size:0.8rem; line-height:1; color:#fff; background:transparent; border:none; border-radius:999px; padding:6px 11px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+footer .ts-btn span{ font-size:0.75em; margin-left:1px; }
+footer .ts-btn:active{ background:var(--surface-2); }
+footer .ts-btn:disabled{ opacity:0.35; cursor:default; }
 main{ font-size:calc(1rem * var(--ts)); }
 ol.guide-index .gi-num{ width:calc(28px * var(--ts)); height:calc(28px * var(--ts)); }
 
@@ -146,3 +146,9 @@ ol.guide-index .gi-num{ width:calc(28px * var(--ts)); height:calc(28px * var(--t
 
 /* 本文をスクロールしたとき、ヘッダーのすぐ下とフッターのすぐ上で、中身がだんだん消えていくようにする（トレーナーの画面と同じ見え方） */
 .page-content{ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%); mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%); padding-top:14px; padding-bottom:14px; }
+
+/* フッターの文字の大きさボタン（言語選択の隣）: 言語選択と同じ高さ・控えめな見た目に */
+footer .ts-group{ padding:1px; }
+footer .ts-btn{ font-size:0.75rem; padding:4px 10px; color:rgba(255,255,255,0.85); }
+/* 幅が狭い画面でリンクが2つ以上あるときは、1段目にリンク、2段目に言語と文字の大きさを並べる */
+@media (max-width:520px){ footer .footer-links:has(a + a){ width:100%; } }
