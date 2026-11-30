@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.jpeg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../icon-192.jpeg">
-<link rel="stylesheet" href="../guide.css?v=25">
+<link rel="stylesheet" href="../guide.css?v=27">
 <script>(function(){try{var M={"ja": "../strategy-guide.html", "en": "../en/strategy-guide.html", "es": "../es/strategy-guide.html", "zh-Hant": "../zh-hant/strategy-guide.html"},P='es';var w=localStorage.getItem('bjLang');if(!M[w]){if(/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse/i.test(navigator.userAgent))return;var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('zh')===0?'zh-Hant':'en';}if(w!==P)location.replace(M[w]);}catch(e){}})();</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
 </head>
@@ -53,7 +53,10 @@ function upd(){var i=cur();document.querySelectorAll('.ts-btn').forEach(function
 document.querySelectorAll('.ts-btn').forEach(function(b){b.addEventListener('click',function(){var i=Math.max(0,Math.min(S.length-1,cur()+Number(b.dataset.ts)));r.style.setProperty('--ts',S[i]);try{localStorage.setItem('bjTextScale',S[i]);}catch(e){}upd();});});
 upd();
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
-document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault();},{passive:false});})();
+document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault();},{passive:false});
+/* ダブルタップでの拡大の念のための対策: 素早い2回目のタップは普通のタップとして扱う */
+var lt=0,st=null;document.addEventListener('touchstart',function(e){st=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+document.addEventListener('touchend',function(e){var c=e.changedTouches[0];if(!st||!c||Math.abs(c.clientX-st.x)>=10||Math.abs(c.clientY-st.y)>=10)return;var n=Date.now();if(n-lt<350&&!e.target.closest('select,input,textarea')){e.preventDefault();var t=e.target.closest('button,a,summary,label');if(t)t.click();}lt=n;},{passive:false});})();
 </script>
 </body>
 </html>

@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "25"
+CSS_VER = "27"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
@@ -216,7 +216,10 @@ function upd(){{var i=cur();document.querySelectorAll('.ts-btn').forEach(functio
 document.querySelectorAll('.ts-btn').forEach(function(b){{b.addEventListener('click',function(){{var i=Math.max(0,Math.min(S.length-1,cur()+Number(b.dataset.ts)));r.style.setProperty('--ts',S[i]);try{{localStorage.setItem('bjTextScale',S[i]);}}catch(e){{}}upd();}});}});
 upd();
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){{document.addEventListener(t,function(e){{e.preventDefault();}},{{passive:false}});}});
-document.addEventListener('touchmove',function(e){{if(e.touches.length>1)e.preventDefault();}},{{passive:false}});}})();
+document.addEventListener('touchmove',function(e){{if(e.touches.length>1)e.preventDefault();}},{{passive:false}});
+/* ダブルタップでの拡大の念のための対策: 素早い2回目のタップは普通のタップとして扱う */
+var lt=0,st=null;document.addEventListener('touchstart',function(e){{st=e.touches.length===1?{{x:e.touches[0].clientX,y:e.touches[0].clientY}}:null;}},{{passive:true}});
+document.addEventListener('touchend',function(e){{var c=e.changedTouches[0];if(!st||!c||Math.abs(c.clientX-st.x)>=10||Math.abs(c.clientY-st.y)>=10)return;var n=Date.now();if(n-lt<350&&!e.target.closest('select,input,textarea')){{e.preventDefault();var t=e.target.closest('button,a,summary,label');if(t)t.click();}}lt=n;}},{{passive:false}});}})();
 </script>
 </body>
 </html>

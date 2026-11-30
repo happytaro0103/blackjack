@@ -54,7 +54,7 @@
     height:100%;
     overflow:hidden;
     overscroll-behavior:none;
-    touch-action:pan-x pan-y;   /* 指でのスクロールだけを許可し、ピンチ・ダブルタップでの拡大はしない */
+    touch-action:manipulation;   /* ダブルタップでの拡大をしない（ピンチでの拡大は下のスクリプトで止める） */
   }
   body{
     font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
@@ -1022,6 +1022,13 @@ footer .footer-links a:not(:first-child) {
   .p-mark{ font-weight:700; margin-right:4px; }
   .p-miss-list li.ok .p-mark, .p-miss-item.ok .p-mark{ color:var(--correct); }
   .p-miss-item.ok .p-miss-item-head{ color:#fff; }
+
+  /* iPhone の Safari は、タップした部品自体の指定でダブルタップの拡大を判断するため、すべての部品に指定する */
+  *{ touch-action:manipulation; }
+
+  /* スクロールの端まで行ったとき、その動きを後ろの画面に伝えない（伸びる動きはその場所の中だけで起き、
+     後ろの画面のスクロールバーが一緒に出て2本にならないように） */
+  .view, .modal-overlay, .modal-box, .chart-result, .p-status, #chartContent, .chart-wrap{ overscroll-behavior:contain; }
 </style>
 </head>
 <body>
@@ -2942,6 +2949,24 @@ document.addEventListener('keydown', (e) => {
 // iPhone の Safari は viewport の user-scalable=no を無視するため、2本指の操作（ピンチ）自体を受け付けない
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive:false }));
 document.addEventListener('touchmove', e => { if(e.touches.length > 1) e.preventDefault(); }, { passive:false });
+// ダブルタップでの拡大の念のための対策: 素早い2回目のタップは拡大させず、普通のタップ（クリック）として扱う
+// （指を動かしたスクロールは対象外。指を動かさずに離したタップだけを数える）
+let lastTapEnd = 0, tapStart = null;
+document.addEventListener('touchstart', e => {
+  tapStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive:true });
+document.addEventListener('touchend', e => {
+  const c = e.changedTouches[0];
+  const isTap = tapStart && c && Math.abs(c.clientX - tapStart.x) < 10 && Math.abs(c.clientY - tapStart.y) < 10;
+  if(!isTap) return;
+  const now = Date.now();
+  if(now - lastTapEnd < 350 && !e.target.closest('select, input, textarea')){
+    e.preventDefault();
+    const t = e.target.closest('button, a, [role="button"], th, td, label, summary');
+    if(t) t.click();
+  }
+  lastTapEnd = now;
+}, { passive:false });
 
 refreshToggleUI();
 updateSurrenderVisibility();
