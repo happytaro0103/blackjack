@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://happytaro0103.github.io/blackjack-trainer/">
 <meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.jpeg">
 <meta name="twitter:card" content="summary">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>ブラックジャック基本戦略トレーナー（ハウスルール対応版）</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -54,7 +54,7 @@
     height:100%;
     overflow:hidden;
     overscroll-behavior:none;
-    touch-action:manipulation;
+    touch-action:pan-x pan-y;   /* 指でのスクロールだけを許可し、ピンチ・ダブルタップでの拡大はしない */
   }
   body{
     font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
@@ -2915,6 +2915,11 @@ document.addEventListener('keydown', (e) => {
   const btn = document.querySelector('#pChoices button.choice[data-paction="' + action + '"]');
   if(btn && btn.style.display !== 'none' && !btn.disabled){ e.preventDefault(); btn.click(); }
 });
+
+// ---------- 拡大・縮小を止める（2本指で触ってしまったときに画面が拡大されないように） ----------
+// iPhone の Safari は viewport の user-scalable=no を無視するため、2本指の操作（ピンチ）自体を受け付けない
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive:false }));
+document.addEventListener('touchmove', e => { if(e.touches.length > 1) e.preventDefault(); }, { passive:false });
 
 refreshToggleUI();
 updateSurrenderVisibility();
