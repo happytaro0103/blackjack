@@ -9,26 +9,27 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "12"
+CSS_VER = "13"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
-PAGES = ARTICLES + ["privacy-policy.html", "contact.html"]
+HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
+PAGES = ARTICLES + [HUB, "privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "es", "zh-Hant"]
 
 LANG = {
   "ja": dict(dir="", locale="ja_JP", name="日本語",
-             site="ブラックジャック基本戦略トレーナー", cta="トレーナーで練習する", series="攻略ガイド（全6記事）", next="次に読む", chart="現在のハウスルールの戦略表をトレーナーで見る →", finish="全6記事を読み終えました。トレーナーで練習しましょう →",
+             site="ブラックジャック基本戦略トレーナー", cta="トレーナーで練習する", series="攻略ガイド（全6記事）", index="攻略ガイドの目次へ →", next="次に読む", chart="現在のハウスルールの戦略表をトレーナーで見る →", finish="全6記事を読み終えました。トレーナーで練習しましょう →",
              foot=dict(trainer="トレーナー", guide="攻略ガイド", privacy="プライバシーポリシー", contact="お問い合わせ"),
              disc="当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。"),
   "en": dict(dir="en/", locale="en_US", name="English",
-             site="Blackjack Basic Strategy Trainer", cta="Practice with the trainer", series="Strategy guide (6 articles)", next="Read next", chart="See the chart for your house rules in the trainer →", finish="You\'ve finished all 6 articles. Practice with the trainer →",
+             site="Blackjack Basic Strategy Trainer", cta="Practice with the trainer", series="Strategy guide (6 articles)", index="Guide contents →", next="Read next", chart="See the chart for your house rules in the trainer →", finish="You\'ve finished all 6 articles. Practice with the trainer →",
              foot=dict(trainer="Trainer", guide="Strategy guide", privacy="Privacy policy", contact="Contact"),
              disc="This site is for learning and entertainment only. It does not encourage gambling with real money."),
   "es": dict(dir="es/", locale="es_ES", name="Español",
-             site="Entrenador de estrategia básica de blackjack", cta="Practicar con el entrenador", series="Guía de estrategia (6 artículos)", next="Siguiente lectura", chart="Ver la tabla con tus reglas en el entrenador →", finish="Has terminado los 6 artículos. Practica con el entrenador →",
+             site="Entrenador de estrategia básica de blackjack", cta="Practicar con el entrenador", series="Guía de estrategia (6 artículos)", index="Índice de la guía →", next="Siguiente lectura", chart="Ver la tabla con tus reglas en el entrenador →", finish="Has terminado los 6 artículos. Practica con el entrenador →",
              foot=dict(trainer="Entrenador", guide="Guía de estrategia", privacy="Política de privacidad", contact="Contacto"),
              disc="Este sitio es solo para aprendizaje y entretenimiento. No fomenta las apuestas con dinero real."),
   "zh-Hant": dict(dir="zh-hant/", locale="zh_TW", name="繁體中文",
-             site="21點基本策略訓練器", cta="用訓練器練習", series="策略指南（共6篇）", next="下一篇", chart="在訓練器查看符合目前規則的策略表 →", finish="6篇全部讀完了，用訓練器練習吧 →",
+             site="21點基本策略訓練器", cta="用訓練器練習", series="策略指南（共6篇）", index="指南目錄 →", next="下一篇", chart="在訓練器查看符合目前規則的策略表 →", finish="6篇全部讀完了，用訓練器練習吧 →",
              foot=dict(trainer="訓練器", guide="策略指南", privacy="隱私權政策", contact="聯絡我們"),
              disc="本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。"),
 }
@@ -41,6 +42,41 @@ for lang in ("ja", "en"):
     # 移転後はお問い合わせ先も blackjack-trainer リポジトリの Issues
     content[lang]["contact.html"][2] = content[lang]["contact.html"][2].replace(
         "happytaro0103/happytaro0103.github.io/issues", "happytaro0103/blackjack-trainer/issues")
+# ---- 攻略ガイドの目次ページ（本文はここで組み立てる） ----
+HUB_TEXT = {
+  "ja": dict(title="攻略ガイド",
+             desc="ブラックジャックの基本戦略を学ぶための全6記事の目次。基本ルールから、ハード・ソフト・ペアの判断、ハウスルールによる違いまで順番に解説します。",
+             intro="基本戦略を、6つの記事で順番に解説しています。初めての方は1から、ルールを知っている方は3から読むのがおすすめです。",
+             items=["カードの数え方、勝負の流れ、ヒット・スタンドなどの用語", "基本戦略とは何か、なぜ有効か、効率よく覚えるコツ",
+                    "Aを含まない手。合計12〜16の考え方とダブルダウン", "Aを11と数える手。間違えやすいソフト18の判断",
+                    "スプリットすべきペアと、しないペア", "S17/H17・DAS・サレンダーで変わる判断"]),
+  "en": dict(title="Strategy Guide",
+             desc="Table of contents for our 6-article blackjack basic strategy guide: from the rules to hard hands, soft hands, pairs and house rule differences.",
+             intro="This guide explains basic strategy step by step in six articles. New players should start at 1; if you already know the rules, start at 3.",
+             items=["Card values, how a round works, and terms like hit and stand", "What basic strategy is, why it works, and how to memorize it",
+                    "Hands without an Ace: playing 12–16 and when to double", "Hands with an Ace counted as 11, including the tricky soft 18",
+                    "Which pairs to split and which to keep", "How S17/H17, DAS and surrender change your plays"]),
+  "es": dict(title="Guía de estrategia",
+             desc="Índice de la guía de estrategia básica del blackjack en 6 artículos: desde las reglas hasta las manos duras, blandas, parejas y las diferencias por reglas de la casa.",
+             intro="Esta guía explica la estrategia básica paso a paso en seis artículos. Si eres principiante, empieza por el 1; si ya conoces las reglas, empieza por el 3.",
+             items=["Valor de las cartas, cómo se juega una ronda y términos como pedir y plantarse", "Qué es la estrategia básica, por qué funciona y cómo memorizarla",
+                    "Manos sin As: cómo jugar 12–16 y cuándo doblar", "Manos con un As que cuenta como 11, incluido el difícil 18 blando",
+                    "Qué parejas separar y cuáles no", "Cómo cambian tus jugadas con S17/H17, DAS y la rendición"]),
+  "zh-Hant": dict(title="策略指南",
+             desc="21點基本策略指南共6篇的目錄：從基本規則到硬牌、軟牌、對子的判斷，以及賭場規則造成的差異。",
+             intro="本指南以6篇文章依序解說基本策略。新手建議從第1篇開始，已經熟悉規則的人可以從第3篇開始。",
+             items=["牌的點數、一局的流程，以及要牌、停牌等用語", "什麼是基本策略、為什麼有效、如何記住",
+                    "沒有A的手牌：12–16點的判斷與加倍時機", "A算11點的手牌，包括容易出錯的軟18",
+                    "哪些對子要分牌、哪些不分", "S17/H17、DAS、投降如何改變判斷"]),
+}
+for lang in ORDER:
+    h = HUB_TEXT[lang]
+    lis = "".join(
+        f'<li><a href="./{f}"><span class="gi-num">{i + 1}</span><span class="gi-body">'
+        f'<span class="gi-title">{content[lang][f][0]}</span><span class="gi-desc">{h["items"][i]}</span></span></a></li>'
+        for i, f in enumerate(ARTICLES))
+    content[lang][HUB] = [h["title"], h["desc"], f'<p class="lead">{h["intro"]}</p>\n<ol class="guide-index">{lis}</ol>']
+
 for lang in ORDER:
     assert set(content[lang]) == set(PAGES), (lang, set(PAGES) ^ set(content[lang]))
 
@@ -75,7 +111,7 @@ def page(lang, fn):
                 "w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('zh')===0?'zh-Hant':'en';}"
                 "if(w!==P)location.replace(M[w]);}catch(e){}})();</script>")
     links = [f'<a href="{trainer_rel(lang)}">{L["foot"]["trainer"]}</a>']
-    if fn != "guide.html": links.append(f'<a href="./guide.html">{L["foot"]["guide"]}</a>')
+    if fn != HUB: links.append(f'<a href="./{HUB}">{L["foot"]["guide"]}</a>')
     if fn != "privacy-policy.html": links.append(f'<a href="./privacy-policy.html">{L["foot"]["privacy"]}</a>')
     if fn != "contact.html": links.append(f'<a href="./contact.html">{L["foot"]["contact"]}</a>')
     options = "".join(
@@ -89,9 +125,9 @@ def page(lang, fn):
         items = "".join(
             (f'<li class="current" aria-current="page"><span>{content[lang][f][0]}</span></li>' if f == fn
              else f'<li><a href="./{f}">{content[lang][f][0]}</a></li>') for f in ARTICLES)
-        opened = " open" if fn == "guide.html" else ""
-        series = (f'<details class="series"{opened}><summary><span class="series-title">{L["series"]}</span>'
-                  f'<span class="series-pos">{idx + 1}/{len(ARTICLES)} {title}</span></summary><ol>{items}</ol></details>\n')
+        series = (f'<details class="series"><summary><span class="series-title">{L["series"]}</span>'
+                  f'<span class="series-pos">{idx + 1}/{len(ARTICLES)} {title}</span></summary><ol>{items}</ol>'
+                  f'<a class="series-index" href="./{HUB}">{L["index"]}</a></details>\n')
         # 記事の最後: 戦略表へのリンク（該当記事のみ）と「次に読む」
         if fn in ("hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"):
             after += f'\n<p class="chart-link"><a href="{trainer_rel(lang)}#chart">{L["chart"]}</a></p>'
