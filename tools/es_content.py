@@ -75,14 +75,14 @@ C["guide.html"] = ("¿Qué es la estrategia básica del blackjack?", "Qué es la
 <li><strong>Responde preguntas en lugar de mirar la tabla</strong>: responder una y otra vez en situaciones parecidas a las reales ayuda a fijarla.</li>
 </ol>
 
-<h2>Cómo usar el entrenador</h2>
+<h2 id="how-to-use">Cómo usar el entrenador</h2>
 <p>En el <a href="../?lang=es">Entrenador de estrategia básica de blackjack</a>, miras una mano aleatoria y la carta visible del crupier y eliges la acción correcta.</p>
 <ul>
 <li>Después de cada respuesta ves si acertaste y por qué.</li>
 <li>Las preguntas que falles se repasan siguiendo la idea de la curva del olvido de Ebbinghaus. Una pregunta fallada vuelve unas preguntas después para que la corrijas en el momento. Cuando la aciertas, se revisa de nuevo tras 1, 3, 7, 14 y 30 días, y el intervalo crece cada vez. Acertarla después de 30 días la marca como aprendida y la quita de la lista de repaso.</li>
 <li>Las combinaciones que más te cuestan aparecen con más frecuencia.</li>
 <li>«Tabla de estrategia» en el menú muestra en cualquier momento la tabla completa para tus reglas actuales. Toca una casilla para ver el porqué.</li>
-<li>Cambia las reglas de la casa (S17/H17, DAS, restricción para doblar, rendición) en la pantalla de Ajustes y las respuestas y la tabla se ajustan.</li>
+<li>Cambia las reglas de la casa (S17/H17, DAS, restricción para doblar, rendición) con el botón ⚙ de la parte superior de la práctica y de la tabla, o en la pantalla de Ajustes, y las respuestas y la tabla se ajustan.</li>
 <li>El progreso se guarda en tu navegador y puedes llevarlo a otro dispositivo con exportar e importar en la pantalla de Ajustes.</li>
 </ul>
 
