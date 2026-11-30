@@ -599,11 +599,11 @@ footer .footer-links a:not(:first-child) {
   table.chart-table th{
     background:rgba(0,0,0,0.35);
   }
-  table.chart-table td.act-hit{ background:#c0453f; color:#fff; }
-  table.chart-table td.act-stand{ background:var(--correct); color:#08301c; }
-  table.chart-table td.act-double{ background:#2f6fb5; color:#fff; }
-  table.chart-table td.act-split{ background:#8a4fc4; color:#fff; }
-  table.chart-table td.act-surrender{ background:#6b6b6b; color:#fff; }
+  table.chart-table td.act-hit{ background:var(--act-hit); color:#fff; }
+  table.chart-table td.act-stand{ background:var(--act-stand); color:#fff; }
+  table.chart-table td.act-double{ background:var(--act-double); color:#fff; }
+  table.chart-table td.act-split{ background:var(--act-split); color:#fff; }
+  table.chart-table td.act-surrender{ background:var(--act-surrender); color:#fff; }
   .chart-legend{
     display:flex;
     gap:10px;
@@ -630,7 +630,6 @@ footer .footer-links a:not(:first-child) {
     color:#fff;
     margin-right:3px;
   }
-  .chart-legend .swatch[style*="--correct"]{ color:#08301c; }
 
   /* 縦長だが高さが小さい画面（iPhone SE など）: カードとアイコンを縮めて回答ボタンを画面内に収める */
   /* 縦向きでフッターが2行になる高さ: メニューのアイコンを小さくしてボタンを画面内に収める */
@@ -666,8 +665,8 @@ footer .footer-links a:not(:first-child) {
       align-items:start;
     }
     #menuView > .menu-icon{ grid-area:icon; justify-self:center; width:56px; height:56px; margin:0 0 4px 0; }
-    #menuView > .menu-stats{ grid-area:stats; margin-bottom:4px; }
-    #menuView > .menu-stats-sub{ grid-area:sub; margin-top:0; margin-bottom:0; }
+    #menuView > .stat-card{ grid-area:stats; margin-bottom:4px; }
+    #menuView > .info-link{ grid-area:sub; margin:2px 0 0; }
     #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0 0; font-size:0.6rem; }
     #menuView > .menu-buttons{ grid-area:buttons; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
     #menuView .menu-btn{ padding:8px 6px; }
@@ -710,6 +709,140 @@ footer .footer-links a:not(:first-child) {
   .lang-picker{ display:inline-flex; align-items:center; gap:5px; color:rgba(255,255,255,0.85); font-size:0.8rem; cursor:pointer; }
   .lang-picker select{ background:rgba(0,0,0,0.25); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:6px; padding:3px 6px; font-size:0.8rem; font-family:inherit; }
   .lang-picker select option{ color:#000; }
+
+  /* ===== デザインの調整（シンプル・スマホ向け）=====
+     色は緑の背景・金色の強調・白の3色を基本にし、面は半透明の白で重ねる。
+     金色は「いちばん押してほしいボタン」と選択中の印だけに使う */
+  :root{
+    --bg2:#072b20;
+    --surface:rgba(255,255,255,0.06);
+    --surface-2:rgba(255,255,255,0.10);
+    --border:rgba(255,255,255,0.12);
+    --muted:rgba(255,255,255,0.66);
+    --radius:16px;
+    --act-hit:#c95a52;
+    --act-stand:#3c9a6a;
+    --act-double:#3a76bf;
+    --act-split:#8a5cc6;
+    --act-surrender:#6f7a75;
+  }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI","Yu Gothic UI",Meiryo,sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1{ font-weight:600; letter-spacing:0.02em; opacity:0.92; }
+  button,select,input{ font-family:inherit; }
+  button{ -webkit-tap-highlight-color:transparent; }
+
+  /* ヘッダー（メニューに戻る・画面名） */
+  .play-header{ background:transparent; }
+  .chart-top{ background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 85%,rgba(10,61,46,0.0) 100%); }
+  .back-btn{ background:var(--surface-2); border-radius:999px; padding:7px 14px 7px 10px; font-weight:600; }
+  .back-btn::before{ content:"‹"; margin-right:5px; font-size:1.2em; line-height:0; position:relative; top:0.05em; }
+  .mode-badge{ background:transparent; color:#fff; font-weight:600; padding:5px 2px; opacity:0.9; }
+  .rules-chip{ background:var(--surface); border-color:var(--border); font-weight:600; }
+
+  /* メニュー */
+  .menu-icon{ width:clamp(96px,28vw,140px); height:clamp(96px,28vw,140px); border-radius:24px; margin:6px 0 14px; }
+  .menu-gear{ width:40px; height:40px; background:var(--surface); border-color:var(--border); font-size:1.15rem; }
+  .stat-card{ width:100%; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 8px 10px; margin-bottom:14px; }
+  .stat-main{ display:grid; grid-template-columns:repeat(3,1fr); text-align:center; }
+  .stat-main .stat{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .stat-main .stat + .stat{ border-left:1px solid var(--border); }
+  .stat-main b{ font-size:clamp(1.25rem,5.4vw,1.6rem); font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .stat-main span{ font-size:0.7rem; color:var(--muted); }
+  .stat-sub{ display:flex; justify-content:center; flex-wrap:wrap; gap:4px 16px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:0.72rem; color:var(--muted); }
+  .stat-sub b{ color:#fff; font-weight:600; margin-left:2px; font-variant-numeric:tabular-nums; }
+  .menu-buttons{ gap:10px; margin-bottom:10px; }
+  .menu-btn{ border-radius:var(--radius); box-shadow:none; font-weight:700; padding:15px 12px; }
+  .menu-btn:not(.secondary){ box-shadow:0 6px 18px rgba(242,193,78,0.22); color:#1d1a10; }
+  .menu-btn.secondary{ background:var(--surface); border:1px solid var(--border); }
+  .menu-btn-sub{ opacity:0.72; }
+  .menu-btn:not(.secondary) .menu-btn-sub{ opacity:0.75; }
+  #menuView > .info-link{ color:var(--muted); font-size:0.78rem; text-decoration:none; padding:6px 10px; }
+  #menuView > .info-link::after{ content:" ›"; }
+  .disclaimer{ opacity:0.5; }
+
+  /* 出題画面 */
+  .stats{ gap:0; color:var(--muted); margin-bottom:6px; }
+  .stats > span{ background:transparent; padding:0 8px; }
+  .stats > span + span{ border-left:1px solid var(--border); }
+  .stats b{ color:#fff; font-weight:600; font-variant-numeric:tabular-nums; }
+  .table-area{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:12px; }
+  .row-label{ font-size:0.75rem; color:var(--muted); opacity:1; letter-spacing:0.04em; }
+  .card{ border:none; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.28); color:#1f2a2e; }
+  .card.red{ color:#c8382f; }
+  .total-badge{ font-weight:600; }
+  .question-text{ font-size:0.85rem; color:var(--muted); }
+  .choices{ gap:10px; }
+  button.choice{ min-height:52px; border-radius:14px; background:#f7f4ec; color:#123d2f; font-weight:700; font-size:clamp(0.85rem,2.3vw,1rem); box-shadow:0 2px 0 rgba(0,0,0,0.18); }
+  button.choice:disabled{ opacity:0.5; }
+
+  /* 結果・ハウスルールの小窓: スマホ縦向きでは画面の下からせり上がるシート（親指で「次の問題」を押しやすく） */
+  .modal-overlay{ background:rgba(0,0,0,0.5); }
+  .modal-box{ background:#0f4535; border:1px solid var(--border); border-radius:20px; }
+  .modal-explain{ background:var(--surface); border-radius:12px; }
+  .next-btn{ background:var(--accent); color:#1d1a10; border-radius:14px; min-height:52px; font-weight:700; }
+  .modal-close-btn{ background:var(--surface-2); border-radius:14px; }
+  /* 説明が長くて小窓がスクロールしても「次の問題」「閉じる」は常に見えるように */
+  .modal-box .next-btn, .modal-box .modal-close-btn{ position:sticky; bottom:0; box-shadow:0 -8px 16px #0f4535; }
+  .modal-box .modal-close-btn{ background:#2a5a4c; }
+  @media (orientation:portrait) and (max-width:600px){
+    .modal-overlay{ align-items:flex-end; padding:0; }
+    .modal-box{ border-radius:22px 22px 0 0; border-bottom:none; max-height:85%; padding:10px 18px calc(env(safe-area-inset-bottom) + 18px); animation:sheet-up .22s ease-out; }
+    .modal-box::before{ content:""; display:block; width:36px; height:4px; border-radius:2px; background:rgba(255,255,255,0.25); margin:0 auto 12px; }
+  }
+  @keyframes sheet-up{ from{ transform:translateY(60px); } to{ transform:none; } }
+  @media (prefers-reduced-motion:reduce){ .modal-box{ animation:none; } }
+
+  /* 戦略表 */
+  .chart-result{ background:var(--surface); border-color:var(--border); border-radius:12px; }
+  .chart-title{ font-weight:700; }
+  .chart-wrap{ border-radius:12px; }
+  table.chart-table{ border-collapse:separate; border-spacing:2px; }
+  table.chart-table th, table.chart-table td{ border:none; border-radius:4px; }
+  table.chart-table th{ background:var(--surface-2); font-weight:600; }
+  .chart-legend .swatch{ border-radius:4px; }
+
+  /* 設定画面: 項目ごとにまとめたカード */
+  .settings-title{ color:var(--muted); font-size:0.75rem; letter-spacing:0.06em; margin:10px 4px -2px; }
+  .rules-panel-page > #rulesBlock{ display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:4px 14px; }
+  .rules-panel-page > #rulesBlock .rule-row{ padding:10px 0; }
+  .rules-panel-page > #rulesBlock .rule-row + .rule-row{ border-top:1px solid var(--border); }
+  .rules-panel-page > #rulesBlock .rule-note{ border-top:1px solid var(--border); padding:10px 0; }
+  .toggle-group{ background:rgba(0,0,0,0.22); border-radius:10px; }
+  .toggle-btn{ border-radius:8px; padding:6px 10px; font-weight:600; color:var(--muted); }
+  .toggle-btn.active{ color:#1d1a10; }
+  .deck-select{ background:rgba(0,0,0,0.22); border:1px solid var(--border); border-radius:8px; padding:6px 8px; }
+  .menu-backup-btn{ padding:11px 6px; }
+  .menu-reset{ color:#ff9a94; opacity:0.9; text-decoration:none; padding:6px 10px; }
+
+  /* フッター: 1行にまとめて控えめに */
+  footer{ background:transparent; backdrop-filter:none; border-top:1px solid var(--border); padding-top:8px; column-gap:14px; }
+  footer a{ text-decoration:none; color:var(--muted); }
+  footer .footer-links, footer .footer-links a, .lang-picker, .lang-picker select{ font-size:0.75rem; }
+  footer .footer-links a:not(:first-child){ border-left-color:var(--border); padding-left:12px; margin-left:12px; }
+  .lang-picker{ color:var(--muted); }
+  .lang-picker select{ background:var(--surface); border-color:var(--border); border-radius:8px; color:#fff; }
+
+  /* 小さい画面・横向き（上の調整より後に書いて優先させる） */
+  @media (orientation:portrait) and (max-height:720px){
+    .menu-icon{ width:88px; height:88px; border-radius:18px; margin:2px 0 10px; }
+  }
+  @media (orientation:portrait) and (max-height:640px){
+    .menu-icon{ width:56px; height:56px; border-radius:12px; margin:0 0 8px; }
+    .stat-card{ padding:8px 6px 6px; margin-bottom:10px; }
+    .stat-sub{ margin-top:6px; padding-top:6px; }
+    .menu-btn{ padding:11px 10px; }
+    button.choice{ min-height:46px; }
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    button.choice{ min-height:40px; padding:6px 4px; }
+    .stat-card{ padding:8px 6px 6px; }
+    .stat-sub{ margin-top:6px; padding-top:6px; }
+    #menuView .menu-btn{ padding:10px 6px; }
+  }
 </style>
 </head>
 <body>
@@ -722,16 +855,17 @@ footer .footer-links a:not(:first-child) {
   <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><span aria-hidden="true">&#9881;</span></button>
   <img class="menu-icon" src="./icon-512.jpeg" alt="アプリアイコン" data-i18n-alt="iconAlt">
 
-  <div class="menu-stats">
-    <span><span data-i18n="sTotal">出題数</span>: <b id="menuStatTotal">0</b></span>
-    <span><span data-i18n="sRate">正答率</span>: <b id="menuStatRate">0%</b></span>
-    <span><span data-i18n="sBest">最高連続</span>: <b id="menuStatBestStreak">0</b></span>
-    <a class="info-link" id="howToLink" href="./how-to-use.html" data-page="how-to-use.html" data-i18n="howTo">使い方</a>
-  </div>
-  <div class="menu-stats menu-stats-sub">
-    <span><span data-i18n="sHard">ハード</span>: <b id="menuHardRate">-</b></span>
-    <span><span data-i18n="sSoft">ソフト</span>: <b id="menuSoftRate">-</b></span>
-    <span><span data-i18n="sPair">ペア</span>: <b id="menuPairRate">-</b></span>
+  <div class="stat-card">
+    <div class="stat-main">
+      <div class="stat"><b id="menuStatTotal">0</b><span data-i18n="sTotal">出題数</span></div>
+      <div class="stat"><b id="menuStatRate">0%</b><span data-i18n="sRate">正答率</span></div>
+      <div class="stat"><b id="menuStatBestStreak">0</b><span data-i18n="sBest">最高連続</span></div>
+    </div>
+    <div class="stat-sub">
+      <span><span data-i18n="sHard">ハード</span> <b id="menuHardRate">-</b></span>
+      <span><span data-i18n="sSoft">ソフト</span> <b id="menuSoftRate">-</b></span>
+      <span><span data-i18n="sPair">ペア</span> <b id="menuPairRate">-</b></span>
+    </div>
   </div>
 
   <div class="menu-buttons">
@@ -755,6 +889,7 @@ footer .footer-links a:not(:first-child) {
       </a>
     </div>
   </div>
+  <a class="info-link" id="howToLink" href="./how-to-use.html" data-page="how-to-use.html" data-i18n="howTo">使い方</a>
 
   <p class="disclaimer" data-i18n="disclaimer">当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。</p>
 
@@ -810,11 +945,11 @@ footer .footer-links a:not(:first-child) {
     <span class="mode-badge" data-i18n="mChart">戦略表</span>
   </div>
   <div class="chart-legend">
-    <span><i class="swatch" style="background:#c0453f">H</i><span data-i18n="a_hit">ヒット</span></span>
-    <span><i class="swatch" style="background:var(--correct)">S</i><span data-i18n="a_stand">スタンド</span></span>
-    <span><i class="swatch" style="background:#2f6fb5">D</i><span data-i18n="a_double">ダブルダウン</span></span>
-    <span><i class="swatch" style="background:#8a4fc4">P</i><span data-i18n="a_split">スプリット</span></span>
-    <span><i class="swatch" style="background:#6b6b6b">R</i><span data-i18n="a_surrender">サレンダー</span></span>
+    <span><i class="swatch" style="background:var(--act-hit)">H</i><span data-i18n="a_hit">ヒット</span></span>
+    <span><i class="swatch" style="background:var(--act-stand)">S</i><span data-i18n="a_stand">スタンド</span></span>
+    <span><i class="swatch" style="background:var(--act-double)">D</i><span data-i18n="a_double">ダブルダウン</span></span>
+    <span><i class="swatch" style="background:var(--act-split)">P</i><span data-i18n="a_split">スプリット</span></span>
+    <span><i class="swatch" style="background:var(--act-surrender)">R</i><span data-i18n="a_surrender">サレンダー</span></span>
   </div>
   <div class="chart-result" id="chartResult" aria-live="polite"></div>
   </div>

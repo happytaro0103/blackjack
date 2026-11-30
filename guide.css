@@ -95,3 +95,25 @@ details.series .series-index{ display:inline-block; margin-top:4px; font-size:0.
 .rules-notice{ margin:16px 0; padding:10px 14px; border-radius:8px; background:rgba(242,193,78,0.12); border-left:4px solid var(--accent); font-size:0.9rem; }
 .rules-notice p{ margin:0 0 4px; }
 .rules-notice[hidden]{ display:none; }
+
+/* ===== デザインの調整（トレーナーと同じ配色・部品）===== */
+:root{ --bg2:#072b20; --surface:rgba(255,255,255,0.06); --surface-2:rgba(255,255,255,0.10); --border:rgba(255,255,255,0.12); --muted:rgba(255,255,255,0.66); --line:rgba(255,255,255,0.12); }
+body{ font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI","Yu Gothic UI",Meiryo,sans-serif; background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) var(--bg); -webkit-font-smoothing:antialiased; }
+header.site .site-title{ font-weight:600; letter-spacing:0.02em; opacity:0.92; }
+header.site .back-btn{ background:var(--surface-2); border-radius:999px; padding:7px 14px 7px 10px; font-weight:600; }
+header.site .back-btn::before{ content:"‹"; margin-right:5px; font-size:1.2em; line-height:0; position:relative; top:0.05em; }
+header.site .mode-badge{ background:transparent; color:#fff; font-weight:600; padding:5px 2px; opacity:0.9; }
+main{ background:var(--surface); border:1px solid var(--border); box-shadow:none; border-radius:20px; }
+h1{ font-weight:700; }
+h2{ font-weight:700; }
+th{ background:var(--surface-2); }
+.note{ background:var(--surface); }
+details.series{ background:var(--surface); border-color:var(--border); }
+ol.guide-index a{ background:var(--surface); border-color:var(--border); }
+.disclaimer{ opacity:0.5; }
+footer{ background:transparent; border-top:1px solid var(--border); column-gap:14px; }
+footer .footer-links, .lang-picker, .lang-picker select{ font-size:0.75rem; }
+footer .footer-links a{ text-decoration:none; color:var(--muted); }
+footer .footer-links a:not(:first-child){ border-left-color:var(--border); padding-left:12px; margin-left:12px; }
+.lang-picker{ color:var(--muted); }
+.lang-picker select{ background:var(--surface); border-color:var(--border); border-radius:8px; }
