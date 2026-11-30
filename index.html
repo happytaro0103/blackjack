@@ -182,6 +182,13 @@
     background:rgba(255,255,255,0.12);
     color:#fff;
   }
+  /* 出題・戦略表の上部の「⚙ルール表示」ボタン（今のルールを常に表示し、押すとハウスルールの小窓を開く） */
+  .rules-chip{ flex:0 1 auto; min-width:0; margin:0 6px; display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.3); background:rgba(0,0,0,0.25); color:#fff; font-size:clamp(0.62rem,1.7vw,0.74rem); font-weight:bold; cursor:pointer; font-family:inherit; }
+  .rules-chip .gear{ font-size:1.15em; line-height:1; }
+  .play-header .mode-badge{ white-space:nowrap; }
+  .rules-chip .rules-chip-text{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rules-modal-box{ max-height:90%; overflow-y:auto; }
+  #rulesSheetBody #rulesBlock{ display:flex; flex-direction:column; gap:10px; margin:6px 0 12px; text-align:left; }
   .menu-row{ display:grid; grid-template-columns:1fr 1fr; gap:inherit; }
   a.menu-btn{ display:block; text-decoration:none; }
   .settings-title{ font-weight:bold; color:var(--accent); font-size:clamp(0.8rem,2vw,0.92rem); margin-top:6px; }
@@ -716,6 +723,7 @@ footer .footer-links a:not(:first-child) {
 <div class="view" id="playView">
   <div class="play-header">
     <button class="back-btn" id="backFromPlay" data-i18n="menu">メニュー</button>
+    <button class="rules-chip" type="button" data-open-rules><span class="gear" aria-hidden="true">&#9881;</span><span class="rules-chip-text"></span></button>
     <span class="mode-badge" id="modeBadge" data-i18n="mPlay">ランダム出題</span>
   </div>
 
@@ -757,9 +765,9 @@ footer .footer-links a:not(:first-child) {
 <div class="view" id="chartView">
   <div class="play-header">
     <button class="back-btn" id="backFromChart" data-i18n="menu">メニュー</button>
+    <button class="rules-chip" type="button" data-open-rules><span class="gear" aria-hidden="true">&#9881;</span><span class="rules-chip-text"></span></button>
     <span class="mode-badge" data-i18n="mChart">戦略表</span>
   </div>
-  <div class="chart-rule-summary" id="chartRuleSummary"></div>
   <div class="chart-legend">
     <span><i class="swatch" style="background:#c0453f">H</i><span data-i18n="a_hit">ヒット</span></span>
     <span><i class="swatch" style="background:var(--correct)">S</i><span data-i18n="a_stand">スタンド</span></span>
@@ -778,6 +786,8 @@ footer .footer-links a:not(:first-child) {
   </div>
   <div class="rules-panel-page">
     <div class="settings-title" data-i18n="rulesTitle">ハウスルール</div>
+    <div id="rulesHome"></div>
+    <div id="rulesBlock">
     <div class="rule-row">
       <span class="rule-label" data-i18n="rSoft17">ディーラーのソフト17</span>
       <div class="toggle-group" data-rule="soft17">
@@ -817,6 +827,7 @@ footer .footer-links a:not(:first-child) {
     <div class="rule-note" data-i18n="ruleNote">
       S17/H17・DAS・サレンダー・ダブルダウン制限の有無で判断が変わるマスがあります。このアプリの基本戦略は4〜8デッキ用です（4〜8デッキの間では判断はほぼ同じため、デッキ数は参考表示です）。1〜2デッキのテーブルでは一部の判断が変わるのでご注意ください。設定変更はランダム出題・復習・戦略表すべてに反映されます。
     </div>
+    </div>
 
     <div class="settings-title" data-i18n="dataTitle">進捗データ</div>
     <p class="rule-note" data-i18n="dataNote">成績と復習リストは、この端末のブラウザに保存されています。機種変更などで別の端末に移すときは、エクスポートしたファイルを新しい端末でインポートしてください。</p>
@@ -835,6 +846,14 @@ footer .footer-links a:not(:first-child) {
     <div class="modal-hand" id="modalHand"></div>
     <div class="modal-explain" id="modalExplain"></div>
     <button class="next-btn" id="nextBtn" data-i18n="next">次の問題 &#x2192;</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="rulesModalOverlay">
+  <div class="modal-box rules-modal-box">
+    <div class="modal-title" data-i18n="rulesTitle">ハウスルール</div>
+    <div id="rulesSheetBody"></div>
+    <button class="modal-close-btn" id="rulesModalClose" data-i18n="close">閉じる</button>
   </div>
 </div>
 
@@ -1167,6 +1186,7 @@ function importProgress(file){
       refreshToggleUI();
       updateSurrenderVisibility();
       updateMenuStats();
+      updateRulesChips();
       alert(L('進捗を読み込みました。', 'Progress imported.', 'Progreso importado.', '已匯入進度。'));
     }catch(err){
       alert(L('インポートに失敗しました。ファイル形式を確認してください: ', 'Import failed. Please check the file format: ', 'Error al importar. Revisa el formato del archivo: ', '匯入失敗，請確認檔案格式：')+err.message);
@@ -1242,6 +1262,7 @@ function setLang(lang){
   const url = new URL(location.href);
   if(url.searchParams.has('lang')){ url.searchParams.set('lang', lang); history.replaceState(null, '', url); }
   applyStaticI18n();
+  updateRulesChips();
   updateStats();
   if(currentView === 'chart') renderChart();
   modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習') : L('ランダム出題', 'Random practice', 'Práctica aleatoria', '隨機練習');
@@ -1887,6 +1908,7 @@ nextBtn.addEventListener('click', nextQuestion);
 const keyActionMap = { h:'hit', s:'stand', d:'double', p:'split', r:'surrender' };
 document.addEventListener('keydown', (e) => {
   if(currentView !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(rulesModalOverlay.classList.contains('show')) return;
   if(modalOverlay.classList.contains('show')){
     if(e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight'){ e.preventDefault(); nextQuestion(); }
     return;
@@ -1975,7 +1997,6 @@ function buildChartTable(title, rows, getMeta, cat, guidePage){
 }
 
 function renderChart(){
-  document.getElementById('chartRuleSummary').textContent = L('現在の設定: ', 'Current rules: ', 'Reglas actuales: ', '目前規則：') + ruleSummaryText();
 
   const hardRows = [8,9,10,11,12,13,14,15,16,17,18].map(v => ({label: v===8?L('8以下', '8 or less', '8 o menos', '8以下'):(v===18?L('18以上', '18+', '18+', '18以上'):String(v)), value:v}));
   const softRows = [13,14,15,16,17,18,19,20].map(v => ({label:L('ソフト', 'Soft ', 'Blanda ', '軟')+v+'(A+'+(v-11)+')', value:v}));
@@ -2032,9 +2053,48 @@ document.getElementById('resetStatsBtn').addEventListener('keydown', (e) => {
   if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.target.click(); }
 });
 
+// ---------- 出題・戦略表の上部の「⚙ルール表示」とハウスルールの小窓 ----------
+function rulesChipText(){
+  const sep = L('・', ' · ', ' · ', '・');
+  const parts = [rules.soft17];
+  parts.push(rules.das === 'yes' ? 'DAS' : L('DASなし', 'no DAS', 'sin DAS', '無DAS'));
+  if(rules.surrender === 'yes') parts.push('LS');
+  if(rules.doubleRestriction === '9-11') parts.push(L('ダブル9-11', 'Dbl 9-11', 'Doblar 9-11', '加倍9-11'));
+  // デッキ数は正解に影響しない参考表示なので、要約には含めない（小窓・設定画面で確認できる）
+  return parts.join(sep);
+}
+function updateRulesChips(){
+  const t = rulesChipText();
+  const label = L('ハウスルールを変更（現在: ', 'Change house rules (current: ', 'Cambiar reglas de la casa (actuales: ', '變更賭場規則（目前：') + t + L('）', ')', ')', '）');
+  document.querySelectorAll('.rules-chip').forEach(b => {
+    b.querySelector('.rules-chip-text').textContent = t;
+    b.setAttribute('aria-label', label);
+    b.title = label;
+  });
+}
+const rulesModalOverlay = document.getElementById('rulesModalOverlay');
+const rulesBlock = document.getElementById('rulesBlock');
+function openRulesModal(){
+  document.getElementById('rulesSheetBody').appendChild(rulesBlock);   // 設定画面と同じ部品を小窓へ移す
+  rulesModalOverlay.classList.add('show');
+}
+function closeRulesModal(){
+  if(!rulesModalOverlay.classList.contains('show')) return;
+  document.getElementById('rulesHome').after(rulesBlock);              // 設定画面の元の場所へ戻す
+  rulesModalOverlay.classList.remove('show');
+  if(currentView === 'chart') renderChart();
+}
+document.querySelectorAll('[data-open-rules]').forEach(b => b.addEventListener('click', openRulesModal));
+document.getElementById('rulesModalClose').addEventListener('click', closeRulesModal);
+rulesModalOverlay.addEventListener('click', (e) => { if(e.target === rulesModalOverlay) closeRulesModal(); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeRulesModal(); });
+document.querySelectorAll('.toggle-btn').forEach(b => b.addEventListener('click', updateRulesChips));
+document.getElementById('deckSelect').addEventListener('change', updateRulesChips);
+
 refreshToggleUI();
 updateSurrenderVisibility();
 updateMenuStats();
+updateRulesChips();
 
 // 解説ページなどから「#chart」付きで開かれたときは、戦略表を直接表示する
 if(location.hash === '#chart'){ showView('chart'); renderChart(); }
