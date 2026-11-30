@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://happytaro0103.github.io/blackjack-trainer/">
 <meta property="og:image" content="https://happytaro0103.github.io/blackjack-trainer/icon-512.jpeg">
 <meta name="twitter:card" content="summary">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>ブラックジャック基本戦略トレーナー（ハウスルール対応版）</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -54,7 +54,7 @@
     height:100%;
     overflow:hidden;
     overscroll-behavior:none;
-    touch-action:manipulation;
+    touch-action:pan-x pan-y;   /* 指でのスクロールだけを許可し、ピンチ・ダブルタップでの拡大はしない */
   }
   body{
     font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
@@ -1015,6 +1015,13 @@ footer .footer-links a:not(:first-child) {
   .p-miss-item-head{ font-weight:700; color:#ff9a94; margin-bottom:4px; }
   .p-miss-item-head .p-miss-cards{ color:#fff; }
   .p-why-all{ margin-left:8px; }
+
+  /* 勝負の最後の判断一覧: 正解は白、不正解は赤 */
+  .p-miss-list li.ok{ color:var(--muted); }
+  .p-miss-list li.ok .p-why{ color:#fff; border-color:rgba(255,255,255,0.35); }
+  .p-mark{ font-weight:700; margin-right:4px; }
+  .p-miss-list li.ok .p-mark, .p-miss-item.ok .p-mark{ color:var(--correct); }
+  .p-miss-item.ok .p-miss-item-head{ color:#fff; }
 </style>
 </head>
 <body>
@@ -2689,6 +2696,7 @@ function pAct(action){
   P.decisions++;
   const btn = document.querySelector('#pChoices button.choice[data-paction="' + action + '"]');
   if(isCorrect){
+    pLogDecision(hand, action, correct, true, '');
     pBusy = true;
     pChoiceButtons.forEach(b => b.disabled = true);
     btn.classList.add('flash-correct');
@@ -2701,12 +2709,7 @@ function pAct(action){
     const ans = document.querySelector('#pChoices button.choice[data-paction="' + correct.action + '"]');
     if(ans) ans.classList.add('flash-answer');
     const note = pAddToReview(hand, correct);
-    P.mistakes.push({
-      chosen: action, correct: correct.action,
-      cards: hand.cards.map(c => c.rank).join(L('・', '-', '-', '・')),
-      hand: L('あなた: ', 'You: ', 'Tú: ', '你：') + pTotalText(hand.cards) + L('（', ' (', ' (', '（') + hand.cards.map(c => c.rank).join(L('・', ', ', ', ', '、')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：') + P.dealer[0].rank,
-      explain: correct.rule + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText() + (note ? '<br>' + note : '') + '</span>'
-    });
+    pLogDecision(hand, action, correct, false, note);
     P.showMiss = P.mistakes.length - 1;
     const tok = pToken;
     setTimeout(() => { if(tok !== pToken) return; pBusy = false; pApply(action); }, 650);
@@ -2762,6 +2765,24 @@ function pApply(action){
   pNextHand();
 }
 
+// 勝負の中の判断をすべて記録する（勝負の最後に、正解・不正解とも理由付きで振り返れるように）
+function pLogDecision(hand, action, correct, ok, note){
+  P.mistakes.push({
+    ok: ok, chosen: action, correct: correct.action,
+    cards: hand.cards.map(c => c.rank).join(L('・', '-', '-', '・')),
+    hand: L('あなた: ', 'You: ', 'Tú: ', '你：') + pTotalText(hand.cards) + L('（', ' (', ' (', '（') + hand.cards.map(c => c.rank).join(L('・', ', ', ', ', '、')) + L('） ／ ディーラー: ', ') / Dealer: ', ') / Crupier: ', '）／ 莊家：') + P.dealer[0].rank,
+    explain: correct.rule + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：') + ruleSummaryText() + (note ? '<br>' + note : '') + '</span>'
+  });
+}
+function pDecisionTitle(m){
+  return m.ok
+    ? L('正解！ ' + actionLabel(m.correct) + ' です。', 'Correct! ' + actionLabel(m.correct) + '.', '¡Correcto! ' + actionLabel(m.correct) + '.', '答對了！正確做法是' + actionLabel(m.correct) + '。')
+    : L('不正解。正解は ' + actionLabel(m.correct) + ' です。', 'Not quite. The right play is ' + actionLabel(m.correct) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(m.correct) + '.', '答錯了。正確做法是' + actionLabel(m.correct) + '。');
+}
+function pDecisionLine(m){
+  return '<span class="p-mark">' + (m.ok ? '✓' : '✕') + '</span><span class="p-miss-cards">' + m.cards + '</span>' + L('：', ': ', ': ', '：') + actionLabel(m.chosen)
+    + (m.ok ? '' : L('（正解は ' + actionLabel(m.correct) + '）', ' (right play: ' + actionLabel(m.correct) + ')', ' (lo correcto: ' + actionLabel(m.correct) + ')', '（正確是' + actionLabel(m.correct) + '）'));
+}
 function pMissBanner(i){
   const m = P.mistakes[i];
   return '<span class="p-miss-banner">✕ ' + L('正解は ' + actionLabel(m.correct), 'Right play: ' + actionLabel(m.correct), 'Lo correcto: ' + actionLabel(m.correct), '正確是' + actionLabel(m.correct))
@@ -2770,7 +2791,9 @@ function pMissBanner(i){
 function pShowMiss(i){
   const m = P && P.mistakes[i];
   if(!m) return;
-  document.getElementById('pModalResult').textContent = L('不正解。正解は ' + actionLabel(m.correct) + ' です。', 'Not quite. The right play is ' + actionLabel(m.correct) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(m.correct) + '.', '答錯了。正確做法是' + actionLabel(m.correct) + '。');
+  const r = document.getElementById('pModalResult');
+  r.className = 'modal-result ' + (m.ok ? 'correct' : 'wrong');
+  r.textContent = pDecisionTitle(m);
   document.getElementById('pModalHand').textContent = m.hand;
   document.getElementById('pModalExplain').innerHTML = m.explain;
   pModalOverlay.classList.add('show');
@@ -2849,12 +2872,10 @@ function pFinish(){
   const judge = P.decisions === 0 ? ''
     : L('この勝負の判断: ' + P.roundCorrect + '/' + P.decisions + ' 正解', 'Decisions this hand: ' + P.roundCorrect + '/' + P.decisions + ' correct', 'Decisiones en esta mano: ' + P.roundCorrect + '/' + P.decisions + ' correctas', '本局判斷：' + P.decisions + '次中答對' + P.roundCorrect + '次');
   // 間違えた判断を振り返れるように一覧にする
-  // 間違えた判断は1つずつ行を分け、そのときの手札（合計は出さない）を添える
-  const miss = P.mistakes.map((m, i) => '<li><span class="p-miss-cards">' + m.cards + '</span>'
-      + L('：', ': ', ': ', '：') + actionLabel(m.chosen)
-      + L('（正解は ' + actionLabel(m.correct) + '）', ' (right play: ' + actionLabel(m.correct) + ')', ' (lo correcto: ' + actionLabel(m.correct) + ')', '（正確是' + actionLabel(m.correct) + '）')
+  // この勝負の判断を、正解・不正解とも1つずつ行を分けて表示（手札を添え、合計は出さない）
+  const list = P.mistakes.map((m, i) => '<li class="' + (m.ok ? 'ok' : 'ng') + '">' + pDecisionLine(m)
       + '<button type="button" class="p-why" data-miss="' + i + '">' + L('理由', 'Why', 'Por qué', '理由') + '</button></li>').join('');
-  const missLine = miss ? '<span class="p-sub p-miss">' + L('間違えた判断', 'Mistakes', 'Errores', '判斷錯誤') + '</span><ul class="p-miss-list">' + miss + '</ul>' : '';
+  const missLine = list ? '<ul class="p-miss-list">' + list + '</ul>' : '';
   const good = results.some(r => r === 'win' || r === 'bj');
   pStatusEl.innerHTML = '<span class="p-head' + (good ? ' good' : '') + '">' + head + '</span>'
     + (P.note ? '<span class="p-sub">' + P.note + '</span>' : '')
@@ -2864,18 +2885,19 @@ function pFinish(){
   pUpdateStats();
   pRender();
   if(P.mistakes.length && pStatusEl.scrollHeight > pStatusEl.clientHeight + 2){
-    // 「この勝負の判断」の行に「間違いを確認」ボタンをまとめ、一覧は小窓で見せる
-    pStatusEl.querySelectorAll('.p-miss-list, .p-miss').forEach(el => el.remove());
+    // 収まらないときは「この勝負の判断」の行に「振り返る」ボタンをまとめ、一覧は小窓で見せる
+    pStatusEl.querySelectorAll('.p-miss-list').forEach(el => el.remove());
     const subs = pStatusEl.querySelectorAll('.p-sub');
     const judgeEl = subs[subs.length - 1];
-    if(judgeEl) judgeEl.insertAdjacentHTML('beforeend', '<button type="button" class="p-why p-why-all" data-miss="all">' + L('間違いを確認', 'See mistakes', 'Ver errores', '查看錯誤') + '</button>');
+    if(judgeEl) judgeEl.insertAdjacentHTML('beforeend', '<button type="button" class="p-why p-why-all" data-miss="all">' + L('振り返る', 'Review', 'Repasar', '回顧') + '</button>');
   }
 }
 function pShowAllMisses(){
-  document.getElementById('pModalResult').textContent = L('間違えた判断（' + P.mistakes.length + '件）', 'Mistakes (' + P.mistakes.length + ')', 'Errores (' + P.mistakes.length + ')', '判斷錯誤（' + P.mistakes.length + '次）');
+  const r = document.getElementById('pModalResult');
+  r.className = 'modal-result';
+  r.textContent = L('この勝負の判断（' + P.roundCorrect + '/' + P.decisions + ' 正解）', 'Decisions this hand (' + P.roundCorrect + '/' + P.decisions + ' correct)', 'Decisiones en esta mano (' + P.roundCorrect + '/' + P.decisions + ' correctas)', '本局判斷（' + P.decisions + '次中答對' + P.roundCorrect + '次）');
   document.getElementById('pModalHand').textContent = '';
-  document.getElementById('pModalExplain').innerHTML = P.mistakes.map(m => '<div class="p-miss-item"><div class="p-miss-item-head"><span class="p-miss-cards">' + m.cards + '</span>' + L('：', ': ', ': ', '：') + actionLabel(m.chosen)
-    + L('（正解は ' + actionLabel(m.correct) + '）', ' (right play: ' + actionLabel(m.correct) + ')', ' (lo correcto: ' + actionLabel(m.correct) + ')', '（正確是' + actionLabel(m.correct) + '）') + '</div>' + m.explain + '</div>').join('');
+  document.getElementById('pModalExplain').innerHTML = P.mistakes.map(m => '<div class="p-miss-item ' + (m.ok ? 'ok' : 'ng') + '"><div class="p-miss-item-head">' + pDecisionLine(m) + '</div>' + m.explain + '</div>').join('');
   pModalOverlay.classList.add('show');
 }
 
@@ -2915,6 +2937,11 @@ document.addEventListener('keydown', (e) => {
   const btn = document.querySelector('#pChoices button.choice[data-paction="' + action + '"]');
   if(btn && btn.style.display !== 'none' && !btn.disabled){ e.preventDefault(); btn.click(); }
 });
+
+// ---------- 拡大・縮小を止める（2本指で触ってしまったときに画面が拡大されないように） ----------
+// iPhone の Safari は viewport の user-scalable=no を無視するため、2本指の操作（ピンチ）自体を受け付けない
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive:false }));
+document.addEventListener('touchmove', e => { if(e.touches.length > 1) e.preventDefault(); }, { passive:false });
 
 refreshToggleUI();
 updateSurrenderVisibility();

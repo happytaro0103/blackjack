@@ -9,7 +9,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "24"
+CSS_VER = "25"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
@@ -17,19 +17,19 @@ PAGES = ARTICLES + [HUB, HOWTO, "privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "es", "zh-Hant"]
 
 LANG = {
-  "ja": dict(dir="", locale="ja_JP", name="日本語", notice=dict(text="あなたの設定（{rules}）では、この記事の表と判断が異なるマスがあります。", link="トレーナーの戦略表で確認する →", sep="・", h17="H17", ls="サレンダーあり", dr="ダブルは9・10・11のみ", nodas="DASなし", h17ls="H17かつサレンダーあり"), menu="メニュー", howto="使い方", toguide="基本戦略を学ぶなら攻略ガイドへ →", short="ブラックジャック基本戦略トレーナー",
+  "ja": dict(dir="", locale="ja_JP", name="日本語", notice=dict(text="あなたの設定（{rules}）では、この記事の表と判断が異なるマスがあります。", link="トレーナーの戦略表で確認する →", sep="・", h17="H17", ls="サレンダーあり", dr="ダブルは9・10・11のみ", nodas="DASなし", h17ls="H17かつサレンダーあり"), menu="メニュー", tsSmall="文字を小さく", tsLarge="文字を大きく", tsGroup="文字の大きさ", howto="使い方", toguide="基本戦略を学ぶなら攻略ガイドへ →", short="ブラックジャック基本戦略トレーナー",
              site="ブラックジャック基本戦略トレーナー", cta="トレーナーで練習する", series="攻略ガイド（全6記事）", index="攻略ガイドの目次へ →", next="次に読む", chart="現在のハウスルールの戦略表をトレーナーで見る →", finish="全6記事を読み終えました。トレーナーで練習しましょう →",
              foot=dict(trainer="トレーナー", guide="攻略ガイド", privacy="プライバシーポリシー", contact="お問い合わせ"),
              disc="当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。"),
-  "en": dict(dir="en/", locale="en_US", name="English", notice=dict(text="With your settings ({rules}), some decisions differ from the tables in this article.", link="Check the strategy chart in the trainer →", sep=", ", h17="H17", ls="surrender", dr="double on 9-11 only", nodas="no DAS", h17ls="H17 with surrender"), menu="Menu", howto="How to use", toguide="Learn basic strategy in the Strategy Guide →", short="Blackjack Trainer",
+  "en": dict(dir="en/", locale="en_US", name="English", notice=dict(text="With your settings ({rules}), some decisions differ from the tables in this article.", link="Check the strategy chart in the trainer →", sep=", ", h17="H17", ls="surrender", dr="double on 9-11 only", nodas="no DAS", h17ls="H17 with surrender"), menu="Menu", tsSmall="Smaller text", tsLarge="Larger text", tsGroup="Text size", howto="How to use", toguide="Learn basic strategy in the Strategy Guide →", short="Blackjack Trainer",
              site="Blackjack Basic Strategy Trainer", cta="Practice with the trainer", series="Strategy guide (6 articles)", index="Guide contents →", next="Read next", chart="See the chart for your house rules in the trainer →", finish="You\'ve finished all 6 articles. Practice with the trainer →",
              foot=dict(trainer="Trainer", guide="Strategy guide", privacy="Privacy policy", contact="Contact"),
              disc="This site is for learning and entertainment only. It does not encourage gambling with real money."),
-  "es": dict(dir="es/", locale="es_ES", name="Español", notice=dict(text="Con tu configuración ({rules}), algunas decisiones son distintas de las tablas de este artículo.", link="Ver la tabla de estrategia en el entrenador →", sep=", ", h17="H17", ls="con rendición", dr="doblar solo con 9-11", nodas="sin DAS", h17ls="H17 con rendición"), menu="Menú", howto="Cómo usar", toguide="Aprende la estrategia básica en la guía →", short="Entrenador de blackjack",
+  "es": dict(dir="es/", locale="es_ES", name="Español", notice=dict(text="Con tu configuración ({rules}), algunas decisiones son distintas de las tablas de este artículo.", link="Ver la tabla de estrategia en el entrenador →", sep=", ", h17="H17", ls="con rendición", dr="doblar solo con 9-11", nodas="sin DAS", h17ls="H17 con rendición"), menu="Menú", tsSmall="Texto más pequeño", tsLarge="Texto más grande", tsGroup="Tamaño del texto", howto="Cómo usar", toguide="Aprende la estrategia básica en la guía →", short="Entrenador de blackjack",
              site="Entrenador de estrategia básica de blackjack", cta="Practicar con el entrenador", series="Guía de estrategia (6 artículos)", index="Índice de la guía →", next="Siguiente lectura", chart="Ver la tabla con tus reglas en el entrenador →", finish="Has terminado los 6 artículos. Practica con el entrenador →",
              foot=dict(trainer="Entrenador", guide="Guía de estrategia", privacy="Política de privacidad", contact="Contacto"),
              disc="Este sitio es solo para aprendizaje y entretenimiento. No fomenta las apuestas con dinero real."),
-  "zh-Hant": dict(dir="zh-hant/", locale="zh_TW", name="繁體中文", notice=dict(text="在你的設定（{rules}）下，有些判斷與本文的表格不同。", link="在訓練器查看策略表 →", sep="、", h17="H17", ls="可投降", dr="僅9-11可加倍", nodas="不可DAS", h17ls="H17且可投降"), menu="選單", howto="使用方法", toguide="想學習基本策略，請看策略指南 →", short="21點基本策略訓練器",
+  "zh-Hant": dict(dir="zh-hant/", locale="zh_TW", name="繁體中文", notice=dict(text="在你的設定（{rules}）下，有些判斷與本文的表格不同。", link="在訓練器查看策略表 →", sep="、", h17="H17", ls="可投降", dr="僅9-11可加倍", nodas="不可DAS", h17ls="H17且可投降"), menu="選單", tsSmall="縮小文字", tsLarge="放大文字", tsGroup="文字大小", howto="使用方法", toguide="想學習基本策略，請看策略指南 →", short="21點基本策略訓練器",
              site="21點基本策略訓練器", cta="用訓練器練習", series="策略指南（共6篇）", index="指南目錄 →", next="下一篇", chart="在訓練器查看符合目前規則的策略表 →", finish="6篇全部讀完了，用訓練器練習吧 →",
              foot=dict(trainer="訓練器", guide="策略指南", privacy="隱私權政策", contact="聯絡我們"),
              disc="本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。"),
@@ -170,7 +170,8 @@ def page(lang, fn):
 <html lang="{lang}">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<script>/* 保存された文字の大きさを、表示前に反映する */try{{var t=parseFloat(localStorage.getItem('bjTextScale'));if(t>=0.85&&t<=1.8)document.documentElement.style.setProperty('--ts',t);}}catch(e){{}}</script>
 <meta name="google-adsense-account" content="ca-pub-8958269603705149">
 <title>{full_title}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
@@ -192,7 +193,7 @@ def page(lang, fn):
 <body>
 <header class="site">
   <div class="site-title">&spades; {L['site']} &hearts;</div>
-  <div class="play-header"><a class="back-btn" href="{trainer_rel(lang)}">{L['menu']}</a><span class="mode-badge">{badge}</span></div>
+  <div class="play-header"><a class="back-btn" href="{trainer_rel(lang)}">{L['menu']}</a><span class="ts-group" role="group" aria-label="{L['tsGroup']}"><button type="button" class="ts-btn" data-ts="-1" aria-label="{L['tsSmall']}" title="{L['tsSmall']}">A<span aria-hidden="true">−</span></button><button type="button" class="ts-btn" data-ts="1" aria-label="{L['tsLarge']}" title="{L['tsLarge']}">A<span aria-hidden="true">+</span></button></span><span class="mode-badge">{badge}</span></div>
 </header>
 <div class="page-content">
 <main>
@@ -207,7 +208,17 @@ def page(lang, fn):
   <p class="footer-links">{"".join(links)}</p>
   <label class="lang-picker" title="Language">{GLOBE}<select aria-label="Language / 言語" onchange="try{{localStorage.setItem('bjLang',this.value)}}catch(e){{}}location.href=this.options[this.selectedIndex].dataset.href">{options}</select></label>
 </footer>
-{notice_script}</body>
+{notice_script}<script>
+/* 文字の大きさの切り替え（本文の文字だけを大きくし、画面の幅に合わせて改行する）と、2本指での拡大の無効化 */
+(function(){{var S=[0.9,1,1.15,1.3,1.5,1.7],r=document.documentElement;
+function cur(){{var v=parseFloat(getComputedStyle(r).getPropertyValue('--ts'))||1,i=0;S.forEach(function(x,k){{if(Math.abs(x-v)<Math.abs(S[i]-v))i=k;}});return i;}}
+function upd(){{var i=cur();document.querySelectorAll('.ts-btn').forEach(function(b){{b.disabled=(b.dataset.ts<0&&i===0)||(b.dataset.ts>0&&i===S.length-1);}});}}
+document.querySelectorAll('.ts-btn').forEach(function(b){{b.addEventListener('click',function(){{var i=Math.max(0,Math.min(S.length-1,cur()+Number(b.dataset.ts)));r.style.setProperty('--ts',S[i]);try{{localStorage.setItem('bjTextScale',S[i]);}}catch(e){{}}upd();}});}});
+upd();
+['gesturestart','gesturechange','gestureend'].forEach(function(t){{document.addEventListener(t,function(e){{e.preventDefault();}},{{passive:false}});}});
+document.addEventListener('touchmove',function(e){{if(e.touches.length>1)e.preventDefault();}},{{passive:false}});}})();
+</script>
+</body>
 </html>
 '''
 
