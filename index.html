@@ -875,6 +875,37 @@ footer .footer-links a:not(:first-child) {
     .card .suit-mid{ font-size:clamp(1.4rem,9vh,2.4rem); }
     button.choice{ min-height:38px; padding:4px; font-size:0.78rem; border-radius:11px; }
   }
+
+  /* メニューの歯車の文字（横向きのときだけ表示） */
+  .menu-gear .gear-label{ display:none; }
+  /* 横向きのメニュー: 左にアイコン・成績・「使い方」「設定」、右に縦向きと同じ並びのボタン */
+  @media (orientation:landscape) and (max-height:520px){
+    #menuView.active{
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);
+      grid-template-rows:minmax(0,1fr) auto auto auto minmax(0,1fr) auto;
+      grid-template-areas:
+        ".     .     buttons"
+        "icon  icon  buttons"
+        "stats stats buttons"
+        "link  gear  buttons"
+        ".     .     buttons"
+        "disc  disc  disc";
+      column-gap:10px;
+      align-content:stretch;
+      align-items:center;
+    }
+    #menuView > .menu-icon{ grid-area:icon; justify-self:center; width:min(24vh,96px); height:min(24vh,96px); border-radius:18px; margin:0 0 8px; }
+    #menuView > .stat-card{ grid-area:stats; margin:0 0 6px; }
+    #menuView > .info-link, #menuView > .menu-gear{ align-self:start; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:32px; padding:0 14px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:#fff; font-size:0.78rem; font-weight:600; text-decoration:none; width:auto; margin:0; }
+    #menuView > .info-link{ grid-area:link; justify-self:end; }
+    #menuView > .info-link::after{ content:""; }
+    #menuView > .menu-gear{ grid-area:gear; justify-self:start; position:static; }
+    #menuView > .menu-gear .gear-label{ display:inline; font-size:0.78rem; }
+    #menuView > .menu-buttons{ grid-area:buttons; align-self:center; grid-template-columns:1fr 1fr; gap:8px; margin:0; }
+    #menuView > .menu-buttons > #btnGoPlay, #menuView > .menu-buttons > #btnGoReview{ grid-column:1 / -1; }
+    #menuView .menu-btn{ padding:10px 8px; }
+    #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0; font-size:0.6rem; }
+  }
 </style>
 </head>
 <body>
@@ -884,7 +915,7 @@ footer .footer-links a:not(:first-child) {
 <div class="storage-warning" id="storageWarning" data-i18n="storageWarning">この端末ではデータ保存が無効になっています（プライベートブラウズ中など）。進捗は記録されません。</div>
 
 <div class="view active" id="menuView">
-  <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><span aria-hidden="true">&#9881;</span></button>
+  <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><span aria-hidden="true">&#9881;</span><span class="gear-label" aria-hidden="true" data-i18n="mRules">設定</span></button>
   <img class="menu-icon" src="./icon-512.jpeg" alt="アプリアイコン" data-i18n-alt="iconAlt">
 
   <div class="stat-card">
