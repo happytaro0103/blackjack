@@ -143,3 +143,6 @@ ol.guide-index .gi-num{ width:calc(28px * var(--ts)); height:calc(28px * var(--t
 
 /* スクロールの端の動きを外側に伝えない（スクロールバーが2本出ないように） */
 .page-content, .table-wrap{ overscroll-behavior:contain; }
+
+/* 本文をスクロールしたとき、ヘッダーのすぐ下とフッターのすぐ上で、中身がだんだん消えていくようにする（トレーナーの画面と同じ見え方） */
+.page-content{ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%); mask-image:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%); padding-top:14px; padding-bottom:14px; }

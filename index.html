@@ -1029,6 +1029,22 @@ footer .footer-links a:not(:first-child) {
   /* スクロールの端まで行ったとき、その動きを後ろの画面に伝えない（伸びる動きはその場所の中だけで起き、
      後ろの画面のスクロールバーが一緒に出て2本にならないように） */
   .view, .modal-overlay, .modal-box, .chart-result, .p-status, #chartContent, .chart-wrap{ overscroll-behavior:contain; }
+
+  /* スクロールした中身が上の行（メニュー・画面名）に重ならないようにする:
+     上の行の後ろは背景色で塗り、そのすぐ下で中身がだんだん消えていくようにする（戦略表の上部と同じ見え方） */
+  .play-header{ background:var(--bg); }
+  .play-header::after{ content:""; position:absolute; left:0; right:0; top:100%; height:14px; pointer-events:none;
+                       background:linear-gradient(180deg,var(--bg),rgba(10,61,46,0)); }
+  .chart-top .play-header::after{ display:none; }
+  .chart-top{ background:var(--bg); }
+  .chart-top::after{ content:""; position:absolute; left:0; right:0; top:100%; height:14px; pointer-events:none;
+                     background:linear-gradient(180deg,var(--bg),rgba(10,61,46,0)); }
+  /* 下のフッターの手前でも、中身がだんだん消えていくようにする */
+  .view{ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent); mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent); padding-bottom:14px; }
+  @media (orientation:landscape) and (max-height:520px){
+    #chartView .play-header::after, #chartView .chart-top::after{ display:none; }
+    #menuView{ padding-bottom:0; -webkit-mask-image:none; mask-image:none; }   /* 横向きのメニューはスクロールしないので、下の余白と消える効果は付けない */
+  }
 </style>
 </head>
 <body>
