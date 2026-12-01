@@ -1404,6 +1404,12 @@ footer .footer-links a:not(:first-child) {
   .back-btn, .rules-chip-text, .mode-badge, .stats{ font-size:0.75rem !important; }
   .stats{ column-gap:14px !important; row-gap:2px !important; }
   .stats > span{ border:none !important; padding:0 !important; }
+  /* 基本戦略表: マス・見出し・色の説明・案内文は 0.75rem（12px）にそろえる。
+     幅340px以下（初代iPhone SE など）は見出しが折り返すため、表のマスだけ元の大きさのままにする */
+  .chart-legend span, .chart-legend .swatch, .chart-result .cr-hint{ font-size:0.75rem !important; }
+  .chart-result a{ text-decoration:none !important; }
+  @media (min-width:341px){ #chartView table.chart-table th, #chartView table.chart-table td{ font-size:0.75rem !important; }
+    #chartView table.chart-table td.cross{ font-size:calc(0.75rem * 1.15) !important; } }
   /* 縦画面: 余った高さは手札の上と間に回し、結果の行はボタンのすぐ上に置く */
   @media (orientation:portrait){
     .practice-table > .hand{ margin-top:auto; }
