@@ -915,11 +915,11 @@ footer .footer-links a:not(:first-child) {
 
   /* ===== 実戦練習 ===== */
   .card.back{ background:repeating-linear-gradient(45deg,#1f6d53 0 6px,#185a43 6px 12px); border:4px solid #f7f4ec; box-sizing:border-box; }
-  :is(#practiceView,#playView) .cards-row{ flex-wrap:nowrap; gap:0; }
-  :is(#practiceView,#playView) .cards-row .card + .card{ margin-left:-22px; }
-  :is(#practiceView,#playView) .cards-row.tight .card + .card{ margin-left:-40px; }
+  :is(#practiceView,#playView,#tutView) .cards-row{ flex-wrap:nowrap; gap:0; }
+  :is(#practiceView,#playView,#tutView) .cards-row .card + .card{ margin-left:-22px; }
+  :is(#practiceView,#playView,#tutView) .cards-row.tight .card + .card{ margin-left:-40px; }
   /* 重ねたカードは後のカードが必ず手前に来るようにする（下のカードの逆さ文字が透けて見えないように） */
-  :is(#practiceView,#playView) .cards-row .card{ position:relative; box-shadow:-2px 4px 12px rgba(0,0,0,0.3); }
+  :is(#practiceView,#playView,#tutView) .cards-row .card{ position:relative; box-shadow:-2px 4px 12px rgba(0,0,0,0.3); }
   .p-total{ color:#fff; font-weight:700; margin-left:4px; }
   .phands{ display:flex; justify-content:center; gap:14px; }
   .phand{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:4px 6px 6px; border-radius:14px; border:1px solid transparent; transition:opacity .2s; }
@@ -941,7 +941,7 @@ footer .footer-links a:not(:first-child) {
   #pChoices .p-next{ grid-column:1 / -1; }
   #pChoices button.choice:disabled{ opacity:0.35; }
   @media (orientation:landscape) and (max-height:520px){
-    :is(#practiceView,#playView) .hand-player{ overflow:hidden; }
+    :is(#practiceView,#playView,#tutView) .hand-player{ overflow:hidden; }
     .phands{ gap:8px; }
     .phands.split .card{ width:auto; height:min(26vh,96px); aspect-ratio:68/98; }
     .p-status{ min-height:0; }
@@ -952,15 +952,15 @@ footer .footer-links a:not(:first-child) {
 
   /* 実戦練習: 小さい画面・横向きの調整 */
   @media (orientation:portrait) and (max-height:640px){
-    :is(#practiceView,#playView) .table-area{ gap:2px; }
+    :is(#practiceView,#playView,#tutView) .table-area{ gap:2px; }
     .p-status{ min-height:1.6em; }
-    :is(#practiceView,#playView) .row-label{ margin-bottom:0; }
+    :is(#practiceView,#playView,#tutView) .row-label{ margin-bottom:0; }
   }
   @media (orientation:landscape) and (max-height:520px){
-    :is(#practiceView,#playView) .hand-dealer{ overflow:hidden; }
-    :is(#practiceView,#playView) .row-label{ white-space:nowrap; font-size:calc(0.68rem * var(--ts-ui)); }
-    :is(#practiceView,#playView) .cards-row.c3 .card + .card{ margin-left:-40px; }
-    :is(#practiceView,#playView) .cards-row.tight .card + .card{ margin-left:-52px; }
+    :is(#practiceView,#playView,#tutView) .hand-dealer{ overflow:hidden; }
+    :is(#practiceView,#playView,#tutView) .row-label{ white-space:nowrap; font-size:calc(0.68rem * var(--ts-ui)); }
+    :is(#practiceView,#playView,#tutView) .cards-row.c3 .card + .card{ margin-left:-40px; }
+    :is(#practiceView,#playView,#tutView) .cards-row.tight .card + .card{ margin-left:-52px; }
   }
   /* 横向きで幅が狭いとき（小さいスマホ・長い言語）: 小さいボタンの説明文を省いて高さを抑える */
   @media (orientation:landscape) and (max-height:520px) and (max-width:700px){
@@ -1132,20 +1132,7 @@ footer .footer-links a:not(:first-child) {
 
   /* ---------- 入門（はじめての方へ） ---------- */
   .is-hidden{ display:none !important; }
-  .tut-wrap{ position:relative; width:100%; margin-bottom:12px; }
-  .tut-banner{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:11px 40px 11px 12px; border-radius:var(--radius); border:1px solid rgba(143,214,180,0.55); background:rgba(143,214,180,0.13); color:#fff; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .tut-banner:active{ background:rgba(143,214,180,0.22); }
-  .tut-banner .tb-badge{ flex-shrink:0; font-size:calc(0.68rem * var(--ts-menu)); font-weight:700; background:var(--link); color:#0a3d2e; border-radius:999px; padding:3px 9px; white-space:nowrap; }
-  .tut-banner .tb-text{ min-width:0; }
-  .tut-banner b{ display:block; font-size:calc(0.95rem * var(--ts-menu)); line-height:1.35; }
-  .tut-banner small{ display:block; color:var(--muted); font-size:calc(0.74rem * var(--ts-menu)); line-height:1.4; margin-top:1px; }
-  .tut-banner .tb-go{ display:none; }
-  .tut-close{ position:absolute; top:50%; right:6px; transform:translateY(-50%); width:32px; height:32px; border:none; border-radius:50%; background:transparent; color:var(--muted); font-size:1.25rem; line-height:1; cursor:pointer; font-family:inherit; }
-  .tut-close:active{ background:var(--surface-2); }
   #tutLink .tl-short{ display:none; }
-  /* とても小さい縦画面（初代iPhone SEなど）: 案内の説明文を省いて1行にする */
-  @media (orientation:portrait) and (max-height:600px){ .tut-banner small{ display:none; } .tut-banner{ padding:7px 36px 7px 9px; } }
-
   #tutView{ align-items:stretch; }
   .tut-prog{ display:flex; gap:5px; }
   .tut-prog i{ width:18px; height:5px; border-radius:3px; background:rgba(255,255,255,0.18); }
@@ -1174,20 +1161,12 @@ footer .footer-links a:not(:first-child) {
   .tut-note{ color:var(--muted); }
   .tut-vrow{ display:flex; align-items:center; gap:10px; margin:6px 0 12px; flex-wrap:wrap; }
   .tut-eq{ font-weight:700; font-size:calc(0.98rem * var(--ts)); }
-  #tutView .cards-row{ display:flex; flex-wrap:nowrap; gap:5px; margin:0; }
-  #tutView .card{ width:48px; height:68px; padding:3px 5px; margin:0; }
-  #tutView .card .rank-top, #tutView .card .rank-bottom{ font-size:0.88rem; }
-  #tutView .card .suit-mid{ font-size:1.25rem; }
-  .tut-table{ display:flex; justify-content:center; gap:22px; flex-wrap:wrap; }
-  .tut-hand .row-label{ text-align:center; margin-bottom:4px; color:var(--muted); font-size:calc(0.8rem * var(--ts-ui)); }
-  #tutView .tut-table .card{ width:54px; height:76px; }
-  .tut-q{ font-weight:700; text-align:center; font-size:calc(1.02rem * var(--ts-ui)); line-height:1.5; }
-  .tut-ans{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .tut-ans.three{ grid-template-columns:repeat(3,1fr); }
-  .tut-choice{ font-family:inherit; font-weight:700; font-size:calc(0.95rem * var(--ts-ui)); padding:13px 6px; border-radius:14px; border:1px solid rgba(255,255,255,0.16); background:var(--surface-2); color:#fff; cursor:pointer; line-height:1.35; -webkit-tap-highlight-color:transparent; }
-  .tut-choice:disabled{ cursor:default; opacity:0.5; }
-  .tut-choice.ok{ opacity:1; background:rgba(79,212,135,0.22); border-color:var(--correct); }
-  .tut-choice.ng{ opacity:1; background:rgba(232,99,95,0.2); border-color:var(--wrong); }
+  /* 説明ページの中の例のカードは小さく、重ねずに並べる（数字が隠れないように） */
+  #tutView .tut-card .cards-row{ display:flex; flex-wrap:nowrap; gap:5px; margin:0; }
+  #tutView .tut-card .cards-row .card{ width:48px; height:68px; padding:3px 5px; margin:0; aspect-ratio:auto; }
+  #tutView .tut-card .cards-row .card + .card{ margin-left:0; }
+  #tutView .tut-card .card .rank-top, #tutView .tut-card .card .rank-bottom{ font-size:0.88rem; }
+  #tutView .tut-card .card .suit-mid{ font-size:1.25rem; }
   .tut-fb{ border-radius:14px; padding:12px 14px; }
   .tut-fb.ok{ background:rgba(79,212,135,0.12); border:1px solid rgba(79,212,135,0.5); }
   .tut-fb.ng{ background:rgba(232,99,95,0.1); border:1px solid rgba(232,99,95,0.5); }
@@ -1201,33 +1180,58 @@ footer .footer-links a:not(:first-child) {
   #playerTotal:not(:empty){ display:block; width:fit-content; margin:6px auto 0; padding:2px 12px; border-radius:999px; background:rgba(0,0,0,0.28); color:#fff; }
   .p-sum{ font-weight:600; opacity:0.92; }
   /* 高さの小さい縦画面: 入門の案内があるときはアイコンを出さず、メニューを1画面に収める */
-  @media (orientation:portrait) and (max-height:720px){
-    #menuView.has-tut > .menu-icon{ display:none; }
-    .tut-wrap{ margin-bottom:8px; }
-    .tut-banner{ padding:8px 38px 8px 10px; }
-  }
-  /* 横向きのメニュー: 入門の案内は左側（成績の上）に置き、アイコンは出さない */
+  /* 横向きのメニュー: 入門のリンクはアイコンの左に短い名前で置く */
   @media (orientation:landscape) and (max-height:520px){
-    #menuView.active{
-      grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr) auto;
-      grid-template-areas:
-        ".     .     buttons"
-        "icon  icon  buttons"
-        "tut   tut   buttons"
-        "stats stats buttons"
-        "link  gear  buttons"
-        ".     .     buttons"
-        "disc  disc  disc";
-    }
-    #menuView > .tut-wrap{ grid-area:tut; margin:0 0 6px; }
     #menuView > #tutLink{ grid-area:icon; justify-self:start; align-self:start; }
     #tutLink .tl-long{ display:none; }
     #tutLink .tl-short{ display:inline; }
-    #menuView.has-tut > .menu-icon{ display:none; }
-    .tut-banner{ padding:7px 36px 7px 9px; gap:8px; }
-    .tut-banner small{ display:none; }
     .tut-body{ max-width:640px; }
   }
+  /* 実戦練習: 結果の欄の場所取り（横向きだけ使う） */
+  .p-outcome.p-outcome-ph{ display:none; }
+  @media (orientation:landscape) and (max-height:520px){ .p-outcome.p-outcome-ph{ display:block; visibility:hidden; } }
+  /* 入門の問題: 判断練習と同じカードの枠・回答ボタン。回答ボタンはいつも画面の下の同じ場所 */
+  .tut-body.quiz{ max-width:none; flex:1; min-height:0; padding:0; gap:4px; }
+  .tut-qstats{ justify-content:center; }
+  #tutView .table-area.tut-quiz{ justify-content:flex-start; }
+  #tutView .table-area.tut-quiz > .question-text{ margin-top:auto; }
+  #tutView .table-area.tut-quiz > .hand:empty{ display:none; }
+  .tut-bigq{ font-weight:700; text-align:center; font-size:calc(1.05rem * var(--ts-ui)); line-height:1.6; padding:24px 8px; }
+  /* 答えの文字が1行でも2行でも、ボタンの高さ（=位置）を変えない */
+  #tutView .tut-quiz .choice{ min-height:calc(2 * 1.3em + 18px); line-height:1.3; padding-top:6px; padding-bottom:6px; }
+  @media (orientation:portrait) and (max-height:640px){
+    #tutView .table-area.tut-quiz{ padding:6px; gap:2px; }
+    #tutView .table-area.tut-quiz > .question-text{ margin-bottom:2px; }
+    #tutView .tut-quiz .choice{ min-height:calc(2 * 1.3em + 10px); padding-top:4px; padding-bottom:4px; }
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    #tutView .table-area.tut-quiz{
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(230px,42%);
+      grid-template-rows:auto minmax(0,1fr) auto;
+      grid-template-areas:"dealer player question" "dealer player ." "dealer player choices";
+    }
+    #tutView .table-area.tut-quiz > .question-text{ margin:0; align-self:start; }
+    #tutView .table-area.tut-quiz > .hand:empty{ display:block; }
+    #tutView .tut-quiz .choice{ min-height:calc(2 * 1.3em + 10px); padding-top:4px; padding-bottom:4px; }
+    .tut-bigq{ padding:8px; }
+  }
+  /* はじめて開いた人への案内: メニューの下側に重ねる小さめのカード（画面全体は暗くしない） */
+  .tut-pop{ position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; justify-content:center; padding:0 12px calc(env(safe-area-inset-bottom) + 12px); pointer-events:none; }
+  .tut-pop.show{ display:flex; }
+  .tut-pop-box{ pointer-events:auto; width:100%; max-width:440px; background:#0f4535; border:1px solid rgba(143,214,180,0.55); border-radius:20px; padding:14px 16px; box-shadow:0 12px 32px rgba(0,0,0,0.5); animation:sheet-up .22s ease-out; }
+  .tut-pop-badge{ display:inline-block; font-size:calc(0.7rem * var(--ts-ui)); font-weight:700; background:var(--link); color:#0a3d2e; border-radius:999px; padding:2px 9px; }
+  .tut-pop-title{ font-weight:700; font-size:calc(1.05rem * var(--ts-ui)); margin:8px 0 4px; }
+  .tut-pop-text{ margin:0 0 12px; color:rgba(255,255,255,0.86); font-size:calc(0.86rem * var(--ts)); line-height:1.6; }
+  .tut-pop-btns{ display:flex; gap:10px; }
+  .tut-pop-close{ flex:0 0 auto; min-height:48px; padding:0 18px; border-radius:14px; border:1px solid var(--border); background:transparent; color:var(--muted); font-family:inherit; font-weight:600; font-size:calc(0.9rem * var(--ts-ui)); cursor:pointer; }
+  .tut-pop-start{ flex:1; margin:0; }
+  @media (orientation:landscape) and (max-height:520px){
+    .tut-pop{ justify-content:flex-end; padding:0 16px calc(env(safe-area-inset-bottom) + 10px); }
+    .tut-pop-box{ max-width:360px; padding:10px 14px; }
+    .tut-pop-text{ margin-bottom:8px; }
+    .tut-pop-close, .tut-pop-start{ min-height:40px; }
+  }
+  @media (prefers-reduced-motion:reduce){ .tut-pop-box{ animation:none; } }
 </style>
 </head>
 <body>
@@ -1239,11 +1243,6 @@ footer .footer-links a:not(:first-child) {
 <div class="view active" id="menuView">
   <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><span aria-hidden="true">&#9881;</span><span class="gear-label" aria-hidden="true" data-i18n="mRules">設定</span></button>
   <img class="menu-icon" src="./icon-menu.png" alt="アプリアイコン" data-i18n-alt="iconAlt">
-
-  <div class="tut-wrap is-hidden" id="tutWrap">
-    <button class="tut-banner" id="tutBanner" type="button"><span class="tb-badge" id="tutBadge">はじめての方へ</span><span class="tb-text"><b id="tutBannerTitle">ブラックジャック入門</b><small id="tutBannerSub"></small></span><span class="tb-go" aria-hidden="true">›</span></button>
-    <button class="tut-close" id="tutClose" type="button" aria-label="入門の案内を閉じる">&times;</button>
-  </div>
 
   <div class="stat-card">
     <div class="stat-main">
@@ -1285,7 +1284,7 @@ footer .footer-links a:not(:first-child) {
       </a>
     </div>
   </div>
-  <a class="info-link is-hidden" id="tutLink" href="#"><span class="tl-long">ブラックジャック入門</span><span class="tl-short">入門</span></a>
+  <a class="info-link" id="tutLink" href="#"><span class="tl-long">ブラックジャック入門</span><span class="tl-short">入門</span></a>
   <a class="info-link" id="howToLink" href="./how-to-use.html" data-page="how-to-use.html" data-i18n="howTo">使い方</a>
 
   <p class="disclaimer" data-i18n="disclaimer">当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。基本戦略は勝利を保証するものではなく、当サイトの情報を利用した結果について一切の責任を負いません。</p>
@@ -1496,6 +1495,25 @@ footer .footer-links a:not(:first-child) {
     <div class="modal-hand" id="modalHand"></div>
     <div class="modal-explain" id="modalExplain"></div>
     <button class="next-btn" id="nextBtn" data-i18n="next">次の問題 &#x2192;</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="tutModal">
+  <div class="modal-box">
+    <div class="modal-result" id="tutModalResult"></div>
+    <div class="modal-hand" id="tutModalHand"></div>
+    <div class="modal-explain" id="tutModalExplain"></div>
+    <button class="next-btn" id="tutModalNext"></button>
+  </div>
+</div>
+
+<!-- はじめて開いた人への入門の案内（最初の1回だけ。メニューを覆い隠さない小さめのカード） -->
+<div class="tut-pop" id="tutPop" role="dialog" aria-modal="false" aria-labelledby="tutPopTitle">
+  <div class="tut-pop-box">
+    <div class="tut-pop-badge" id="tutPopBadge"></div>
+    <div class="tut-pop-title" id="tutPopTitle"></div>
+    <p class="tut-pop-text" id="tutPopText"></p>
+    <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="tutPopClose"></button><button type="button" class="next-btn tut-pop-start" id="tutPopStart"></button></div>
   </div>
 </div>
 
@@ -1996,7 +2014,7 @@ function setLang(lang){
   if(cntOverlay.classList.contains('show')) cntRender();
   tsUpdateUI();
   totUpdateUI(); updateTutMenu();
-  if(currentView === 'tut') tutRender();
+  if(currentView === 'tut'){ tutRender(); if(tutModal.classList.contains('show')) tutModalRender(); }
   modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習', '복습') : L('判断練習', 'Decision drill', 'Práctica de jugadas', '判斷練習', '판단 연습');
   if(reviewEmpty.classList.contains('show')) showReviewEmpty();
 }
@@ -2660,6 +2678,7 @@ document.getElementById('resetStatsBtn').addEventListener('click', () => {
 // ---------- View navigation ----------
 let currentView = 'menu';
 function showView(view){
+  const tp = document.getElementById('tutPop'); if(tp && view !== 'menu') tp.classList.remove('show');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(view+'View').classList.add('active');
   currentView = view;
@@ -2994,7 +3013,8 @@ function pRender(){
     const label = (multi ? L('手' + (i + 1), 'Hand ' + (i + 1), 'Mano ' + (i + 1), '第' + (i + 1) + '手', '핸드 ' + (i + 1)) : L('あなた', 'You', 'Tú', '你', '나'))
       + (showTotals ? ' <b class="p-total p-sum">' + handTotalLabel(h.cards) + '</b>' : '')
       + (h.doubled ? ' <b class="p-total">' + L('ダブルダウン', 'doubled', 'doblada', '加倍', '더블다운') + '</b>' : '');
-    const res = h.result ? '<div class="p-outcome">' + OUTCOME_TEXT[h.result]() + '</div>' : '';
+    // 横向きでは、結果が出る前から結果の欄の場所を空けておく（結果が出たときにカードが上にずれないように）
+    const res = h.result ? '<div class="p-outcome">' + OUTCOME_TEXT[h.result]() + '</div>' : '<div class="p-outcome p-outcome-ph" aria-hidden="true">&nbsp;</div>';
     return '<div class="' + cls.join(' ') + '"><div class="row-label">' + label + '</div>'
       + '<div class="cards-row' + (h.cards.length >= 4 ? ' tight' : h.cards.length === 3 ? ' c3' : '') + '">' + rowHTML(h.cards) + '</div>' + res + '</div>';
   }).join('');
@@ -3504,7 +3524,9 @@ function tutActs(){ return ['hit', 'stand', 'double', 'split'].map(actionLabel);
 
 function tutLessons(){
   const you = L('あなた', 'You', 'Tú', '你', '나'), dealer = L('ディーラー', 'Dealer', 'Crupier', '莊家', '딜러');
-  const WLP = [L('勝ち', 'Win', 'Ganas', '贏', '승리'), L('負け', 'Lose', 'Pierdes', '輸', '패배'), L('引き分け', 'Push', 'Empate', '和局', '무승부')];
+  // 同じレッスンの中では、選択肢の並び（ボタンの位置と文字）を変えない
+  const WLP = [L('勝ち', 'Win', 'Ganas', '贏', '승리'), L('負け', 'Lose', 'Pierdes', '輸', '패배'), L('引き分け', 'Push', 'Empate', '和局', '무승부'), L('ブラックジャックで勝ち', 'Blackjack win', 'Ganas con blackjack', '黑傑克贏', '블랙잭으로 승리')];
+  const DEAL = [L('必ず引く', 'Must draw', 'Debe pedir', '一定要牌', '반드시 받는다'), L('必ず止まる', 'Must stop', 'Debe plantarse', '一定停牌', '반드시 멈춘다'), L('自由に選ぶ', 'Chooses freely', 'Elige libremente', '自己決定', '자유롭게 고른다'), L('ルールによる', 'Depends on the rules', 'Depende de las reglas', '依規則而定', '규칙에 따라 다름')];
   return [
     // 1. カードの数え方
     { title: L('カードの数え方', 'Counting your cards', 'Cómo contar las cartas', '牌的點數算法', '카드 점수 세는 법'),
@@ -3562,8 +3584,8 @@ function tutLessons(){
           choices: WLP, ans: 2,
           why: L('どちらも18なので引き分けです。賭け金はそのまま戻ってきます。', 'Both have 18, so it is a push. You get your bet back.', 'Ambos tenéis 18, así que es empate. Recuperas tu apuesta.', '雙方都是18點，和局，退回下注。', '둘 다 18이므로 무승부입니다. 베팅은 그대로 돌려받습니다.') },
         { cards: [['A', 'K'], ['10', '6', '5']], labels: [you, dealer], q: L('ディーラーも3枚で21になりました。結果は？', 'The dealer also made 21 with three cards. What is the result?', 'El crupier también hizo 21 con tres cartas. ¿Resultado?', '莊家用三張牌也做到21點。結果是？', '딜러도 세 장으로 21을 만들었습니다. 결과는?'),
-          choices: [L('勝ち（3対2）', 'Win (3 to 2)', 'Ganas (3 a 2)', '贏（3比2）', '승리(3대2)'), L('勝ち（1対1）', 'Win (1 to 1)', 'Ganas (1 a 1)', '贏（1比1）', '승리(1대1)'), WLP[2], WLP[1]], ans: 0,
-          why: L('最初の2枚の21はブラックジャックで、3枚以上で作った21より強い手です。配当は3対2です。', 'A two-card 21 is a blackjack, which beats a 21 made with three or more cards. It pays 3 to 2.', 'Un 21 con dos cartas es blackjack, que gana a un 21 hecho con tres o más cartas. Paga 3 a 2.', '前兩張牌的21點是黑傑克，比三張以上做成的21點強。賠率3比2。', '처음 두 장의 21은 블랙잭으로, 세 장 이상으로 만든 21보다 강합니다. 배당은 3대2입니다.') }
+          choices: WLP, ans: 3,
+          why: L('最初の2枚の21はブラックジャックで、3枚以上で作った21より強い手です。ブラックジャックで勝つと、配当は3対2です。', 'A two-card 21 is a blackjack, which beats a 21 made with three or more cards. It pays 3 to 2.', 'Un 21 con dos cartas es blackjack, que gana a un 21 hecho con tres o más cartas. Paga 3 a 2.', '前兩張牌的21點是黑傑克，比三張以上做成的21點強。賠率3比2。', '처음 두 장의 21은 블랙잭으로, 세 장 이상으로 만든 21보다 강합니다. 배당은 3대2입니다.') }
       ] },
 
     // 3. 5つの行動
@@ -3608,14 +3630,14 @@ function tutLessons(){
       ],
       quiz: [
         { cards: [['10', '6']], labels: [dealer], q: L('ディーラーの合計は16。ディーラーはどうする？', 'The dealer has 16. What does the dealer do?', 'El crupier tiene 16. ¿Qué hace?', '莊家16點。莊家會怎麼做？', '딜러의 합계는 16. 딜러는 어떻게 하나요?'),
-          choices: [L('必ず引く', 'Must draw', 'Debe pedir', '一定要牌', '반드시 받는다'), L('必ず止まる', 'Must stop', 'Debe plantarse', '一定停牌', '반드시 멈춘다'), L('自由に選ぶ', 'Chooses freely', 'Elige libremente', '自己決定', '자유롭게 고른다')], ans: 0,
+          choices: DEAL, ans: 0,
           why: L('16以下なら、ディーラーは必ずもう1枚引きます。', 'With 16 or less, the dealer must always take another card.', 'Con 16 o menos, el crupier siempre debe pedir otra carta.', '16點以下，莊家一定要再拿一張。', '16 이하면 딜러는 반드시 한 장 더 받습니다.') },
         { cards: [['10', '7']], labels: [dealer], q: L('ディーラーの合計は17。ディーラーはどうする？', 'The dealer has 17. What does the dealer do?', 'El crupier tiene 17. ¿Qué hace?', '莊家17點。莊家會怎麼做？', '딜러의 합계는 17. 딜러는 어떻게 하나요?'),
-          choices: [L('必ず引く', 'Must draw', 'Debe pedir', '一定要牌', '반드시 받는다'), L('必ず止まる', 'Must stop', 'Debe plantarse', '一定停牌', '반드시 멈춘다'), L('自由に選ぶ', 'Chooses freely', 'Elige libremente', '自己決定', '자유롭게 고른다')], ans: 1,
+          choices: DEAL, ans: 1,
           why: L('ハード17以上なら、ディーラーはそこで止まります。', 'On hard 17 or more, the dealer stops.', 'Con 17 duro o más, el crupier se planta.', '硬17點以上，莊家就停牌。', '하드 17 이상이면 딜러는 거기서 멈춥니다.') },
         { cards: [['A', '6']], labels: [dealer], q: L('ディーラーはソフト17（A+6）。ディーラーはどうする？', 'The dealer has soft 17 (A+6). What does the dealer do?', 'El crupier tiene 17 blando (A+6). ¿Qué hace?', '莊家是軟17點（A+6）。莊家會怎麼做？', '딜러는 소프트 17(A+6). 딜러는 어떻게 하나요?'),
-          choices: [L('S17なら止まり、H17なら引く', 'Stops under S17, draws under H17', 'Se planta con S17, pide con H17', 'S17停牌，H17要牌', 'S17이면 멈추고 H17이면 받는다'), L('必ず引く', 'Must draw', 'Debe pedir', '一定要牌', '반드시 받는다'), L('必ず止まる', 'Must stop', 'Debe plantarse', '一定停牌', '반드시 멈춘다')], ans: 0,
-          why: L('ソフト17だけはテーブルのルールで決まります。このアプリでは、設定の「ハウスルール」で選べます。', 'Soft 17 is the one case set by the table rules. In this app you can choose it under House rules in Settings.', 'El 17 blando es el único caso que fijan las reglas de la mesa. En esta app puedes elegirlo en Reglas de la casa, en Ajustes.', '只有軟17點由牌桌規則決定。在本應用程式中，可以在設定的「賭場規則」選擇。', '소프트 17만은 테이블 규칙으로 정해집니다. 이 앱에서는 설정의 「하우스 룰」에서 고를 수 있습니다.') },
+          choices: DEAL, ans: 3,
+          why: L('ソフト17だけはテーブルのルールで決まります。S17のテーブルなら止まり、H17のテーブルなら引きます。このアプリでは、設定の「ハウスルール」で選べます。', 'Soft 17 is the one case set by the table rules: an S17 table stops, an H17 table draws. In this app you can choose it under House rules in Settings.', 'El 17 blando es el único caso que fijan las reglas de la mesa: en una mesa S17 se planta y en una H17 pide. En esta app puedes elegirlo en Reglas de la casa, en Ajustes.', '只有軟17點由牌桌規則決定：S17的牌桌停牌，H17的牌桌要牌。在本應用程式中，可以在設定的「賭場規則」選擇。', '소프트 17만은 테이블 규칙으로 정해집니다. S17 테이블이면 멈추고, H17 테이블이면 받습니다. 이 앱에서는 설정의 「하우스 룰」에서 고를 수 있습니다.') },
         { q: L('ディーラーの伏せ札として、いちばん多いのは？', 'What is the dealer\'s hole card most likely to be?', '¿Qué es lo más probable que sea la carta oculta del crupier?', '莊家的暗牌最常見的是？', '딜러의 홀카드로 가장 많은 것은?'),
           choices: [L('10点のカード', 'A 10-value card', 'Una carta de 10', '10點牌', '10점 카드'), 'A', '5', L('どれも同じ', 'All are equal', 'Todas igual', '都一樣', '모두 같다')], ans: 0,
           why: L('10・J・Q・Kの4種類が10点なので、13種類のうち4種類で約3割。ほかの数字は1種類ずつ（約8%）です。', '10, J, Q and K are all worth 10, so 4 of 13 ranks, about 30%. Every other value is a single rank (about 8%).', '10, J, Q y K valen 10, así que son 4 de 13 valores, alrededor del 30 %. Cada uno de los demás es un solo valor (alrededor del 8 %).', '10、J、Q、K四種都是10點，13種中佔4種，約三成；其他點數各只有一種（約8%）。', '10·J·Q·K 4종류가 10점이므로 13종류 중 4종류로 약 30%. 다른 숫자는 1종류씩(약 8%)입니다.') }
@@ -3655,31 +3677,28 @@ function tutDoneCount(){ return tutState.done.length; }
 
 // メニューの案内: はじめて・途中は大きい案内、終えた・閉じたあとは小さいリンクだけ
 function updateTutMenu(){
-  const complete = tutDoneCount() >= TUT_COUNT;
-  const big = !complete && !tutState.dismissed;
-  document.getElementById('tutWrap').classList.toggle('is-hidden', !big);
-  document.getElementById('tutLink').classList.toggle('is-hidden', big);
-  document.getElementById('menuView').classList.toggle('has-tut', big);
-  const n = tutDoneCount();
-  document.getElementById('tutBadge').textContent = L('はじめての方へ', 'New to blackjack?', '¿Eres nuevo?', '新手入門', '처음이신가요?');
-  document.getElementById('tutBannerTitle').textContent = L('ブラックジャック入門', 'Blackjack basics', 'Blackjack desde cero', '21點入門', '블랙잭 입문');
-  document.getElementById('tutBannerSub').textContent = n === 0
-    ? L('ルールと用語を5つのレッスンで（約10分）', 'Rules and terms in 5 short lessons (about 10 min)', 'Reglas y términos en 5 lecciones (unos 10 min)', '用5堂課學會規則與用語（約10分鐘）', '규칙과 용어를 5개의 레슨으로(약 10분)')
-    : L(n + '/5 完了・続きから', n + '/5 done · continue', n + '/5 hechas · continuar', '已完成' + n + '/5・繼續', n + '/5 완료 · 이어서');
-  const close = document.getElementById('tutClose');
-  const cl = L('入門の案内を閉じる', 'Hide the basics banner', 'Ocultar el aviso', '關閉入門提示', '입문 안내 닫기');
-  close.setAttribute('aria-label', cl); close.title = cl;
   document.querySelector('#tutLink .tl-long').textContent = L('ブラックジャック入門', 'Blackjack basics', 'Blackjack desde cero', '21點入門', '블랙잭 입문');
   document.querySelector('#tutLink .tl-short').textContent = L('入門', 'Basics', 'Inicio', '入門', '입문');
+  document.getElementById('tutPopBadge').textContent = L('はじめての方へ', 'New to blackjack?', '¿Eres nuevo?', '新手入門', '처음이신가요?');
+  document.getElementById('tutPopTitle').textContent = L('ブラックジャック入門', 'Blackjack basics', 'Blackjack desde cero', '21點入門', '블랙잭 입문');
+  document.getElementById('tutPopText').textContent = L('ルールと用語を、5つの短いレッスンで学べます（約10分）。メニューの「ブラックジャック入門」からも、いつでも開けます。', 'Learn the rules and terms in 5 short lessons (about 10 minutes). You can also open it any time from "Blackjack basics" on the menu.', 'Aprende las reglas y los términos en 5 lecciones cortas (unos 10 minutos). También puedes abrirlo cuando quieras desde «Blackjack desde cero» en el menú.', '用5堂短課學會規則與用語（約10分鐘）。也可以隨時從選單的「21點入門」打開。', '규칙과 용어를 5개의 짧은 레슨으로 배울 수 있습니다(약 10분). 메뉴의 「블랙잭 입문」에서 언제든지 열 수 있습니다.');
+  document.getElementById('tutPopStart').textContent = L('入門を始める', 'Start the basics', 'Empezar', '開始入門', '입문 시작');
+  document.getElementById('tutPopClose').textContent = L('閉じる', 'Close', 'Cerrar', '關閉', '닫기');
 }
+// はじめて開いたときに一度だけ出す（どちらのボタンを押しても、次からは出さない）
+const tutPop = document.getElementById('tutPop');
+function tutPopHide(){ tutPop.classList.remove('show'); }
+function tutPopAnswer(){ tutState.dismissed = true; tutSave(); tutPopHide(); }
+document.getElementById('tutPopStart').addEventListener('click', () => { tutPopAnswer(); tutOpen(); });
+document.getElementById('tutPopClose').addEventListener('click', tutPopAnswer);
+setTimeout(() => { if(!tutState.dismissed && tutDoneCount() === 0 && currentView === 'menu') tutPop.classList.add('show'); }, 400);
 
 function tutOpen(){ tutPos = null; showView('tut'); tutRender(); }
-document.getElementById('tutBanner').addEventListener('click', tutOpen);
 document.getElementById('tutLink').addEventListener('click', (e) => { e.preventDefault(); tutOpen(); });
-document.getElementById('tutClose').addEventListener('click', () => { tutState.dismissed = true; tutSave(); updateTutMenu(); });
 tutBack.addEventListener('click', () => {
+  tutModal.classList.remove('show');
   if(tutPos){ tutPos = null; tutRender(); return; }
-  showView('menu'); updateMenuStats(); updateTutMenu();
+  showView('menu'); updateMenuStats();
 });
 
 function tutRender(){
@@ -3695,7 +3714,7 @@ function tutRender(){
       + lessons.map((ls, i) => {
           const done = tutState.done.includes(i), now = i === next;
           return '<button type="button" class="tut-lesson' + (done ? ' done' : '') + (now ? ' now' : '') + '" data-li="' + i + '"><span class="n">' + (done ? '✓' : (i + 1)) + '</span><span class="tl-text"><b>' + ls.title + '</b><small>' + ls.sub + '</small></span>'
-            + '<span class="st">' + (done ? L('完了', 'Done', 'Hecha', '完成', '완료') : now ? L('次はここ', 'Next', 'Siguiente', '下一課', '다음') + ' ›' : '') + '</span></button>';
+            + '<span class="st">' + (done ? L('完了', 'Done', 'Hecha', '完成', '완료') : now ? (tutDoneCount() === 0 ? L('ここから', 'Start here', 'Empieza aquí', '從這裡開始', '여기서 시작') : L('次はここ', 'Next', 'Siguiente', '下一課', '다음')) + ' ›' : '') + '</span></button>';
         }).join('')
       + (tutDoneCount() >= TUT_COUNT ? '<div class="tut-fb ok"><b>' + L('入門はすべて完了です', 'You have finished the basics', 'Has terminado lo básico', '入門課程全部完成', '입문을 모두 마쳤습니다') + '</b><p>' + L('「判断練習」で基本戦略を身につけていきましょう。', 'Keep going with the Decision drill to learn basic strategy.', 'Sigue con la Práctica de jugadas para aprender la estrategia básica.', '接著用「判斷練習」學會基本策略吧。', '「판단 연습」으로 기본 전략을 익혀 나갑시다.') + '</p></div>'
         + '<button type="button" class="tut-next" data-go="play">' + L('判断練習を始める', 'Start the Decision drill', 'Empezar la Práctica de jugadas', '開始判斷練習', '판단 연습 시작') + ' →</button>' : '');
@@ -3718,22 +3737,49 @@ function tutRender(){
           : '<button type="button" class="tut-next" data-go="nextLesson">' + L('次のレッスンへ', 'Next lesson', 'Siguiente lección', '下一課', '다음 레슨') + ' →</button>')
         + '<button type="button" class="tut-sub" data-go="list">' + L('レッスン一覧へ', 'Back to lessons', 'Volver a las lecciones', '回到課程列表', '레슨 목록으로') + '</button>';
     } else {
-      const q = ls.quiz[tutPos.qi], answered = tutPos.picked !== null;
-      const rows = (q.cards || []).map((r, i) => '<div class="tut-hand">' + (q.labels ? '<div class="row-label">' + q.labels[i] + '</div>' : '') + tutCards(r) + '</div>').join('');
-      h = '<h2 class="tut-h">' + num + L('練習問題 ', 'Question ', 'Pregunta ', '練習題 ', '연습 문제 ') + (tutPos.qi + 1) + '/' + ls.quiz.length + '</h2>'
-        + (rows ? '<div class="tut-card tut-table">' + rows + '</div>' : '')
-        + '<div class="tut-q">' + q.q + '</div>'
-        + '<div class="tut-ans' + (q.choices.length === 3 ? ' three' : '') + '">' + q.choices.map((c, i) => {
-            const cls = answered ? (i === q.ans ? ' ok' : (i === tutPos.picked ? ' ng' : '')) : '';
-            return '<button type="button" class="tut-choice' + cls + '" data-ci="' + i + '"' + (answered ? ' disabled' : '') + '>' + c + (answered && i === q.ans ? ' ✓' : '') + '</button>';
-          }).join('') + '</div>'
-        + (answered ? '<div class="tut-fb ' + (tutPos.picked === q.ans ? 'ok' : 'ng') + '"><b>' + (tutPos.picked === q.ans ? L('正解！', 'Correct!', '¡Correcto!', '答對了！', '정답!') : L('おしい！ 正解は「' + q.choices[q.ans] + '」', 'Not quite. The answer is "' + q.choices[q.ans] + '"', 'Casi. La respuesta es «' + q.choices[q.ans] + '»', '可惜！正確答案是「' + q.choices[q.ans] + '」', '아쉬워요! 정답은 「' + q.choices[q.ans] + '」')) + '</b><p>' + q.why + '</p></div>'
-          + '<button type="button" class="tut-next" data-go="q">' + (tutPos.qi + 1 < ls.quiz.length ? L('次の問題', 'Next question', 'Siguiente pregunta', '下一題', '다음 문제') : L('結果を見る', 'See results', 'Ver resultado', '看結果', '결과 보기')) + ' →</button>' : '');
+      const q = ls.quiz[tutPos.qi];
+      const dealerName = L('ディーラー', 'Dealer', 'Crupier', '莊家', '딜러');
+      let you = null, dealer = null;
+      (q.cards || []).forEach((r, i) => { if(q.labels && q.labels[i] === dealerName) dealer = r; else you = r; });
+      const row = (r) => '<div class="cards-row' + (r.length >= 4 ? ' tight' : r.length === 3 ? ' c3' : '') + '">' + r.map(x => cardHTML(makeCard(x))).join('')
+        + (r === dealer && r.length === 1 ? cardBackHTML() : '') + '</div>';
+      const hand = (cls, label, r) => '<div class="hand ' + cls + '">' + (r ? '<div class="row-label"><span>' + label + '</span></div>' + row(r) : '') + '</div>';
+      const cardless = !you && !dealer;
+      h = '<div class="stats tut-qstats"><span>' + num + ls.title + '</span><span>' + L('練習問題', 'Question', 'Pregunta', '練習題', '연습 문제') + ': <b>' + (tutPos.qi + 1) + '/' + ls.quiz.length + '</b></span></div>'
+        + '<div class="table-area tut-quiz">'
+        + hand('hand-dealer', dealerName, dealer)
+        + (cardless ? '<div class="hand hand-player"><div class="tut-bigq">' + q.q + '</div></div>' : hand('hand-player', L('あなた', 'You', 'Tú', '你', '나'), you))
+        + '<div class="question-text">' + (cardless ? L('答えを選んでください', 'Choose your answer', 'Elige tu respuesta', '請選擇答案', '답을 고르세요') : q.q) + '</div>'
+        + '<div class="choices">' + q.choices.map((c, i) => '<button type="button" class="choice" data-ci="' + i + '"' + (tutPos.picked !== null ? ' disabled' : '') + '>' + c + '</button>').join('') + '</div>'
+        + '</div>';
     }
   }
+  tutBody.classList.toggle('quiz', !!(tutPos && tutPos.qi >= 0 && tutPos.qi < tutLessons()[tutPos.li].quiz.length));
   tutBody.innerHTML = h;
   tutView.scrollTop = 0;
 }
+
+const tutModal = document.getElementById('tutModal');
+function tutModalRender(){
+  if(!tutPos || tutPos.picked === null) return;
+  const ls = tutLessons()[tutPos.li], q = ls.quiz[tutPos.qi], ok = tutPos.picked === q.ans, c = q.choices[q.ans];
+  const res = document.getElementById('tutModalResult');
+  res.className = 'modal-result ' + (ok ? 'correct' : 'wrong');
+  res.textContent = ok
+    ? L('正解！ ' + c + ' です。', 'Correct! ' + c + '.', '¡Correcto! ' + c + '.', '答對了！答案是' + c + '。', '정답! ' + c + '입니다.')
+    : L('不正解。正解は ' + c + ' です。', 'Not quite. The answer is ' + c + '.', 'No exactamente. La respuesta es ' + c + '.', '答錯了。正確答案是' + c + '。', '오답. 정답은 ' + c + '입니다.');
+  document.getElementById('tutModalHand').textContent = q.q;
+  document.getElementById('tutModalExplain').innerHTML = q.why;
+  document.getElementById('tutModalNext').innerHTML = (tutPos.qi + 1 < ls.quiz.length ? L('次の問題', 'Next question', 'Siguiente pregunta', '下一題', '다음 문제') : L('結果を見る', 'See results', 'Ver resultado', '看結果', '결과 보기')) + ' &#x2192;';
+}
+document.getElementById('tutModalNext').addEventListener('click', () => {
+  tutModal.classList.remove('show');
+  if(!tutPos) return;
+  const ls = tutLessons()[tutPos.li];
+  tutPos.qi++; tutPos.picked = null;
+  if(tutPos.qi >= ls.quiz.length && !tutState.done.includes(tutPos.li)){ tutState.done.push(tutPos.li); tutState.done.sort(); tutSave(); }
+  tutRender();
+});
 
 tutBody.addEventListener('click', (e) => {
   const lb = e.target.closest('[data-li]');
@@ -3742,8 +3788,9 @@ tutBody.addEventListener('click', (e) => {
   if(cb && tutPos && tutPos.picked === null){
     tutPos.picked = +cb.dataset.ci;
     if(tutPos.picked === tutLessons()[tutPos.li].quiz[tutPos.qi].ans) tutPos.correct++;
-    const sy = tutView.scrollTop; tutRender(); tutView.scrollTop = sy;
-    const fb = tutBody.querySelector('.tut-fb'); if(fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest' });
+    tutBody.querySelectorAll('[data-ci]').forEach(b => b.disabled = true);
+    tutModalRender();
+    tutModal.classList.add('show');
     return;
   }
   const go = e.target.closest('[data-go]');
@@ -3752,10 +3799,6 @@ tutBody.addEventListener('click', (e) => {
   switch(go.dataset.go){
     case 'page':
       if(tutPos.page < ls.pages.length - 1) tutPos.page++; else { tutPos.qi = 0; tutPos.picked = null; }
-      break;
-    case 'q':
-      tutPos.qi++; tutPos.picked = null;
-      if(tutPos.qi >= ls.quiz.length && !tutState.done.includes(tutPos.li)){ tutState.done.push(tutPos.li); tutState.done.sort(); tutSave(); updateTutMenu(); }
       break;
     case 'nextLesson': tutPos = { li: tutPos.li + 1, page: 0, qi: -1, picked: null, correct: 0 }; break;
     case 'list': tutPos = null; break;
