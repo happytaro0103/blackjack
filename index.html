@@ -1352,6 +1352,15 @@ footer .footer-links a:not(:first-child) {
   h1, .back-btn, .rules-chip-text, .mode-badge, .stats b, .menu-btn, .menu-btn span, button.choice, .next-btn, .btn-menu, .modal-close-btn,
   .toggle-btn, .cnt-btn, .ts-step, .ts-step span, .ts-value, .settings-title, .chart-table th, .tut-list .tut-lesson b, .tut-eq, .p-outcome,
   .stat-sub b, .tut-pop-close, .tut-pop-start, .p-why, .p-miss-item-head, .p-miss-item-head *{ font-weight:400 !important; }
+  /* ボタンの文字はすべて同じ大きさ、結果の1行も同じ大きさ */
+  button.choice, .next-btn, .btn-menu, .modal-close-btn, .menu-btn > span:first-child, a.menu-btn > span:first-child{ font-size:calc(0.9rem * var(--ts-ui)) !important; }
+  .p-head{ font-size:calc(1rem * var(--ts-ui)) !important; }
+  /* 文字サイズの設定で大きくなるのは読む文章（解説・説明・問題文）だけ。ボタン・画面の上の行・見出しは固定の大きさ */
+  :root, :root *{ --ts-ui:1 !important; --ts-menu:1 !important; --ts-head:1 !important; --ts-tight:1 !important; --ts-foot:1 !important; --ts-chrome:1 !important; }
+  :is(#playView, #tutView) .table-area > .question-text{ font-size:min(calc(clamp(0.85rem,2.3vw,1rem) * var(--ts)), 1.2rem) !important; }
+  #playView .table-area > .question-text{ min-height:0; }   /* 判断練習の問題文はいつも1行 */
+  @media (orientation:portrait) and (max-height:700px){ :is(#playView, #tutView) .table-area > .question-text{ font-size:min(calc(clamp(0.85rem,2.3vw,1rem) * var(--ts)), 1rem) !important; } }
+  @media (orientation:landscape) and (max-height:520px){ :is(#playView, #tutView) .table-area > .question-text{ font-size:min(calc(0.78rem * var(--ts)), 0.9rem) !important; } }
 </style>
 </head>
 <body>
