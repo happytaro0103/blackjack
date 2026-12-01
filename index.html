@@ -1117,6 +1117,18 @@ footer .footer-links a:not(:first-child) {
     #menuView > .disclaimer{ margin:4px 0 0; line-height:1.4; }
   }
   .p-miss-item-hand{ font-size:0.85em; color:var(--muted); margin:-2px 0 6px; }
+
+  /* カウンティング練習 */
+  .cnt-btn{ padding:5px 12px; font-size:calc(clamp(0.65rem,1.7vw,0.78rem) * var(--ts-ui)); border:none; border-radius:8px; background:transparent; color:var(--muted); cursor:pointer; font-weight:600; font-family:inherit; }
+  .cnt-btn.active{ background:var(--accent); color:#123d2f; }
+  .cnt-q{ margin:0 0 12px; font-size:0.9em; color:var(--muted); }
+  .cnt-stepper{ display:flex; align-items:center; justify-content:center; gap:18px; margin:4px 0 6px; }
+  .cnt-step{ width:56px; height:56px; border-radius:50%; border:1px solid rgba(255,255,255,0.26); background:rgba(255,255,255,0.12); color:#fff; font-size:1.6rem; font-weight:700; cursor:pointer; font-family:inherit; }
+  .cnt-step:active{ background:rgba(255,255,255,0.22); }
+  .cnt-val{ min-width:3.2em; text-align:center; font-size:2rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .modal-title.cnt-ok{ color:var(--correct); }
+  .modal-title.cnt-ng{ color:var(--wrong); }
+  #cntBody small{ opacity:0.7; margin-left:1px; }
 </style>
 </head>
 <body>
@@ -1228,6 +1240,7 @@ footer .footer-links a:not(:first-child) {
     <span><span data-i18n="pHands">勝負</span>: <b id="pStatHands">0</b></span>
     <span><span data-i18n="pRecord">勝・負・分</span>: <b id="pStatRecord">0・0・0</b></span>
     <span><span data-i18n="pAcc">判断の正解率</span>: <b id="pStatAcc">-</b></span>
+    <span><span data-i18n="pShoe">山札</span>: <b id="pStatShoe">-</b></span>
   </div>
 
   <div class="table-area practice-table" id="pTable">
@@ -1307,7 +1320,7 @@ footer .footer-links a:not(:first-child) {
       </div>
     </div>
     <div class="rule-row">
-      <span class="rule-label" data-i18n="rDecks">デッキ数（参考表示）</span>
+      <span class="rule-label" data-i18n="rDecks">デッキ数</span>
       <select class="deck-select" id="deckSelect">
         <option value="4" data-i18n="d4">4デッキ</option>
         <option value="6" selected data-i18n="d6">6デッキ（一般的）</option>
@@ -1315,7 +1328,7 @@ footer .footer-links a:not(:first-child) {
       </select>
     </div>
     <div class="rule-note" data-i18n="ruleNote">
-      S17/H17・DAS・サレンダー・ダブルダウン制限の有無で判断が変わるマスがあります。このアプリの基本戦略は4〜8デッキ用です（4〜8デッキの間では判断はほぼ同じため、デッキ数は参考表示です）。1〜2デッキのテーブルでは一部の判断が変わるのでご注意ください。設定変更はランダム出題・復習・戦略表すべてに反映されます。
+      S17/H17・DAS・サレンダー・ダブルダウン制限の有無で判断が変わるマスがあります。このアプリの基本戦略は4〜8デッキ用です（4〜8デッキの間では判断はほぼ同じです）。デッキ数は、実践モードの山札の数に使います。1〜2デッキのテーブルでは一部の判断が変わるのでご注意ください。設定変更はランダム出題・復習・戦略表・実践モードに反映されます。
     </div>
     </div>
 
@@ -1330,6 +1343,18 @@ footer .footer-links a:not(:first-child) {
         </div>
       </div>
       <p class="rule-note" data-i18n="tsNote">文章（解説・結果の説明・振り返りなど）は選んだ大きさに、ボタンや見出しなどは画面に収まる範囲で大きくなります（カードの数字・マークは変わりません）。攻略ガイドなどの解説ページにも同じ大きさが使われます。</p>
+    </div>
+
+    <div class="settings-title" data-i18n="cntTitle">実践モード</div>
+    <div class="settings-card">
+      <div class="rule-row">
+        <span class="rule-label" data-i18n="cntLabel">カウンティング練習</span>
+        <div class="toggle-group cnt-group">
+          <button type="button" class="cnt-btn" data-cnt="on" data-i18n="cntOn">オン</button>
+          <button type="button" class="cnt-btn" data-cnt="off" data-i18n="cntOff">オフ</button>
+        </div>
+      </div>
+      <p class="rule-note" data-i18n="cntNote">実践モードでは、設定したデッキ数の山札からカードを配り、残りが約4分の1になったら混ぜ直します。オンにすると、勝負の終わりにハイ・ロー法のランニングカウント（2〜6は+1、7〜9は0、10・絵札・Aは−1を、混ぜ直してから出たカード全部で足した数）を答える練習ができます。判断の正解は基本戦略のままです。</p>
     </div>
 
     <div class="settings-title" data-i18n="dataTitle">進捗データ</div>
@@ -1349,6 +1374,14 @@ footer .footer-links a:not(:first-child) {
     <div class="modal-hand" id="modalHand"></div>
     <div class="modal-explain" id="modalExplain"></div>
     <button class="next-btn" id="nextBtn" data-i18n="next">次の問題 &#x2192;</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cntOverlay">
+  <div class="modal-box cnt-box">
+    <div class="modal-title" id="cntTitle"></div>
+    <div class="modal-explain" id="cntBody"></div>
+    <button class="next-btn" id="cntBtn"></button>
   </div>
 </div>
 
@@ -1416,7 +1449,7 @@ function detectLang(){
 let LANG = detectLang();
 // L(日本語, English, Español, 繁體中文, 한국어)。簡体字中国語は繁體中文を変換して使う。訳が無いときは英語を使う
 // 簡体字中国語は、繁体字中国語の文章を対応表で変換して使う（tools/t2s.py と同じ対応表）
-const T2S_PAIRS = '丟丢並并來来個个們们側侧備备傳传僅仅價价優优儲储內内兩两刪删則则動动務务勝胜勢势勵励區区參参啟启單单嗎吗國国圍围圖图報报場场塗涂夠够夥伙娛娱學学實实寫写將将對对屆届帳帐帶带幾几廠厂廣广張张強强後后從从復复徵征惱恼態态憑凭憶忆應应戰战戲戏擁拥擇择據据擬拟擴扩換换損损撲扑掛挂敗败數数斷断於于時时書书會会極极樂乐標标樣样機机檔档檢检欄栏權权歐欧歡欢決决沒没況况準准濟济瀏浏為为無无營营狀状獲获現现產产畫画異异當当發发盡尽盤盘確确碼码種种稱称積积竅窍範范簡简籌筹紀纪約约純纯細细終终組组結结絕绝絡络給给統统經经網网緒绪線线編编練练縮缩績绩繫系繼继續续聯联聽听腦脑與与處处號号補补裝装裡里複复見见規规視视親亲覺觉覽览計计訊讯訓训記记訝讶訣诀訪访設设許许詢询話话該该詳详認认語语誤误說说調调請请論论謹谨證证識识議议護护讀读變变讓让負负責责買买費费資资賓宾賠赔賭赌贏赢車车軟软較较載载輪轮輸输這这連连進进遊游運运過过違违適适選选遺遗還还郵邮錄录錢钱錯错鍵键長长門门閉闭開开間间閱阅關关際际隨随險险隱隐雖虽離离難难電电響响頁页項项順顺領领題题類类顧顾顯显風风驚惊體体麼么點点鈕钮莊庄歷历殘残嚴严屬属醫医齊齐億亿氣气飛飞減减習习針针階阶佈布別别匯汇問问暫暂棄弃煩烦猶犹維维靜静';
+const T2S_PAIRS = '丟丢並并來来個个們们側侧備备傳传僅仅價价優优儲储內内兩两刪删則则動动務务勝胜勢势勵励區区參参啟启單单嗎吗國国圍围圖图報报場场塗涂夠够夥伙娛娱學学實实寫写將将對对屆届帳帐帶带幾几廠厂廣广張张強强後后從从復复徵征惱恼態态憑凭憶忆應应戰战戲戏擁拥擇择據据擬拟擴扩換换損损撲扑掛挂敗败數数斷断於于時时書书會会極极樂乐標标樣样機机檔档檢检欄栏權权歐欧歡欢決决沒没況况準准濟济瀏浏為为無无營营狀状獲获現现產产畫画異异當当發发盡尽盤盘確确碼码種种稱称積积竅窍範范簡简籌筹紀纪約约純纯細细終终組组結结絕绝絡络給给統统經经網网緒绪線线編编練练縮缩績绩繫系繼继續续聯联聽听腦脑與与處处號号補补裝装裡里複复見见規规視视親亲覺觉覽览計计訊讯訓训記记訝讶訣诀訪访設设許许詢询話话該该詳详認认語语誤误說说調调請请論论謹谨證证識识議议護护讀读變变讓让負负責责買买費费資资賓宾賠赔賭赌贏赢車车軟软較较載载輪轮輸输這这連连進进遊游運运過过違违適适選选遺遗還还郵邮錄录錢钱錯错鍵键長长門门閉闭開开間间閱阅關关際际隨随險险隱隐雖虽離离難难電电響响頁页項项順顺領领題题類类顧顾顯显風风驚惊體体麼么點点鈕钮莊庄歷历殘残嚴严屬属醫医齊齐億亿氣气飛飞減减習习針针階阶佈布別别匯汇問问暫暂棄弃煩烦猶犹維维靜静餘余頭头總总';
 const T2S = {}; for(let i = 0; i < T2S_PAIRS.length; i += 2) T2S[T2S_PAIRS[i]] = T2S_PAIRS[i + 1];
 const T2S_PHRASES = [["隐私权政策", "隐私政策"], ["档案", "文件"], ["资料", "数据"], ["软体", "软件"], ["照著", "照着"], ["看著", "看着"], ["支援", "支持"], ["设定", "设置"], ["连结", "链接"], ["储存", "保存"], ["汇出", "导出"], ["汇入", "导入"], ["讯息", "信息"], ["资讯", "信息"], ["使用者", "用户"]];
 function toHans(t){
@@ -1448,6 +1481,7 @@ I18N.en = {
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Progress data',
+  cntTitle: 'Real-game mode', cntLabel: 'Card counting practice', cntOn: 'On', cntOff: 'Off', pShoe: 'Shoe', cntNote: 'In real-game mode, cards are dealt from a shoe with the number of decks you set, and it is reshuffled when about a quarter is left. Turn this on to practice the Hi-Lo running count at the end of each hand (2–6 count +1, 7–9 count 0, 10s, face cards and Aces count −1, added up over every card since the shuffle). The correct plays are still basic strategy.',
   dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Text such as explanations, results and reviews uses the size you choose; buttons and headings grow as far as the screen allows (card numbers and suits stay the same). The strategy guide pages use the same size.',
   dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
   export: 'Export progress', import: 'Import progress',
@@ -1458,11 +1492,11 @@ I18N.en = {
   a_hit: 'Hit', a_stand: 'Stand', a_double: 'Double down', a_split: 'Split', a_surrender: 'Surrender',
   kbd: 'Keyboard: H hit / S stand / D double / P split / R surrender / Enter next',
   rSoft17: 'Dealer soft 17', rDas: 'Double after split (DAS)', rSur: 'Surrender (late surrender)',
-  rDr: 'Double down restriction', rDecks: 'Decks (for reference)',
+  rDr: 'Double down restriction', rDecks: 'Decks',
   tS17: 'S17 (stands)', tH17: 'H17 (hits)', tDasY: 'DAS allowed', tDasN: 'No DAS',
   tSurY: 'Allowed (LS)', tSurN: 'Not allowed', tDrAny: 'Any first two cards', tDr911: '9, 10, 11 only',
   d4: '4 decks', d6: '6 decks (common)', d8: '8 decks',
-  ruleNote: 'Some decisions change with S17/H17, DAS, surrender and the double down restriction. The strategy in this app is for 4–8 decks (decisions are almost identical across 4–8 decks, so the deck count is for reference only). Some decisions differ at 1–2 deck tables. Changes apply to random practice, review and the strategy chart.',
+  ruleNote: 'Some decisions change with S17/H17, DAS, surrender and the double down restriction. The strategy in this app is for 4–8 decks (decisions are almost identical across 4–8 decks). The deck count sets the size of the shoe in real-game mode. Some decisions differ at 1–2 deck tables. Changes apply to random practice, review, the strategy chart and real-game mode.',
   next: 'Next question &#x2192;',
   close: 'Close',
   reviewNone: 'No questions to review.<br>Questions you miss are added here automatically.',
@@ -1482,6 +1516,7 @@ I18N.es = {
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
   rulesTitle: 'Reglas de la casa', dataTitle: 'Datos de progreso',
+  cntTitle: 'Modo partida real', cntLabel: 'Práctica de conteo de cartas', cntOn: 'Sí', cntOff: 'No', pShoe: 'Sabot', cntNote: 'En el modo partida real, las cartas salen de un sabot con el número de barajas elegido, y se baraja de nuevo cuando queda alrededor de una cuarta parte. Actívalo para practicar el conteo corrido Hi-Lo al final de cada mano (2–6 suman +1, 7–9 suman 0, los 10, figuras y Ases suman −1, contando todas las cartas desde que se barajó). Las jugadas correctas siguen siendo la estrategia básica.',
   dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Los textos como explicaciones, resultados y repasos usan el tamaño elegido; los botones y títulos crecen hasta donde cabe la pantalla (los números y palos de las cartas no cambian). Las páginas de la guía usan el mismo tamaño.',
   dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
   export: 'Exportar progreso', import: 'Importar progreso',
@@ -1492,11 +1527,11 @@ I18N.es = {
   a_hit: 'Pedir', a_stand: 'Plantarse', a_double: 'Doblar', a_split: 'Separar', a_surrender: 'Rendirse',
   kbd: 'Teclado: H pedir / S plantarse / D doblar / P separar / R rendirse / Enter siguiente',
   rSoft17: '17 blando del crupier', rDas: 'Doblar tras separar (DAS)', rSur: 'Rendición (tardía)',
-  rDr: 'Restricción para doblar', rDecks: 'Barajas (referencia)',
+  rDr: 'Restricción para doblar', rDecks: 'Barajas',
   tS17: 'S17 (se planta)', tH17: 'H17 (pide)', tDasY: 'Con DAS', tDasN: 'Sin DAS',
   tSurY: 'Permitida (LS)', tSurN: 'No permitida', tDrAny: 'Cualquier par inicial', tDr911: 'Solo 9, 10, 11',
   d4: '4 barajas', d6: '6 barajas (habitual)', d8: '8 barajas',
-  ruleNote: 'Algunas decisiones cambian con S17/H17, DAS, la rendición y la restricción para doblar. La estrategia de esta app es para 4–8 barajas (las decisiones son casi iguales entre 4 y 8 barajas, así que el número de barajas es solo de referencia). En mesas de 1–2 barajas algunas decisiones cambian. Los cambios se aplican a la práctica aleatoria, al repaso y a la tabla de estrategia.',
+  ruleNote: 'Algunas decisiones cambian con S17/H17, DAS, la rendición y la restricción para doblar. La estrategia de esta app es para 4–8 barajas (las decisiones son casi iguales entre 4 y 8 barajas). El número de barajas define el tamaño del sabot en el modo partida real. Algunas decisiones cambian en mesas de 1–2 barajas. Los cambios se aplican a la práctica aleatoria, el repaso, la tabla de estrategia y el modo partida real.',
   next: 'Siguiente pregunta &#x2192;',
   close: 'Cerrar',
   reviewNone: 'No hay preguntas para repasar.<br>Las preguntas que falles se añaden aquí automáticamente.',
@@ -1516,6 +1551,7 @@ I18N['zh-Hant'] = {
   mChart: '策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
   rulesTitle: '賭場規則', dataTitle: '進度資料',
+  cntTitle: '實戰模式', cntLabel: '算牌練習', cntOn: '開', cntOff: '關', pShoe: '牌靴', cntNote: '實戰模式會從設定副數的牌靴發牌，剩下約四分之一時重新洗牌。開啟後，每局結束時可以練習回答Hi-Lo法的流水數（2–6為+1、7–9為0、10、人頭牌與A為−1，把洗牌後出現的所有牌加總）。判斷的正確答案仍是基本策略。',
   dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '說明、結果與回顧等文字會使用所選大小；按鈕與標題會在畫面容得下的範圍內放大（牌上的數字與花色不變）。策略指南等頁面也會使用相同大小。',
   dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
   export: '匯出進度', import: '匯入進度',
@@ -1526,11 +1562,11 @@ I18N['zh-Hant'] = {
   a_hit: '要牌', a_stand: '停牌', a_double: '加倍', a_split: '分牌', a_surrender: '投降',
   kbd: '鍵盤：H 要牌 / S 停牌 / D 加倍 / P 分牌 / R 投降 / Enter 下一題',
   rSoft17: '莊家軟17', rDas: '分牌後加倍（DAS）', rSur: '投降（晚投降）',
-  rDr: '加倍限制', rDecks: '牌副數（參考）',
+  rDr: '加倍限制', rDecks: '牌副數',
   tS17: 'S17（停牌）', tH17: 'H17（要牌）', tDasY: '可DAS', tDasN: '不可DAS',
   tSurY: '可以（LS）', tSurN: '不可以', tDrAny: '任意兩張', tDr911: '僅9、10、11',
   d4: '4副牌', d6: '6副牌（常見）', d8: '8副牌',
-  ruleNote: '部分判斷會因S17/H17、DAS、投降與加倍限制而改變。本程式的基本策略適用於4–8副牌（4到8副牌之間判斷幾乎相同，因此牌副數僅供參考）。1–2副牌的牌桌有些判斷會不同，請留意。設定變更會套用到隨機練習、複習與策略表。',
+  ruleNote: '部分判斷會因S17/H17、DAS、投降與加倍限制而改變。本程式的基本策略適用於4–8副牌（4到8副牌之間的判斷幾乎相同）。牌副數會用於實戰模式的牌靴大小。1–2副牌的牌桌有部分判斷不同，請注意。設定變更會套用到隨機練習、複習、策略表與實戰模式。',
   next: '下一題 &#x2192;',
   close: '關閉',
   reviewNone: '沒有需要複習的題目。<br>答錯的題目會自動加入這裡。',
@@ -1550,6 +1586,7 @@ I18N.ko = {
   mChart: '전략표', mChartSub: '전체 패턴', mGuide: '공략 가이드', mGuideSub: '판단의 이유를 해설',
   mRules: '설정', mRulesSub: '하우스 룰·백업·초기화',
   rulesTitle: '하우스 룰', dataTitle: '진행 데이터',
+  cntTitle: '실전 모드', cntLabel: '카드 카운팅 연습', cntOn: '켜기', cntOff: '끄기', pShoe: '슈', cntNote: '실전 모드에서는 설정한 덱 수의 카드 슈에서 카드를 나누어 주고, 남은 카드가 약 4분의 1이 되면 다시 섞습니다. 켜면 판이 끝날 때 하이로우(Hi-Lo) 방식의 러닝 카운트(2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1을, 섞은 뒤 나온 모든 카드에 대해 더한 값)를 답하는 연습을 할 수 있습니다. 판단의 정답은 기본 전략 그대로입니다.',
   dispTitle: '표시', tsLabel: '글자 크기', tsSmall: '글자 작게', tsLarge: '글자 크게', tsNote: '해설·결과 설명·되돌아보기 같은 문장은 선택한 크기로, 버튼과 제목 등은 화면에 들어가는 범위에서 커집니다(카드의 숫자와 무늬는 바뀌지 않습니다). 공략 가이드 등의 해설 페이지에도 같은 크기가 적용됩니다.',
   dataNote: '성적과 복습 목록은 이 기기의 브라우저에 저장됩니다. 다른 기기로 옮길 때는 여기서 파일을 내보낸 뒤 새 기기에서 가져오세요.',
   export: '진행 상황 내보내기', import: '진행 상황 가져오기',
@@ -1560,11 +1597,11 @@ I18N.ko = {
   a_hit: '히트', a_stand: '스탠드', a_double: '더블다운', a_split: '스플릿', a_surrender: '서렌더',
   kbd: '키보드: H 히트 / S 스탠드 / D 더블 / P 스플릿 / R 서렌더 / Enter 다음',
   rSoft17: '딜러의 소프트 17', rDas: '스플릿 후 더블(DAS)', rSur: '서렌더(레이트 서렌더)',
-  rDr: '더블다운 제한', rDecks: '덱 수(참고 표시)',
+  rDr: '더블다운 제한', rDecks: '덱 수',
   tS17: 'S17(스탠드)', tH17: 'H17(히트)', tDasY: 'DAS 가능', tDasN: 'DAS 불가',
   tSurY: '가능(LS)', tSurN: '불가', tDrAny: '처음 두 장이면 모두', tDr911: '9·10·11만',
   d4: '4덱', d6: '6덱(일반적)', d8: '8덱',
-  ruleNote: 'S17/H17·DAS·서렌더·더블다운 제한에 따라 판단이 바뀌는 칸이 있습니다. 이 앱의 기본 전략은 4~8덱용입니다(4~8덱 사이에서는 판단이 거의 같으므로 덱 수는 참고 표시입니다). 1~2덱 테이블에서는 일부 판단이 달라지니 주의하세요. 설정 변경은 랜덤 문제·복습·전략표에 모두 반영됩니다.',
+  ruleNote: 'S17/H17·DAS·서렌더·더블다운 제한에 따라 판단이 바뀌는 칸이 있습니다. 이 앱의 기본 전략은 4~8덱용입니다(4~8덱 사이에서는 판단이 거의 같습니다). 덱 수는 실전 모드의 카드 슈(카드 더미) 크기에 사용됩니다. 1~2덱 테이블에서는 일부 판단이 달라지니 주의하세요. 설정 변경은 랜덤 문제·복습·전략표·실전 모드에 반영됩니다.',
   next: '다음 문제 &#x2192;',
   close: '닫기',
   reviewNone: '복습할 문제가 없습니다.<br>틀린 문제는 여기에 자동으로 추가됩니다.',
@@ -1689,7 +1726,8 @@ function buildStateObject(){
     cellStats: cellStats,
     currentStreak: currentStreak,
     bestStreak: bestStreak,
-    practiceStats: practiceStats
+    practiceStats: practiceStats,
+    practiceCounting: practiceCounting
   };
 }
 
@@ -1737,6 +1775,7 @@ function importProgress(file){
       if(typeof data.currentStreak === 'number') currentStreak = data.currentStreak;
       if(typeof data.bestStreak === 'number') bestStreak = data.bestStreak;
       mergePracticeStats(data.practiceStats);
+      if(typeof data.practiceCounting === 'boolean'){ practiceCounting = data.practiceCounting; cntUpdateUI(); }
       saveState();
       refreshToggleUI();
       updateSurrenderVisibility();
@@ -1761,7 +1800,8 @@ const rules = {
 
 const savedState = loadState();
 // 実践モードの成績（勝負の数・勝ち負け・判断の正解数）
-let practiceStats = { hands:0, wins:0, losses:0, pushes:0, decisions:0, correct:0 };
+let practiceStats = { hands:0, wins:0, losses:0, pushes:0, decisions:0, correct:0, countAsked:0, countCorrect:0 };
+let practiceCounting = !!(savedState && savedState.practiceCounting);   // カウンティング練習（実践モード）
 function mergePracticeStats(src){
   if(!src || typeof src !== 'object') return;
   Object.keys(practiceStats).forEach(k => { if(typeof src[k] === 'number' && src[k] >= 0) practiceStats[k] = Math.floor(src[k]); });
@@ -1817,6 +1857,7 @@ function setLang(lang){
   if(currentView === 'practice' && P){ pRender(); pRenderStatus(); pUpdateStats(); }
   if(pModalOverlay.classList.contains('show') && pModalShown){ if(pModalShown.all) pShowAllMisses(); else pShowMiss(pModalShown.one); }
   if(rulesModalOverlay.classList.contains('show')) updateRulesChips();
+  if(cntOverlay.classList.contains('show')) cntRender();
   tsUpdateUI();
   modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習', '복습') : L('ランダム出題', 'Random practice', 'Práctica aleatoria', '隨機練習', '랜덤 문제');
   if(reviewEmpty.classList.contains('show')) showReviewEmpty();
@@ -2703,7 +2744,24 @@ let pBusy = false;     // カードを配っている途中・小窓を表示中
 let pToken = 0;
 let pModalShown = null;   // 開いている振り返りの小窓（言語を変えたときに作り直すため）        // 画面を離れたら、進行中のディーラーの処理を止めるための番号
 
-function drawCard(){ return genDealerCard(); }
+// 実践モードの山札（シュー）: 設定したデッキ数のカードを混ぜ、配ったカードは減らす。残りが約1/4になったら次の勝負の前に混ぜ直す
+const SHOE = { cards: [], total: 0, decks: 0, running: 0, lastCount: 0, round: [] };
+function hiLo(c){ const v = c.value; return v >= 2 && v <= 6 ? 1 : (v >= 10 || c.rank === 'A') ? -1 : 0; }
+function shoeNew(){
+  const cards = [];
+  for(let d = 0; d < rules.decks; d++) SUITS.forEach(suit => VALID_RANKS.forEach(rank => cards.push({ rank: rank, suit: suit, value: rankValue(rank) })));
+  for(let i = cards.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = cards[i]; cards[i] = cards[j]; cards[j] = t; }
+  Object.assign(SHOE, { cards: cards, total: cards.length, decks: rules.decks, running: 0, lastCount: 0, round: [] });
+}
+function shoeNeedsShuffle(){ return !SHOE.cards.length || SHOE.decks !== rules.decks || SHOE.cards.length < SHOE.total * 0.25; }
+function shoeDecksLeft(){ return SHOE.cards.length / 52; }
+function drawCard(){
+  if(!SHOE.cards.length) shoeNew();
+  const c = SHOE.cards.pop();
+  SHOE.running += hiLo(c);
+  SHOE.round.push(c);
+  return c;
+}
 function handValue(cards){
   let total = 0, aces = 0;
   cards.forEach(c => { total += rankValue(String(c.rank)) || 0; if(c.rank === 'A') aces++; });
@@ -2782,6 +2840,7 @@ const OUTCOME_TEXT = {
 };
 
 function pRender(){
+  pUpdateStats();   // 山札の残りも更新
   const showHole = P.phase !== 'player';
   pDealerCardsEl.innerHTML = showHole ? rowHTML(P.dealer) : cardHTML(P.dealer[0]) + cardBackHTML();
   pDealerCardsEl.classList.toggle('tight', P.dealer.length >= 4);
@@ -2814,6 +2873,9 @@ function pUpdateButtons(){
     b.classList.remove('flash-correct', 'flash-wrong', 'flash-answer');
   });
   pNextBtn.style.display = (P && P.phase === 'done') ? 'block' : 'none';
+  pNextBtn.innerHTML = (P && P.phase === 'done' && practiceCounting && !P.countAnswered)
+    ? L('カウントを答える →', 'Answer the count →', 'Responder el conteo →', '回答流水數 →', '카운트 답하기 →')
+    : L('次の勝負 &#x2192;', 'Next hand &#x2192;', 'Siguiente mano &#x2192;', '下一局 &#x2192;', '다음 판 &#x2192;');
   pChoiceButtons.forEach(b => { if(P && P.phase === 'done') b.style.display = 'none'; else if(b.id !== 'pSurrenderBtn') b.style.display = ''; });
 }
 
@@ -2822,13 +2884,18 @@ function pUpdateStats(){
   setText('pStatHands', s.hands);
   setText('pStatRecord', s.wins + L('・', '-', '-', '・', '-') + s.losses + L('・', '-', '-', '・', '-') + s.pushes);
   setText('pStatAcc', s.decisions === 0 ? '-' : Math.round(s.correct / s.decisions * 100) + '%');
+  setText('pStatShoe', SHOE.total ? shoeDecksLeft().toFixed(1) + L('デッキ', ' decks', ' barajas', '副', '덱') : '-');
 }
 
 function pNewRound(){
   pToken++;
+  cntOverlay.classList.remove('show');
+  const shuffled = shoeNeedsShuffle();
+  if(shuffled) shoeNew();
+  SHOE.round = [];
   pModalOverlay.classList.remove('show');
   P = { dealer:[drawCard(), drawCard()], hands:[{ cards:[drawCard(), drawCard()], fromSplit:false, doubled:false, done:false, result:null }],
-        active:0, phase:'player', decisions:0, roundCorrect:0, mistakes:[], showMiss:null, note:'' };
+        active:0, phase:'player', decisions:0, roundCorrect:0, mistakes:[], showMiss:null, note:'', shuffled:shuffled, countAnswered:false };
   pBusy = false;
   const dealerBJ = isBlackjack(P.dealer);
   const playerBJ = isBlackjack(P.hands[0].cards);
@@ -3029,6 +3096,10 @@ function pResolve(){
   pFinish();
 }
 
+function pShuffleText(){
+  return L('山札を混ぜ直しました', 'The shoe was reshuffled', 'Se barajó el sabot', '已重新洗牌', '카드를 다시 섞었습니다')
+    + (practiceCounting ? L('（カウントは0から）', ' (count starts at 0)', ' (el conteo vuelve a 0)', '（流水數從0開始）', ' (카운트는 0부터)') : '');
+}
 function pNoteText(k){
   return k === 'peekBJ' ? L('ディーラーが伏せ札を確認したところ、ブラックジャックでした。', 'The dealer checked the hole card: blackjack.', 'El crupier revisó su carta oculta: blackjack.', '莊家檢查暗牌：21點。', '딜러가 뒤집힌 카드를 확인한 결과 블랙잭이었습니다.')
        : k === 'bothBJ' ? L('ディーラーもブラックジャックでした。', 'The dealer also had blackjack.', 'El crupier también tenía blackjack.', '莊家也是21點。', '딜러도 블랙잭이었습니다.')
@@ -3044,6 +3115,7 @@ function pRenderStatus(){
       ? L('手' + (next + 1) + 'の番です', 'Playing hand ' + (next + 1), 'Juegas la mano ' + (next + 1), '輪到第' + (next + 1) + '手', '핸드 ' + (next + 1) + ' 차례입니다')
       : L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了', '당신의 차례입니다');
     if(P.showMiss !== null && P.showMiss !== undefined) pStatusEl.innerHTML = pMissBanner(P.showMiss) + '<span class="p-sub">' + turn + '</span>';
+    else if(P.shuffled && P.decisions === 0) pStatusEl.innerHTML = '<span>' + turn + '</span><span class="p-sub">' + pShuffleText() + '</span>';
     else pStatusEl.textContent = turn;
     return;
   }
@@ -3093,7 +3165,67 @@ function pShowAllMisses(){
 }
 
 pChoiceButtons.forEach(b => b.addEventListener('click', () => pAct(b.dataset.paction)));
-pNextBtn.addEventListener('click', pNewRound);
+pNextBtn.addEventListener('click', () => {
+  if(P && P.phase === 'done' && practiceCounting && !P.countAnswered) cntOpen();
+  else pNewRound();
+});
+
+// ---------- カウンティング練習: 勝負の終わりにランニングカウントを答える ----------
+const cntOverlay = document.getElementById('cntOverlay');
+let cntGuess = 0, cntState = null;   // cntState: null（答える前）／ { guess, correct, running }（答えた後）
+function fmtCount(n){ return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); }
+function fmtTrue(n){ const r = Math.round(n * 10) / 10; return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(1); }
+function cntOpen(){ cntGuess = SHOE.lastCount; cntState = null; cntRender(); cntOverlay.classList.add('show'); }
+function cntRender(){
+  const title = document.getElementById('cntTitle'), body = document.getElementById('cntBody'), btn = document.getElementById('cntBtn');
+  if(!cntState){
+    title.className = 'modal-title';
+    title.textContent = L('ランニングカウントは？', "What's the running count?", '¿Cuál es el conteo corrido?', '流水數是多少？', '러닝 카운트는?');
+    body.innerHTML = '<p class="cnt-q">' + L('混ぜ直してから出たカード全部の合計（ハイ・ロー法: 2〜6は+1、7〜9は0、10・絵札・Aは−1）', 'The total for every card since the shuffle (Hi-Lo: 2–6 = +1, 7–9 = 0, 10s, face cards and Aces = −1)', 'El total de todas las cartas desde que se barajó (Hi-Lo: 2–6 = +1, 7–9 = 0, 10, figuras y Ases = −1)', '洗牌後出現的所有牌的合計（Hi-Lo法：2–6為+1、7–9為0、10、人頭牌與A為−1）', '섞은 뒤 나온 모든 카드의 합계(하이로우: 2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1)') + '</p>'
+      + '<div class="cnt-stepper"><button type="button" class="cnt-step" data-d="-1" aria-label="−1">−</button><span class="cnt-val" id="cntVal">' + fmtCount(cntGuess) + '</span><button type="button" class="cnt-step" data-d="1" aria-label="+1">+</button></div>';
+    btn.textContent = L('答える', 'Answer', 'Responder', '回答', '답하기');
+    return;
+  }
+  const ok = cntState.guess === cntState.correct;
+  title.className = 'modal-title ' + (ok ? 'cnt-ok' : 'cnt-ng');
+  title.textContent = ok ? L('正解！ ランニングカウントは ' + fmtCount(cntState.correct), 'Correct! The running count is ' + fmtCount(cntState.correct), '¡Correcto! El conteo corrido es ' + fmtCount(cntState.correct), '答對了！流水數是' + fmtCount(cntState.correct), '정답! 러닝 카운트는 ' + fmtCount(cntState.correct))
+    : L('不正解。正解は ' + fmtCount(cntState.correct) + '（あなた: ' + fmtCount(cntState.guess) + '）', 'Not quite. It is ' + fmtCount(cntState.correct) + ' (you: ' + fmtCount(cntState.guess) + ')', 'No exactamente. Es ' + fmtCount(cntState.correct) + ' (tú: ' + fmtCount(cntState.guess) + ')', '答錯了。正確是' + fmtCount(cntState.correct) + '（你：' + fmtCount(cntState.guess) + '）', '오답. 정답은 ' + fmtCount(cntState.correct) + ' (나: ' + fmtCount(cntState.guess) + ')');
+  const decks = cntState.decksLeft;
+  const cards = cntState.round.map(c => c.rank + '<small>(' + fmtCount(hiLo(c)) + ')</small>').join(' ');
+  const s = practiceStats;
+  body.innerHTML = '<p>' + L('この勝負のカード: ', 'Cards this hand: ', 'Cartas de esta mano: ', '本局的牌：', '이번 판의 카드: ') + cards + '<br>'
+    + L('この勝負の合計: ', 'This hand: ', 'Esta mano: ', '本局合計：', '이번 판 합계: ') + fmtCount(cntState.roundSum) + L('（前回まで ', ' (before: ', ' (antes: ', '（之前', ' (이전 ') + fmtCount(cntState.before) + L('）', ')', ')', '）', ')') + '</p>'
+    + '<p>' + L('残り ', 'About ', 'Quedan unas ', '剩下約', '남은 덱 약 ') + decks.toFixed(1) + L(' デッキ → トゥルーカウント ', ' decks left → true count ', ' barajas → conteo real ', '副 → 真數 ', '덱 → 트루 카운트 ') + fmtTrue(cntState.correct / Math.max(decks, 0.25))
+    + '<span class="rule-context">' + L('トゥルーカウント＝ランニングカウント÷残りのデッキ数。プラスが大きいほど、残りの山札がプレイヤーに有利です。', 'True count = running count ÷ decks left. The higher it is, the better the rest of the shoe is for the player.', 'Conteo real = conteo corrido ÷ barajas restantes. Cuanto más alto, más favorable es el resto del sabot para el jugador.', '真數＝流水數÷剩餘副數。數值越高，剩下的牌對玩家越有利。', '트루 카운트 = 러닝 카운트 ÷ 남은 덱 수. 클수록 남은 카드가 플레이어에게 유리합니다.')
+    + '<br>' + L('カウントの正解率: ', 'Count accuracy: ', 'Aciertos de conteo: ', '流水數正確率：', '카운트 정답률: ') + Math.round(s.countCorrect / Math.max(1, s.countAsked) * 100) + '%（' + s.countCorrect + '/' + s.countAsked + '）</span></p>';
+  btn.innerHTML = L('次の勝負 &#x2192;', 'Next hand &#x2192;', 'Siguiente mano &#x2192;', '下一局 &#x2192;', '다음 판 &#x2192;');
+}
+document.getElementById('cntBody').addEventListener('click', (e) => {
+  const b = e.target.closest('.cnt-step'); if(!b || cntState) return;
+  cntGuess += Number(b.dataset.d); document.getElementById('cntVal').textContent = fmtCount(cntGuess);
+});
+document.getElementById('cntBtn').addEventListener('click', () => {
+  if(!cntState){
+    const before = SHOE.lastCount, roundSum = SHOE.round.reduce((a, c) => a + hiLo(c), 0);
+    cntState = { guess: cntGuess, correct: SHOE.running, before: before, roundSum: roundSum, round: SHOE.round.slice(), decksLeft: shoeDecksLeft() };
+    practiceStats.countAsked++;
+    if(cntGuess === SHOE.running) practiceStats.countCorrect++;
+    SHOE.lastCount = SHOE.running;
+    if(P) P.countAnswered = true;
+    saveState();
+    cntRender();
+    pUpdateButtons();
+  } else {
+    cntOverlay.classList.remove('show');
+    pNewRound();
+  }
+});
+cntOverlay.addEventListener('click', (e) => { if(e.target === cntOverlay) cntOverlay.classList.remove('show'); });
+
+// 設定画面のオン・オフ
+function cntUpdateUI(){ document.querySelectorAll('.cnt-btn').forEach(b => b.classList.toggle('active', (b.dataset.cnt === 'on') === practiceCounting)); }
+document.querySelectorAll('.cnt-btn').forEach(b => b.addEventListener('click', () => { practiceCounting = b.dataset.cnt === 'on'; cntUpdateUI(); saveState(); }));
+cntUpdateUI();
 document.getElementById('pContinueBtn').addEventListener('click', () => { pModalOverlay.classList.remove('show'); pModalShown = null; });
 pModalOverlay.addEventListener('click', (e) => { if(e.target === pModalOverlay){ pModalOverlay.classList.remove('show'); pModalShown = null; } });
 pStatusEl.addEventListener('click', (e) => {
@@ -3119,8 +3251,14 @@ document.addEventListener('keydown', (e) => {
     if(enter){ e.preventDefault(); document.getElementById('pContinueBtn').click(); }
     return;
   }
+  if(cntOverlay.classList.contains('show')){
+    if(enter){ e.preventDefault(); document.getElementById('cntBtn').click(); }
+    else if(!cntState && (e.key === 'ArrowUp' || e.key === '+')){ e.preventDefault(); cntGuess++; document.getElementById('cntVal').textContent = fmtCount(cntGuess); }
+    else if(!cntState && (e.key === 'ArrowDown' || e.key === '-')){ e.preventDefault(); cntGuess--; document.getElementById('cntVal').textContent = fmtCount(cntGuess); }
+    return;
+  }
   if(P && P.phase === 'done'){
-    if(enter){ e.preventDefault(); pNewRound(); }
+    if(enter){ e.preventDefault(); pNextBtn.click(); }
     return;
   }
   const action = keyActionMap[e.key.toLowerCase()];

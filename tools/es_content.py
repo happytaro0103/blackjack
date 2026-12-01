@@ -338,6 +338,11 @@ C["how-to-use.html"] = ('Cómo usar el entrenador', 'Cómo usar el Entrenador de
 <p>Cada decisión se compara con la estrategia básica. Si te equivocas, se muestra brevemente la jugada correcta (toca «Por qué» para ver el motivo), y la mano sigue con la jugada que elegiste, para que veas adónde lleva el error. Al final de la mano se listan tus errores. Los errores también se añaden a tu lista de repaso con las mismas cartas (las manos de tres o más cartas vuelven tal cual, así que también practicas contar el total).</p>
 <p>Puedes perder jugando bien y ganar tras un error, así que fíjate sobre todo en tus decisiones correctas. No hay fichas ni apuestas: solo se cuentan las victorias, derrotas y empates. No se ofrece el seguro, porque la estrategia básica dice que nunca hay que tomarlo.</p>
 
+<h2>El sabot y la práctica de conteo de cartas</h2>
+<p>En el modo partida real, las cartas salen de un sabot con el número de barajas elegido en Ajustes (4, 6 u 8), y las cartas repartidas salen del sabot. Cuando queda alrededor de una cuarta parte, se baraja de nuevo antes de la siguiente mano. Las cartas que quedan se muestran en la fila de estadísticas de arriba.</p>
+<p>Activa «Práctica de conteo de cartas» en Ajustes y al final de cada mano aparece el botón «Responder el conteo». Responde el conteo corrido Hi-Lo (2–6 = +1, 7–9 = 0, 10, figuras y Ases = −1, sumando todas las cartas desde que se barajó) para ver si acertaste y el conteo real (conteo corrido dividido entre las barajas restantes). Las jugadas correctas siguen siendo la estrategia básica.</p>
+<p>Contar cartas no es ilegal, pero muchos casinos no lo aceptan y pueden pedirte que te vayas. Este sitio lo ofrece solo como práctica de aprendizaje.</p>
+
 <h2>Tabla de estrategia</h2>
 <p>«Tabla de estrategia» en el menú muestra en cualquier momento la tabla completa para tus reglas actuales. Toca una casilla para ver el porqué.</p>
 
