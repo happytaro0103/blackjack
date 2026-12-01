@@ -108,7 +108,7 @@ E["ja"]["myths.html"] = ("ブラックジャックのよくある間違いと迷
 <p class="lead">ブラックジャックには、もっともらしく聞こえるのに実は損をする考え方がたくさんあります。代表的なものを、基本戦略の考え方で整理しました。</p>
 
 <h2>1. 「インシュランスをかけると安心」</h2>
-<p><strong>正しくは: インシュランスはかけない。</strong> インシュランスは、ディーラーの伏せ札が10点のカードなら2対1で払われる賭けです。損をしないには伏せ札が10点である確率が3分の1以上必要ですが、複数デッキではおよそ30%しかありません。長い目で見ると必ず損をするため、基本戦略では常に「しない」が正解です。自分がブラックジャックのときのイーブンマネーも同じです。</p>
+<p><strong>正しくは: インシュランスはかけない。</strong> インシュランスは、ディーラーの伏せ札が10点のカードなら2対1で払われる賭けです。損をしないには伏せ札が10点である確率が3分の1以上必要ですが、複数デッキではおよそ30%しかありません。長い目で見ると必ず損をするため、基本戦略では常に「しない」が正解です。自分がブラックジャックのときのイーブンマネーも同じです。 <a href="./">トレーナー</a>の実戦練習では、設定でインシュランスを「あり」にすると、実際の流れの中で断る練習ができます。</p>
 
 <h2>2. 「12〜16はバーストが怖いからスタンド」</h2>
 <p><strong>正しくは: ディーラーの見せ札が7以上ならヒット。</strong> ディーラーが7以上を見せているときは、17以上を作られることが多く、16以下でスタンドしてもほとんど勝てません。バーストの危険があってもヒットした方が、長い目で見て損が少なくなります。<a href="./hard-hands.html">ハードハンドの基本戦略</a></p>
@@ -241,7 +241,7 @@ E["en"]["myths.html"] = ("Common Blackjack Mistakes and Myths", "Common blackjac
 <p class="lead">Blackjack is full of ideas that sound reasonable but actually cost you money. Here are the most common ones, explained with the logic of basic strategy.</p>
 
 <h2>1. "Insurance protects you"</h2>
-<p><strong>In fact: never take insurance.</strong> Insurance pays 2 to 1 if the dealer's hole card is a 10-value card. To break even, that card would need to be a 10-value card at least one third of the time, but in a multi-deck game it is only about 30%. It loses money in the long run, so basic strategy always declines it. Even money when you have blackjack is the same bet.</p>
+<p><strong>In fact: never take insurance.</strong> Insurance pays 2 to 1 if the dealer's hole card is a 10-value card. To break even, that card would need to be a 10-value card at least one third of the time, but in a multi-deck game it is only about 30%. It loses money in the long run, so basic strategy always declines it. Even money when you have blackjack is the same bet. In the <a href="../?lang=en">trainer</a>, turn on Insurance in Settings to practice turning it down during the Full-hand drill.</p>
 
 <h2>2. "Stand on 12–16 because you might bust"</h2>
 <p><strong>In fact: hit against a dealer 7 or higher.</strong> When the dealer shows 7 or higher, they often make 17 or more, so standing on 16 or less rarely wins. Hitting loses less in the long run, even with the bust risk. <a href="./hard-hands.html">Basic strategy for hard hands</a></p>
@@ -374,7 +374,7 @@ E["es"]["myths.html"] = ("Errores y mitos comunes del blackjack", "Errores y mit
 <p class="lead">El blackjack está lleno de ideas que suenan razonables pero que en realidad hacen perder dinero. Aquí están las más comunes, explicadas con la lógica de la estrategia básica.</p>
 
 <h2>1. «El seguro te protege»</h2>
-<p><strong>En realidad: no tomes nunca el seguro.</strong> El seguro paga 2 a 1 si la carta oculta del crupier vale 10. Para no perder, eso tendría que ocurrir al menos un tercio de las veces, pero en un juego con varias barajas solo ocurre alrededor del 30 %. A la larga pierde dinero, así que la estrategia básica siempre lo rechaza. El pago par cuando tienes blackjack es la misma apuesta.</p>
+<p><strong>En realidad: no tomes nunca el seguro.</strong> El seguro paga 2 a 1 si la carta oculta del crupier vale 10. Para no perder, eso tendría que ocurrir al menos un tercio de las veces, pero en un juego con varias barajas solo ocurre alrededor del 30 %. A la larga pierde dinero, así que la estrategia básica siempre lo rechaza. El pago par cuando tienes blackjack es la misma apuesta. En el <a href="../?lang=es">entrenador</a>, activa el Seguro en Ajustes para practicar cómo rechazarlo durante la Práctica de partida.</p>
 
 <h2>2. «Con 12–16 hay que plantarse porque te puedes pasar»</h2>
 <p><strong>En realidad: pide contra un 7 o más del crupier.</strong> Cuando el crupier muestra 7 o más, suele llegar a 17 o más, así que plantarse con 16 o menos casi nunca gana. Pedir pierde menos a la larga, incluso con el riesgo de pasarse. <a href="./hard-hands.html">Estrategia básica para manos duras</a></p>
@@ -507,7 +507,7 @@ E["zh-Hant"]["myths.html"] = ("21點常見錯誤與迷思", "用基本策略的�
 <p class="lead">21點有很多聽起來有道理、實際上卻讓你吃虧的想法。這裡用基本策略的觀點整理最常見的幾個。</p>
 
 <h2>1. 「買保險比較安心」</h2>
-<p><strong>正確是：不買保險。</strong> 保險是莊家暗牌為10點牌時賠2比1的下注。要不虧，暗牌是10點牌的機率至少要三分之一，但多副牌時只有約30%。長期一定吃虧，所以基本策略永遠「不買」。自己是黑傑克時的等額賠付也一樣。</p>
+<p><strong>正確是：不買保險。</strong> 保險是莊家暗牌為10點牌時賠2比1的下注。要不虧，暗牌是10點牌的機率至少要三分之一，但多副牌時只有約30%。長期一定吃虧，所以基本策略永遠「不買」。自己是黑傑克時的等額賠付也一樣。 在<a href="../?lang=zh-Hant">訓練器</a>的實戰練習中，只要在設定開啟「保險」，就能在實際的流程中練習拒絕保險。</p>
 
 <h2>2. 「12到16怕爆牌，所以停牌」</h2>
 <p><strong>正確是：莊家明牌7以上就要牌。</strong> 莊家明牌7以上時，常會做出17以上，你在16以下停牌幾乎贏不了。即使有爆牌的風險，要牌長期來看損失更少。<a href="./hard-hands.html">硬牌的基本策略</a></p>
@@ -640,7 +640,7 @@ E["ko"]["myths.html"] = ("블랙잭의 흔한 실수와 미신", "블랙잭의 �
 <p class="lead">블랙잭에는 그럴듯하게 들리지만 실제로는 손해를 보는 생각이 많습니다. 대표적인 것들을 기본 전략의 관점에서 정리했습니다.</p>
 
 <h2>1. 「인슈어런스를 걸면 안심」</h2>
-<p><strong>정답: 인슈어런스는 걸지 않는다.</strong> 인슈어런스는 딜러의 홀카드가 10점 카드이면 2대1로 지급되는 베팅입니다. 손해를 보지 않으려면 홀카드가 10점 카드일 확률이 3분의 1 이상이어야 하지만, 여러 덱을 쓰는 게임에서는 약 30%밖에 되지 않습니다. 장기적으로 반드시 손해이므로 기본 전략에서는 항상 「하지 않는다」가 정답입니다. 내가 블랙잭일 때의 이븐 머니도 마찬가지입니다.</p>
+<p><strong>정답: 인슈어런스는 걸지 않는다.</strong> 인슈어런스는 딜러의 홀카드가 10점 카드이면 2대1로 지급되는 베팅입니다. 손해를 보지 않으려면 홀카드가 10점 카드일 확률이 3분의 1 이상이어야 하지만, 여러 덱을 쓰는 게임에서는 약 30%밖에 되지 않습니다. 장기적으로 반드시 손해이므로 기본 전략에서는 항상 「하지 않는다」가 정답입니다. 내가 블랙잭일 때의 이븐 머니도 마찬가지입니다. <a href="../?lang=ko">트레이너</a>의 실전 연습에서 설정의 「인슈어런스」를 켜면, 실제 흐름 속에서 거절하는 연습을 할 수 있습니다.</p>
 
 <h2>2. 「12~16은 버스트가 무서우니 스탠드」</h2>
 <p><strong>정답: 딜러의 업카드가 7 이상이면 히트.</strong> 딜러가 7 이상을 보여 줄 때는 17 이상을 만드는 경우가 많아서, 16 이하로 스탠드해도 거의 이기지 못합니다. 버스트 위험이 있더라도 히트하는 편이 장기적으로 손해가 적습니다. <a href="./hard-hands.html">하드 핸드의 기본 전략</a></p>

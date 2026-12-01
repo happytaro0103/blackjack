@@ -1370,6 +1370,7 @@ footer .footer-links a:not(:first-child) {
   .settings-defaults .menu-reset{ font-size:calc(0.82rem * var(--ts-ui)); margin:0; }
   .data-card .menu-backup-row{ margin:2px 0 12px; }
   .data-card .data-del-row{ border-top:1px solid var(--border); }
+  #cntCard .cnt-row{ border-top:1px solid var(--border); margin-top:10px; }
   .rule-label.danger{ color:#f08a86; cursor:pointer; }
   /* ===== 文字の大きさ・色のルール =====
      本文 0.85rem（白）／補足 0.75rem（灰色）／ボタン 0.9rem／見出し 1rem（白）／押せる文字は緑 */
@@ -1575,6 +1576,8 @@ footer .footer-links a:not(:first-child) {
       <button class="choice" data-paction="double" data-i18n="a_double">ダブルダウン</button>
       <button class="choice" data-paction="split" data-i18n="a_split">スプリット</button>
       <button class="choice" data-paction="surrender" id="pSurrenderBtn" style="display:none;" data-i18n="a_surrender">サレンダー</button>
+      <button class="choice ins-choice" data-ins="yes" style="display:none;" data-i18n="insYes">する</button>
+      <button class="choice ins-choice" data-ins="no" style="display:none;" data-i18n="insNo">しない</button>
       <div class="btn-row p-next-row" id="pNextRow" style="display:none;"><button type="button" class="btn-menu" data-menu="practice" data-i18n="menu">メニュー</button><button class="next-btn p-next" id="pNextBtn" data-i18n="pNext">次の勝負</button></div>
     </div>
   </div>
@@ -1684,7 +1687,15 @@ footer .footer-links a:not(:first-child) {
     <div class="settings-title" data-i18n="cntTitle">実戦練習</div>
     <div id="cntHome"></div>
     <div class="settings-card" id="cntCard">
-      <div class="rule-row">
+      <div class="rule-row ins-row">
+        <span class="rule-label" data-i18n="insLabel">インシュランス</span>
+        <div class="toggle-group cnt-group">
+          <button type="button" class="cnt-btn" data-insset="on" data-i18n="insOn">あり</button>
+          <button type="button" class="cnt-btn" data-insset="off" data-i18n="insOff">なし</button>
+        </div>
+      </div>
+      <p class="rule-note" data-i18n="insNote">ありにすると、ディーラーの見せ札がAのとき、最初にインシュランス（自分がブラックジャックのときはイーブンマネー）をするかどうかを答えます。基本戦略では常に「しない」が正解です。</p>
+      <div class="rule-row cnt-row">
         <span class="rule-label" data-i18n="cntLabel">カウンティング練習</span>
         <div class="toggle-group cnt-group">
           <button type="button" class="cnt-btn" data-cnt="on" data-i18n="cntOn">オン</button>
@@ -1861,6 +1872,7 @@ I18N.en = {
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Learning records',
+  insLabel: 'Insurance', insOn: 'On', insOff: 'Off', insYes: 'Yes', insNo: 'No', insNote: 'When on, if the dealer shows an ace you first decide whether to take insurance (even money when you have blackjack). Basic strategy always says no.',
   cntTitle: 'Full-hand drill', cntLabel: 'Card counting practice', cntOn: 'On', cntOff: 'Off', pShoe: 'Shoe', cntNote: 'In the full-hand drill, cards are dealt from a shoe with the number of decks you set, and it is reshuffled when about a quarter is left. Turn this on to practice the Hi-Lo running count at the end of each hand (2–6 count +1, 7–9 count 0, 10s, face cards and Aces count −1, added up over every card since the shuffle). The correct plays are still basic strategy.',
   dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Explanations, descriptions and questions use the size you choose (buttons and headings stay the same). The guide pages use the same size.',
   dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
@@ -1896,6 +1908,7 @@ I18N.es = {
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
   rulesTitle: 'Reglas de la casa', dataTitle: 'Registro de aprendizaje',
+  insLabel: 'Seguro', insOn: 'Sí', insOff: 'No', insYes: 'Sí', insNo: 'No', insNote: 'Si está activado, cuando el crupier muestra un as, primero decides si tomas el seguro (o el pago 1 a 1, even money, si tienes blackjack). La estrategia básica siempre dice que no.',
   cntTitle: 'Práctica de partida', cntLabel: 'Práctica de conteo de cartas', cntOn: 'Sí', cntOff: 'No', pShoe: 'Sabot', cntNote: 'En la práctica de partida, las cartas salen de un sabot con el número de barajas elegido, y se baraja de nuevo cuando queda alrededor de una cuarta parte. Actívalo para practicar el conteo corrido Hi-Lo al final de cada mano (2–6 suman +1, 7–9 suman 0, los 10, figuras y Ases suman −1, contando todas las cartas desde que se barajó). Las jugadas correctas siguen siendo la estrategia básica.',
   dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Las explicaciones, descripciones y preguntas usan el tamaño que elijas (los botones y títulos no cambian). Las páginas de la guía usan el mismo tamaño.',
   dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
@@ -1931,6 +1944,7 @@ I18N['zh-Hant'] = {
   mChart: '基本策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
   rulesTitle: '賭場規則', dataTitle: '學習紀錄',
+  insLabel: '保險', insOn: '有', insOff: '無', insYes: '要', insNo: '不要', insNote: '開啟後，莊家明牌是A時，會先回答要不要買保險（自己是21點時為等額賠付）。基本策略中一律「不要」。',
   cntTitle: '實戰練習', cntLabel: '算牌練習', cntOn: '開', cntOff: '關', pShoe: '牌靴', cntNote: '實戰練習會從設定副數的牌靴發牌，剩下約四分之一時重新洗牌。開啟後，每局結束時可以練習回答Hi-Lo法的流水數（2–6為+1、7–9為0、10、人頭牌與A為−1，把洗牌後出現的所有牌加總）。判斷的正確答案仍是基本策略。',
   dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '說明、解說與題目等文字會使用所選大小（按鈕與標題大小不變）。策略指南等頁面也會使用相同大小。',
   dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
@@ -1946,7 +1960,7 @@ I18N['zh-Hant'] = {
   tS17: 'S17（停牌）', tH17: 'H17（要牌）', tDasY: '可DAS', tDasN: '不可DAS',
   tSurY: '可以（LS）', tSurN: '不可以', tDrAny: '任意兩張', tDr911: '僅9、10、11',
   d4: '4副牌', d6: '6副牌（常見）', d8: '8副牌',
-  ruleNote: '部分判斷會因S17/H17、DAS、投降與加倍限制而改變。本程式的基本策略適用於4–8副牌（4到8副牌之間的判斷幾乎相同）。牌副數會用於實戰練習的牌靴大小。1–2副牌的牌桌有部分判斷不同，請注意。設定變更會套用到判斷練習、複習、策略表與實戰練習。',
+  ruleNote: '部分判斷會因S17/H17、DAS、投降與加倍限制而改變。本程式的基本策略適用於4–8副牌（4到8副牌之間的判斷幾乎相同）。牌副數會用於實戰練習的牌靴大小。1–2副牌的牌桌有部分判斷不同，請注意。設定變更會套用到判斷練習、複習、基本策略表與實戰練習。',
   next: '下一題',
   close: '關閉',
   reviewNone: '沒有需要複習的題目。<br>答錯的題目會自動加入這裡。',
@@ -1966,6 +1980,7 @@ I18N.ko = {
   mChart: '기본 전략표', mChartSub: '전체 패턴', mGuide: '공략 가이드', mGuideSub: '판단의 이유를 해설',
   mRules: '설정', mRulesSub: '하우스 룰·백업·초기화',
   rulesTitle: '하우스 룰', dataTitle: '학습 기록',
+  insLabel: '인슈어런스', insOn: '있음', insOff: '없음', insYes: '예', insNo: '아니요', insNote: '켜면 딜러의 오픈 카드가 A일 때, 먼저 인슈어런스(내가 블랙잭이면 이븐 머니)를 할지 답합니다. 기본 전략에서는 항상 「하지 않음」이 정답입니다.',
   cntTitle: '실전 연습', cntLabel: '카드 카운팅 연습', cntOn: '켜기', cntOff: '끄기', pShoe: '슈', cntNote: '실전 연습에서는 설정한 덱 수의 카드 슈에서 카드를 나누어 주고, 남은 카드가 약 4분의 1이 되면 다시 섞습니다. 켜면 판이 끝날 때 하이로우(Hi-Lo) 방식의 러닝 카운트(2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1을, 섞은 뒤 나온 모든 카드에 대해 더한 값)를 답하는 연습을 할 수 있습니다. 판단의 정답은 기본 전략 그대로입니다.',
   dispTitle: '표시', tsLabel: '글자 크기', tsSmall: '글자 작게', tsLarge: '글자 크게', tsNote: '해설·설명·문제 등의 문장이 선택한 크기로 표시됩니다(버튼과 제목의 크기는 바뀌지 않습니다). 공략 가이드 등의 해설 페이지에도 같은 크기가 적용됩니다.',
   dataNote: '성적과 복습 목록은 이 기기의 브라우저에 저장됩니다. 다른 기기로 옮길 때는 여기서 파일을 내보낸 뒤 새 기기에서 가져오세요.',
@@ -1981,7 +1996,7 @@ I18N.ko = {
   tS17: 'S17(스탠드)', tH17: 'H17(히트)', tDasY: 'DAS 가능', tDasN: 'DAS 불가',
   tSurY: '가능(LS)', tSurN: '불가', tDrAny: '처음 두 장이면 모두', tDr911: '9·10·11만',
   d4: '4덱', d6: '6덱(일반적)', d8: '8덱',
-  ruleNote: 'S17/H17·DAS·서렌더·더블다운 제한에 따라 판단이 바뀌는 칸이 있습니다. 이 앱의 기본 전략은 4~8덱용입니다(4~8덱 사이에서는 판단이 거의 같습니다). 덱 수는 실전 연습의 카드 슈(카드 더미) 크기에 사용됩니다. 1~2덱 테이블에서는 일부 판단이 달라지니 주의하세요. 설정 변경은 판단 연습·복습·전략표·실전 연습에 반영됩니다.',
+  ruleNote: 'S17/H17·DAS·서렌더·더블다운 제한에 따라 판단이 바뀌는 칸이 있습니다. 이 앱의 기본 전략은 4~8덱용입니다(4~8덱 사이에서는 판단이 거의 같습니다). 덱 수는 실전 연습의 카드 슈(카드 더미) 크기에 사용됩니다. 1~2덱 테이블에서는 일부 판단이 달라지니 주의하세요. 설정 변경은 판단 연습·복습·기본 전략표·실전 연습에 반영됩니다.',
   next: '다음 문제',
   close: '닫기',
   reviewNone: '복습할 문제가 없습니다.<br>틀린 문제는 여기에 자동으로 추가됩니다.',
@@ -1994,10 +2009,10 @@ const META = {
         desc: 'A free trainer for practicing blackjack basic strategy: a decision drill, a full-hand drill played to the end, spaced review, a strategy chart and card counting practice. Supports S17/H17, DAS, surrender and other house rules.' },
   es: { title: 'Entrenador de estrategia básica de blackjack: práctica gratis, tabla y conteo',
         desc: 'Un entrenador gratuito para practicar la estrategia básica del blackjack: práctica de jugadas, partidas completas, repaso espaciado, tabla de estrategia y práctica de conteo de cartas. Admite S17/H17, DAS, rendición y otras reglas de la casa.' },
-  'zh-Hant': { title: '21點基本策略訓練器｜免費練習・策略表・算牌',
-        desc: '免費練習21點基本策略的訓練器：一手一手的判斷練習、把每一局玩到最後的實戰練習、間隔複習、策略表與算牌練習。支援S17/H17、DAS、投降等賭場規則。' },
-  ko: { title: '블랙잭 기본 전략 트레이너 | 무료 연습·전략표·카드 카운팅',
-        desc: '블랙잭 기본 전략을 무료로 연습하는 트레이너. 한 손씩 판단 연습, 한 판을 끝까지 하는 실전 연습, 간격 복습, 전략표, 카드 카운팅 연습을 제공합니다. S17/H17, DAS, 서렌더 등 하우스 룰에 대응합니다.' }
+  'zh-Hant': { title: '21點基本策略訓練器｜免費練習・基本策略表・算牌',
+        desc: '免費練習21點基本策略的訓練器：一手一手的判斷練習、把每一局玩到最後的實戰練習、間隔複習、基本策略表與算牌練習。支援S17/H17、DAS、投降等賭場規則。' },
+  ko: { title: '블랙잭 기본 전략 트레이너 | 무료 연습·기본 전략표·카드 카운팅',
+        desc: '블랙잭 기본 전략을 무료로 연습하는 트레이너. 한 손씩 판단 연습, 한 판을 끝까지 하는 실전 연습, 간격 복습, 기본 전략표, 카드 카운팅 연습을 제공합니다. S17/H17, DAS, 서렌더 등 하우스 룰에 대응합니다.' }
 };
 META['zh-Hans'] = { title: toHans(META['zh-Hant'].title), desc: toHans(META['zh-Hant'].desc) };
 function applyStaticI18n(){
@@ -2108,6 +2123,7 @@ function buildStateObject(){
     bestStreak: bestStreak,
     practiceStats: practiceStats,
     practiceCounting: practiceCounting,
+    practiceInsurance: practiceInsurance,
     showTotals: showTotals,
     tutorial: tutState
   };
@@ -2158,6 +2174,7 @@ function importProgress(file){
       if(typeof data.bestStreak === 'number') bestStreak = data.bestStreak;
       mergePracticeStats(data.practiceStats);
       if(typeof data.practiceCounting === 'boolean'){ practiceCounting = data.practiceCounting; cntUpdateUI(); }
+      if(typeof data.practiceInsurance === 'boolean'){ practiceInsurance = data.practiceInsurance; insUpdateUI(); }
       if(typeof data.showTotals === 'boolean'){ showTotals = data.showTotals; totUpdateUI(); }
       if(data.tutorial && typeof data.tutorial === 'object'){
         tutState.done = Array.isArray(data.tutorial.done) ? data.tutorial.done.filter(n => Number.isInteger(n) && n >= 0 && n < 5) : [];
@@ -2189,6 +2206,7 @@ const savedState = loadState();
 // 実戦練習の成績（勝負の数・勝ち負け・判断の正解数）
 let practiceStats = { hands:0, wins:0, losses:0, pushes:0, decisions:0, correct:0, countAsked:0, countCorrect:0 };
 let practiceCounting = !!(savedState && savedState.practiceCounting);   // カウンティング練習（実戦練習）
+let practiceInsurance = !!(savedState && savedState.practiceInsurance);   // インシュランス（実戦練習。イーブンマネーも含む）
 // 手札の合計を表示（初心者向け・標準はオフ）
 let showTotals = !!(savedState && savedState.showTotals);
 let tutState = { done: [], dismissed: false };
@@ -2922,20 +2940,20 @@ document.getElementById('resetStatsBtn').addEventListener('click', () => {
   if(!confirm(L('学習記録を削除しますか？\n出題数・正答率・苦手なマス・復習リスト・実戦練習の成績・入門の進み具合が消えます。元に戻せません。', 'Delete your learning records?\nStats, weak spots, the review list, full-hand drill results and intro progress will be deleted. This cannot be undone.', '¿Borrar tu registro de aprendizaje?\nSe borrarán las estadísticas, los puntos débiles, la lista de repaso, los resultados de la práctica de partida y el progreso del inicio. No se puede deshacer.', '要刪除學習紀錄嗎？\n成績、弱點、複習清單、實戰練習成績與入門進度都會刪除，無法復原。', '학습 기록을 삭제할까요?\n통계·약점·복습 목록·실전 연습 성적·입문 진행 상황이 삭제됩니다. 되돌릴 수 없습니다.'))) return;
   if(storageOK){ try{
     const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'), t = st.tutorial || {};
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ rules: st.rules, showTotals: st.showTotals, practiceCounting: st.practiceCounting, tutorial: { done: [], dismissed: !!t.dismissed, resumeOff: !!t.resumeOff } }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ rules: st.rules, showTotals: st.showTotals, practiceCounting: st.practiceCounting, practiceInsurance: st.practiceInsurance, tutorial: { done: [], dismissed: !!t.dismissed, resumeOff: !!t.resumeOff } }));
   }catch(e){ localStorage.removeItem(STORAGE_KEY); } }
   location.reload();
 });
 // 設定を初期値に戻す: ハウスルール・文字の大きさ・手札の合計・カウンティング練習・入門の案内（学習記録と言語は残す）
 document.getElementById('resetSettingsBtn').addEventListener('click', () => {
-  if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カウンティング練習・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, counting practice and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la práctica de conteo y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、算牌練習與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 카운팅 연습·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
+  if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カウンティング練習・インシュランス・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, counting practice, insurance and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la práctica de conteo, el seguro y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、算牌練習、保險與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 카운팅 연습·인슈어런스·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
   Object.assign(rules, { soft17:'S17', das:'yes', surrender:'no', doubleRestriction:'any', decks:6 });
-  showTotals = false; practiceCounting = false;
+  showTotals = false; practiceCounting = false; practiceInsurance = false;
   tutState.dismissed = false; tutState.resumeOff = false;
   document.documentElement.style.setProperty('--ts', 1);
   try{ localStorage.setItem('bjTextScale', 1); }catch(e){}
   saveState();
-  refreshToggleUI(); totUpdateUI(); cntUpdateUI(); tsUpdateUI(); updateSurrenderVisibility(); updateRulesChips();
+  refreshToggleUI(); totUpdateUI(); cntUpdateUI(); insUpdateUI(); tsUpdateUI(); updateSurrenderVisibility(); updateRulesChips();
   if(currentView === 'chart') renderChart();
   if(currentView === 'practice' && P){ pRender(); pUpdateButtons(); }
   if(currentView === 'play' && currentItem && currentItem.question) playerTotalEl.textContent = '';
@@ -3212,7 +3230,8 @@ const pDealerTotalEl = document.getElementById('pDealerTotal');
 const pHandsEl = document.getElementById('pHands');
 const pStatusEl = document.getElementById('pStatus');
 const pNextBtn = document.getElementById('pNextBtn');
-const pChoiceButtons = document.querySelectorAll('#pChoices button.choice');
+const pChoiceButtons = document.querySelectorAll('#pChoices button.choice[data-paction]');
+const pInsButtons = document.querySelectorAll('#pChoices button.ins-choice');
 const pModalOverlay = document.getElementById('pModalOverlay');
 let P = null;          // 今の勝負の状態
 let pBusy = false;     // カードを配っている途中・小窓を表示中は操作できない
@@ -3318,7 +3337,7 @@ const OUTCOME_TEXT = {
 
 function pRender(){
   pUpdateStats();   // 山札の残りも更新
-  const showHole = P.phase !== 'player';
+  const showHole = P.phase !== 'player' && P.phase !== 'ins';
   pDealerCardsEl.innerHTML = showHole ? rowHTML(P.dealer) : cardHTML(P.dealer[0]) + cardBackHTML();
   pDealerCardsEl.classList.toggle('tight', P.dealer.length >= 4);
   pDealerCardsEl.classList.toggle('c3', P.dealer.length === 3);
@@ -3344,7 +3363,8 @@ function pRender(){
 function pUpdateButtons(){
   const surBtn = document.getElementById('pSurrenderBtn');
   surBtn.style.display = hasSurrender() ? 'block' : 'none';
-  document.getElementById('pChoices').classList.toggle('five', hasSurrender() && !(P && P.phase === 'done'));
+  const asking = !!(P && P.phase === 'ins');
+  document.getElementById('pChoices').classList.toggle('five', hasSurrender() && !(P && P.phase === 'done') && !asking);
   const playing = P && P.phase === 'player';
   const can = playing ? pAllowed(pActive()) : null;
   pChoiceButtons.forEach(b => {
@@ -3356,7 +3376,13 @@ function pUpdateButtons(){
   pNextBtn.innerHTML = (P && P.phase === 'done' && practiceCounting && !P.countAnswered)
     ? L('カウントを答える', 'Answer the count', 'Responder el conteo', '回答流水數', '카운트 답하기')
     : L('次の勝負', 'Next hand', 'Siguiente mano', '下一局', '다음 판');
-  pChoiceButtons.forEach(b => { if(P && P.phase === 'done') b.style.display = 'none'; else if(b.id !== 'pSurrenderBtn') b.style.display = ''; });
+  pChoiceButtons.forEach(b => { if((P && P.phase === 'done') || asking) b.style.display = 'none'; else if(b.id !== 'pSurrenderBtn') b.style.display = ''; });
+  if(asking && hasSurrender()) surBtn.style.display = 'none';
+  pInsButtons.forEach(b => {
+    b.style.display = asking ? '' : 'none';
+    b.disabled = !asking || pBusy;
+    b.classList.remove('flash-correct', 'flash-wrong', 'flash-answer');
+  });
 }
 
 function pUpdateStats(){
@@ -3377,17 +3403,33 @@ function pNewRound(){
   P = { dealer:[drawCard(), drawCard()], hands:[{ cards:[drawCard(), drawCard()], fromSplit:false, doubled:false, done:false, result:null }],
         active:0, phase:'player', decisions:0, roundCorrect:0, mistakes:[], showMiss:null, note:'', shuffled:shuffled, countAnswered:false };
   pBusy = false;
+  // インシュランスありの設定で、ディーラーの見せ札がAなら、伏せ札を確認する前にインシュランス（自分がブラックジャックならイーブンマネー）を聞く
+  if(practiceInsurance && P.dealer[0].rank === 'A'){
+    P.phase = 'ins';
+    P.insEven = isBlackjack(P.hands[0].cards);
+    pRenderStatus();
+    pRender();
+    return;
+  }
+  pAfterDeal();
+}
+// 配り終えたあと: ディーラーが伏せ札を確認し、ブラックジャックなら勝負を終える
+function pAfterDeal(){
+  P.phase = 'player';
   const dealerBJ = isBlackjack(P.dealer);
   const playerBJ = isBlackjack(P.hands[0].cards);
   const peek = P.dealer[0].rank === 'A' || P.dealer[0].value === 10;
+  const evenMoney = P.insTaken && P.insEven;
+  if(P.insTaken && !P.insEven) P.insResult = dealerBJ ? 'won' : 'lost';
+  if(evenMoney) P.insResult = 'even';
   if(dealerBJ && peek){
     P.note = 'peekBJ';
-    P.hands[0].result = playerBJ ? 'push' : 'lose';
+    P.hands[0].result = playerBJ ? (evenMoney ? 'win' : 'push') : 'lose';
     pFinish();
     return;
   }
   if(playerBJ){
-    P.hands[0].result = dealerBJ ? 'push' : 'bj';
+    P.hands[0].result = evenMoney ? 'win' : dealerBJ ? 'push' : 'bj';
     if(dealerBJ) P.note = 'bothBJ';
     pFinish();
     return;
@@ -3395,6 +3437,28 @@ function pNewRound(){
   pRenderStatus();
   pRender();
 }
+
+// インシュランス（イーブンマネー）の答え。基本戦略では常に「しない」が正解
+// 実戦練習の判断の正解率と振り返りには入れるが、手札の形ごとの成績や復習リストには入れない
+function pInsAct(choice){
+  if(!P || P.phase !== 'ins' || pBusy) return;
+  const ok = choice === 'no';
+  practiceStats.decisions++;
+  if(ok){ practiceStats.correct++; P.roundCorrect++; }
+  P.decisions++;
+  P.mistakes.push({ ins: true, even: !!P.insEven, ok: ok, chosen: choice, correct: 'no', hc: P.hands[0].cards.slice(), dealerCard: P.dealer[0] });
+  P.insTaken = choice === 'yes';
+  if(!ok) P.showMiss = P.mistakes.length - 1;
+  pBusy = true;
+  pInsButtons.forEach(b => b.disabled = true);
+  document.querySelector('#pChoices button.ins-choice[data-ins="' + choice + '"]').classList.add(ok ? 'flash-correct' : 'flash-wrong');
+  if(!ok) document.querySelector('#pChoices button.ins-choice[data-ins="no"]').classList.add('flash-answer');
+  const tok = pToken;
+  setTimeout(() => { if(tok !== pToken) return; pBusy = false; pAfterDeal(); }, ok ? 260 : 650);
+  saveState();
+  pUpdateStats();
+}
+pInsButtons.forEach(b => b.addEventListener('click', () => pInsAct(b.dataset.ins)));
 
 function pAct(action){
   if(!P || P.phase !== 'player' || pBusy) return;
@@ -3505,9 +3569,43 @@ function pLogDecision(hand, action, correct, ok, note){
   });
 }
 // 記録から、今の言語で文章を作る
-function pMissCards(m){ return m.hc.map(c => c.rank).join(L('・', '-', '-', '・', '-')); }
+function pMissCards(m){ return m.ins ? insName(m) : m.hc.map(c => c.rank).join(L('・', '-', '-', '・', '-')); }
+// インシュランスの記録用の言葉
+function insName(m){ return m.even ? L('イーブンマネー', 'Even money', 'Pago 1 a 1', '等額賠付', '이븐 머니') : L('インシュランス', 'Insurance', 'Seguro', '保險', '인슈어런스'); }
+function insChoiceLabel(c){ return c === 'yes' ? L('する', 'Yes', 'Sí', '要', '예') : L('しない', 'No', 'No', '不要', '아니요'); }
+function mLabel(m, c){ return m.ins ? insChoiceLabel(c) : actionLabel(c); }
+function insQuestion(){
+  return P.insEven ? L('イーブンマネーにしますか？', 'Take even money?', '¿Aceptas el pago 1 a 1 (even money)?', '要接受等額賠付嗎？', '이븐 머니를 받으시겠습니까?')
+                   : L('インシュランスしますか？', 'Take insurance?', '¿Tomas el seguro?', '要買保險嗎？', '인슈어런스를 하시겠습니까?');
+}
+function insExplain(m){
+  const base = m.even
+    ? L('イーブンマネーは、ブラックジャックの配当（1.5倍）をあきらめて、その場で1倍を受け取ることです。インシュランスをかけるのと同じ結果になるため、長い目で見ると損です。受けずに勝負すれば、平均すると1倍より多く受け取れます。',
+        'Even money means giving up the 3-to-2 blackjack payout for a sure 1-to-1 payout right away. It works out exactly the same as taking insurance, so it loses in the long run: if you decline, you average more than 1 to 1.',
+        'El pago 1 a 1 (even money) consiste en renunciar al pago 3 a 2 del blackjack para cobrar 1 a 1 en ese momento. Equivale exactamente a tomar el seguro, así que a la larga pierde: si lo rechazas, cobras de media más de 1 a 1.',
+        '等額賠付是放棄21點的1.5倍賠付，當場領取1倍。結果和買保險完全相同，所以長期來看會虧損：不接受的話，平均可以拿到超過1倍。',
+        '이븐 머니는 블랙잭의 1.5배 배당을 포기하고 그 자리에서 1배를 받는 것입니다. 인슈어런스를 하는 것과 결과가 완전히 같아서 길게 보면 손해입니다. 받지 않으면 평균적으로 1배보다 많이 받습니다.')
+    : L('インシュランスは、ディーラーがブラックジャックなら2倍の配当になる賭けです。ただし伏せ札が10点のカードである確率は約31%（6デッキ）しかなく、2倍の配当で損をしないには3分の1より高い確率が必要なため、長い目で見ると損になります。',
+        'Insurance pays 2 to 1 if the dealer has blackjack. But the hole card is a ten-value card only about 31% of the time (6 decks), and 2 to 1 needs better than 1 in 3 to break even, so it loses money in the long run.',
+        'El seguro paga 2 a 1 si el crupier tiene blackjack. Pero su carta oculta vale 10 solo alrededor del 31 % de las veces (6 barajas), y con un pago 2 a 1 haría falta más de 1 de cada 3 para no perder, así que a la larga pierde dinero.',
+        '保險在莊家是21點時賠2倍。但莊家暗牌是10點牌的機率只有約31%（6副牌），而賠2倍要超過三分之一的機率才不吃虧，所以長期來看會虧損。',
+        '인슈어런스는 딜러가 블랙잭이면 2배를 받는 내기입니다. 하지만 딜러의 히든 카드가 10점 카드일 확률은 약 31%(6덱)뿐이고, 2배 배당으로 손해를 보지 않으려면 3분의 1보다 높은 확률이 필요하므로 길게 보면 손해입니다.');
+  const always = L('基本戦略では常に「しない」が正解です。', 'Basic strategy always says no.', 'La estrategia básica siempre dice que no.', '基本策略中一律「不要」。', '기본 전략에서는 항상 「하지 않음」이 정답입니다.');
+  const cnt = practiceCounting ? L('（カードカウンティングでは、残りの山札に10点のカードが多いとき〔トゥルーカウント+3以上〕だけ、する方が得になります。）',
+        ' (Card counters take it only when many ten-value cards remain, at a true count of +3 or more.)',
+        ' (Quien cuenta cartas solo lo toma cuando quedan muchas cartas de 10, con un conteo real de +3 o más.)',
+        '（算牌時，只有剩下的10點牌很多〔真數+3以上〕時，這麼做才划算。）',
+        ' (카드 카운팅에서는 남은 카드에 10점 카드가 많을 때〔트루 카운트 +3 이상〕만 하는 편이 이득입니다.)') : '';
+  return base + (m.even ? '' : always) + cnt;
+}
+function insResultText(k){
+  return k === 'even' ? L('イーブンマネーを受け取りました（1倍の配当）。', 'You took even money (paid 1 to 1).', 'Cobraste el pago 1 a 1 (even money).', '已接受等額賠付（賠1倍）。', '이븐 머니를 받았습니다(1배 배당).')
+       : k === 'won' ? L('インシュランスは当たりました（2倍の配当）。', 'Insurance won (paid 2 to 1).', 'El seguro ganó (paga 2 a 1).', '保險中了（賠2倍）。', '인슈어런스가 맞았습니다(2배 배당).')
+       : k === 'lost' ? L('インシュランスははずれました。', 'Insurance lost.', 'El seguro perdió.', '保險沒中。', '인슈어런스는 빗나갔습니다.') : '';
+}
 // 判断練習の結果と同じ形（あなた: ハード 12（10・2） ／ ディーラー: 6）
 function pMissHand(m){
+  if(m.ins) return L('ディーラーの見せ札: A', 'Dealer upcard: A', 'Carta visible del crupier: A', '莊家明牌：A', '딜러 오픈 카드: A') + (m.even ? L(' ／ あなた: ブラックジャック', ' / You: blackjack', ' / Tú: blackjack', '／你：21點', ' / 나: 블랙잭') : '');
   const t = handValue(m.hc);
   const label = m.can.split ? L('ペア', 'Pair', 'Pareja', '對子', '페어')
     : (t.soft && t.total >= 13) ? L('ソフト ', 'Soft ', 'Blanda ', '軟', '소프트 ') + t.total
@@ -3520,22 +3618,23 @@ function guideReadLink(kind){
   return page ? '<a class="guide-read" href="' + LANG_DIR[LANG] + page + '">' + L('解説を読む', 'Read the guide', 'Leer la guía', '閱讀說明', '해설 읽기') + ' ›</a>' : '';
 }
 function pMissExplain(m, withLink){
+  if(m.ins) return insExplain(m);
   const c = pCorrectCore({ cards: m.hc, fromSplit: m.fromSplit }, dealerCode(m.dealerCard), m.can);
   return c.rule + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：', '판정 규칙: ') + ruleSummaryText()
     + (m.reviewAdded ? '<br>' + L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。', '이 손패를 복습 목록에 추가했습니다.') : '') + '</span>' + (withLink === false ? '' : guideReadLink(c.kind));
 }
 function pDecisionTitle(m){
   return m.ok
-    ? L('正解！ ' + actionLabel(m.correct) + ' です。', 'Correct! ' + actionLabel(m.correct) + '.', '¡Correcto! ' + actionLabel(m.correct) + '.', '答對了！正確做法是' + actionLabel(m.correct) + '。', '정답! ' + actionLabel(m.correct) + '입니다.')
-    : L('不正解。正解は ' + actionLabel(m.correct) + ' です。', 'Not quite. The right play is ' + actionLabel(m.correct) + '.', 'No exactamente. La jugada correcta es ' + actionLabel(m.correct) + '.', '答錯了。正確做法是' + actionLabel(m.correct) + '。', '오답. 정답은 ' + actionLabel(m.correct) + '입니다.');
+    ? L('正解！ ' + mLabel(m, m.correct) + ' です。', 'Correct! ' + mLabel(m, m.correct) + '.', '¡Correcto! ' + mLabel(m, m.correct) + '.', '答對了！正確做法是' + mLabel(m, m.correct) + '。', '정답! ' + mLabel(m, m.correct) + '입니다.')
+    : L('不正解。正解は ' + mLabel(m, m.correct) + ' です。', 'Not quite. The right play is ' + mLabel(m, m.correct) + '.', 'No exactamente. La jugada correcta es ' + mLabel(m, m.correct) + '.', '答錯了。正確做法是' + mLabel(m, m.correct) + '。', '오답. 정답은 ' + mLabel(m, m.correct) + '입니다.');
 }
 function pDecisionLine(m){
-  return '<span class="p-mark">' + (m.ok ? '✓' : '✕') + '</span><span class="p-miss-cards">' + pMissCards(m) + '</span>' + L('：', ': ', ': ', '：', ': ') + actionLabel(m.chosen)
-    + (m.ok ? '' : L('（正解は ' + actionLabel(m.correct) + '）', ' (right play: ' + actionLabel(m.correct) + ')', ' (lo correcto: ' + actionLabel(m.correct) + ')', '（正確是' + actionLabel(m.correct) + '）', ' (정답: ' + actionLabel(m.correct) + ')'));
+  return '<span class="p-mark">' + (m.ok ? '✓' : '✕') + '</span><span class="p-miss-cards">' + pMissCards(m) + '</span>' + L('：', ': ', ': ', '：', ': ') + mLabel(m, m.chosen)
+    + (m.ok ? '' : L('（正解は ' + mLabel(m, m.correct) + '）', ' (right play: ' + mLabel(m, m.correct) + ')', ' (lo correcto: ' + mLabel(m, m.correct) + ')', '（正確是' + mLabel(m, m.correct) + '）', ' (정답: ' + mLabel(m, m.correct) + ')'));
 }
 function pMissBanner(i){
   const m = P.mistakes[i];
-  return '<span class="p-miss-banner">✕ ' + L('正解は ' + actionLabel(m.correct), 'Right play: ' + actionLabel(m.correct), 'Lo correcto: ' + actionLabel(m.correct), '正確是' + actionLabel(m.correct), '정답: ' + actionLabel(m.correct))
+  return '<span class="p-miss-banner">✕ ' + L('正解は ' + mLabel(m, m.correct), 'Right play: ' + mLabel(m, m.correct), 'Lo correcto: ' + mLabel(m, m.correct), '正確是' + mLabel(m, m.correct), '정답: ' + mLabel(m, m.correct))
     + '<button type="button" class="p-why" data-miss="' + i + '">' + L('理由', 'Why', 'Por qué', '理由', '이유') + '</button></span>';
 }
 function pShowMiss(i){
@@ -3546,7 +3645,7 @@ function pShowMiss(i){
   r.textContent = pDecisionTitle(m);
   document.getElementById('pModalHand').textContent = pMissHand(m);
   document.getElementById('pModalExplain').innerHTML = pMissExplain(m, false);
-  document.getElementById('pModalGuide').innerHTML = guideReadLink(pCorrectCore({ cards: m.hc, fromSplit: m.fromSplit }, dealerCode(m.dealerCard), m.can).kind);
+  document.getElementById('pModalGuide').innerHTML = m.ins ? '' : guideReadLink(pCorrectCore({ cards: m.hc, fromSplit: m.fromSplit }, dealerCode(m.dealerCard), m.can).kind);
   pModalShown = { one: i };
   pModalOverlay.classList.add('show');
 }
@@ -3614,6 +3713,10 @@ function pNoteText(k){
 // 今の状態を、今の言語で表示する（言語を変えたときにも呼ぶ）
 function pRenderStatus(){
   if(!P) return;
+  if(P.phase === 'ins'){
+    pStatusEl.innerHTML = '<span>' + insQuestion() + '</span>' + (P.shuffled ? '<span class="p-sub">' + pShuffleText() + '</span>' : '');
+    return;
+  }
   if(P.phase === 'player'){
     const next = P.active;
     const turn = P.hands.length > 1
@@ -3644,6 +3747,7 @@ function pRenderStatus(){
   const good = results.some(r => r === 'win' || r === 'bj');
   pStatusEl.innerHTML = '<span class="p-head' + (good ? ' good' : '') + '">' + head + '</span>'
     + (P.note ? '<span class="p-sub">' + pNoteText(P.note) + '</span>' : '')
+    + (P.insResult ? '<span class="p-sub">' + insResultText(P.insResult) + '</span>' : '')
     + (judge ? '<span class="p-sub">' + judge + review + '</span>' : '');
 }
 function pFinish(){
@@ -3730,9 +3834,11 @@ cntOverlay.addEventListener('click', (e) => { if(e.target === cntOverlay) cntOve
 
 // 設定画面のオン・オフ
 // カウンティング練習のボタンだけを扱う（見た目をそろえるため「手札の合計」のボタンも cnt-btn を使っているので、data-cnt で区別する）
+function insUpdateUI(){ document.querySelectorAll('.cnt-btn[data-insset]').forEach(b => b.classList.toggle('active', (b.dataset.insset === 'on') === practiceInsurance)); }
+document.querySelectorAll('.cnt-btn[data-insset]').forEach(b => b.addEventListener('click', () => { practiceInsurance = b.dataset.insset === 'on'; insUpdateUI(); saveState(); }));
 function cntUpdateUI(){ document.querySelectorAll('.cnt-btn[data-cnt]').forEach(b => b.classList.toggle('active', (b.dataset.cnt === 'on') === practiceCounting)); }
 document.querySelectorAll('.cnt-btn[data-cnt]').forEach(b => b.addEventListener('click', () => { practiceCounting = b.dataset.cnt === 'on'; cntUpdateUI(); saveState(); }));
-cntUpdateUI();
+cntUpdateUI(); insUpdateUI();
 document.getElementById('pContinueBtn').addEventListener('click', () => { pModalOverlay.classList.remove('show'); pModalShown = null; });
 pModalOverlay.addEventListener('click', (e) => { if(e.target === pModalOverlay){ pModalOverlay.classList.remove('show'); pModalShown = null; } });
 pStatusEl.addEventListener('click', (e) => {
