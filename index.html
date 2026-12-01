@@ -26,7 +26,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>ブラックジャック基本戦略トレーナー（ハウスルール対応版）</title>
 <!-- 構造化データ: 検索エンジンに「無料の学習用ウェブアプリ」であることを伝える -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ブラックジャック基本戦略トレーナー", "alternateName": "Blackjack Basic Strategy Trainer", "url": "https://happytaro0103.github.io/blackjack-trainer/", "description": "ブラックジャックの基本戦略を問題形式で練習できる無料のトレーナー。S17/H17・DAS・サレンダーなどのハウスルールに対応し、間違えた問題を忘却曲線に基づいて復習できます。実践モードでは1回の勝負を最後までプレイできます。", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://happytaro0103.github.io/blackjack-trainer/icon-512.png", "author": {"@type": "Person", "name": "happytaro0103", "url": "https://github.com/happytaro0103"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ブラックジャック基本戦略トレーナー", "alternateName": "Blackjack Basic Strategy Trainer", "url": "https://happytaro0103.github.io/blackjack-trainer/", "description": "ブラックジャックの基本戦略を問題形式で練習できる無料のトレーナー。S17/H17・DAS・サレンダーなどのハウスルールに対応し、間違えた問題を忘却曲線に基づいて復習できます。実戦練習では1回の勝負を最後までプレイできます。", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://happytaro0103.github.io/blackjack-trainer/icon-512.png", "author": {"@type": "Person", "name": "happytaro0103", "url": "https://github.com/happytaro0103"}}</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -913,7 +913,7 @@ footer .footer-links a:not(:first-child) {
     #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0; font-size:calc(0.6rem * var(--ts-menu)); }
   }
 
-  /* ===== 実践モード ===== */
+  /* ===== 実戦練習 ===== */
   .card.back{ background:repeating-linear-gradient(45deg,#1f6d53 0 6px,#185a43 6px 12px); border:4px solid #f7f4ec; box-sizing:border-box; }
   :is(#practiceView,#playView) .cards-row{ flex-wrap:nowrap; gap:0; }
   :is(#practiceView,#playView) .cards-row .card + .card{ margin-left:-22px; }
@@ -950,7 +950,7 @@ footer .footer-links a:not(:first-child) {
     #pChoices .p-next{ min-height:44px; }
   }
 
-  /* 実践モード: 小さい画面・横向きの調整 */
+  /* 実戦練習: 小さい画面・横向きの調整 */
   @media (orientation:portrait) and (max-height:640px){
     :is(#practiceView,#playView) .table-area{ gap:2px; }
     .p-status{ min-height:1.6em; }
@@ -967,7 +967,7 @@ footer .footer-links a:not(:first-child) {
     #menuView .menu-row .menu-btn-sub{ display:none; }
   }
 
-  /* 横向きの出題画面・実践モード: 縦向きと同じく全体を1つの枠で囲む（ディーラーと自分の枠分けはしない） */
+  /* 横向きの出題画面・実戦練習: 縦向きと同じく全体を1つの枠で囲む（ディーラーと自分の枠分けはしない） */
   @media (orientation:landscape) and (max-height:520px){
     .table-area{ background:var(--surface); border:1px solid var(--border); padding:10px; }
     .table-area > .hand, .table-area > .hand-player{ background:transparent; border:none; padding:4px 6px; }
@@ -989,14 +989,14 @@ footer .footer-links a:not(:first-child) {
   select:focus{ outline:none; }
   @media (hover:hover) and (pointer:fine){ select:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; } }
 
-  /* 実践モード: 間違えたときの短い表示と「理由」ボタン */
+  /* 実戦練習: 間違えたときの短い表示と「理由」ボタン */
   .p-status .p-miss-banner{ display:inline-flex; align-items:center; gap:8px; font-size:calc(0.9rem * var(--ts-ui)); font-weight:700; color:#ff9a94; }
   .p-why{ white-space:nowrap; font:inherit; font-size:calc(0.72rem * var(--ts-ui)); font-weight:600; color:#ff9a94; background:transparent; border:1px solid rgba(255,154,148,0.5); border-radius:999px; padding:1px 9px; margin-left:4px; cursor:pointer; }
   .p-why:active{ background:rgba(255,154,148,0.15); }
 
   /* ボタンの塗りつぶしを控えめに: 白の塗りつぶしは「選択中」の表示（設定の選択肢・戦略表の見出し）だけに使い、
      ほかのボタンは半透明の白を重ねたトーンでそろえる（暗い画面で眩しくならないように）。
-     いちばん使うボタン（ランダム出題・次の問題・次の勝負）は、少しだけ濃くして区別する */
+     いちばん使うボタン（判断練習・次の問題・次の勝負）は、少しだけ濃くして区別する */
   .menu-btn:not(.secondary), .next-btn{ background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.26); box-shadow:none; }
   .menu-btn:not(.secondary) .menu-btn-sub{ opacity:0.75; }
   button.choice{ background:rgba(255,255,255,0.11); color:#fff; border:1px solid rgba(255,255,255,0.2); box-shadow:none; }
@@ -1062,7 +1062,7 @@ footer .footer-links a:not(:first-child) {
   .modal-box .next-btn, .modal-box .modal-close-btn{ position:static; box-shadow:none; margin-top:2px; }
 
   /* 文字の大きさ: 文章の部分だけに --ts を掛ける（ボタン・カード・戦略表のマスは変えない）。
-     1画面に収める画面の部品（メニューの注意書き、実践モードの結果の欄）は、はみ出さないよう対象外。詳しい振り返りは小窓で大きく表示される */
+     1画面に収める画面の部品（メニューの注意書き、実戦練習の結果の欄）は、はみ出さないよう対象外。詳しい振り返りは小窓で大きく表示される */
   /* 場所ごとの上限: 設定の大きさ（--ts）に合わせて大きくし、それぞれの上限で止める（1画面に収めるため） */
   :root{ --ts:1; --ts-ui:min(var(--ts),1.25); --ts-menu:min(var(--ts),1.2); --ts-head:min(var(--ts),1.15); --ts-tight:min(var(--ts),1.15); --ts-foot:min(var(--ts),1.1); }
   /* 高さに余裕のない画面では上限を下げる */
@@ -1156,12 +1156,12 @@ footer .footer-links a:not(:first-child) {
 
   <div class="menu-buttons">
     <button class="menu-btn" id="btnGoPlay">
-      <span data-i18n="mPlay">ランダム出題</span>
-      <span class="menu-btn-sub" data-i18n="mPlaySub">全パターンからランダムに出題（復習期日の問題も混在）</span>
+      <span data-i18n="mPlay">判断練習</span>
+      <span class="menu-btn-sub" data-i18n="mPlaySub">1手ずつ、正しい判断を答える</span>
     </button>
     <div class="menu-row">
       <button class="menu-btn secondary" id="btnGoPractice">
-        <span data-i18n="mPractice">実践モード</span>
+        <span data-i18n="mPractice">実戦練習</span>
         <span class="menu-btn-sub" data-i18n="mPracticeSub">勝負の最後までプレイ</span>
       </button>
       <button class="menu-btn secondary" id="btnGoReview">
@@ -1191,7 +1191,7 @@ footer .footer-links a:not(:first-child) {
   <div class="play-header">
     <button class="back-btn" id="backFromPlay" data-i18n="menu">メニュー</button>
     <button class="rules-chip" type="button" data-open-rules><span class="gear" aria-hidden="true">&#9881;</span><span class="rules-chip-text"></span></button>
-    <span class="mode-badge" id="modeBadge" data-i18n="mPlay">ランダム出題</span>
+    <span class="mode-badge" id="modeBadge" data-i18n="mPlay">判断練習</span>
   </div>
 
   <div class="stats">
@@ -1233,7 +1233,7 @@ footer .footer-links a:not(:first-child) {
   <div class="play-header">
     <button class="back-btn" id="backFromPractice" data-i18n="menu">メニュー</button>
     <button class="rules-chip" type="button" data-open-rules><span class="gear" aria-hidden="true">&#9881;</span><span class="rules-chip-text"></span></button>
-    <span class="mode-badge" data-i18n="mPractice">実践モード</span>
+    <span class="mode-badge" data-i18n="mPractice">実戦練習</span>
   </div>
 
   <div class="stats">
@@ -1328,7 +1328,7 @@ footer .footer-links a:not(:first-child) {
       </select>
     </div>
     <div class="rule-note" data-i18n="ruleNote">
-      S17/H17・DAS・サレンダー・ダブルダウン制限の有無で判断が変わるマスがあります。このアプリの基本戦略は4〜8デッキ用です（4〜8デッキの間では判断はほぼ同じです）。デッキ数は、実践モードの山札の数に使います。1〜2デッキのテーブルでは一部の判断が変わるのでご注意ください。設定変更はランダム出題・復習・戦略表・実践モードに反映されます。
+      S17/H17・DAS・サレンダー・ダブルダウン制限の有無で判断が変わるマスがあります。このアプリの基本戦略は4〜8デッキ用です（4〜8デッキの間では判断はほぼ同じです）。デッキ数は、実戦練習の山札の数に使います。1〜2デッキのテーブルでは一部の判断が変わるのでご注意ください。設定変更は判断練習・復習・戦略表・実戦練習に反映されます。
     </div>
     </div>
 
@@ -1345,7 +1345,7 @@ footer .footer-links a:not(:first-child) {
       <p class="rule-note" data-i18n="tsNote">文章（解説・結果の説明・振り返りなど）は選んだ大きさに、ボタンや見出しなどは画面に収まる範囲で大きくなります（カードの数字・マークは変わりません）。攻略ガイドなどの解説ページにも同じ大きさが使われます。</p>
     </div>
 
-    <div class="settings-title" data-i18n="cntTitle">実践モード</div>
+    <div class="settings-title" data-i18n="cntTitle">実戦練習</div>
     <div class="settings-card">
       <div class="rule-row">
         <span class="rule-label" data-i18n="cntLabel">カウンティング練習</span>
@@ -1354,7 +1354,7 @@ footer .footer-links a:not(:first-child) {
           <button type="button" class="cnt-btn" data-cnt="off" data-i18n="cntOff">オフ</button>
         </div>
       </div>
-      <p class="rule-note" data-i18n="cntNote">実践モードでは、設定したデッキ数の山札からカードを配り、残りが約4分の1になったら混ぜ直します。オンにすると、勝負の終わりにハイ・ロー法のランニングカウント（2〜6は+1、7〜9は0、10・絵札・Aは−1を、混ぜ直してから出たカード全部で足した数）を答える練習ができます。判断の正解は基本戦略のままです。</p>
+      <p class="rule-note" data-i18n="cntNote">実戦練習では、設定したデッキ数の山札からカードを配り、残りが約4分の1になったら混ぜ直します。オンにすると、勝負の終わりにハイ・ロー法のランニングカウント（2〜6は+1、7〜9は0、10・絵札・Aは−1を、混ぜ直してから出たカード全部で足した数）を答える練習ができます。判断の正解は基本戦略のままです。</p>
     </div>
 
     <div class="settings-title" data-i18n="dataTitle">進捗データ</div>
@@ -1474,14 +1474,14 @@ I18N.en = {
   sTotal: 'Played', sRate: 'Accuracy', sBest: 'Best streak', sStreak: 'Streak', sToday: 'Due today',
   sHard: 'Hard', sSoft: 'Soft', sPair: 'Pairs',
   howTo: 'How to use',
-  mPlay: 'Random practice', mPlaySub: 'Random questions from every pattern (due reviews mixed in)',
+  mPlay: 'Decision drill', mPlaySub: 'Pick the right play, one hand at a time',
   mReview: 'Review',
-  mPractice: 'Real-game mode', mPracticeSub: 'Play each hand to the end',
+  mPractice: 'Full-hand drill', mPracticeSub: 'Play each hand to the end',
   pHands: 'Hands', pRecord: 'W-L-P', pAcc: 'Decision accuracy', pDealer: 'Dealer', pYou: 'You', pNext: 'Next hand &#x2192;',
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Progress data',
-  cntTitle: 'Real-game mode', cntLabel: 'Card counting practice', cntOn: 'On', cntOff: 'Off', pShoe: 'Shoe', cntNote: 'In real-game mode, cards are dealt from a shoe with the number of decks you set, and it is reshuffled when about a quarter is left. Turn this on to practice the Hi-Lo running count at the end of each hand (2–6 count +1, 7–9 count 0, 10s, face cards and Aces count −1, added up over every card since the shuffle). The correct plays are still basic strategy.',
+  cntTitle: 'Full-hand drill', cntLabel: 'Card counting practice', cntOn: 'On', cntOff: 'Off', pShoe: 'Shoe', cntNote: 'In the full-hand drill, cards are dealt from a shoe with the number of decks you set, and it is reshuffled when about a quarter is left. Turn this on to practice the Hi-Lo running count at the end of each hand (2–6 count +1, 7–9 count 0, 10s, face cards and Aces count −1, added up over every card since the shuffle). The correct plays are still basic strategy.',
   dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Text such as explanations, results and reviews uses the size you choose; buttons and headings grow as far as the screen allows (card numbers and suits stay the same). The strategy guide pages use the same size.',
   dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
   export: 'Export progress', import: 'Import progress',
@@ -1496,7 +1496,7 @@ I18N.en = {
   tS17: 'S17 (stands)', tH17: 'H17 (hits)', tDasY: 'DAS allowed', tDasN: 'No DAS',
   tSurY: 'Allowed (LS)', tSurN: 'Not allowed', tDrAny: 'Any first two cards', tDr911: '9, 10, 11 only',
   d4: '4 decks', d6: '6 decks (common)', d8: '8 decks',
-  ruleNote: 'Some decisions change with S17/H17, DAS, surrender and the double down restriction. The strategy in this app is for 4–8 decks (decisions are almost identical across 4–8 decks). The deck count sets the size of the shoe in real-game mode. Some decisions differ at 1–2 deck tables. Changes apply to random practice, review, the strategy chart and real-game mode.',
+  ruleNote: 'Some decisions change with S17/H17, DAS, surrender and the double down restriction. The strategy in this app is for 4–8 decks (decisions are almost identical across 4–8 decks). The deck count sets the size of the shoe in the full-hand drill. Some decisions differ at 1–2 deck tables. Changes apply to the decision drill, review, the strategy chart and the full-hand drill.',
   next: 'Next question &#x2192;',
   close: 'Close',
   reviewNone: 'No questions to review.<br>Questions you miss are added here automatically.',
@@ -1509,14 +1509,14 @@ I18N.es = {
   sTotal: 'Jugadas', sRate: 'Aciertos', sBest: 'Mejor racha', sStreak: 'Racha', sToday: 'Para hoy',
   sHard: 'Duras', sSoft: 'Blandas', sPair: 'Parejas',
   howTo: 'Cómo usar',
-  mPlay: 'Práctica aleatoria', mPlaySub: 'Preguntas aleatorias de todos los casos (incluye repasos pendientes)',
-  mPractice: 'Modo partida real', mPracticeSub: 'Juega cada mano hasta el final',
+  mPlay: 'Práctica de jugadas', mPlaySub: 'Elige la jugada correcta, mano a mano',
+  mPractice: 'Práctica de partida', mPracticeSub: 'Juega cada mano hasta el final',
   pHands: 'Manos', pRecord: 'G-P-E', pAcc: 'Decisiones correctas', pDealer: 'Crupier', pYou: 'Tú', pNext: 'Siguiente mano &#x2192;',
   mReview: 'Repaso',
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
   rulesTitle: 'Reglas de la casa', dataTitle: 'Datos de progreso',
-  cntTitle: 'Modo partida real', cntLabel: 'Práctica de conteo de cartas', cntOn: 'Sí', cntOff: 'No', pShoe: 'Sabot', cntNote: 'En el modo partida real, las cartas salen de un sabot con el número de barajas elegido, y se baraja de nuevo cuando queda alrededor de una cuarta parte. Actívalo para practicar el conteo corrido Hi-Lo al final de cada mano (2–6 suman +1, 7–9 suman 0, los 10, figuras y Ases suman −1, contando todas las cartas desde que se barajó). Las jugadas correctas siguen siendo la estrategia básica.',
+  cntTitle: 'Práctica de partida', cntLabel: 'Práctica de conteo de cartas', cntOn: 'Sí', cntOff: 'No', pShoe: 'Sabot', cntNote: 'En la práctica de partida, las cartas salen de un sabot con el número de barajas elegido, y se baraja de nuevo cuando queda alrededor de una cuarta parte. Actívalo para practicar el conteo corrido Hi-Lo al final de cada mano (2–6 suman +1, 7–9 suman 0, los 10, figuras y Ases suman −1, contando todas las cartas desde que se barajó). Las jugadas correctas siguen siendo la estrategia básica.',
   dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Los textos como explicaciones, resultados y repasos usan el tamaño elegido; los botones y títulos crecen hasta donde cabe la pantalla (los números y palos de las cartas no cambian). Las páginas de la guía usan el mismo tamaño.',
   dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
   export: 'Exportar progreso', import: 'Importar progreso',
@@ -1531,7 +1531,7 @@ I18N.es = {
   tS17: 'S17 (se planta)', tH17: 'H17 (pide)', tDasY: 'Con DAS', tDasN: 'Sin DAS',
   tSurY: 'Permitida (LS)', tSurN: 'No permitida', tDrAny: 'Cualquier par inicial', tDr911: 'Solo 9, 10, 11',
   d4: '4 barajas', d6: '6 barajas (habitual)', d8: '8 barajas',
-  ruleNote: 'Algunas decisiones cambian con S17/H17, DAS, la rendición y la restricción para doblar. La estrategia de esta app es para 4–8 barajas (las decisiones son casi iguales entre 4 y 8 barajas). El número de barajas define el tamaño del sabot en el modo partida real. Algunas decisiones cambian en mesas de 1–2 barajas. Los cambios se aplican a la práctica aleatoria, el repaso, la tabla de estrategia y el modo partida real.',
+  ruleNote: 'Algunas decisiones cambian con S17/H17, DAS, la rendición y la restricción para doblar. La estrategia de esta app es para 4–8 barajas (las decisiones son casi iguales entre 4 y 8 barajas). El número de barajas define el tamaño del sabot en la práctica de partida. Algunas decisiones cambian en mesas de 1–2 barajas. Los cambios se aplican a la práctica de jugadas, el repaso, la tabla de estrategia y la práctica de partida.',
   next: 'Siguiente pregunta &#x2192;',
   close: 'Cerrar',
   reviewNone: 'No hay preguntas para repasar.<br>Las preguntas que falles se añaden aquí automáticamente.',
@@ -1544,14 +1544,14 @@ I18N['zh-Hant'] = {
   sTotal: '題數', sRate: '正確率', sBest: '最高連勝', sStreak: '連續答對', sToday: '今日複習',
   sHard: '硬牌', sSoft: '軟牌', sPair: '對子',
   howTo: '使用方法',
-  mPlay: '隨機練習', mPlaySub: '從所有牌型隨機出題（也會混入到期的複習題）',
-  mPractice: '實戰模式', mPracticeSub: '把每一局玩到最後',
+  mPlay: '判斷練習', mPlaySub: '一手一手選出正確的判斷',
+  mPractice: '實戰練習', mPracticeSub: '把每一局玩到最後',
   pHands: '局數', pRecord: '勝・負・和', pAcc: '判斷正確率', pDealer: '莊家', pYou: '你', pNext: '下一局 &#x2192;',
   mReview: '複習',
   mChart: '策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
   rulesTitle: '賭場規則', dataTitle: '進度資料',
-  cntTitle: '實戰模式', cntLabel: '算牌練習', cntOn: '開', cntOff: '關', pShoe: '牌靴', cntNote: '實戰模式會從設定副數的牌靴發牌，剩下約四分之一時重新洗牌。開啟後，每局結束時可以練習回答Hi-Lo法的流水數（2–6為+1、7–9為0、10、人頭牌與A為−1，把洗牌後出現的所有牌加總）。判斷的正確答案仍是基本策略。',
+  cntTitle: '實戰練習', cntLabel: '算牌練習', cntOn: '開', cntOff: '關', pShoe: '牌靴', cntNote: '實戰練習會從設定副數的牌靴發牌，剩下約四分之一時重新洗牌。開啟後，每局結束時可以練習回答Hi-Lo法的流水數（2–6為+1、7–9為0、10、人頭牌與A為−1，把洗牌後出現的所有牌加總）。判斷的正確答案仍是基本策略。',
   dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '說明、結果與回顧等文字會使用所選大小；按鈕與標題會在畫面容得下的範圍內放大（牌上的數字與花色不變）。策略指南等頁面也會使用相同大小。',
   dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
   export: '匯出進度', import: '匯入進度',
@@ -1566,7 +1566,7 @@ I18N['zh-Hant'] = {
   tS17: 'S17（停牌）', tH17: 'H17（要牌）', tDasY: '可DAS', tDasN: '不可DAS',
   tSurY: '可以（LS）', tSurN: '不可以', tDrAny: '任意兩張', tDr911: '僅9、10、11',
   d4: '4副牌', d6: '6副牌（常見）', d8: '8副牌',
-  ruleNote: '部分判斷會因S17/H17、DAS、投降與加倍限制而改變。本程式的基本策略適用於4–8副牌（4到8副牌之間的判斷幾乎相同）。牌副數會用於實戰模式的牌靴大小。1–2副牌的牌桌有部分判斷不同，請注意。設定變更會套用到隨機練習、複習、策略表與實戰模式。',
+  ruleNote: '部分判斷會因S17/H17、DAS、投降與加倍限制而改變。本程式的基本策略適用於4–8副牌（4到8副牌之間的判斷幾乎相同）。牌副數會用於實戰練習的牌靴大小。1–2副牌的牌桌有部分判斷不同，請注意。設定變更會套用到判斷練習、複習、策略表與實戰練習。',
   next: '下一題 &#x2192;',
   close: '關閉',
   reviewNone: '沒有需要複習的題目。<br>答錯的題目會自動加入這裡。',
@@ -1579,14 +1579,14 @@ I18N.ko = {
   sTotal: '출제 수', sRate: '정답률', sBest: '최고 연속', sStreak: '연속 정답', sToday: '오늘 복습',
   sHard: '하드', sSoft: '소프트', sPair: '페어',
   howTo: '사용 방법',
-  mPlay: '랜덤 문제', mPlaySub: '모든 패턴에서 랜덤으로 출제(복습할 문제도 섞임)',
+  mPlay: '판단 연습', mPlaySub: '한 손씩 올바른 판단 고르기',
   mReview: '복습',
-  mPractice: '실전 모드', mPracticeSub: '한 판을 끝까지 플레이',
+  mPractice: '실전 연습', mPracticeSub: '한 판을 끝까지 플레이',
   pHands: '판 수', pRecord: '승·패·무', pAcc: '판단 정답률', pDealer: '딜러', pYou: '나', pNext: '다음 판 &#x2192;',
   mChart: '전략표', mChartSub: '전체 패턴', mGuide: '공략 가이드', mGuideSub: '판단의 이유를 해설',
   mRules: '설정', mRulesSub: '하우스 룰·백업·초기화',
   rulesTitle: '하우스 룰', dataTitle: '진행 데이터',
-  cntTitle: '실전 모드', cntLabel: '카드 카운팅 연습', cntOn: '켜기', cntOff: '끄기', pShoe: '슈', cntNote: '실전 모드에서는 설정한 덱 수의 카드 슈에서 카드를 나누어 주고, 남은 카드가 약 4분의 1이 되면 다시 섞습니다. 켜면 판이 끝날 때 하이로우(Hi-Lo) 방식의 러닝 카운트(2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1을, 섞은 뒤 나온 모든 카드에 대해 더한 값)를 답하는 연습을 할 수 있습니다. 판단의 정답은 기본 전략 그대로입니다.',
+  cntTitle: '실전 연습', cntLabel: '카드 카운팅 연습', cntOn: '켜기', cntOff: '끄기', pShoe: '슈', cntNote: '실전 연습에서는 설정한 덱 수의 카드 슈에서 카드를 나누어 주고, 남은 카드가 약 4분의 1이 되면 다시 섞습니다. 켜면 판이 끝날 때 하이로우(Hi-Lo) 방식의 러닝 카운트(2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1을, 섞은 뒤 나온 모든 카드에 대해 더한 값)를 답하는 연습을 할 수 있습니다. 판단의 정답은 기본 전략 그대로입니다.',
   dispTitle: '표시', tsLabel: '글자 크기', tsSmall: '글자 작게', tsLarge: '글자 크게', tsNote: '해설·결과 설명·되돌아보기 같은 문장은 선택한 크기로, 버튼과 제목 등은 화면에 들어가는 범위에서 커집니다(카드의 숫자와 무늬는 바뀌지 않습니다). 공략 가이드 등의 해설 페이지에도 같은 크기가 적용됩니다.',
   dataNote: '성적과 복습 목록은 이 기기의 브라우저에 저장됩니다. 다른 기기로 옮길 때는 여기서 파일을 내보낸 뒤 새 기기에서 가져오세요.',
   export: '진행 상황 내보내기', import: '진행 상황 가져오기',
@@ -1601,7 +1601,7 @@ I18N.ko = {
   tS17: 'S17(스탠드)', tH17: 'H17(히트)', tDasY: 'DAS 가능', tDasN: 'DAS 불가',
   tSurY: '가능(LS)', tSurN: '불가', tDrAny: '처음 두 장이면 모두', tDr911: '9·10·11만',
   d4: '4덱', d6: '6덱(일반적)', d8: '8덱',
-  ruleNote: 'S17/H17·DAS·서렌더·더블다운 제한에 따라 판단이 바뀌는 칸이 있습니다. 이 앱의 기본 전략은 4~8덱용입니다(4~8덱 사이에서는 판단이 거의 같습니다). 덱 수는 실전 모드의 카드 슈(카드 더미) 크기에 사용됩니다. 1~2덱 테이블에서는 일부 판단이 달라지니 주의하세요. 설정 변경은 랜덤 문제·복습·전략표·실전 모드에 반영됩니다.',
+  ruleNote: 'S17/H17·DAS·서렌더·더블다운 제한에 따라 판단이 바뀌는 칸이 있습니다. 이 앱의 기본 전략은 4~8덱용입니다(4~8덱 사이에서는 판단이 거의 같습니다). 덱 수는 실전 연습의 카드 슈(카드 더미) 크기에 사용됩니다. 1~2덱 테이블에서는 일부 판단이 달라지니 주의하세요. 설정 변경은 판단 연습·복습·전략표·실전 연습에 반영됩니다.',
   next: '다음 문제 &#x2192;',
   close: '닫기',
   reviewNone: '복습할 문제가 없습니다.<br>틀린 문제는 여기에 자동으로 추가됩니다.',
@@ -1799,9 +1799,9 @@ const rules = {
 };
 
 const savedState = loadState();
-// 実践モードの成績（勝負の数・勝ち負け・判断の正解数）
+// 実戦練習の成績（勝負の数・勝ち負け・判断の正解数）
 let practiceStats = { hands:0, wins:0, losses:0, pushes:0, decisions:0, correct:0, countAsked:0, countCorrect:0 };
-let practiceCounting = !!(savedState && savedState.practiceCounting);   // カウンティング練習（実践モード）
+let practiceCounting = !!(savedState && savedState.practiceCounting);   // カウンティング練習（実戦練習）
 function mergePracticeStats(src){
   if(!src || typeof src !== 'object') return;
   Object.keys(practiceStats).forEach(k => { if(typeof src[k] === 'number' && src[k] >= 0) practiceStats[k] = Math.floor(src[k]); });
@@ -1852,14 +1852,14 @@ function setLang(lang){
   updateRulesChips();
   updateStats();
   if(currentView === 'chart') renderChart();
-  // 開いている結果の小窓・実践モードの表示も、今の言語で作り直す
+  // 開いている結果の小窓・実戦練習の表示も、今の言語で作り直す
   if(modalOverlay.classList.contains('show') && lastResultRender) lastResultRender();
   if(currentView === 'practice' && P){ pRender(); pRenderStatus(); pUpdateStats(); }
   if(pModalOverlay.classList.contains('show') && pModalShown){ if(pModalShown.all) pShowAllMisses(); else pShowMiss(pModalShown.one); }
   if(rulesModalOverlay.classList.contains('show')) updateRulesChips();
   if(cntOverlay.classList.contains('show')) cntRender();
   tsUpdateUI();
-  modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習', '복습') : L('ランダム出題', 'Random practice', 'Práctica aleatoria', '隨機練習', '랜덤 문제');
+  modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習', '복습') : L('判断練習', 'Decision drill', 'Práctica de jugadas', '判斷練習', '판단 연습');
   if(reviewEmpty.classList.contains('show')) showReviewEmpty();
 }
 document.getElementById('langSelect').addEventListener('change', (e) => setLang(e.target.value));
@@ -2359,10 +2359,10 @@ function showReviewEmpty(){
                     'Ronda de repaso terminada (' + reviewSessionCorrect + ' de ' + reviewSessionTotal + ' correctas).<br>',
                     '複習一輪結束（' + reviewSessionTotal + '題中答對' + reviewSessionCorrect + '題）。<br>', '복습 한 바퀴가 끝났습니다(' + reviewSessionTotal + '문제 중 ' + reviewSessionCorrect + '문제 정답).<br>')
       + (todayCount() > 0
-          ? L('間違えた問題が ' + todayCount() + '問あります。もう一度「復習」を開くか、ランダム出題中に数問後に出題されます。',
-              'You missed ' + todayCount() + '. Open "Review" again, or they will come back a few questions into random practice.',
-              'Fallaste ' + todayCount() + '. Abre «Repaso» de nuevo o volverán a salir unas preguntas después en la práctica aleatoria.',
-              '有' + todayCount() + '題答錯。可以再次開啟「複習」，或在隨機練習中幾題後再次出題。', '틀린 문제가 ' + todayCount() + '문제 있습니다. 「복습」을 다시 열거나, 랜덤 문제 중 몇 문제 뒤에 다시 출제됩니다.')
+          ? L('間違えた問題が ' + todayCount() + '問あります。もう一度「復習」を開くか、判断練習中に数問後に出題されます。',
+              'You missed ' + todayCount() + '. Open "Review" again, or they will come back a few questions into the decision drill.',
+              'Fallaste ' + todayCount() + '. Abre «Repaso» de nuevo o volverán a salir unas preguntas después en la práctica de jugadas.',
+              '有' + todayCount() + '題答錯。可以再次開啟「複習」，或在判斷練習中幾題後再次出題。', '틀린 문제가 ' + todayCount() + '문제 있습니다. 「복습」을 다시 열거나, 판단 연습 중 몇 문제 뒤에 다시 출제됩니다.')
           : (longPendingCount() > 0
               ? L('今日の復習は終わりです。正解した問題は、日をあけて（1日後〜）もう一度確認します。',
                   "That's all for today. Questions you got right will be checked again after a gap (from 1 day).",
@@ -2401,7 +2401,7 @@ function renderQuestion(){
     const can = multiAllowed(q);
     choiceButtons.forEach(b => { if(!can[b.dataset.action]) b.disabled = true; });
   }
-  // 実践モードと同じ見せ方: ディーラーは見せ札と伏せ札、自分のカードは少し重ねる。
+  // 実戦練習と同じ見せ方: ディーラーは見せ札と伏せ札、自分のカードは少し重ねる。
   // 合計は表示しない（実際のテーブルと同じく、自分で数える練習にするため）
   dealerCardsEl.innerHTML = cardHTML(q.dealer) + cardBackHTML();
   playerCardsEl.innerHTML = q.player.map(cardHTML).join('');
@@ -2531,7 +2531,7 @@ function showView(view){
 
 document.getElementById('btnGoPlay').addEventListener('click', () => {
   isReviewMode = false;
-  modeBadge.textContent = L('ランダム出題', 'Random practice', 'Práctica aleatoria', '隨機練習', '랜덤 문제');
+  modeBadge.textContent = L('判断練習', 'Decision drill', 'Práctica de jugadas', '判斷練習', '판단 연습');
   showView('play');
   nextQuestion();
 });
@@ -2728,7 +2728,7 @@ document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeRulesM
 document.querySelectorAll('.toggle-btn').forEach(b => b.addEventListener('click', updateRulesChips));
 document.getElementById('deckSelect').addEventListener('change', updateRulesChips);
 
-// ---------- 実践モード（1回の勝負を最後までプレイする） ----------
+// ---------- 実戦練習（1回の勝負を最後までプレイする） ----------
 // ・カードは毎回ランダムに引く（4〜8デッキに近い確率）。チップ・賭け金は扱わず、勝ち負けの回数だけを記録する
 // ・判断のたびに基本戦略と照らし合わせ、間違えたらその場で正解を見せる。勝負は自分が選んだ手のまま続ける（間違えた結果どうなるかも分かるように）
 // ・ディーラーは表向きのカードがA・10のとき、伏せ札でブラックジャックかどうかを先に確認する（ピーク）。インシュランスは扱わない
@@ -2744,7 +2744,7 @@ let pBusy = false;     // カードを配っている途中・小窓を表示中
 let pToken = 0;
 let pModalShown = null;   // 開いている振り返りの小窓（言語を変えたときに作り直すため）        // 画面を離れたら、進行中のディーラーの処理を止めるための番号
 
-// 実践モードの山札（シュー）: 設定したデッキ数のカードを混ぜ、配ったカードは減らす。残りが約1/4になったら次の勝負の前に混ぜ直す
+// 実戦練習の山札（シュー）: 設定したデッキ数のカードを混ぜ、配ったカードは減らす。残りが約1/4になったら次の勝負の前に混ぜ直す
 const SHOE = { cards: [], total: 0, decks: 0, running: 0, lastCount: 0, round: [] };
 function hiLo(c){ const v = c.value; return v >= 2 && v <= 6 ? 1 : (v >= 10 || c.rank === 'A') ? -1 : 0; }
 function shoeNew(){
@@ -2950,7 +2950,7 @@ function pAct(action){
   pUpdateStats();
 }
 
-// 間違えた判断を、ランダム出題・復習と同じ復習リストに入れる
+// 間違えた判断を、判断練習・復習と同じ復習リストに入れる
 // 3枚以上の手・スプリット後の手も、その手札のまま入れる（合計を数える練習にもなるように）。
 // その場合、復習問題でもその場面で選べない行動は押せず、正解も同じ条件で判定する
 function pAddToReview(hand, correct){
@@ -3007,7 +3007,7 @@ function pLogDecision(hand, action, correct, ok, note){
 }
 // 記録から、今の言語で文章を作る
 function pMissCards(m){ return m.hc.map(c => c.rank).join(L('・', '-', '-', '・', '-')); }
-// ランダム出題の結果と同じ形（あなた: ハード 12（10・2） ／ ディーラー: 6）
+// 判断練習の結果と同じ形（あなた: ハード 12（10・2） ／ ディーラー: 6）
 function pMissHand(m){
   const t = handValue(m.hc);
   const label = m.can.split ? L('ペア', 'Pair', 'Pareja', '對子', '페어')
