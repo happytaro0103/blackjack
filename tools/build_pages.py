@@ -1,23 +1,27 @@
-"""6言語（ja / en / zh-Hans / zh-Hant / ko / es）× 10ページの静的ページを生成する。
+"""6言語（ja / en / zh-Hans / zh-Hant / ko / es）× 14ページの静的ページを生成する。
 使い方: python3 tools/build_pages.py（リポジトリのどこからでも実行可）
 本文は tools/ の content_ja_en.json（日本語・英語）、es_content.py、zh_content.py（繁体字）、ko_content.py を編集する。
+「さらに学ぶ」の記事（カウンティング入門・用語集・よくある間違い）は extra_content.py に6言語分まとめてある。
 簡体字中国語（zh-Hans）は、繁体字中国語の文章を t2s.py で変換して作る。
 """
 import sys, os, json, html, datetime
 NS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(NS)
 sys.path.insert(0, NS)
-import es_content, zh_content, ko_content, chart_page
+import es_content, zh_content, ko_content, chart_page, extra_content
 from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "32"
+CSS_VER = "33"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
 TODAY = datetime.date.today().isoformat()   # サイトマップ・構造化データの更新日は生成した日
 CHART = "strategy-chart.html"   # 基本戦略表（ハード・ソフト・ペアの表を1ページに）
-PAGES = ARTICLES + [HUB, CHART, HOWTO, "privacy-policy.html", "contact.html"]
+# 6記事の続きとして読む「さらに学ぶ」の記事（攻略ガイドの目次ページの下側に並べる）。公開日は記事ごとに持つ
+EXTRA = ["card-counting.html", "glossary.html", "myths.html"]
+PUBLISHED = {f: "2026-12-01" for f in EXTRA}
+PAGES = ARTICLES + [HUB, CHART] + EXTRA + [HOWTO, "privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"]   # 言語の選択肢の並び順
 
 LANG = {
@@ -48,6 +52,9 @@ content = json.load(open(os.path.join(NS, "content_ja_en.json")))
 content["es"] = {k: list(v) for k, v in es_content.C.items()}
 content["zh-Hant"] = {k: list(v) for k, v in zh_content.C.items()}
 content["ko"] = {k: list(v) for k, v in ko_content.C.items()}
+for _l, _pages in extra_content.E.items():
+    for _f, _v in _pages.items():
+        content[_l][_f] = list(_v)
 for lang in ("ja", "en"):
     # 移転後はお問い合わせ先も blackjack-trainer リポジトリの Issues
     content[lang]["contact.html"][2] = content[lang]["contact.html"][2].replace(
@@ -93,6 +100,8 @@ def _hans(v):
 LANG["zh-Hans"] = _hans(LANG["zh-Hant"])
 LANG["zh-Hans"].update(dir="zh-hans/", locale="zh_CN", name="简体中文")
 HUB_TEXT["zh-Hans"] = _hans(HUB_TEXT["zh-Hant"])
+HUB_MORE = dict(extra_content.HUB_MORE)
+HUB_MORE["zh-Hans"] = _hans(HUB_MORE["zh-Hant"])
 content["zh-Hans"] = {k: [to_hans(x).replace("lang=zh-Hant", "lang=zh-Hans") for x in v] for k, v in content["zh-Hant"].items()}
 for lang in ORDER:
     h = HUB_TEXT[lang]
@@ -101,8 +110,14 @@ for lang in ORDER:
         f'<span class="gi-title">{content[lang][f][0]}</span><span class="gi-desc">{h["items"][i]}</span></span></a></li>'
         for i, f in enumerate(ARTICLES))
     ct = chart_page.T[lang]
+    m = HUB_MORE[lang]
+    more = "".join(
+        f'<li><a href="./{f}"><span class="gi-body">'
+        f'<span class="gi-title">{content[lang][f][0]}</span><span class="gi-desc">{m["items"][f]}</span></span></a></li>'
+        for f in EXTRA)
     content[lang][HUB] = [h["title"], h["desc"], f'<p class="lead">{h["intro"]}</p>\n<ol class="guide-index">{lis}</ol>'
-                          f'\n<a class="next-card" href="./{CHART}"><span class="next-title">{ct["badge"]} →</span></a>']
+                          f'\n<a class="next-card" href="./{CHART}"><span class="next-title">{ct["badge"]} →</span></a>'
+                          f'\n<h2>{m["heading"]}</h2>\n<ol class="guide-index guide-more">{more}</ol>']
     # 基本戦略表のページ
     _up = "./" if LANG[lang]["dir"] == "" else "../"
     content[lang][CHART] = [ct["title"], ct["desc"], chart_page.body(lang, _up if lang == "ja" else _up + "?lang=" + lang)]
@@ -177,6 +192,11 @@ def page(lang, fn):
                       f'<span class="next-title">{content[lang][nf][0]} →</span></a>')
         else:
             after += f'\n<a class="next-card" href="{trainer_rel(lang)}"><span class="next-title">{L["finish"]}</span></a>'
+    if fn in EXTRA:
+        m = HUB_MORE[lang]
+        others = "".join(f'<li><a href="./{f}">{content[lang][f][0]}</a></li>' for f in EXTRA if f != fn)
+        after += (f'\n<h2>{m["heading"]}</h2>\n<ul class="more-list">{others}</ul>'
+                  f'\n<a class="next-card" href="./{HUB}"><span class="next-title">{L["index"]}</span></a>')
     # 表を載せている記事: 読んでいる人の設定が記事の前提と違うときだけ、表の上に案内を出す
     NOTICE_KIND = {"hard-hands.html": "hard", "soft-hands.html": "soft", "pairs.html": "pair"}
     notice_script = ""
@@ -204,10 +224,10 @@ def page(lang, fn):
     crumbs.append((title, url))
     graph = [{"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}]
-    if fn in ARTICLES or fn in (CHART, HOWTO):
+    if fn in ARTICLES or fn in EXTRA or fn in (CHART, HOWTO):
         person = {"@type": "Person", "name": "happytaro0103", "url": "https://github.com/happytaro0103"}
         graph.append({"@type": "Article", "headline": title, "description": desc, "inLanguage": lang, "url": url,
-                      "mainEntityOfPage": url, "image": BASE + "icon-512.png", "datePublished": "2026-07-11",
+                      "mainEntityOfPage": url, "image": BASE + "icon-512.png", "datePublished": PUBLISHED.get(fn, "2026-07-11"),
                       "dateModified": TODAY, "author": person, "publisher": person})
     elif fn == HUB:
         graph.append({"@type": "CollectionPage", "name": title, "description": desc, "inLanguage": lang, "url": url})
