@@ -225,3 +225,6 @@ main p.chart-link a::after{ content:" ›" !important; white-space:pre; }
 /* 太字は見出し・表のマス・用語集の用語・強調語だけ。ほかは普通の太さ */
 header.site .site-title, header.site .back-btn, header.site .mode-badge, details.series .series-title, details.series li.current span,
 ol.guide-index .gi-title, ol.guide-index .gi-num, .next-card .next-title, th, .bs-sr{ font-weight:400 !important; }
+
+/* 見出しは白（アプリと同じ） */
+main h1, main h2, main h3, dl.glossary dt, details.series .series-title{ color:#fff; }

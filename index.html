@@ -1371,6 +1371,23 @@ footer .footer-links a:not(:first-child) {
   .data-card .menu-backup-row{ margin:2px 0 12px; }
   .data-card .data-del-row{ border-top:1px solid var(--border); }
   .rule-label.danger{ color:#f08a86; cursor:pointer; }
+  /* ===== 文字の大きさ・色のルール =====
+     本文 0.85rem（白）／補足 0.75rem（灰色）／ボタン 0.9rem／見出し 1rem（白）／押せる文字は緑 */
+  /* B: 設定画面をほかの画面と同じ大きさに */
+  .rule-label, .data-card .rule-label{ font-size:0.85rem !important; }
+  .toggle-btn, .cnt-btn, .deck-select{ font-size:0.8rem !important; }
+  .rule-note, .rules-panel-page p.rule-note{ font-size:calc(0.75rem * var(--ts)) !important; }
+  /* C: 色 */
+  .chart-title{ color:#fff; }
+  .p-why{ color:var(--link) !important; border-color:var(--link) !important; }
+  .tut-lead{ color:#fff; }
+  .menu-btn-sub{ color:var(--muted) !important; opacity:1 !important; }
+  /* D: 文字のリンクは同じ大きさ、入門の見出しは記事の見出しと同じ大きさ */
+  #menuView > .info-link, .guide-read, .chart-guide-link, .tut-guide, .tut-back{ font-size:calc(0.85rem * var(--ts)) !important; }
+  .tut-h{ font-size:1rem !important; }
+  /* 設定の行: 項目名とスイッチが1行に入らず2行になっても、スイッチは右端にそろえる */
+  .rule-row > .toggle-group, .rule-row > .ts-control, .rule-row > .deck-select{ margin-left:auto; }
+  #rulesSheetBody .settings-defaults{ margin:12px 0 2px; }
 </style>
 </head>
 <body>
@@ -1601,7 +1618,7 @@ footer .footer-links a:not(:first-child) {
           <button type="button" class="ts-step" data-ts="1" data-i18n-label="tsLarge" aria-label="文字を大きく">A<span aria-hidden="true">+</span></button>
         </div>
       </div>
-      <p class="rule-note" data-i18n="tsNote">文章（解説・結果の説明・振り返りなど）は選んだ大きさに、ボタンや見出しなどは画面に収まる範囲で大きくなります（カードの数字・マークは変わりません）。攻略ガイドなどの解説ページにも同じ大きさが使われます。</p>
+      <p class="rule-note" data-i18n="tsNote">解説・説明・問題文などの文章が、選んだ大きさになります（ボタンや見出しの大きさは変わりません）。攻略ガイドなどの解説ページにも同じ大きさが使われます。</p>
       <div class="rule-row tot-row">
         <span class="rule-label" id="totLabel">手札の合計を表示</span>
         <div class="toggle-group cnt-group">
@@ -1625,7 +1642,8 @@ footer .footer-links a:not(:first-child) {
       <p class="rule-note" data-i18n="cntNote">実戦練習では、設定したデッキ数の山札からカードを配り、残りが約4分の1になったら混ぜ直します。オンにすると、勝負の終わりにハイ・ロー法のランニングカウント（2〜6は+1、7〜9は0、10・絵札・Aは−1を、混ぜ直してから出たカード全部で足した数）を答える練習ができます。判断の正解は基本戦略のままです。</p>
     </div>
 
-    <div class="settings-defaults"><span class="menu-reset" id="resetSettingsBtn" role="button" tabindex="0">設定を初期値に戻す</span></div>
+    <div id="defaultsHome"></div>
+    <div class="settings-defaults" id="defaultsRow"><span class="menu-reset" id="resetSettingsBtn" role="button" tabindex="0">設定を初期値に戻す</span></div>
 
     <div class="settings-title" data-i18n="dataTitle">学習記録</div>
     <div class="settings-card data-card">
@@ -1791,7 +1809,7 @@ I18N.en = {
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Learning records',
   cntTitle: 'Full-hand drill', cntLabel: 'Card counting practice', cntOn: 'On', cntOff: 'Off', pShoe: 'Shoe', cntNote: 'In the full-hand drill, cards are dealt from a shoe with the number of decks you set, and it is reshuffled when about a quarter is left. Turn this on to practice the Hi-Lo running count at the end of each hand (2–6 count +1, 7–9 count 0, 10s, face cards and Aces count −1, added up over every card since the shuffle). The correct plays are still basic strategy.',
-  dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Text such as explanations, results and reviews uses the size you choose; buttons and headings grow as far as the screen allows (card numbers and suits stay the same). The strategy guide pages use the same size.',
+  dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Explanations, descriptions and questions use the size you choose (buttons and headings stay the same). The guide pages use the same size.',
   dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
   export: 'Export learning records', import: 'Import learning records',
   reset: 'Delete learning records',
@@ -1826,7 +1844,7 @@ I18N.es = {
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
   rulesTitle: 'Reglas de la casa', dataTitle: 'Registro de aprendizaje',
   cntTitle: 'Práctica de partida', cntLabel: 'Práctica de conteo de cartas', cntOn: 'Sí', cntOff: 'No', pShoe: 'Sabot', cntNote: 'En la práctica de partida, las cartas salen de un sabot con el número de barajas elegido, y se baraja de nuevo cuando queda alrededor de una cuarta parte. Actívalo para practicar el conteo corrido Hi-Lo al final de cada mano (2–6 suman +1, 7–9 suman 0, los 10, figuras y Ases suman −1, contando todas las cartas desde que se barajó). Las jugadas correctas siguen siendo la estrategia básica.',
-  dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Los textos como explicaciones, resultados y repasos usan el tamaño elegido; los botones y títulos crecen hasta donde cabe la pantalla (los números y palos de las cartas no cambian). Las páginas de la guía usan el mismo tamaño.',
+  dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Las explicaciones, descripciones y preguntas usan el tamaño que elijas (los botones y títulos no cambian). Las páginas de la guía usan el mismo tamaño.',
   dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
   export: 'Exportar registro', import: 'Importar registro',
   reset: 'Borrar el registro de aprendizaje',
@@ -1861,7 +1879,7 @@ I18N['zh-Hant'] = {
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
   rulesTitle: '賭場規則', dataTitle: '學習紀錄',
   cntTitle: '實戰練習', cntLabel: '算牌練習', cntOn: '開', cntOff: '關', pShoe: '牌靴', cntNote: '實戰練習會從設定副數的牌靴發牌，剩下約四分之一時重新洗牌。開啟後，每局結束時可以練習回答Hi-Lo法的流水數（2–6為+1、7–9為0、10、人頭牌與A為−1，把洗牌後出現的所有牌加總）。判斷的正確答案仍是基本策略。',
-  dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '說明、結果與回顧等文字會使用所選大小；按鈕與標題會在畫面容得下的範圍內放大（牌上的數字與花色不變）。策略指南等頁面也會使用相同大小。',
+  dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '說明、解說與題目等文字會使用所選大小（按鈕與標題大小不變）。策略指南等頁面也會使用相同大小。',
   dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
   export: '匯出學習紀錄', import: '匯入學習紀錄',
   reset: '刪除學習紀錄',
@@ -1896,7 +1914,7 @@ I18N.ko = {
   mRules: '설정', mRulesSub: '하우스 룰·백업·초기화',
   rulesTitle: '하우스 룰', dataTitle: '학습 기록',
   cntTitle: '실전 연습', cntLabel: '카드 카운팅 연습', cntOn: '켜기', cntOff: '끄기', pShoe: '슈', cntNote: '실전 연습에서는 설정한 덱 수의 카드 슈에서 카드를 나누어 주고, 남은 카드가 약 4분의 1이 되면 다시 섞습니다. 켜면 판이 끝날 때 하이로우(Hi-Lo) 방식의 러닝 카운트(2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1을, 섞은 뒤 나온 모든 카드에 대해 더한 값)를 답하는 연습을 할 수 있습니다. 판단의 정답은 기본 전략 그대로입니다.',
-  dispTitle: '표시', tsLabel: '글자 크기', tsSmall: '글자 작게', tsLarge: '글자 크게', tsNote: '해설·결과 설명·되돌아보기 같은 문장은 선택한 크기로, 버튼과 제목 등은 화면에 들어가는 범위에서 커집니다(카드의 숫자와 무늬는 바뀌지 않습니다). 공략 가이드 등의 해설 페이지에도 같은 크기가 적용됩니다.',
+  dispTitle: '표시', tsLabel: '글자 크기', tsSmall: '글자 작게', tsLarge: '글자 크게', tsNote: '해설·설명·문제 등의 문장이 선택한 크기로 표시됩니다(버튼과 제목의 크기는 바뀌지 않습니다). 공략 가이드 등의 해설 페이지에도 같은 크기가 적용됩니다.',
   dataNote: '성적과 복습 목록은 이 기기의 브라우저에 저장됩니다. 다른 기기로 옮길 때는 여기서 파일을 내보낸 뒤 새 기기에서 가져오세요.',
   export: '학습 기록 내보내기', import: '학습 기록 가져오기',
   reset: '학습 기록 삭제',
@@ -2858,14 +2876,17 @@ document.getElementById('resetStatsBtn').addEventListener('click', () => {
 // 設定を初期値に戻す: ハウスルール・文字の大きさ・手札の合計・カウンティング練習・入門の案内（学習記録と言語は残す）
 document.getElementById('resetSettingsBtn').addEventListener('click', () => {
   if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カウンティング練習・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, counting practice and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la práctica de conteo y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、算牌練習與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 카운팅 연습·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
-  if(storageOK){ try{
-    const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    delete st.rules; delete st.showTotals; delete st.practiceCounting;
-    if(st.tutorial){ st.tutorial.dismissed = false; st.tutorial.resumeOff = false; }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
-    localStorage.removeItem('bjTextScale');
-  }catch(e){} }
-  location.reload();
+  Object.assign(rules, { soft17:'S17', das:'yes', surrender:'no', doubleRestriction:'any', decks:6 });
+  showTotals = false; practiceCounting = false;
+  tutState.dismissed = false; tutState.resumeOff = false;
+  document.documentElement.style.setProperty('--ts', 1);
+  try{ localStorage.setItem('bjTextScale', 1); }catch(e){}
+  saveState();
+  refreshToggleUI(); totUpdateUI(); cntUpdateUI(); tsUpdateUI(); updateSurrenderVisibility(); updateRulesChips();
+  if(currentView === 'chart') renderChart();
+  if(currentView === 'practice' && P){ pRender(); pUpdateButtons(); }
+  if(currentView === 'play' && currentItem && currentItem.question) playerTotalEl.textContent = '';
+  if(typeof fitSoon === 'function') fitSoon();
 });
 document.getElementById('resetSettingsBtn').addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.currentTarget.click(); } });
 function resetTexts(){
@@ -3104,6 +3125,7 @@ function openRulesModal(){
   const cnt = currentView === 'practice';   // カウンティング練習は実戦練習の画面で開いたときだけ
   document.getElementById('sheetSecCnt').classList.toggle('is-hidden', !cnt);
   if(cnt) document.getElementById('sheetCnt').appendChild(document.getElementById('cntCard'));
+  document.getElementById('rulesSheetBody').appendChild(document.getElementById('defaultsRow'));
   document.getElementById('rulesSheetBody').scrollTop = 0;
   rulesModalOverlay.classList.add('show');
 }
@@ -3112,6 +3134,7 @@ function closeRulesModal(){
   document.getElementById('rulesHome').after(rulesBlock);              // 設定画面の元の場所へ戻す
   document.getElementById('dispHome').after(document.getElementById('dispCard'));
   document.getElementById('cntHome').after(document.getElementById('cntCard'));
+  document.getElementById('defaultsHome').after(document.getElementById('defaultsRow'));
   rulesModalOverlay.classList.remove('show');
   if(currentView === 'chart') renderChart();
   if(currentView === 'practice') pUpdateButtons();
