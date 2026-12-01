@@ -1408,6 +1408,14 @@ footer .footer-links a:not(:first-child) {
      幅340px以下（初代iPhone SE など）は見出しが折り返すため、表のマスだけ元の大きさのままにする */
   .chart-legend span, .chart-legend .swatch, .chart-result .cr-hint{ font-size:0.75rem !important; }
   .chart-result a{ text-decoration:none !important; }
+  /* 入門: 補足 0.75rem / 本文 0.85rem / ボタン・項目名 0.9rem / 見出し 1rem の4段階にそろえる（読む文章は文字サイズ設定に合わせて拡大） */
+  .tut-lesson small, .tut-lesson .st{ font-size:0.75rem !important; }
+  .tut-lesson b{ font-size:0.9rem !important; }
+  .tut-lead, .tut-card p, .tut-card li, .tut-card dd{ font-size:calc(0.85rem * var(--ts)) !important; }
+  .tut-dl dt, .tut-eq{ font-size:calc(0.9rem * var(--ts)) !important; }
+  /* 答えたあとの解説（判断練習・実戦練習と共通） */
+  .modal-hand{ font-size:calc(0.75rem * var(--ts)) !important; }
+  .modal-explain{ font-size:calc(0.85rem * var(--ts)) !important; }
   @media (min-width:341px){ #chartView table.chart-table th, #chartView table.chart-table td{ font-size:0.75rem !important; }
     #chartView table.chart-table td.cross{ font-size:calc(0.75rem * 1.15) !important; } }
   /* 縦画面: 余った高さは手札の上と間に回し、結果の行はボタンのすぐ上に置く */
