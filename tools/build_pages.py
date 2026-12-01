@@ -12,7 +12,7 @@ import es_content, zh_content, ko_content, chart_page, extra_content
 from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "36"
+CSS_VER = "37"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
