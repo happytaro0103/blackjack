@@ -12,7 +12,9 @@ import es_content, zh_content, ko_content, chart_page, extra_content
 from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "38"
+CSS_VER = "39"
+# トレーナーの歯車アイコン（index.html の .gear-ico と同じ形）
+GEAR_SVG = '<svg class="gear-inline" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
@@ -25,8 +27,8 @@ PAGES = ARTICLES + [HUB, CHART] + EXTRA + [HOWTO, "privacy-policy.html", "contac
 ORDER = ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"]   # 言語の選択肢の並び順
 
 LANG = {
-  "ja": dict(dir="", locale="ja_JP", name="日本語", notice=dict(text="あなたの設定（{rules}）では、この記事の表と判断が異なるマスがあります。", link="トレーナーの戦略表で確認する", sep="・", h17="H17", ls="サレンダーあり", dr="ダブルダウンは9・10・11のみ", nodas="DASなし", h17ls="H17かつサレンダーあり"), menu="メニュー", tsSmall="文字を小さく", tsLarge="文字を大きく", tsGroup="文字の大きさ", howto="使い方", toguide="基本戦略を学ぶなら攻略ガイドへ", short="ブラックジャック基本戦略トレーナー",
-             site="ブラックジャック基本戦略トレーナー", cta="トレーナーで練習する", series="攻略ガイド（全6記事）", index="攻略ガイドの目次", next="次に読む", chart="現在のハウスルールの戦略表をトレーナーで見る", finish="全6記事を読み終えました。トレーナーで練習しましょう",
+  "ja": dict(dir="", locale="ja_JP", name="日本語", notice=dict(text="あなたの設定（{rules}）では、この記事の表と判断が異なるマスがあります。", link="トレーナーの基本戦略表で確認する", sep="・", h17="H17", ls="サレンダーあり", dr="ダブルダウンは9・10・11のみ", nodas="DASなし", h17ls="H17かつサレンダーあり"), menu="メニュー", tsSmall="文字を小さく", tsLarge="文字を大きく", tsGroup="文字の大きさ", howto="使い方", toguide="基本戦略を学ぶなら攻略ガイドへ", short="ブラックジャック基本戦略トレーナー",
+             site="ブラックジャック基本戦略トレーナー", cta="トレーナーで練習する", series="攻略ガイド（全6記事）", index="攻略ガイドの目次", next="次に読む", chart="現在のハウスルールの基本戦略表をトレーナーで見る", finish="全6記事を読み終えました。トレーナーで練習しましょう",
              foot=dict(trainer="トレーナー", guide="攻略ガイド", privacy="プライバシーポリシー", contact="お問い合わせ"),
              disc="当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。基本戦略は勝利を保証するものではなく、当サイトの情報を利用した結果について一切の責任を負いません。"),
   "en": dict(dir="en/", locale="en_US", name="English", notice=dict(text="With your settings ({rules}), some decisions differ from the tables in this article.", link="Check the strategy chart in the trainer", sep=", ", h17="H17", ls="surrender", dr="double on 9-11 only", nodas="no DAS", h17ls="H17 with surrender"), menu="Menu", tsSmall="Smaller text", tsLarge="Larger text", tsGroup="Text size", howto="How to use", toguide="Learn basic strategy in the Strategy Guide", short="Blackjack Trainer",
@@ -37,12 +39,12 @@ LANG = {
              site="Entrenador de estrategia básica de blackjack", cta="Practicar con el entrenador", series="Guía de estrategia (6 artículos)", index="Índice de la guía", next="Siguiente lectura", chart="Ver la tabla con tus reglas en el entrenador", finish="Has terminado los 6 artículos. Practica con el entrenador",
              foot=dict(trainer="Entrenador", guide="Guía de estrategia", privacy="Política de privacidad", contact="Contacto"),
              disc="Este sitio es solo para aprendizaje y entretenimiento. No fomenta las apuestas con dinero real. La estrategia básica no garantiza ganar y no nos hacemos responsables de ningún resultado derivado del uso de la información de este sitio."),
-  "zh-Hant": dict(dir="zh-hant/", locale="zh_TW", name="繁體中文", notice=dict(text="在你的設定（{rules}）下，有些判斷與本文的表格不同。", link="在訓練器查看策略表", sep="、", h17="H17", ls="可投降", dr="僅9-11可加倍", nodas="不可DAS", h17ls="H17且可投降"), menu="選單", tsSmall="縮小文字", tsLarge="放大文字", tsGroup="文字大小", howto="使用方法", toguide="想學習基本策略，請看策略指南", short="21點基本策略訓練器",
-             site="21點基本策略訓練器", cta="用訓練器練習", series="策略指南（共6篇）", index="指南目錄", next="下一篇", chart="在訓練器查看符合目前規則的策略表", finish="6篇全部讀完了，用訓練器練習吧",
+  "zh-Hant": dict(dir="zh-hant/", locale="zh_TW", name="繁體中文", notice=dict(text="在你的設定（{rules}）下，有些判斷與本文的表格不同。", link="在訓練器查看基本策略表", sep="、", h17="H17", ls="可投降", dr="僅9-11可加倍", nodas="不可DAS", h17ls="H17且可投降"), menu="選單", tsSmall="縮小文字", tsLarge="放大文字", tsGroup="文字大小", howto="使用方法", toguide="想學習基本策略，請看策略指南", short="21點基本策略訓練器",
+             site="21點基本策略訓練器", cta="用訓練器練習", series="策略指南（共6篇）", index="指南目錄", next="下一篇", chart="在訓練器查看符合目前規則的基本策略表", finish="6篇全部讀完了，用訓練器練習吧",
              foot=dict(trainer="訓練器", guide="策略指南", privacy="隱私權政策", contact="聯絡我們"),
              disc="本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。基本策略並不保證獲勝，對於使用本網站資訊所產生的任何結果，本網站概不負責。"),
-  "ko": dict(dir="ko/", locale="ko_KR", name="한국어", notice=dict(text="현재 설정({rules})에서는 이 글의 표와 판단이 다른 칸이 있습니다.", link="트레이너의 전략표에서 확인하기", sep=", ", h17="H17", ls="서렌더 가능", dr="더블다운은 9·10·11만", nodas="DAS 불가", h17ls="H17이고 서렌더 가능"), menu="메뉴", tsSmall="글자 작게", tsLarge="글자 크게", tsGroup="글자 크기", howto="사용 방법", toguide="기본 전략을 배우려면 공략 가이드로", short="블랙잭 트레이너",
-             site="블랙잭 기본 전략 트레이너", cta="트레이너로 연습하기", series="공략 가이드 (전 6편)", index="공략 가이드 목차", next="다음에 읽기", chart="현재 하우스 룰의 전략표를 트레이너에서 보기", finish="6편을 모두 읽었습니다. 트레이너로 연습해 보세요",
+  "ko": dict(dir="ko/", locale="ko_KR", name="한국어", notice=dict(text="현재 설정({rules})에서는 이 글의 표와 판단이 다른 칸이 있습니다.", link="트레이너의 기본 전략표에서 확인하기", sep=", ", h17="H17", ls="서렌더 가능", dr="더블다운은 9·10·11만", nodas="DAS 불가", h17ls="H17이고 서렌더 가능"), menu="메뉴", tsSmall="글자 작게", tsLarge="글자 크게", tsGroup="글자 크기", howto="사용 방법", toguide="기본 전략을 배우려면 공략 가이드로", short="블랙잭 트레이너",
+             site="블랙잭 기본 전략 트레이너", cta="트레이너로 연습하기", series="공략 가이드 (전 6편)", index="공략 가이드 목차", next="다음에 읽기", chart="현재 하우스 룰의 기본 전략표를 트레이너에서 보기", finish="6편을 모두 읽었습니다. 트레이너로 연습해 보세요",
              foot=dict(trainer="트레이너", guide="공략 가이드", privacy="개인정보 처리방침", contact="문의"),
              disc="이 사이트는 학습·오락 목적의 정보 사이트입니다. 실제 돈을 거는 도박을 권장하지 않습니다. 기본 전략은 승리를 보장하지 않으며, 이 사이트의 정보를 이용한 결과에 대해 일절 책임지지 않습니다."),
 }
@@ -309,7 +311,8 @@ for lang in ORDER:
     d = os.path.join(REPO, LANG[lang]["dir"])
     os.makedirs(d, exist_ok=True)
     for fn in PAGES:
-        open(os.path.join(d, fn), "w").write(page(lang, fn))
+        # 本文中の歯車の絵文字「⚙」は、トレーナーの歯車アイコンと同じ線画の SVG に置き換える
+        open(os.path.join(d, fn), "w").write(page(lang, fn).replace("\u2699", GEAR_SVG))
 
 # ---- sitemap ----
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',

@@ -347,6 +347,6 @@ C["how-to-use.html"] = ('Cómo usar el entrenador', 'Cómo usar el Entrenador de
 <p>«Tabla de estrategia» en el menú muestra en cualquier momento la tabla completa para tus reglas actuales. Toca una casilla para ver el porqué.</p>
 
 <h2>Reglas de la casa y guardado del progreso</h2>
-<p>Cambia las reglas de la casa (S17/H17, DAS, restricción para doblar, rendición) con el botón ⚙ de la parte superior de la práctica y de la tabla, o en la pantalla de Ajustes, y las respuestas y la tabla se ajustan.</p>
+<p>Cambia las reglas de la casa (S17/H17, DAS, restricción para doblar, rendición) con el botón ⚙ de la parte superior de la Práctica de jugadas, la Práctica de partida y la Tabla de estrategia, o en la pantalla de Ajustes, y las respuestas y la tabla se ajustan.</p>
 <p>El progreso se guarda en tu navegador y puedes llevarlo a otro dispositivo con exportar e importar en la pantalla de Ajustes.</p>
 """)
