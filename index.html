@@ -1385,6 +1385,9 @@ footer .footer-links a:not(:first-child) {
   /* D: 文字のリンクは同じ大きさ、入門の見出しは記事の見出しと同じ大きさ */
   #menuView > .info-link, .guide-read, .chart-guide-link, .tut-guide, .tut-back{ font-size:calc(0.85rem * var(--ts)) !important; }
   .tut-h{ font-size:1rem !important; }
+  /* 設定の行: 項目名とスイッチが1行に入らず2行になっても、スイッチは右端にそろえる */
+  .rule-row > .toggle-group, .rule-row > .ts-control, .rule-row > .deck-select{ margin-left:auto; }
+  #rulesSheetBody .settings-defaults{ margin:12px 0 2px; }
 </style>
 </head>
 <body>
@@ -1639,7 +1642,8 @@ footer .footer-links a:not(:first-child) {
       <p class="rule-note" data-i18n="cntNote">実戦練習では、設定したデッキ数の山札からカードを配り、残りが約4分の1になったら混ぜ直します。オンにすると、勝負の終わりにハイ・ロー法のランニングカウント（2〜6は+1、7〜9は0、10・絵札・Aは−1を、混ぜ直してから出たカード全部で足した数）を答える練習ができます。判断の正解は基本戦略のままです。</p>
     </div>
 
-    <div class="settings-defaults"><span class="menu-reset" id="resetSettingsBtn" role="button" tabindex="0">設定を初期値に戻す</span></div>
+    <div id="defaultsHome"></div>
+    <div class="settings-defaults" id="defaultsRow"><span class="menu-reset" id="resetSettingsBtn" role="button" tabindex="0">設定を初期値に戻す</span></div>
 
     <div class="settings-title" data-i18n="dataTitle">学習記録</div>
     <div class="settings-card data-card">
@@ -2872,14 +2876,17 @@ document.getElementById('resetStatsBtn').addEventListener('click', () => {
 // 設定を初期値に戻す: ハウスルール・文字の大きさ・手札の合計・カウンティング練習・入門の案内（学習記録と言語は残す）
 document.getElementById('resetSettingsBtn').addEventListener('click', () => {
   if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カウンティング練習・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, counting practice and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la práctica de conteo y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、算牌練習與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 카운팅 연습·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
-  if(storageOK){ try{
-    const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    delete st.rules; delete st.showTotals; delete st.practiceCounting;
-    if(st.tutorial){ st.tutorial.dismissed = false; st.tutorial.resumeOff = false; }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
-    localStorage.removeItem('bjTextScale');
-  }catch(e){} }
-  location.reload();
+  Object.assign(rules, { soft17:'S17', das:'yes', surrender:'no', doubleRestriction:'any', decks:6 });
+  showTotals = false; practiceCounting = false;
+  tutState.dismissed = false; tutState.resumeOff = false;
+  document.documentElement.style.setProperty('--ts', 1);
+  try{ localStorage.setItem('bjTextScale', 1); }catch(e){}
+  saveState();
+  refreshToggleUI(); totUpdateUI(); cntUpdateUI(); tsUpdateUI(); updateSurrenderVisibility(); updateRulesChips();
+  if(currentView === 'chart') renderChart();
+  if(currentView === 'practice' && P){ pRender(); pUpdateButtons(); }
+  if(currentView === 'play' && currentItem && currentItem.question) playerTotalEl.textContent = '';
+  if(typeof fitSoon === 'function') fitSoon();
 });
 document.getElementById('resetSettingsBtn').addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.currentTarget.click(); } });
 function resetTexts(){
@@ -3118,6 +3125,7 @@ function openRulesModal(){
   const cnt = currentView === 'practice';   // カウンティング練習は実戦練習の画面で開いたときだけ
   document.getElementById('sheetSecCnt').classList.toggle('is-hidden', !cnt);
   if(cnt) document.getElementById('sheetCnt').appendChild(document.getElementById('cntCard'));
+  document.getElementById('rulesSheetBody').appendChild(document.getElementById('defaultsRow'));
   document.getElementById('rulesSheetBody').scrollTop = 0;
   rulesModalOverlay.classList.add('show');
 }
@@ -3126,6 +3134,7 @@ function closeRulesModal(){
   document.getElementById('rulesHome').after(rulesBlock);              // 設定画面の元の場所へ戻す
   document.getElementById('dispHome').after(document.getElementById('dispCard'));
   document.getElementById('cntHome').after(document.getElementById('cntCard'));
+  document.getElementById('defaultsHome').after(document.getElementById('defaultsRow'));
   rulesModalOverlay.classList.remove('show');
   if(currentView === 'chart') renderChart();
   if(currentView === 'practice') pUpdateButtons();
