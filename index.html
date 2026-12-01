@@ -1201,8 +1201,11 @@ footer .footer-links a:not(:first-child) {
   /* 入門の問題: 判断練習と同じカードの枠・回答ボタン。回答ボタンはいつも画面の下の同じ場所 */
   .tut-body.quiz{ max-width:none; flex:1; min-height:0; padding:0; gap:4px; }
   .tut-qstats{ justify-content:center; }
+  /* 入門の問題（縦向き）: 問題文とボタンは下に固定し（問題ごとにボタンの位置を変えない）、残りの場所に手札を置く。
+     手札が2つなら上下に均等に（判断練習と同じような間隔）、1つなら真ん中に */
   #tutView .table-area.tut-quiz{ justify-content:flex-start; }
-  #tutView .table-area.tut-quiz > .question-text{ margin-top:auto; }
+  #tutView .table-area.tut-quiz > .hand{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; justify-content:center; }
+  #tutView .table-area.tut-quiz > .question-text{ flex:var(--tq-grow,0.5) 1 0; min-height:calc(2 * 1.4em); line-height:1.4; display:flex; align-items:flex-end; justify-content:center; text-align:center; margin-top:0; }
   #tutView .table-area.tut-quiz > .hand:empty{ display:none; }
   .tut-bigq{ font-weight:700; text-align:center; font-size:calc(1.05rem * var(--ts-ui)); line-height:1.6; padding:24px 8px; }
   /* 答えの文字が1行でも2行でも、ボタンの高さ（=位置）を変えない */
