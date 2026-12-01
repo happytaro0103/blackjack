@@ -12,7 +12,7 @@ import es_content, zh_content, ko_content, chart_page, extra_content
 from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "34"
+CSS_VER = "35"
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
 HUB = "strategy-guide.html"   # 攻略ガイドの目次ページ（メニュー・フッターの「攻略ガイド」の行き先）
 HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「使い方」の行き先）
@@ -100,6 +100,18 @@ def _hans(v):
 LANG["zh-Hans"] = _hans(LANG["zh-Hant"])
 LANG["zh-Hans"].update(dir="zh-hans/", locale="zh_CN", name="简体中文")
 HUB_TEXT["zh-Hans"] = _hans(HUB_TEXT["zh-Hant"])
+# 一覧の見出し・基本戦略表の説明・「今読んでいる記事」
+LIST_TEXT = {
+  "ja": dict(glance="一覧で見る", order="順番に読む（全6記事）", chart_desc="全パターンの答えを1つの表で確認", now="今読んでいる記事"),
+  "en": dict(glance="At a glance", order="Read in order (6 articles)", chart_desc="Every play in one table", now="Reading now"),
+  "es": dict(glance="De un vistazo", order="Lee en orden (6 artículos)", chart_desc="Todas las jugadas en una sola tabla", now="Leyendo ahora"),
+  "zh-Hant": dict(glance="一覽", order="依序閱讀（共6篇）", chart_desc="用一張表確認所有情況的答案", now="目前閱讀中"),
+  "ko": dict(glance="한눈에 보기", order="순서대로 읽기 (전 6편)", chart_desc="모든 경우의 정답을 하나의 표로 확인", now="지금 읽는 글"),
+}
+LIST_TEXT["zh-Hans"] = _hans(LIST_TEXT["zh-Hant"])
+# 基本戦略表の行の印（表の絵）
+TABLE_ICON = ('<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">'
+              '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>')
 HUB_MORE = dict(extra_content.HUB_MORE)
 HUB_MORE["zh-Hans"] = _hans(HUB_MORE["zh-Hant"])
 content["zh-Hans"] = {k: [to_hans(x).replace("lang=zh-Hant", "lang=zh-Hans") for x in v] for k, v in content["zh-Hant"].items()}
@@ -115,8 +127,13 @@ for lang in ORDER:
         f'<li><a href="./{f}"><span class="gi-body">'
         f'<span class="gi-title">{content[lang][f][0]}</span><span class="gi-desc">{m["items"][f]}</span></span></a></li>'
         for f in EXTRA)
-    content[lang][HUB] = [h["title"], h["desc"], f'<p class="lead">{h["intro"]}</p>\n<ol class="guide-index">{lis}</ol>'
-                          f'\n<a class="next-card" href="./{CHART}"><span class="next-title">{ct["badge"]}</span></a>'
+    t = LIST_TEXT[lang]
+    # 枠の中に枠を作らず、区切り線の一覧の行で並べる（一覧で見る → 順番に読む → さらに学ぶ）
+    chart_row = (f'<li><a href="./{CHART}"><span class="gi-num">{TABLE_ICON}</span><span class="gi-body">'
+                 f'<span class="gi-title">{ct["badge"]}</span><span class="gi-desc">{t["chart_desc"]}</span></span></a></li>')
+    content[lang][HUB] = [h["title"], h["desc"], f'<p class="lead">{h["intro"]}</p>'
+                          f'\n<h2>{t["glance"]}</h2>\n<ol class="guide-index">{chart_row}</ol>'
+                          f'\n<h2>{t["order"]}</h2>\n<ol class="guide-index">{lis}</ol>'
                           f'\n<h2>{m["heading"]}</h2>\n<ol class="guide-index guide-more">{more}</ol>']
     # 基本戦略表のページ
     _up = "./" if LANG[lang]["dir"] == "" else "../"
@@ -177,12 +194,12 @@ def page(lang, fn):
         # 記事の上部: 全6記事の目次（学ぶ順、現在地つき）。スマホで本文を押し下げないよう普段は1行に折りたたむ
         idx = ARTICLES.index(fn)
         items = "".join(
-            (f'<li class="current" aria-current="page"><span>{content[lang][f][0]}</span></li>' if f == fn
+            (f'<li class="current" aria-current="page" data-now="{LIST_TEXT[lang]["now"]}"><span>{content[lang][f][0]}</span></li>' if f == fn
              else f'<li><a href="./{f}">{content[lang][f][0]}</a></li>') for f in ARTICLES)
         series = (f'<details class="series"><summary><span class="series-title">{L["series"]}</span>'
                   f'<span class="series-pos">{idx + 1}/{len(ARTICLES)} {title}</span></summary><ol>{items}</ol>'
-                  f'<a class="series-index series-back" href="./{HUB}">{L["index"]}</a>'
-                  f'<a class="series-index" href="./{CHART}">{chart_page.T[lang]["badge"]}</a></details>\n')
+                  f'<div class="series-links"><a class="series-index series-back" href="./{HUB}">{L["index"]}</a>'
+                  f'<a class="series-index" href="./{CHART}">{chart_page.T[lang]["badge"]}</a></div></details>\n')
         # 記事の最後: 戦略表へのリンク（該当記事のみ）と「次に読む」
         if fn in ("hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"):
             after += f'\n<p class="chart-link"><a href="{trainer_rel(lang)}#chart">{L["chart"]}</a></p>'
@@ -196,7 +213,7 @@ def page(lang, fn):
         m = HUB_MORE[lang]
         others = "".join(f'<li><a href="./{f}">{content[lang][f][0]}</a></li>' for f in EXTRA if f != fn)
         after += (f'\n<h2>{m["heading"]}</h2>\n<ul class="more-list">{others}</ul>'
-                  f'\n<a class="next-card" href="./{HUB}"><span class="next-title">{L["index"]}</span></a>')
+                  f'\n<p class="back-link"><a class="series-back" href="./{HUB}">{L["index"]}</a></p>')
     # 表を載せている記事: 読んでいる人の設定が記事の前提と違うときだけ、表の上に案内を出す
     NOTICE_KIND = {"hard-hands.html": "hard", "soft-hands.html": "soft", "pairs.html": "pair"}
     notice_script = ""

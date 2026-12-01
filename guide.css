@@ -177,7 +177,41 @@ main :is(p,li,dd,td,.note) a{ text-decoration:underline; text-underline-offset:2
 /* カード型のリンク（目次の各記事など、枠のあるもの）は対象外 */
 main :is(.guide-index, .next-card) a, main a.next-card, main .guide-index a{ text-decoration:none; }
 main .chart-link a{ text-decoration:none; font-weight:600; }
-main :is(p,li,dd,td,.note) a:not(.guide-index a)::after, .rules-notice a::after, details.series a.series-index:not(.series-back)::after{ content:" ›"; display:inline-block; white-space:pre; text-decoration:none; }
+main :is(p,li,dd,td,.note) a:not(.guide-index a):not(details.series a)::after, .rules-notice a::after, details.series a.series-index:not(.series-back)::after{ content:" ›"; display:inline-block; white-space:pre; text-decoration:none; }
 details.series a.series-back::before{ content:"‹ "; white-space:pre; }
 .rules-notice a, details.series a.series-index{ text-decoration:none; font-weight:600; }
-main .guide-index a::after{ content:none !important; }
+
+/* ===== 枠は1段だけ（本文の大きな枠の中では、さらに枠を作らず細い区切り線で分ける） =====
+   例外: 表（マス目の線）、注意書き（.note）、ハウスルールのお知らせ（.rules-notice） */
+/* 一覧の行（攻略ガイドの目次・記事の上の目次・次に読む）: 題名は緑、説明は灰色、「›」は右端、番号はすべて同じ見た目 */
+ol.guide-index{ gap:0; margin:0 0 6px; }
+ol.guide-index li{ border-bottom:1px solid var(--border); }
+ol.guide-index a{ background:transparent !important; border:none !important; border-radius:0; padding:13px 2px; align-items:center; gap:12px; }
+ol.guide-index a::after{ content:"›"; margin-left:auto; padding-left:8px; color:var(--link); font-size:1.4em; line-height:1; flex-shrink:0; }
+ol.guide-index .gi-title{ color:var(--link); }
+ol.guide-index .gi-desc{ color:var(--muted); opacity:1; }
+ol.guide-index .gi-num{ background:transparent !important; border:1px solid var(--border) !important; color:var(--muted) !important; width:calc(26px * var(--ts)); height:calc(26px * var(--ts)); font-size:calc(0.85rem * var(--ts)); font-weight:600; }
+/* 記事の上の目次: 囲みの枠をやめて上下の区切り線だけにする */
+details.series{ background:transparent !important; border:none !important; border-radius:0; border-top:1px solid var(--border) !important; border-bottom:1px solid var(--border) !important; padding:10px 2px; margin:0 0 14px; }
+details.series ol{ list-style:none; padding:0; margin:10px 0 4px; border-top:1px solid var(--border); counter-reset:s; line-height:1.5; }
+details.series ol li{ counter-increment:s; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; padding:9px 2px; }
+details.series ol li::before{ content:counter(s); flex-shrink:0; width:calc(22px * var(--ts)); height:calc(22px * var(--ts)); border-radius:50%; border:1px solid var(--border); color:var(--muted); font-size:calc(0.78rem * var(--ts)); display:flex; align-items:center; justify-content:center; }
+details.series ol li a{ flex:1; display:flex; align-items:center; color:var(--link); text-decoration:none !important; }
+details.series ol li a::after{ content:"›" !important; margin-left:auto; padding-left:8px; font-size:1.3em; line-height:1; display:inline !important; }
+details.series ol li.current span{ color:#fff; font-weight:700; }
+details.series ol li.current::after{ content:attr(data-now); margin-left:auto; padding-left:8px; font-size:calc(0.72rem * var(--ts)); color:var(--muted); white-space:nowrap; }
+details.series .series-links{ display:flex; justify-content:space-between; gap:12px; margin-top:8px; }
+details.series .series-links .series-index{ margin:0 !important; }
+/* 次に読む: 枠をやめて、区切り線の一覧の行（題名＋右端に「›」） */
+.next-card{ display:grid; grid-template-columns:1fr auto; align-items:center; column-gap:10px; background:transparent !important; border:none !important; border-radius:0; border-top:1px solid var(--border) !important; border-bottom:1px solid var(--border) !important; padding:13px 2px; margin:20px 0 0; }
+.next-card + .next-card{ margin-top:0; border-top:none !important; }
+.next-card .next-label, .next-card .next-title{ grid-column:1; }
+.next-card .next-title{ color:var(--link); }
+.next-card::after{ content:"›"; grid-column:2; grid-row:1 / span 2; color:var(--link); font-size:1.4em; line-height:1; }
+/* お問い合わせの項目: 囲みをやめて区切り線で分ける */
+.contact-box{ background:transparent; border-radius:0; border-top:1px solid var(--border); padding:4px 2px 2px; margin:10px 0; }
+/* 戻る文字リンク（記事の最後の「‹ 攻略ガイドの目次」） */
+.back-link{ margin:20px 0 0; }
+.back-link a{ color:var(--link); font-weight:600; text-decoration:none !important; }
+.back-link a::before{ content:"‹ "; white-space:pre; }
+.back-link a::after{ content:none !important; }
