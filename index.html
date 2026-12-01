@@ -1203,9 +1203,6 @@ footer .footer-links a:not(:first-child) {
   .tut-qstats{ justify-content:center; }
   /* 入門の問題（縦向き）: 問題文とボタンは下に固定し（問題ごとにボタンの位置を変えない）、残りの場所に手札を置く。
      手札が2つなら上下に均等に（判断練習と同じような間隔）、1つなら真ん中に */
-  #tutView .table-area.tut-quiz{ justify-content:flex-start; }
-  #tutView .table-area.tut-quiz > .hand{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; justify-content:center; }
-  #tutView .table-area.tut-quiz > .question-text{ flex:var(--tq-grow,0.5) 1 0; min-height:calc(2 * 1.4em); line-height:1.4; display:flex; align-items:flex-end; justify-content:center; text-align:center; margin-top:0; }
   #tutView .table-area.tut-quiz > .hand:empty{ display:none; }
   .tut-bigq{ font-weight:700; text-align:center; font-size:calc(1.05rem * var(--ts-ui)); line-height:1.6; padding:24px 8px; }
   /* 答えの文字が1行でも2行でも、ボタンの高さ（=位置）を変えない */
@@ -1338,6 +1335,22 @@ footer .footer-links a:not(:first-child) {
   /* 完了画面の「もっと詳しく」「攻略ガイドで学ぶ」: 枠をやめて文字のリンク（›） */
   .tut-guide{ background:transparent !important; border:none !important; padding:4px 0 !important; color:var(--link) !important; }
   .tut-guide::after{ content:" ›"; white-space:pre; }
+  /* ===== 判断練習・入門の問題画面: 同じ並べ方・同じ問題文 =====
+     縦: 手札の場所（上下に均等、1組なら真ん中）→ 問題文（2行分で固定）→ ボタン → 下の余白（背の高い画面ほど広い）
+     問題文は大きめの白・普通の太さ。文字サイズの設定を大きくしても 1.3rem（横は 1.05rem）まで */
+  @media not ((orientation:landscape) and (max-height:520px)){
+    :is(#playView, #tutView) .table-area:has(> .choices){ justify-content:flex-start; }
+    :is(#playView, #tutView) .table-area:has(> .choices) > .hand{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; justify-content:center; }
+    #tutView .table-area.tut-quiz:has(> .hand:empty) > .hand:not(:empty){ flex-grow:2; }
+    :is(#playView, #tutView) .table-area:has(> .choices)::after{ content:""; flex:0.28 1 0; min-height:4px; }
+  }
+  :is(#playView, #tutView) .table-area > .question-text{ font-weight:400; color:#fff; opacity:1; font-size:min(calc(1.05rem * var(--ts-ui)), 1.3rem); line-height:1.45; min-height:calc(2 * 1.45em); margin:4px 0 6px; flex:0 0 auto; display:flex; align-items:flex-end; justify-content:center; text-align:center; }
+  @media (orientation:landscape) and (max-height:520px){
+    :is(#playView, #tutView) .table-area > .question-text{ font-size:min(calc(0.9rem * var(--ts-ui)), 1.05rem); margin:0 0 6px; }
+    /* 入門も判断練習と同じく、問題文とボタンを上下の真ん中に（答えの文字が長いので右の列だけ少し広い） */
+    #tutView .table-area.tut-quiz{ grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr) !important; grid-template-areas:"dealer player ." "dealer player question" "dealer player choices" "dealer player ." !important; }
+    #tutView .table-area.tut-quiz > .question-text{ align-self:end; }
+  }
 </style>
 </head>
 <body>
@@ -3772,7 +3785,7 @@ function tutLessons(){
         { cards: [['10', '9'], ['10', '7']], labels: [you, dealer], q: L('勝負の結果は？', 'What is the result?', '¿Cuál es el resultado?', '結果是？', '결과는?'),
           choices: WLP, ans: 0,
           why: L('あなたは19、ディーラーは17。21に近いあなたの勝ちです。', 'You have 19 and the dealer has 17. You are closer to 21, so you win.', 'Tienes 19 y el crupier 17. Estás más cerca de 21, así que ganas.', '你19點，莊家17點。你比較接近21，所以你贏。', '나는 19, 딜러는 17. 21에 더 가까운 내가 이깁니다.') },
-        { cards: [['10', '6', '8'], ['10', '5', '9']], labels: [you, dealer], q: L('あなたが先に引いてバーストし、そのあとディーラーもバーストしました。結果は？', 'You drew first and busted, then the dealer busted too. What is the result?', 'Pediste primero y te pasaste, y luego el crupier también se pasó. ¿Resultado?', '你先拿牌爆牌，之後莊家也爆牌。結果是？', '내가 먼저 받아서 버스트했고, 그 뒤 딜러도 버스트했습니다. 결과는?'),
+        { cards: [['10', '6', '8'], ['10', '5', '9']], labels: [you, dealer], q: L('先にあなたがバースト、そのあとディーラーもバースト。結果は？', 'You bust first, then the dealer busts too. Result?', 'Te pasas tú primero y luego el crupier. ¿Resultado?', '你先爆牌，之後莊家也爆牌。結果是？', '내가 먼저 버스트, 그 뒤 딜러도 버스트. 결과는?'),
           choices: WLP, ans: 1,
           why: L('あなたは24でバースト。先にバーストした時点で負けが決まり、ディーラーがあとでバーストしても取り返せません。これがディーラー側の有利な点です。', 'You busted with 24. Busting first loses on the spot, even if the dealer busts later. This is where the house gets its edge.', 'Te pasaste con 24. Pasarse primero pierde en el acto aunque el crupier se pase después. Ahí está la ventaja de la casa.', '你24點爆牌。先爆牌就當場輸了，莊家之後爆牌也救不回來。這就是莊家的優勢所在。', '나는 24로 버스트. 먼저 버스트하면 그 자리에서 지고, 딜러가 나중에 버스트해도 되돌릴 수 없습니다. 이것이 카지노 측이 유리한 이유입니다.') },
         { cards: [['10', '8'], ['9', '9']], labels: [you, dealer], q: L('勝負の結果は？', 'What is the result?', '¿Cuál es el resultado?', '結果是？', '결과는?'),
@@ -3796,16 +3809,16 @@ function tutLessons(){
         + '<p class="tut-note">' + L('ダブルダウン・スプリット・サレンダーは、<b>最初の2枚のときだけ</b> 選べます。', 'Double down, split and surrender are only possible <b>on your first two cards</b>.', 'Doblar, separar y rendirse solo se pueden hacer <b>con tus dos primeras cartas</b>.', '加倍、分牌、投降只有在<b>前兩張牌時</b>才能選。', '더블다운·스플릿·서렌더는 <b>처음 두 장일 때만</b> 고를 수 있습니다.') + '</p>'
       ],
       quiz: [
-        { q: L('カードをもう1枚引く行動は？', 'Which play takes one more card?', '¿Qué jugada toma una carta más?', '再拿一張牌的動作是？', '카드를 한 장 더 받는 행동은?'),
+        { cards: [['10', '6']], labels: [you], q: L('カードをもう1枚引く行動は？', 'Which play takes one more card?', '¿Qué jugada toma una carta más?', '再拿一張牌的動作是？', '카드를 한 장 더 받는 행동은?'),
           choices: tutActs(), ans: 0,
           why: L('ヒットはカードを1枚引く行動です。スタンドは引かずに止めます。', 'Hit takes a card. Stand stops without taking one.', 'Pedir toma una carta. Plantarse se detiene sin tomarla.', '要牌是再拿一張；停牌是不拿牌。', '히트는 카드를 한 장 받는 행동입니다. 스탠드는 받지 않고 멈춥니다.') },
-        { q: L('ダブルダウンしたら、カードは何枚引ける？', 'After doubling down, how many cards do you get?', 'Después de doblar, ¿cuántas cartas recibes?', '加倍之後可以拿幾張牌？', '더블다운하면 카드를 몇 장 받을 수 있나요?'),
+        { cards: [['6', '5']], labels: [you], q: L('ダブルダウンしたら、カードは何枚引ける？', 'After doubling down, how many cards do you get?', 'Después de doblar, ¿cuántas cartas recibes?', '加倍之後可以拿幾張牌？', '더블다운하면 카드를 몇 장 받을 수 있나요?'),
           choices: [L('1枚だけ', 'Exactly one', 'Solo una', '只有一張', '딱 한 장'), L('2枚まで', 'Up to two', 'Hasta dos', '最多兩張', '두 장까지'), L('何枚でも', 'As many as you like', 'Las que quieras', '想拿幾張都可以', '몇 장이든'), L('引けない', 'None', 'Ninguna', '不能拿牌', '받을 수 없다')], ans: 0,
           why: L('ダブルダウンは、賭け金を2倍にする代わりに、カードは1枚だけです。', 'Doubling down doubles your bet, and in exchange you get exactly one card.', 'Al doblar duplicas la apuesta y, a cambio, recibes solo una carta.', '加倍是把下注加倍，代價是只能再拿一張牌。', '더블다운은 베팅을 두 배로 하는 대신 카드는 한 장만 받습니다.') },
         { cards: [['8', '8']], q: L('この手を2つの手に分ける行動は？', 'Which play turns this hand into two hands?', '¿Qué jugada convierte esta mano en dos?', '把這手牌分成兩手的動作是？', '이 손패를 두 개로 나누는 행동은?'),
           choices: tutActs(), ans: 3,
           why: L('同じ数字の2枚は、スプリットで2つの手に分けられます。', 'Two cards of the same rank can be split into two hands.', 'Dos cartas iguales se pueden separar en dos manos.', '點數相同的兩張牌可以分牌成兩手。', '같은 숫자 두 장은 스플릿으로 두 손패로 나눌 수 있습니다.') },
-        { q: L('サレンダーすると、賭け金はどうなる？', 'What happens to your bet when you surrender?', '¿Qué pasa con tu apuesta si te rindes?', '投降的話，下注會怎樣？', '서렌더하면 베팅은 어떻게 되나요?'),
+        { cards: [['10', '6'], ['10']], labels: [you, dealer], q: L('サレンダーすると、賭け金はどうなる？', 'What happens to your bet when you surrender?', '¿Qué pasa con tu apuesta si te rindes?', '投降的話，下注會怎樣？', '서렌더하면 베팅은 어떻게 되나요?'),
           choices: [L('半分戻る', 'Half comes back', 'Recuperas la mitad', '拿回一半', '절반을 돌려받는다'), L('全部戻る', 'All comes back', 'Recuperas todo', '全部拿回', '전부 돌려받는다'), L('全部失う', 'All is lost', 'Lo pierdes todo', '全部輸掉', '전부 잃는다'), L('2倍になる', 'It doubles', 'Se duplica', '變成兩倍', '두 배가 된다')], ans: 0,
           why: L('サレンダーは、半分をあきらめて半分を取り戻す行動です。負けそうな手で損を小さくするために使います。', 'Surrender gives up half your bet and saves the other half. It limits the loss on a hand that is likely to lose.', 'Rendirse renuncia a la mitad y salva la otra mitad. Sirve para perder menos con una mano que probablemente pierda.', '投降是放棄一半、拿回一半。用在很可能輸的牌上，減少損失。', '서렌더는 절반을 포기하고 절반을 되찾는 행동입니다. 질 것 같은 손패에서 손해를 줄이려고 씁니다.') },
         { cards: [['10', '3', '2']], q: L('3枚目を引いたあとで、選べる行動は？', 'After taking a third card, which plays can you choose?', 'Después de tomar una tercera carta, ¿qué jugadas puedes elegir?', '拿了第三張牌之後，可以選哪些動作？', '세 번째 카드를 받은 뒤 고를 수 있는 행동은?'),
@@ -3833,7 +3846,7 @@ function tutLessons(){
         { cards: [['A', '6']], labels: [dealer], q: L('ディーラーはソフト17（A+6）。ディーラーはどうする？', 'The dealer has soft 17 (A+6). What does the dealer do?', 'El crupier tiene 17 blando (A+6). ¿Qué hace?', '莊家是軟17點（A+6）。莊家會怎麼做？', '딜러는 소프트 17(A+6). 딜러는 어떻게 하나요?'),
           choices: DEAL, ans: 3,
           why: L('ソフト17だけはテーブルのルールで決まります。S17のテーブルなら止まり、H17のテーブルなら引きます。このアプリでは、設定の「ハウスルール」で選べます。', 'Soft 17 is the one case set by the table rules: an S17 table stops, an H17 table draws. In this app you can choose it under House rules in Settings.', 'El 17 blando es el único caso que fijan las reglas de la mesa: en una mesa S17 se planta y en una H17 pide. En esta app puedes elegirlo en Reglas de la casa, en Ajustes.', '只有軟17點由牌桌規則決定：S17的牌桌停牌，H17的牌桌要牌。在本應用程式中，可以在設定的「賭場規則」選擇。', '소프트 17만은 테이블 규칙으로 정해집니다. S17 테이블이면 멈추고, H17 테이블이면 받습니다. 이 앱에서는 설정의 「하우스 룰」에서 고를 수 있습니다.') },
-        { q: L('ディーラーの伏せ札として、いちばん多いのは？', 'What is the dealer\'s hole card most likely to be?', '¿Qué es lo más probable que sea la carta oculta del crupier?', '莊家的暗牌最常見的是？', '딜러의 홀카드로 가장 많은 것은?'),
+        { cards: [['7']], labels: [dealer], q: L('ディーラーの伏せ札として、いちばん多いのは？', 'What is the dealer\'s hole card most likely to be?', '¿Qué es lo más probable que sea la carta oculta del crupier?', '莊家的暗牌最常見的是？', '딜러의 홀카드로 가장 많은 것은?'),
           choices: [L('10点のカード', 'A 10-value card', 'Una carta de 10', '10點牌', '10점 카드'), 'A', '5', L('どれも同じ', 'All are equal', 'Todas igual', '都一樣', '모두 같다')], ans: 0,
           why: L('10・J・Q・Kの4種類が10点なので、13種類のうち4種類で約3割。ほかの数字は1種類ずつ（約8%）です。', '10, J, Q and K are all worth 10, so 4 of 13 ranks, about 30%. Every other value is a single rank (about 8%).', '10, J, Q y K valen 10, así que son 4 de 13 valores, alrededor del 30 %. Cada uno de los demás es un solo valor (alrededor del 8 %).', '10、J、Q、K四種都是10點，13種中佔4種，約三成；其他點數各只有一種（約8%）。', '10·J·Q·K 4종류가 10점이므로 13종류 중 4종류로 약 30%. 다른 숫자는 1종류씩(약 8%)입니다.') }
       ] },
