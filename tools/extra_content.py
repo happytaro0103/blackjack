@@ -74,16 +74,16 @@ E["ja"]["glossary.html"] = ("ブラックジャック用語集", "ブラック�
 <dt>ブラックジャック（ナチュラル）</dt><dd>最初の2枚がAと10点のカード（10・J・Q・K）の組み合わせ。通常は3対2の配当。</dd>
 <dt>バースト（Bust）</dt><dd>合計が21を超えること。その時点で負けになる。</dd>
 <dt>プッシュ（Push）</dt><dd>プレイヤーとディーラーの合計が同じで、引き分けになること。</dd>
-<dt>ハードハンド</dt><dd>Aを含まない手、またはAを1としてしか数えられない手。→ <a href="./hard-hands.html">ハードハンドの基本戦略</a></dd>
-<dt>ソフトハンド</dt><dd>Aを11と数えてもバーストしない手（例: A+6 = ソフト17）。→ <a href="./soft-hands.html">ソフトハンドの基本戦略</a></dd>
-<dt>ペア</dt><dd>最初の2枚が同じ数字の手。スプリットするかを判断する。→ <a href="./pairs.html">ペアの基本戦略</a></dd>
+<dt>ハードハンド</dt><dd>Aを含まない手、またはAを1としてしか数えられない手。<a href="./hard-hands.html">ハードハンドの基本戦略 ›</a></dd>
+<dt>ソフトハンド</dt><dd>Aを11と数えてもバーストしない手（例: A+6 = ソフト17）。<a href="./soft-hands.html">ソフトハンドの基本戦略 ›</a></dd>
+<dt>ペア</dt><dd>最初の2枚が同じ数字の手。スプリットするかを判断する。<a href="./pairs.html">ペアの基本戦略 ›</a></dd>
 <dt>アップカード（見せ札）</dt><dd>ディーラーの表向きのカード。基本戦略はこのカードを見て判断する。</dd>
 <dt>ホールカード（伏せ札）</dt><dd>ディーラーの裏向きのカード。</dd>
 </dl>
 
 <h2>ルール</h2>
 <dl class="glossary">
-<dt>S17 / H17</dt><dd>ディーラーがソフト17でスタンドするルールがS17、もう1枚引くルールがH17。→ <a href="./house-rules.html">ハウスルールで変わる基本戦略</a></dd>
+<dt>S17 / H17</dt><dd>ディーラーがソフト17でスタンドするルールがS17、もう1枚引くルールがH17。<a href="./house-rules.html">ハウスルールで変わる基本戦略 ›</a></dd>
 <dt>DAS（Double After Split）</dt><dd>スプリットした後の手でダブルダウンできるルール。</dd>
 <dt>レイトサレンダー（LS）</dt><dd>ディーラーがブラックジャックかどうかを確認した後にだけできるサレンダー。</dd>
 <dt>ピーク（Peek）</dt><dd>ディーラーの見せ札がAや10点のとき、伏せ札でブラックジャックかどうかを先に確認すること。</dd>
@@ -95,9 +95,9 @@ E["ja"]["glossary.html"] = ("ブラックジャック用語集", "ブラック�
 
 <h2>戦略</h2>
 <dl class="glossary">
-<dt>基本戦略（ベーシックストラテジー）</dt><dd>手札とディーラーの見せ札の組み合わせごとに、数学的に最も損の少ない行動をまとめたもの。→ <a href="./guide.html">基本戦略とは</a></dd>
+<dt>基本戦略（ベーシックストラテジー）</dt><dd>手札とディーラーの見せ札の組み合わせごとに、数学的に最も損の少ない行動をまとめたもの。<a href="./guide.html">基本戦略とは ›</a></dd>
 <dt>ハウスエッジ</dt><dd>長い目で見たときのカジノ側の取り分の割合。基本戦略を使うと約0.5%前後まで下がるとされる（ルールによって変わる）。</dd>
-<dt>ハイ・ロー法</dt><dd>2〜6を+1、7〜9を0、10・絵札・Aを−1として数える、代表的なカウンティングの方法。→ <a href="./card-counting.html">カードカウンティング入門</a></dd>
+<dt>ハイ・ロー法</dt><dd>2〜6を+1、7〜9を0、10・絵札・Aを−1として数える、代表的なカウンティングの方法。<a href="./card-counting.html">カードカウンティング入門 ›</a></dd>
 <dt>ランニングカウント</dt><dd>混ぜ直してから出たカードの値の合計。</dd>
 <dt>トゥルーカウント</dt><dd>ランニングカウントを残りのデッキ数で割った値。高いほどプレイヤーに有利。</dd>
 <dt>インデックス</dt><dd>カウントによって基本戦略とは違う判断に切り替える目安の値。</dd>
@@ -111,13 +111,13 @@ E["ja"]["myths.html"] = ("ブラックジャックのよくある間違いと迷
 <p><strong>正しくは: インシュランスはかけない。</strong> インシュランスは、ディーラーの伏せ札が10点のカードなら2対1で払われる賭けです。損をしないには伏せ札が10点である確率が3分の1以上必要ですが、複数デッキではおよそ30%しかありません。長い目で見ると必ず損をするため、基本戦略では常に「しない」が正解です。自分がブラックジャックのときのイーブンマネーも同じです。</p>
 
 <h2>2. 「12〜16はバーストが怖いからスタンド」</h2>
-<p><strong>正しくは: ディーラーの見せ札が7以上ならヒット。</strong> ディーラーが7以上を見せているときは、17以上を作られることが多く、16以下でスタンドしてもほとんど勝てません。バーストの危険があってもヒットした方が、長い目で見て損が少なくなります。→ <a href="./hard-hands.html">ハードハンドの基本戦略</a></p>
+<p><strong>正しくは: ディーラーの見せ札が7以上ならヒット。</strong> ディーラーが7以上を見せているときは、17以上を作られることが多く、16以下でスタンドしてもほとんど勝てません。バーストの危険があってもヒットした方が、長い目で見て損が少なくなります。<a href="./hard-hands.html">ハードハンドの基本戦略 ›</a></p>
 
 <h2>3. 「ディーラーと同じように17までヒットすればいい」</h2>
 <p><strong>正しくは: 不利になる。</strong> ディーラーと同じルールで打っても互角にはなりません。プレイヤーが先にバーストすると、ディーラーがその後バーストしても負けになるためです。この打ち方のハウスエッジは5%前後といわれ、基本戦略（約0.5%前後）よりはるかに不利です。</p>
 
 <h2>4. 「10・10は分けて2回勝つチャンス」</h2>
-<p><strong>正しくは: 10・10はスプリットしない。</strong> 20はとても強い手です。分けると、その強い20を捨てて弱い可能性のある手を2つ作ることになります。ディーラーが弱く見えても、スタンドが正解です。→ <a href="./pairs.html">ペアの基本戦略</a></p>
+<p><strong>正しくは: 10・10はスプリットしない。</strong> 20はとても強い手です。分けると、その強い20を捨てて弱い可能性のある手を2つ作ることになります。ディーラーが弱く見えても、スタンドが正解です。<a href="./pairs.html">ペアの基本戦略 ›</a></p>
 
 <h2>5. 「流れやツキがある」「負けが続いたら次は勝てる」</h2>
 <p><strong>正しくは: 前の勝ち負けは次の結果に影響しない。</strong> 勝ち負けの続き方には意味がありません。影響するのは、残りの山札の中身（カウンティングで分かるもの）だけです。</p>
@@ -207,16 +207,16 @@ E["en"]["glossary.html"] = ("Blackjack Glossary", "A glossary of common blackjac
 <dt>Blackjack (natural)</dt><dd>An Ace and a 10-value card (10, J, Q, K) as your first two cards. Usually pays 3 to 2.</dd>
 <dt>Bust</dt><dd>Going over 21. The hand loses immediately.</dd>
 <dt>Push</dt><dd>A tie with the dealer.</dd>
-<dt>Hard hand</dt><dd>A hand without an Ace, or where the Ace can only count as 1. → <a href="./hard-hands.html">Basic strategy for hard hands</a></dd>
-<dt>Soft hand</dt><dd>A hand where an Ace can count as 11 without busting (for example, A+6 = soft 17). → <a href="./soft-hands.html">Basic strategy for soft hands</a></dd>
-<dt>Pair</dt><dd>Two cards of the same rank, where you decide whether to split. → <a href="./pairs.html">Basic strategy for pairs</a></dd>
+<dt>Hard hand</dt><dd>A hand without an Ace, or where the Ace can only count as 1. <a href="./hard-hands.html">Basic strategy for hard hands ›</a></dd>
+<dt>Soft hand</dt><dd>A hand where an Ace can count as 11 without busting (for example, A+6 = soft 17). <a href="./soft-hands.html">Basic strategy for soft hands ›</a></dd>
+<dt>Pair</dt><dd>Two cards of the same rank, where you decide whether to split. <a href="./pairs.html">Basic strategy for pairs ›</a></dd>
 <dt>Upcard</dt><dd>The dealer's face-up card. Basic strategy decisions are based on it.</dd>
 <dt>Hole card</dt><dd>The dealer's face-down card.</dd>
 </dl>
 
 <h2>Rules</h2>
 <dl class="glossary">
-<dt>S17 / H17</dt><dd>S17: the dealer stands on soft 17. H17: the dealer hits soft 17. → <a href="./house-rules.html">How house rules change basic strategy</a></dd>
+<dt>S17 / H17</dt><dd>S17: the dealer stands on soft 17. H17: the dealer hits soft 17. <a href="./house-rules.html">How house rules change basic strategy ›</a></dd>
 <dt>DAS (double after split)</dt><dd>A rule that lets you double down on a hand after splitting.</dd>
 <dt>Late surrender (LS)</dt><dd>Surrender that is only allowed after the dealer checks for blackjack.</dd>
 <dt>Peek</dt><dd>When the dealer shows an Ace or 10-value card, checking the hole card for blackjack before players act.</dd>
@@ -228,9 +228,9 @@ E["en"]["glossary.html"] = ("Blackjack Glossary", "A glossary of common blackjac
 
 <h2>Strategy</h2>
 <dl class="glossary">
-<dt>Basic strategy</dt><dd>The mathematically best action for every combination of your hand and the dealer's upcard. → <a href="./guide.html">What is basic strategy?</a></dd>
+<dt>Basic strategy</dt><dd>The mathematically best action for every combination of your hand and the dealer's upcard. <a href="./guide.html">What is basic strategy? ›</a></dd>
 <dt>House edge</dt><dd>The casino's long-term advantage. With basic strategy it is said to be around 0.5% (depending on the rules).</dd>
-<dt>Hi-Lo</dt><dd>The most common counting system: 2–6 count +1, 7–9 count 0, 10s, face cards and Aces count −1. → <a href="./card-counting.html">Card counting for beginners</a></dd>
+<dt>Hi-Lo</dt><dd>The most common counting system: 2–6 count +1, 7–9 count 0, 10s, face cards and Aces count −1. <a href="./card-counting.html">Card counting for beginners ›</a></dd>
 <dt>Running count</dt><dd>The total of the card values since the shuffle.</dd>
 <dt>True count</dt><dd>The running count divided by the decks left. The higher, the better for the player.</dd>
 <dt>Index</dt><dd>The count at which you switch from the basic strategy play to a different play.</dd>
@@ -244,13 +244,13 @@ E["en"]["myths.html"] = ("Common Blackjack Mistakes and Myths", "Common blackjac
 <p><strong>In fact: never take insurance.</strong> Insurance pays 2 to 1 if the dealer's hole card is a 10-value card. To break even, that card would need to be a 10-value card at least one third of the time, but in a multi-deck game it is only about 30%. It loses money in the long run, so basic strategy always declines it. Even money when you have blackjack is the same bet.</p>
 
 <h2>2. "Stand on 12–16 because you might bust"</h2>
-<p><strong>In fact: hit against a dealer 7 or higher.</strong> When the dealer shows 7 or higher, they often make 17 or more, so standing on 16 or less rarely wins. Hitting loses less in the long run, even with the bust risk. → <a href="./hard-hands.html">Basic strategy for hard hands</a></p>
+<p><strong>In fact: hit against a dealer 7 or higher.</strong> When the dealer shows 7 or higher, they often make 17 or more, so standing on 16 or less rarely wins. Hitting loses less in the long run, even with the bust risk. <a href="./hard-hands.html">Basic strategy for hard hands ›</a></p>
 
 <h2>3. "Just play like the dealer and hit to 17"</h2>
 <p><strong>In fact: it puts you at a disadvantage.</strong> Copying the dealer's rules does not make the game even, because if you bust first you lose even if the dealer busts later. This approach is said to give the house an edge of around 5%, far worse than basic strategy (around 0.5%).</p>
 
 <h2>4. "10-10 is a chance to win twice"</h2>
-<p><strong>In fact: never split 10-10.</strong> 20 is a very strong hand. Splitting throws it away for two hands that may be weaker. Stand, even when the dealer looks weak. → <a href="./pairs.html">Basic strategy for pairs</a></p>
+<p><strong>In fact: never split 10-10.</strong> 20 is a very strong hand. Splitting throws it away for two hands that may be weaker. Stand, even when the dealer looks weak. <a href="./pairs.html">Basic strategy for pairs ›</a></p>
 
 <h2>5. "There are streaks; after a losing run a win is due"</h2>
 <p><strong>In fact: past results do not change the next hand.</strong> Winning and losing streaks have no meaning. The only thing that matters is what is left in the shoe, which is what card counting tracks.</p>
@@ -340,16 +340,16 @@ E["es"]["glossary.html"] = ("Glosario de blackjack", "Glosario de los términos 
 <dt>Blackjack (natural)</dt><dd>Un As y una carta de valor 10 (10, J, Q, K) como dos primeras cartas. Suele pagar 3 a 2.</dd>
 <dt>Pasarse (bust)</dt><dd>Superar 21. La mano pierde de inmediato.</dd>
 <dt>Empate (push)</dt><dd>Mismo total que el crupier.</dd>
-<dt>Mano dura</dt><dd>Mano sin As, o en la que el As solo puede valer 1. → <a href="./hard-hands.html">Estrategia básica para manos duras</a></dd>
-<dt>Mano blanda</dt><dd>Mano en la que un As puede valer 11 sin pasarse (por ejemplo, A+6 = 17 blando). → <a href="./soft-hands.html">Estrategia básica para manos blandas</a></dd>
-<dt>Pareja</dt><dd>Dos cartas del mismo valor, con las que decides si separar. → <a href="./pairs.html">Estrategia básica para parejas</a></dd>
+<dt>Mano dura</dt><dd>Mano sin As, o en la que el As solo puede valer 1. <a href="./hard-hands.html">Estrategia básica para manos duras ›</a></dd>
+<dt>Mano blanda</dt><dd>Mano en la que un As puede valer 11 sin pasarse (por ejemplo, A+6 = 17 blando). <a href="./soft-hands.html">Estrategia básica para manos blandas ›</a></dd>
+<dt>Pareja</dt><dd>Dos cartas del mismo valor, con las que decides si separar. <a href="./pairs.html">Estrategia básica para parejas ›</a></dd>
 <dt>Carta visible</dt><dd>La carta boca arriba del crupier. Las decisiones de la estrategia básica se basan en ella.</dd>
 <dt>Carta oculta</dt><dd>La carta boca abajo del crupier.</dd>
 </dl>
 
 <h2>Reglas</h2>
 <dl class="glossary">
-<dt>S17 / H17</dt><dd>S17: el crupier se planta con 17 blando. H17: el crupier pide con 17 blando. → <a href="./house-rules.html">Cómo cambian las reglas de la casa la estrategia básica</a></dd>
+<dt>S17 / H17</dt><dd>S17: el crupier se planta con 17 blando. H17: el crupier pide con 17 blando. <a href="./house-rules.html">Cómo cambian las reglas de la casa la estrategia básica ›</a></dd>
 <dt>DAS (doblar tras separar)</dt><dd>Regla que permite doblar en una mano después de separar.</dd>
 <dt>Rendición tardía (LS)</dt><dd>Rendición que solo se permite después de que el crupier compruebe si tiene blackjack.</dd>
 <dt>Peek</dt><dd>Cuando el crupier muestra un As o una carta de valor 10, mira su carta oculta para comprobar si tiene blackjack antes de que jueguen los jugadores.</dd>
@@ -361,9 +361,9 @@ E["es"]["glossary.html"] = ("Glosario de blackjack", "Glosario de los términos 
 
 <h2>Estrategia</h2>
 <dl class="glossary">
-<dt>Estrategia básica</dt><dd>La mejor jugada matemática para cada combinación de tu mano y la carta visible del crupier. → <a href="./guide.html">¿Qué es la estrategia básica?</a></dd>
+<dt>Estrategia básica</dt><dd>La mejor jugada matemática para cada combinación de tu mano y la carta visible del crupier. <a href="./guide.html">¿Qué es la estrategia básica? ›</a></dd>
 <dt>Ventaja de la casa</dt><dd>La ventaja del casino a largo plazo. Con la estrategia básica se dice que ronda el 0,5 % (según las reglas).</dd>
-<dt>Hi-Lo</dt><dd>El sistema de conteo más común: 2–6 cuentan +1, 7–9 cuentan 0, 10, figuras y Ases cuentan −1. → <a href="./card-counting.html">Introducción al conteo de cartas</a></dd>
+<dt>Hi-Lo</dt><dd>El sistema de conteo más común: 2–6 cuentan +1, 7–9 cuentan 0, 10, figuras y Ases cuentan −1. <a href="./card-counting.html">Introducción al conteo de cartas ›</a></dd>
 <dt>Conteo corrido</dt><dd>La suma de los valores de las cartas desde que se barajó.</dd>
 <dt>Conteo real</dt><dd>El conteo corrido dividido entre las barajas restantes. Cuanto más alto, mejor para el jugador.</dd>
 <dt>Índice</dt><dd>El conteo a partir del cual cambias la jugada de la estrategia básica por otra.</dd>
@@ -377,13 +377,13 @@ E["es"]["myths.html"] = ("Errores y mitos comunes del blackjack", "Errores y mit
 <p><strong>En realidad: no tomes nunca el seguro.</strong> El seguro paga 2 a 1 si la carta oculta del crupier vale 10. Para no perder, eso tendría que ocurrir al menos un tercio de las veces, pero en un juego con varias barajas solo ocurre alrededor del 30 %. A la larga pierde dinero, así que la estrategia básica siempre lo rechaza. El pago par cuando tienes blackjack es la misma apuesta.</p>
 
 <h2>2. «Con 12–16 hay que plantarse porque te puedes pasar»</h2>
-<p><strong>En realidad: pide contra un 7 o más del crupier.</strong> Cuando el crupier muestra 7 o más, suele llegar a 17 o más, así que plantarse con 16 o menos casi nunca gana. Pedir pierde menos a la larga, incluso con el riesgo de pasarse. → <a href="./hard-hands.html">Estrategia básica para manos duras</a></p>
+<p><strong>En realidad: pide contra un 7 o más del crupier.</strong> Cuando el crupier muestra 7 o más, suele llegar a 17 o más, así que plantarse con 16 o menos casi nunca gana. Pedir pierde menos a la larga, incluso con el riesgo de pasarse. <a href="./hard-hands.html">Estrategia básica para manos duras ›</a></p>
 
 <h2>3. «Basta con jugar como el crupier y pedir hasta 17»</h2>
 <p><strong>En realidad: te deja en desventaja.</strong> Copiar las reglas del crupier no iguala el juego, porque si te pasas primero pierdes aunque el crupier se pase después. Se dice que así la ventaja de la casa ronda el 5 %, mucho peor que con la estrategia básica (alrededor del 0,5 %).</p>
 
 <h2>4. «Separar 10-10 es una oportunidad de ganar dos veces»</h2>
-<p><strong>En realidad: no separes nunca 10-10.</strong> 20 es una mano muy fuerte. Separar la cambia por dos manos que pueden ser peores. Plántate, aunque el crupier parezca débil. → <a href="./pairs.html">Estrategia básica para parejas</a></p>
+<p><strong>En realidad: no separes nunca 10-10.</strong> 20 es una mano muy fuerte. Separar la cambia por dos manos que pueden ser peores. Plántate, aunque el crupier parezca débil. <a href="./pairs.html">Estrategia básica para parejas ›</a></p>
 
 <h2>5. «Hay rachas; después de perder seguido toca ganar»</h2>
 <p><strong>En realidad: los resultados anteriores no cambian la siguiente mano.</strong> Las rachas de victorias o derrotas no significan nada. Lo único que importa es lo que queda en el sabot, que es lo que sigue el conteo de cartas.</p>
@@ -473,16 +473,16 @@ E["zh-Hant"]["glossary.html"] = ("21點用語集", "整理21點常用用語的�
 <dt>黑傑克（天然21點）</dt><dd>前兩張牌是A加一張10點牌（10、J、Q、K）。通常賠3比2。</dd>
 <dt>爆牌（Bust）</dt><dd>點數超過21，當下就輸。</dd>
 <dt>和局（Push）</dt><dd>和莊家點數相同，不分勝負。</dd>
-<dt>硬牌</dt><dd>沒有A，或A只能算1的手牌。→ <a href="./hard-hands.html">硬牌的基本策略</a></dd>
-<dt>軟牌</dt><dd>A算11也不會爆牌的手牌（例：A+6＝軟17）。→ <a href="./soft-hands.html">軟牌的基本策略</a></dd>
-<dt>對子</dt><dd>前兩張牌點數相同，要判斷是否分牌。→ <a href="./pairs.html">對子的基本策略</a></dd>
+<dt>硬牌</dt><dd>沒有A，或A只能算1的手牌。<a href="./hard-hands.html">硬牌的基本策略 ›</a></dd>
+<dt>軟牌</dt><dd>A算11也不會爆牌的手牌（例：A+6＝軟17）。<a href="./soft-hands.html">軟牌的基本策略 ›</a></dd>
+<dt>對子</dt><dd>前兩張牌點數相同，要判斷是否分牌。<a href="./pairs.html">對子的基本策略 ›</a></dd>
 <dt>明牌</dt><dd>莊家正面朝上的牌。基本策略依這張牌來判斷。</dd>
 <dt>暗牌</dt><dd>莊家正面朝下的牌。</dd>
 </dl>
 
 <h2>規則</h2>
 <dl class="glossary">
-<dt>S17／H17</dt><dd>莊家軟17停牌是S17，軟17再要牌是H17。→ <a href="./house-rules.html">賭場規則如何改變基本策略</a></dd>
+<dt>S17／H17</dt><dd>莊家軟17停牌是S17，軟17再要牌是H17。<a href="./house-rules.html">賭場規則如何改變基本策略 ›</a></dd>
 <dt>DAS（分牌後加倍）</dt><dd>分牌後的手牌也可以加倍的規則。</dd>
 <dt>晚投降（LS）</dt><dd>只有在莊家確認沒有黑傑克之後才能投降。</dd>
 <dt>偷看（Peek）</dt><dd>莊家明牌是A或10點牌時，先看暗牌確認是否為黑傑克。</dd>
@@ -494,9 +494,9 @@ E["zh-Hant"]["glossary.html"] = ("21點用語集", "整理21點常用用語的�
 
 <h2>策略</h2>
 <dl class="glossary">
-<dt>基本策略</dt><dd>針對每種手牌與莊家明牌的組合，整理出數學上損失最少的動作。→ <a href="./guide.html">什麼是基本策略</a></dd>
+<dt>基本策略</dt><dd>針對每種手牌與莊家明牌的組合，整理出數學上損失最少的動作。<a href="./guide.html">什麼是基本策略 ›</a></dd>
 <dt>莊家優勢</dt><dd>長期來看賭場一方的優勢比例。使用基本策略時，一般認為約在0.5%左右（依規則而異）。</dd>
-<dt>Hi-Lo法</dt><dd>最常見的算牌法：2–6為+1、7–9為0、10、人頭牌與A為−1。→ <a href="./card-counting.html">算牌入門</a></dd>
+<dt>Hi-Lo法</dt><dd>最常見的算牌法：2–6為+1、7–9為0、10、人頭牌與A為−1。<a href="./card-counting.html">算牌入門 ›</a></dd>
 <dt>流水數</dt><dd>洗牌後出現的牌的數值合計。</dd>
 <dt>真數</dt><dd>流水數除以剩餘副數的值。越高對玩家越有利。</dd>
 <dt>指數</dt><dd>依點數把基本策略的判斷改成其他判斷的基準值。</dd>
@@ -510,13 +510,13 @@ E["zh-Hant"]["myths.html"] = ("21點常見錯誤與迷思", "用基本策略的�
 <p><strong>正確是：不買保險。</strong> 保險是莊家暗牌為10點牌時賠2比1的下注。要不虧，暗牌是10點牌的機率至少要三分之一，但多副牌時只有約30%。長期一定吃虧，所以基本策略永遠「不買」。自己是黑傑克時的等額賠付也一樣。</p>
 
 <h2>2. 「12到16怕爆牌，所以停牌」</h2>
-<p><strong>正確是：莊家明牌7以上就要牌。</strong> 莊家明牌7以上時，常會做出17以上，你在16以下停牌幾乎贏不了。即使有爆牌的風險，要牌長期來看損失更少。→ <a href="./hard-hands.html">硬牌的基本策略</a></p>
+<p><strong>正確是：莊家明牌7以上就要牌。</strong> 莊家明牌7以上時，常會做出17以上，你在16以下停牌幾乎贏不了。即使有爆牌的風險，要牌長期來看損失更少。<a href="./hard-hands.html">硬牌的基本策略 ›</a></p>
 
 <h2>3. 「學莊家一樣打到17就好」</h2>
 <p><strong>正確是：會變得不利。</strong> 照莊家的規則打並不會變成五五波，因為玩家先爆牌時，即使莊家之後也爆牌，玩家還是輸。據說這種打法的莊家優勢約在5%左右，比基本策略（約0.5%左右）不利得多。</p>
 
 <h2>4. 「10、10分牌就有兩次贏的機會」</h2>
-<p><strong>正確是：10、10不分牌。</strong> 20是非常強的牌。分牌等於丟掉這手強牌，換成兩手可能較弱的牌。即使莊家看起來很弱，也應該停牌。→ <a href="./pairs.html">對子的基本策略</a></p>
+<p><strong>正確是：10、10不分牌。</strong> 20是非常強的牌。分牌等於丟掉這手強牌，換成兩手可能較弱的牌。即使莊家看起來很弱，也應該停牌。<a href="./pairs.html">對子的基本策略 ›</a></p>
 
 <h2>5. 「有手氣」「連輸之後就會贏」</h2>
 <p><strong>正確是：之前的輸贏不會影響下一局。</strong> 連勝或連敗沒有意義。會影響結果的只有剩下的牌的組成，也就是算牌所追蹤的東西。</p>
@@ -606,16 +606,16 @@ E["ko"]["glossary.html"] = ("블랙잭 용어집", "블랙잭에서 자주 쓰�
 <dt>블랙잭(내추럴)</dt><dd>처음 두 장이 A와 10점 카드(10·J·Q·K)의 조합. 보통 3대2 배당.</dd>
 <dt>버스트(Bust)</dt><dd>합계가 21을 넘는 것. 그 시점에서 패배.</dd>
 <dt>푸시(Push)</dt><dd>플레이어와 딜러의 합계가 같아 무승부가 되는 것.</dd>
-<dt>하드 핸드</dt><dd>A가 없거나, A를 1로만 셀 수 있는 손패. → <a href="./hard-hands.html">하드 핸드의 기본 전략</a></dd>
-<dt>소프트 핸드</dt><dd>A를 11로 세어도 버스트하지 않는 손패(예: A+6 = 소프트 17). → <a href="./soft-hands.html">소프트 핸드의 기본 전략</a></dd>
-<dt>페어</dt><dd>처음 두 장이 같은 숫자인 손패. 스플릿할지 판단합니다. → <a href="./pairs.html">페어의 기본 전략</a></dd>
+<dt>하드 핸드</dt><dd>A가 없거나, A를 1로만 셀 수 있는 손패. <a href="./hard-hands.html">하드 핸드의 기본 전략 ›</a></dd>
+<dt>소프트 핸드</dt><dd>A를 11로 세어도 버스트하지 않는 손패(예: A+6 = 소프트 17). <a href="./soft-hands.html">소프트 핸드의 기본 전략 ›</a></dd>
+<dt>페어</dt><dd>처음 두 장이 같은 숫자인 손패. 스플릿할지 판단합니다. <a href="./pairs.html">페어의 기본 전략 ›</a></dd>
 <dt>업카드</dt><dd>딜러의 앞면이 보이는 카드. 기본 전략은 이 카드를 보고 판단합니다.</dd>
 <dt>홀카드</dt><dd>딜러의 뒷면으로 놓인 카드.</dd>
 </dl>
 
 <h2>규칙</h2>
 <dl class="glossary">
-<dt>S17 / H17</dt><dd>딜러가 소프트 17에서 스탠드하는 규칙이 S17, 한 장 더 받는 규칙이 H17. → <a href="./house-rules.html">하우스 룰에 따라 달라지는 기본 전략</a></dd>
+<dt>S17 / H17</dt><dd>딜러가 소프트 17에서 스탠드하는 규칙이 S17, 한 장 더 받는 규칙이 H17. <a href="./house-rules.html">하우스 룰에 따라 달라지는 기본 전략 ›</a></dd>
 <dt>DAS(스플릿 후 더블)</dt><dd>스플릿한 뒤의 손패에서도 더블다운할 수 있는 규칙.</dd>
 <dt>레이트 서렌더(LS)</dt><dd>딜러가 블랙잭인지 확인한 뒤에만 할 수 있는 서렌더.</dd>
 <dt>피크(Peek)</dt><dd>딜러의 업카드가 A나 10점 카드일 때, 홀카드로 블랙잭인지 먼저 확인하는 것.</dd>
@@ -627,9 +627,9 @@ E["ko"]["glossary.html"] = ("블랙잭 용어집", "블랙잭에서 자주 쓰�
 
 <h2>전략</h2>
 <dl class="glossary">
-<dt>기본 전략(베이직 스트래티지)</dt><dd>손패와 딜러 업카드의 조합마다 수학적으로 손실이 가장 적은 행동을 정리한 것. → <a href="./guide.html">기본 전략이란</a></dd>
+<dt>기본 전략(베이직 스트래티지)</dt><dd>손패와 딜러 업카드의 조합마다 수학적으로 손실이 가장 적은 행동을 정리한 것. <a href="./guide.html">기본 전략이란 ›</a></dd>
 <dt>하우스 엣지</dt><dd>장기적으로 본 카지노 측의 우위 비율. 기본 전략을 쓰면 약 0.5% 안팎까지 낮아진다고 합니다(규칙에 따라 다름).</dd>
-<dt>하이로우(Hi-Lo) 방식</dt><dd>2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1로 세는 대표적인 카운팅 방법. → <a href="./card-counting.html">카드 카운팅 입문</a></dd>
+<dt>하이로우(Hi-Lo) 방식</dt><dd>2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1로 세는 대표적인 카운팅 방법. <a href="./card-counting.html">카드 카운팅 입문 ›</a></dd>
 <dt>러닝 카운트</dt><dd>섞은 뒤 나온 카드 값의 합계.</dd>
 <dt>트루 카운트</dt><dd>러닝 카운트를 남은 덱 수로 나눈 값. 높을수록 플레이어에게 유리.</dd>
 <dt>인덱스</dt><dd>카운트에 따라 기본 전략과 다른 판단으로 바꾸는 기준값.</dd>
@@ -643,13 +643,13 @@ E["ko"]["myths.html"] = ("블랙잭의 흔한 실수와 미신", "블랙잭의 �
 <p><strong>정답: 인슈어런스는 걸지 않는다.</strong> 인슈어런스는 딜러의 홀카드가 10점 카드이면 2대1로 지급되는 베팅입니다. 손해를 보지 않으려면 홀카드가 10점 카드일 확률이 3분의 1 이상이어야 하지만, 여러 덱을 쓰는 게임에서는 약 30%밖에 되지 않습니다. 장기적으로 반드시 손해이므로 기본 전략에서는 항상 「하지 않는다」가 정답입니다. 내가 블랙잭일 때의 이븐 머니도 마찬가지입니다.</p>
 
 <h2>2. 「12~16은 버스트가 무서우니 스탠드」</h2>
-<p><strong>정답: 딜러의 업카드가 7 이상이면 히트.</strong> 딜러가 7 이상을 보여 줄 때는 17 이상을 만드는 경우가 많아서, 16 이하로 스탠드해도 거의 이기지 못합니다. 버스트 위험이 있더라도 히트하는 편이 장기적으로 손해가 적습니다. → <a href="./hard-hands.html">하드 핸드의 기본 전략</a></p>
+<p><strong>정답: 딜러의 업카드가 7 이상이면 히트.</strong> 딜러가 7 이상을 보여 줄 때는 17 이상을 만드는 경우가 많아서, 16 이하로 스탠드해도 거의 이기지 못합니다. 버스트 위험이 있더라도 히트하는 편이 장기적으로 손해가 적습니다. <a href="./hard-hands.html">하드 핸드의 기본 전략 ›</a></p>
 
 <h2>3. 「딜러처럼 17까지 히트하면 된다」</h2>
 <p><strong>정답: 불리해진다.</strong> 딜러와 같은 규칙으로 해도 대등해지지 않습니다. 플레이어가 먼저 버스트하면 딜러가 나중에 버스트해도 지기 때문입니다. 이 방법의 하우스 엣지는 약 5% 안팎이라고 하며, 기본 전략(약 0.5% 안팎)보다 훨씬 불리합니다.</p>
 
 <h2>4. 「10·10은 나눠서 두 번 이길 기회」</h2>
-<p><strong>정답: 10·10은 스플릿하지 않는다.</strong> 20은 매우 강한 손패입니다. 나누면 그 강한 20을 버리고 약할 수도 있는 손패 두 개를 만드는 셈입니다. 딜러가 약해 보여도 스탠드가 정답입니다. → <a href="./pairs.html">페어의 기본 전략</a></p>
+<p><strong>정답: 10·10은 스플릿하지 않는다.</strong> 20은 매우 강한 손패입니다. 나누면 그 강한 20을 버리고 약할 수도 있는 손패 두 개를 만드는 셈입니다. 딜러가 약해 보여도 스탠드가 정답입니다. <a href="./pairs.html">페어의 기본 전략 ›</a></p>
 
 <h2>5. 「흐름이 있다」「계속 졌으니 다음엔 이긴다」</h2>
 <p><strong>정답: 이전의 승패는 다음 결과에 영향을 주지 않는다.</strong> 연승이나 연패에는 의미가 없습니다. 영향을 주는 것은 남은 카드의 구성(카운팅으로 알 수 있는 것)뿐입니다.</p>
