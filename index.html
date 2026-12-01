@@ -1370,7 +1370,7 @@ footer .footer-links a:not(:first-child) {
   .settings-defaults .menu-reset{ font-size:calc(0.82rem * var(--ts-ui)); margin:0; }
   .data-card .menu-backup-row{ margin:2px 0 12px; }
   .data-card .data-del-row{ border-top:1px solid var(--border); }
-  #cntCard .ins-row{ border-top:1px solid var(--border); margin-top:10px; }
+  #cntCard .cnt-row{ border-top:1px solid var(--border); margin-top:10px; }
   .rule-label.danger{ color:#f08a86; cursor:pointer; }
   /* ===== 文字の大きさ・色のルール =====
      本文 0.85rem（白）／補足 0.75rem（灰色）／ボタン 0.9rem／見出し 1rem（白）／押せる文字は緑 */
@@ -1687,14 +1687,6 @@ footer .footer-links a:not(:first-child) {
     <div class="settings-title" data-i18n="cntTitle">実戦練習</div>
     <div id="cntHome"></div>
     <div class="settings-card" id="cntCard">
-      <div class="rule-row">
-        <span class="rule-label" data-i18n="cntLabel">カウンティング練習</span>
-        <div class="toggle-group cnt-group">
-          <button type="button" class="cnt-btn" data-cnt="on" data-i18n="cntOn">オン</button>
-          <button type="button" class="cnt-btn" data-cnt="off" data-i18n="cntOff">オフ</button>
-        </div>
-      </div>
-      <p class="rule-note" data-i18n="cntNote">実戦練習では、設定したデッキ数の山札からカードを配り、残りが約4分の1になったら混ぜ直します。オンにすると、勝負の終わりにハイ・ロー法のランニングカウント（2〜6は+1、7〜9は0、10・絵札・Aは−1を、混ぜ直してから出たカード全部で足した数）を答える練習ができます。判断の正解は基本戦略のままです。</p>
       <div class="rule-row ins-row">
         <span class="rule-label" data-i18n="insLabel">インシュランス</span>
         <div class="toggle-group cnt-group">
@@ -1703,6 +1695,14 @@ footer .footer-links a:not(:first-child) {
         </div>
       </div>
       <p class="rule-note" data-i18n="insNote">ありにすると、ディーラーの見せ札がAのとき、最初にインシュランス（自分がブラックジャックのときはイーブンマネー）をするかどうかを答えます。基本戦略では常に「しない」が正解です。</p>
+      <div class="rule-row cnt-row">
+        <span class="rule-label" data-i18n="cntLabel">カウンティング練習</span>
+        <div class="toggle-group cnt-group">
+          <button type="button" class="cnt-btn" data-cnt="on" data-i18n="cntOn">オン</button>
+          <button type="button" class="cnt-btn" data-cnt="off" data-i18n="cntOff">オフ</button>
+        </div>
+      </div>
+      <p class="rule-note" data-i18n="cntNote">実戦練習では、設定したデッキ数の山札からカードを配り、残りが約4分の1になったら混ぜ直します。オンにすると、勝負の終わりにハイ・ロー法のランニングカウント（2〜6は+1、7〜9は0、10・絵札・Aは−1を、混ぜ直してから出たカード全部で足した数）を答える練習ができます。判断の正解は基本戦略のままです。</p>
     </div>
 
     <div id="defaultsHome"></div>
