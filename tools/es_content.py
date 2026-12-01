@@ -326,6 +326,10 @@ C["contact.html"] = ("Contacto", "Cómo contactar con el Entrenador de estrategi
 C["how-to-use.html"] = ('Cómo usar el entrenador', 'Cómo usar el Entrenador de estrategia básica de blackjack: respuestas y explicaciones, repaso espaciado, la tabla de estrategia, cambiar las reglas de la casa y guardar tu progreso.', """
 <p class="lead">En el <a href="../?lang=es">Entrenador de estrategia básica de blackjack</a>, miras una mano aleatoria y la carta visible del crupier y eliges la acción correcta.</p>
 
+<h2>Blackjack desde cero</h2>
+<p>¿Es tu primera vez con el blackjack? Empieza por «Blackjack desde cero» en el menú. Cinco lecciones cortas explican cómo contar las cartas, cómo se juega una mano, pedir, plantarse y las demás jugadas, y cómo juega el crupier, y te llevan hasta la estrategia básica.</p>
+<p>Cada lección es una explicación breve seguida de unas pocas preguntas. Las lecciones terminadas quedan marcadas y, la próxima vez, sigues desde la lección siguiente. Cuando termines las cinco, pasa a la Práctica de jugadas. La primera vez que abres el entrenador aparece una invitación a estas lecciones.</p>
+
 <h2>Responder preguntas</h2>
 <p>Después de cada respuesta ves si acertaste y por qué.</p>
 <p>Las combinaciones que más te cuestan aparecen con más frecuencia.</p>
