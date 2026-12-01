@@ -1248,6 +1248,11 @@ footer .footer-links a:not(:first-child) {
   .modal-guide{ text-align:center; margin:2px 0 8px; }
   .modal-guide:empty{ display:none; }
   .modal-guide .guide-read{ margin-top:0; padding:4px 8px; }
+  /* ヘッダーの下で中身がだんだん消える帯は、中身を下にスクロールしたときだけ出す
+     （スクロールしていない画面で、すぐ下の成績の行などが薄く見えないように） */
+  .play-header::after, .chart-top::after{ opacity:0; transition:opacity .18s ease; }
+  .view.is-scrolled .play-header::after, .view.is-scrolled .chart-top::after{ opacity:1; }
+  @media (prefers-reduced-motion:reduce){ .play-header::after, .chart-top::after{ transition:none; } }
 </style>
 </head>
 <body>
@@ -2701,6 +2706,7 @@ document.getElementById('resetStatsBtn').addEventListener('click', () => {
 // ---------- View navigation ----------
 let currentView = 'menu';
 function showView(view){
+  const nv = document.getElementById(view + 'View'); if(nv) nv.classList.toggle('is-scrolled', nv.scrollTop > 0);
   const tp = document.getElementById('tutPop'); if(tp && view !== 'menu') tp.classList.remove('show');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(view+'View').classList.add('active');
@@ -3889,6 +3895,15 @@ function totUpdateUI(){
 document.querySelectorAll('.tot-btn').forEach(b => b.addEventListener('click', () => { showTotals = b.dataset.tot === 'on'; totUpdateUI(); saveState(); }));
 totUpdateUI();
 updateTutMenu();
+
+// ヘッダーの下の帯: どこか（画面・戦略表・入門の本文など）が縦にスクロールしたら、その画面に印を付ける
+document.addEventListener('scroll', (e) => {
+  const el = e.target === document ? null : e.target;
+  if(!el || !el.closest) return;
+  const view = el.closest('.view');
+  if(!view || el.scrollHeight <= el.clientHeight + 1) return;   // 横スクロールだけの表などは対象外
+  view.classList.toggle('is-scrolled', el.scrollTop > 0);
+}, true);
 
 function runSelfTest(){
   const soft17Opts = ['S17','H17'];
