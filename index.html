@@ -1301,6 +1301,11 @@ footer .footer-links a:not(:first-child) {
   #sheetDisp .rule-note, #sheetCnt .rule-note{ display:none; }
   .btn-row > .next-btn{ white-space:nowrap; overflow:hidden; }
   #pChoices .p-next-row > .next-btn{ white-space:normal; }
+  /* 問題画面の設定の小窓でも、ハウスルールを設定画面と同じ枠・背景・区切り線で表示する（表示・カウンティングとそろえる） */
+  #sheetRules > #rulesBlock{ display:flex; flex-direction:column; gap:0; margin:0 0 6px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:4px 14px; text-align:left; }
+  #sheetRules > #rulesBlock .rule-row{ padding:10px 0; }
+  #sheetRules > #rulesBlock .rule-row + .rule-row{ border-top:1px solid var(--border); }
+  #sheetRules > #rulesBlock .rule-note{ border-top:1px solid var(--border); padding:10px 0; margin:0; }
 </style>
 </head>
 <body>
