@@ -2926,6 +2926,7 @@ function pAct(action){
   practiceStats.decisions++;
   if(isCorrect){ practiceStats.correct++; P.roundCorrect++; }
   P.decisions++;
+  pCountInOverall(hand, correct, isCorrect);
   const btn = document.querySelector('#pChoices button.choice[data-paction="' + action + '"]');
   if(isCorrect){
     pLogDecision(hand, action, correct, true, '');
@@ -2998,6 +2999,24 @@ function pApply(action){
 }
 
 // 勝負の中の判断をすべて記録する（勝負の最後に、正解・不正解とも理由付きで振り返れるように）
+// 実戦練習の判断も、メニューの成績（出題数・正答率・連続正解・ハード/ソフト/ペア別）と苦手な組み合わせの記録に含める
+function pCountInOverall(hand, correct, isCorrect){
+  const t = handValue(hand.cards);
+  const category = correct.kind === 'pair' ? 'pair' : correct.kind === 'soft' ? 'soft' : 'hard';
+  const cellValue = category === 'pair' ? pairKey(hand.cards[0]) : t.total;
+  statTotal++;
+  if(categoryStats[category]) categoryStats[category].total++;
+  recordCellResult(category, cellValue, pDealerV(), isCorrect);
+  if(isCorrect){
+    statCorrect++;
+    if(categoryStats[category]) categoryStats[category].correct++;
+    currentStreak++;
+    if(currentStreak > bestStreak) bestStreak = currentStreak;
+  } else {
+    currentStreak = 0;
+  }
+  updateMenuStats();
+}
 function pLogDecision(hand, action, correct, ok, note){
   P.mistakes.push({
     ok: ok, chosen: action, correct: correct.action,
