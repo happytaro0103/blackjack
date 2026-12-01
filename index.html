@@ -1129,6 +1129,105 @@ footer .footer-links a:not(:first-child) {
   .modal-title.cnt-ok{ color:var(--correct); }
   .modal-title.cnt-ng{ color:var(--wrong); }
   #cntBody small{ opacity:0.7; margin-left:1px; }
+
+  /* ---------- 入門（はじめての方へ） ---------- */
+  .is-hidden{ display:none !important; }
+  .tut-wrap{ position:relative; width:100%; margin-bottom:12px; }
+  .tut-banner{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:11px 40px 11px 12px; border-radius:var(--radius); border:1px solid rgba(143,214,180,0.55); background:rgba(143,214,180,0.13); color:#fff; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .tut-banner:active{ background:rgba(143,214,180,0.22); }
+  .tut-banner .tb-badge{ flex-shrink:0; font-size:calc(0.68rem * var(--ts-menu)); font-weight:700; background:var(--link); color:#0a3d2e; border-radius:999px; padding:3px 9px; white-space:nowrap; }
+  .tut-banner .tb-text{ min-width:0; }
+  .tut-banner b{ display:block; font-size:calc(0.95rem * var(--ts-menu)); line-height:1.35; }
+  .tut-banner small{ display:block; color:var(--muted); font-size:calc(0.74rem * var(--ts-menu)); line-height:1.4; margin-top:1px; }
+  .tut-banner .tb-go{ display:none; }
+  .tut-close{ position:absolute; top:50%; right:6px; transform:translateY(-50%); width:32px; height:32px; border:none; border-radius:50%; background:transparent; color:var(--muted); font-size:1.25rem; line-height:1; cursor:pointer; font-family:inherit; }
+  .tut-close:active{ background:var(--surface-2); }
+  #tutLink .tl-short{ display:none; }
+  /* とても小さい縦画面（初代iPhone SEなど）: 案内の説明文を省いて1行にする */
+  @media (orientation:portrait) and (max-height:600px){ .tut-banner small{ display:none; } .tut-banner{ padding:7px 36px 7px 9px; } }
+
+  #tutView{ align-items:stretch; }
+  .tut-prog{ display:flex; gap:5px; }
+  .tut-prog i{ width:18px; height:5px; border-radius:3px; background:rgba(255,255,255,0.18); }
+  .tut-prog i.d{ background:var(--link); }
+  .tut-body{ display:flex; flex-direction:column; gap:12px; width:100%; max-width:560px; margin:0 auto; padding:4px 2px 12px; box-sizing:border-box; }
+  .tut-h{ font-size:calc(1.12rem * var(--ts-head)); margin:6px 0 0; line-height:1.4; }
+  .tut-lead{ color:var(--muted); font-size:calc(0.86rem * var(--ts)); line-height:1.6; margin:0; }
+  .tut-lesson{ display:flex; gap:12px; align-items:center; width:100%; text-align:left; padding:12px 14px; border-radius:14px; background:var(--surface); border:1px solid var(--border); color:#fff; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .tut-lesson .n{ flex-shrink:0; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.26); }
+  .tut-lesson.done .n{ background:var(--correct); color:#0a3d2e; border-color:var(--correct); }
+  .tut-lesson.now{ border-color:rgba(143,214,180,0.7); background:rgba(143,214,180,0.12); }
+  .tut-lesson .tl-text{ min-width:0; }
+  .tut-lesson b{ display:block; font-size:calc(0.95rem * var(--ts-ui)); line-height:1.4; }
+  .tut-lesson small{ display:block; color:var(--muted); font-size:calc(0.76rem * var(--ts-ui)); line-height:1.4; }
+  .tut-lesson .st{ margin-left:auto; padding-left:6px; font-size:calc(0.72rem * var(--ts-ui)); color:var(--muted); white-space:nowrap; }
+  .tut-card{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; }
+  .tut-card p, .tut-card li, .tut-card dd{ font-size:calc(0.92rem * var(--ts)); line-height:1.7; }
+  .tut-card p{ margin:0 0 8px; }
+  .tut-card p:last-child{ margin-bottom:0; }
+  .tut-ol, .tut-ul{ margin:0 0 6px; padding-left:1.3em; }
+  .tut-ol li, .tut-ul li{ margin-bottom:6px; }
+  .tut-dl{ margin:0 0 8px; }
+  .tut-dl dt{ font-weight:700; margin-top:8px; font-size:calc(0.95rem * var(--ts)); }
+  .tut-dl dt:first-child{ margin-top:0; }
+  .tut-dl dd{ margin:2px 0 0; color:rgba(255,255,255,0.88); }
+  .tut-note{ color:var(--muted); }
+  .tut-vrow{ display:flex; align-items:center; gap:10px; margin:6px 0 12px; flex-wrap:wrap; }
+  .tut-eq{ font-weight:700; font-size:calc(0.98rem * var(--ts)); }
+  #tutView .cards-row{ display:flex; flex-wrap:nowrap; gap:5px; margin:0; }
+  #tutView .card{ width:48px; height:68px; padding:3px 5px; margin:0; }
+  #tutView .card .rank-top, #tutView .card .rank-bottom{ font-size:0.88rem; }
+  #tutView .card .suit-mid{ font-size:1.25rem; }
+  .tut-table{ display:flex; justify-content:center; gap:22px; flex-wrap:wrap; }
+  .tut-hand .row-label{ text-align:center; margin-bottom:4px; color:var(--muted); font-size:calc(0.8rem * var(--ts-ui)); }
+  #tutView .tut-table .card{ width:54px; height:76px; }
+  .tut-q{ font-weight:700; text-align:center; font-size:calc(1.02rem * var(--ts-ui)); line-height:1.5; }
+  .tut-ans{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tut-ans.three{ grid-template-columns:repeat(3,1fr); }
+  .tut-choice{ font-family:inherit; font-weight:700; font-size:calc(0.95rem * var(--ts-ui)); padding:13px 6px; border-radius:14px; border:1px solid rgba(255,255,255,0.16); background:var(--surface-2); color:#fff; cursor:pointer; line-height:1.35; -webkit-tap-highlight-color:transparent; }
+  .tut-choice:disabled{ cursor:default; opacity:0.5; }
+  .tut-choice.ok{ opacity:1; background:rgba(79,212,135,0.22); border-color:var(--correct); }
+  .tut-choice.ng{ opacity:1; background:rgba(232,99,95,0.2); border-color:var(--wrong); }
+  .tut-fb{ border-radius:14px; padding:12px 14px; }
+  .tut-fb.ok{ background:rgba(79,212,135,0.12); border:1px solid rgba(79,212,135,0.5); }
+  .tut-fb.ng{ background:rgba(232,99,95,0.1); border:1px solid rgba(232,99,95,0.5); }
+  .tut-fb b{ font-size:calc(1rem * var(--ts-ui)); }
+  .tut-fb.ok b{ color:var(--correct); }
+  .tut-fb.ng b{ color:#f08a86; }
+  .tut-fb p{ margin:6px 0 0; line-height:1.7; font-size:calc(0.9rem * var(--ts)); }
+  .tut-next{ font-family:inherit; font-weight:700; font-size:calc(0.98rem * var(--ts-ui)); padding:14px; border-radius:var(--radius); border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.13); color:#fff; cursor:pointer; margin-top:4px; }
+  .tut-sub{ font-family:inherit; font-size:calc(0.85rem * var(--ts-ui)); padding:8px; border:none; background:transparent; color:var(--muted); cursor:pointer; }
+  /* 手札の合計（設定でオンにしたとき） */
+  #playerTotal:not(:empty){ display:block; width:fit-content; margin:6px auto 0; padding:2px 12px; border-radius:999px; background:rgba(0,0,0,0.28); color:#fff; }
+  .p-sum{ font-weight:600; opacity:0.92; }
+  /* 高さの小さい縦画面: 入門の案内があるときはアイコンを出さず、メニューを1画面に収める */
+  @media (orientation:portrait) and (max-height:720px){
+    #menuView.has-tut > .menu-icon{ display:none; }
+    .tut-wrap{ margin-bottom:8px; }
+    .tut-banner{ padding:8px 38px 8px 10px; }
+  }
+  /* 横向きのメニュー: 入門の案内は左側（成績の上）に置き、アイコンは出さない */
+  @media (orientation:landscape) and (max-height:520px){
+    #menuView.active{
+      grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr) auto;
+      grid-template-areas:
+        ".     .     buttons"
+        "icon  icon  buttons"
+        "tut   tut   buttons"
+        "stats stats buttons"
+        "link  gear  buttons"
+        ".     .     buttons"
+        "disc  disc  disc";
+    }
+    #menuView > .tut-wrap{ grid-area:tut; margin:0 0 6px; }
+    #menuView > #tutLink{ grid-area:icon; justify-self:start; align-self:start; }
+    #tutLink .tl-long{ display:none; }
+    #tutLink .tl-short{ display:inline; }
+    #menuView.has-tut > .menu-icon{ display:none; }
+    .tut-banner{ padding:7px 36px 7px 9px; gap:8px; }
+    .tut-banner small{ display:none; }
+    .tut-body{ max-width:640px; }
+  }
 </style>
 </head>
 <body>
@@ -1140,6 +1239,11 @@ footer .footer-links a:not(:first-child) {
 <div class="view active" id="menuView">
   <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><span aria-hidden="true">&#9881;</span><span class="gear-label" aria-hidden="true" data-i18n="mRules">設定</span></button>
   <img class="menu-icon" src="./icon-menu.png" alt="アプリアイコン" data-i18n-alt="iconAlt">
+
+  <div class="tut-wrap is-hidden" id="tutWrap">
+    <button class="tut-banner" id="tutBanner" type="button"><span class="tb-badge" id="tutBadge">はじめての方へ</span><span class="tb-text"><b id="tutBannerTitle">ブラックジャック入門</b><small id="tutBannerSub"></small></span><span class="tb-go" aria-hidden="true">›</span></button>
+    <button class="tut-close" id="tutClose" type="button" aria-label="入門の案内を閉じる">&times;</button>
+  </div>
 
   <div class="stat-card">
     <div class="stat-main">
@@ -1181,6 +1285,7 @@ footer .footer-links a:not(:first-child) {
       </a>
     </div>
   </div>
+  <a class="info-link is-hidden" id="tutLink" href="#"><span class="tl-long">ブラックジャック入門</span><span class="tl-short">入門</span></a>
   <a class="info-link" id="howToLink" href="./how-to-use.html" data-page="how-to-use.html" data-i18n="howTo">使い方</a>
 
   <p class="disclaimer" data-i18n="disclaimer">当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。基本戦略は勝利を保証するものではなく、当サイトの情報を利用した結果について一切の責任を負いません。</p>
@@ -1282,6 +1387,15 @@ footer .footer-links a:not(:first-child) {
   <div id="chartContent"></div>
 </div>
 
+<div class="view" id="tutView">
+  <div class="play-header">
+    <button class="back-btn" id="backFromTut">メニュー</button>
+    <div class="tut-prog" id="tutProg" aria-hidden="true"></div>
+    <span class="mode-badge" id="tutMode">入門</span>
+  </div>
+  <div class="tut-body" id="tutBody"></div>
+</div>
+
 <div class="view" id="rulesView">
   <div class="play-header">
     <button class="back-btn" id="backFromRules" data-i18n="menu">メニュー</button>
@@ -1343,6 +1457,14 @@ footer .footer-links a:not(:first-child) {
         </div>
       </div>
       <p class="rule-note" data-i18n="tsNote">文章（解説・結果の説明・振り返りなど）は選んだ大きさに、ボタンや見出しなどは画面に収まる範囲で大きくなります（カードの数字・マークは変わりません）。攻略ガイドなどの解説ページにも同じ大きさが使われます。</p>
+      <div class="rule-row tot-row">
+        <span class="rule-label" id="totLabel">手札の合計を表示</span>
+        <div class="toggle-group cnt-group">
+          <button type="button" class="cnt-btn tot-btn" data-tot="on">オン</button>
+          <button type="button" class="cnt-btn tot-btn" data-tot="off">オフ</button>
+        </div>
+      </div>
+      <p class="rule-note" id="totNote"></p>
     </div>
 
     <div class="settings-title" data-i18n="cntTitle">実戦練習</div>
@@ -1449,7 +1571,7 @@ function detectLang(){
 let LANG = detectLang();
 // L(日本語, English, Español, 繁體中文, 한국어)。簡体字中国語は繁體中文を変換して使う。訳が無いときは英語を使う
 // 簡体字中国語は、繁体字中国語の文章を対応表で変換して使う（tools/t2s.py と同じ対応表）
-const T2S_PAIRS = '丟丢並并來来個个們们側侧備备傳传僅仅價价優优儲储內内兩两刪删則则動动務务勝胜勢势勵励區区參参啟启單单嗎吗國国圍围圖图報报場场塗涂增增夠够夥伙娛娱學学實实寫写將将對对屆届帳帐帶带幾几廠厂廣广張张強强後后從从復复徵征惱恼態态憑凭憶忆應应戰战戲戏擁拥擇择據据擬拟擴扩換换損损撲扑掛挂敗败數数斷断於于時时書书會会極极樂乐標标樣样機机檔档檢检欄栏權权歐欧歡欢決决沒没況况準准濟济瀏浏為为無无營营狀状獲获現现產产畫画異异當当發发盡尽盤盘確确碼码種种稱称積积竅窍範范簡简籌筹紀纪約约純纯細细終终組组結结絕绝絡络給给統统經经網网緒绪線线編编練练縮缩績绩繫系繼继續续聯联聽听腦脑與与處处號号補补裝装裡里複复見见規规視视親亲覺觉覽览計计訊讯訓训記记訝讶訣诀訪访設设許许詢询話话該该詳详認认語语誤误說说調调請请論论謹谨證证識识議议護护讀读變变讓让負负責责買买費费資资賓宾賠赔賭赌贏赢車车軟软較较載载輪轮輸输這这連连進进遊游運运過过違违適适選选遺遗還还郵邮錄录錢钱錯错鍵键長长門门閉闭開开間间閱阅關关際际隨随險险隱隐雖虽離离難难電电響响頁页項项順顺領领題题類类顧顾顯显風风驚惊體体麼么點点鈕钮莊庄歷历殘残覆覆嚴严屬属醫医齊齐億亿氣气飛飞減减習习針针階阶佈布別别匯汇問问暫暂棄弃煩烦猶犹維维靜静餘余頭头總总傑杰卻却東东滲渗爾尔礎础虧亏蹤踪觀观遠远銷销額额馬马剛刚義义';
+const T2S_PAIRS = '丟丢並并來来個个們们側侧備备傳传僅仅價价優优儲储內内兩两刪删則则動动務务勝胜勢势勵励區区參参啟启單单嗎吗國国圍围圖图報报場场塗涂增增夠够夥伙娛娱學学實实寫写將将對对屆届帳帐帶带幾几廠厂廣广張张強强後后從从復复徵征惱恼態态憑凭憶忆應应戰战戲戏擁拥擇择據据擬拟擴扩換换損损撲扑掛挂敗败數数斷断於于時时書书會会極极樂乐標标樣样機机檔档檢检欄栏權权歐欧歡欢決决沒没況况準准濟济瀏浏為为無无營营狀状獲获現现產产畫画異异當当發发盡尽盤盘確确碼码種种稱称積积竅窍範范簡简籌筹紀纪約约純纯細细終终組组結结絕绝絡络給给統统經经網网緒绪線线編编練练縮缩績绩繫系繼继續续聯联聽听腦脑與与處处號号補补裝装裡里複复見见規规視视親亲覺觉覽览計计訊讯訓训記记訝讶訣诀訪访設设許许詢询話话該该詳详認认語语誤误說说調调請请論论謹谨證证識识議议護护讀读變变讓让負负責责買买費费資资賓宾賠赔賭赌贏赢車车軟软較较載载輪轮輸输這这連连進进遊游運运過过違违適适選选遺遗還还郵邮錄录錢钱錯错鍵键長长門门閉闭開开間间閱阅關关際际隨随險险隱隐雖虽離离難难電电響响頁页項项順顺領领題题類类顧顾顯显風风驚惊體体麼么點点鈕钮莊庄歷历殘残覆覆嚴严屬属醫医齊齐億亿氣气飛飞減减習习針针階阶佈布別别匯汇問问暫暂棄弃煩烦猶犹維维靜静餘余頭头總总傑杰卻却東东滲渗爾尔礎础虧亏蹤踪觀观遠远銷销額额馬马剛刚義义佔占試试課课邁迈鐘钟雙双';
 const T2S = {}; for(let i = 0; i < T2S_PAIRS.length; i += 2) T2S[T2S_PAIRS[i]] = T2S_PAIRS[i + 1];
 const T2S_PHRASES = [["隐私权政策", "隐私政策"], ["档案", "文件"], ["资料", "数据"], ["软体", "软件"], ["照著", "照着"], ["看著", "看着"], ["支援", "支持"], ["设定", "设置"], ["连结", "链接"], ["储存", "保存"], ["汇出", "导出"], ["汇入", "导入"], ["讯息", "信息"], ["资讯", "信息"], ["使用者", "用户"], ["藉此", "借此"]];
 function toHans(t){
@@ -1727,7 +1849,9 @@ function buildStateObject(){
     currentStreak: currentStreak,
     bestStreak: bestStreak,
     practiceStats: practiceStats,
-    practiceCounting: practiceCounting
+    practiceCounting: practiceCounting,
+    showTotals: showTotals,
+    tutorial: tutState
   };
 }
 
@@ -1776,6 +1900,11 @@ function importProgress(file){
       if(typeof data.bestStreak === 'number') bestStreak = data.bestStreak;
       mergePracticeStats(data.practiceStats);
       if(typeof data.practiceCounting === 'boolean'){ practiceCounting = data.practiceCounting; cntUpdateUI(); }
+      if(typeof data.showTotals === 'boolean'){ showTotals = data.showTotals; totUpdateUI(); }
+      if(data.tutorial && typeof data.tutorial === 'object'){
+        tutState.done = Array.isArray(data.tutorial.done) ? data.tutorial.done.filter(n => Number.isInteger(n) && n >= 0 && n < 5) : [];
+        tutState.dismissed = !!data.tutorial.dismissed; updateTutMenu();
+      }
       saveState();
       refreshToggleUI();
       updateSurrenderVisibility();
@@ -1802,6 +1931,13 @@ const savedState = loadState();
 // 実戦練習の成績（勝負の数・勝ち負け・判断の正解数）
 let practiceStats = { hands:0, wins:0, losses:0, pushes:0, decisions:0, correct:0, countAsked:0, countCorrect:0 };
 let practiceCounting = !!(savedState && savedState.practiceCounting);   // カウンティング練習（実戦練習）
+// 手札の合計を表示（初心者向け・標準はオフ）
+let showTotals = !!(savedState && savedState.showTotals);
+let tutState = { done: [], dismissed: false };
+if(savedState && savedState.tutorial && typeof savedState.tutorial === 'object'){
+  tutState.done = Array.isArray(savedState.tutorial.done) ? savedState.tutorial.done.filter(n => Number.isInteger(n) && n >= 0 && n < 5) : [];
+  tutState.dismissed = !!savedState.tutorial.dismissed;
+}
 function mergePracticeStats(src){
   if(!src || typeof src !== 'object') return;
   Object.keys(practiceStats).forEach(k => { if(typeof src[k] === 'number' && src[k] >= 0) practiceStats[k] = Math.floor(src[k]); });
@@ -1859,6 +1995,8 @@ function setLang(lang){
   if(rulesModalOverlay.classList.contains('show')) updateRulesChips();
   if(cntOverlay.classList.contains('show')) cntRender();
   tsUpdateUI();
+  totUpdateUI(); updateTutMenu();
+  if(currentView === 'tut') tutRender();
   modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習', '복습') : L('判断練習', 'Decision drill', 'Práctica de jugadas', '判斷練習', '판단 연습');
   if(reviewEmpty.classList.contains('show')) showReviewEmpty();
 }
@@ -2400,10 +2538,10 @@ function renderQuestion(){
     choiceButtons.forEach(b => { if(!can[b.dataset.action]) b.disabled = true; });
   }
   // 実戦練習と同じ見せ方: ディーラーは見せ札と伏せ札、自分のカードは少し重ねる。
-  // 合計は表示しない（実際のテーブルと同じく、自分で数える練習にするため）
+  // 合計は普段は表示しない（実際のテーブルと同じく、自分で数える練習にするため）。設定でオンにしたときだけ表示する
   dealerCardsEl.innerHTML = cardHTML(q.dealer) + cardBackHTML();
   playerCardsEl.innerHTML = q.player.map(cardHTML).join('');
-  playerTotalEl.textContent = '';
+  playerTotalEl.textContent = showTotals ? handTotalLabel(q.player) : '';
 
   updateSurrenderVisibility();
   updateStats();
@@ -2845,7 +2983,8 @@ function pRender(){
   pDealerCardsEl.innerHTML = showHole ? rowHTML(P.dealer) : cardHTML(P.dealer[0]) + cardBackHTML();
   pDealerCardsEl.classList.toggle('tight', P.dealer.length >= 4);
   pDealerCardsEl.classList.toggle('c3', P.dealer.length === 3);
-  pDealerTotalEl.textContent = '';   // 合計は表示しない（自分で数える練習にするため）
+  // 合計は普段は表示しない（自分で数える練習にするため）。設定でオンにしたときだけ、見えているカードの合計を出す
+  pDealerTotalEl.textContent = (showTotals && showHole) ? handTotalLabel(P.dealer) : '';
   const multi = P.hands.length > 1;
   pHandsEl.classList.toggle('split', multi);
   pHandsEl.innerHTML = P.hands.map((h, i) => {
@@ -2853,6 +2992,7 @@ function pRender(){
     if(multi && P.phase === 'player' && i === P.active) cls.push('active');
     if(h.result) cls.push('res-' + h.result);
     const label = (multi ? L('手' + (i + 1), 'Hand ' + (i + 1), 'Mano ' + (i + 1), '第' + (i + 1) + '手', '핸드 ' + (i + 1)) : L('あなた', 'You', 'Tú', '你', '나'))
+      + (showTotals ? ' <b class="p-total p-sum">' + handTotalLabel(h.cards) + '</b>' : '')
       + (h.doubled ? ' <b class="p-total">' + L('ダブルダウン', 'doubled', 'doblada', '加倍', '더블다운') + '</b>' : '');
     const res = h.result ? '<div class="p-outcome">' + OUTCOME_TEXT[h.result]() + '</div>' : '';
     return '<div class="' + cls.join(' ') + '"><div class="row-label">' + label + '</div>'
@@ -3352,6 +3492,295 @@ if(importBtn && importFileInput){
 }
 
 // ---------- Self-verification ----------
+// ---------- 入門（ブラックジャックをはじめて学ぶ人向けのレッスン） ----------
+// tutState.done: 終えたレッスンの番号 / tutState.dismissed: メニューの大きい案内を「×」で閉じたか
+const TUT_COUNT = 5;
+let tutPos = null;   // null: レッスン一覧 / { li, page, qi, picked, correct }: レッスンの中
+
+// 文中のカード: {K} のように書くと、その場でカードの絵にする
+function tutCards(ranks){ return '<div class="cards-row">' + ranks.map(r => cardHTML(makeCard(r))).join('') + '</div>'; }
+function tutRow(ranks, eq){ return '<div class="tut-vrow">' + tutCards(ranks) + (eq ? '<span class="tut-eq">' + eq + '</span>' : '') + '</div>'; }
+function tutActs(){ return ['hit', 'stand', 'double', 'split'].map(actionLabel); }
+
+function tutLessons(){
+  const you = L('あなた', 'You', 'Tú', '你', '나'), dealer = L('ディーラー', 'Dealer', 'Crupier', '莊家', '딜러');
+  const WLP = [L('勝ち', 'Win', 'Ganas', '贏', '승리'), L('負け', 'Lose', 'Pierdes', '輸', '패배'), L('引き分け', 'Push', 'Empate', '和局', '무승부')];
+  return [
+    // 1. カードの数え方
+    { title: L('カードの数え方', 'Counting your cards', 'Cómo contar las cartas', '牌的點數算法', '카드 점수 세는 법'),
+      sub: L('2〜9・10と絵札・A', '2–9, tens and face cards, Aces', '2–9, dieces y figuras, Ases', '2–9、10與人頭牌、A', '2~9, 10과 그림 카드, A'),
+      pages: [
+        '<p>' + L('ブラックジャックは、手札の合計を <b>21</b> に近づけるゲームです。まずはカードの数え方を覚えましょう。', 'In blackjack you try to get your hand total close to <b>21</b>. First, learn what each card is worth.', 'En el blackjack intentas que tu mano sume cerca de <b>21</b>. Primero, aprende cuánto vale cada carta.', '21點是讓手牌點數接近<b>21</b>的遊戲。先來記住每張牌算幾點。', '블랙잭은 손패의 합계를 <b>21</b>에 가깝게 만드는 게임입니다. 먼저 카드 점수 세는 법을 익혀 봅시다.') + '</p>'
+        + '<p>' + L('<b>2〜9</b> は、書いてある数字そのままです。', '<b>2 to 9</b> are worth their number.', 'Del <b>2 al 9</b> valen su número.', '<b>2到9</b>就是牌面上的數字。', '<b>2~9</b>는 적힌 숫자 그대로입니다.') + '</p>' + tutRow(['7'], '= 7')
+        + '<p>' + L('<b>10・J・Q・K</b> は、どれも <b>10</b> と数えます。', '<b>10, J, Q and K</b> are all worth <b>10</b>.', '<b>10, J, Q y K</b> valen todos <b>10</b>.', '<b>10、J、Q、K</b>都算<b>10點</b>。', '<b>10·J·Q·K</b>는 모두 <b>10</b>으로 셉니다.') + '</p>' + tutRow(['J', 'Q', 'K'], L('= どれも 10', '= 10 each', '= 10 cada una', '= 都是10', '= 모두 10'))
+        + '<p>' + L('<b>A</b> は <b>1</b> か <b>11</b>。都合のいい方で数えます。', 'An <b>Ace</b> is worth <b>1</b> or <b>11</b>, whichever helps you.', 'El <b>As</b> vale <b>1</b> u <b>11</b>, lo que más te convenga.', '<b>A</b>可以算<b>1</b>或<b>11</b>，選對你有利的。', '<b>A</b>는 <b>1</b> 또는 <b>11</b>. 유리한 쪽으로 셉니다.') + '</p>' + tutRow(['A', '6'], L('= 7 または 17', '= 7 or 17', '= 7 o 17', '= 7或17', '= 7 또는 17')),
+        '<p>' + L('Aを <b>11</b> と数えている手を <b>ソフト</b>、それ以外を <b>ハード</b> と呼びます。', 'A hand where the Ace counts as <b>11</b> is called <b>soft</b>. Any other hand is <b>hard</b>.', 'Una mano en la que el As vale <b>11</b> se llama <b>blanda</b>. Las demás son <b>duras</b>.', 'A算<b>11點</b>的手牌叫<b>軟牌</b>，其他的叫<b>硬牌</b>。', 'A를 <b>11</b>로 세는 손패를 <b>소프트</b>, 그 외를 <b>하드</b>라고 합니다.') + '</p>'
+        + tutRow(['A', '6'], L('= ソフト17', '= soft 17', '= 17 blando', '= 軟17點', '= 소프트 17'))
+        + '<p>' + L('ソフトの手は、もう1枚引いてもバースト（21を超えること）しません。21を超えそうになったら、Aを <b>1</b> に数え直せばいいからです。', 'A soft hand cannot bust (go over 21) on the next card, because you can always count the Ace as <b>1</b> instead.', 'Una mano blanda no puede pasarse (superar 21) con la siguiente carta, porque siempre puedes contar el As como <b>1</b>.', '軟牌再拿一張也不會爆牌（超過21點），因為可以把A改算成<b>1點</b>。', '소프트 손패는 한 장 더 받아도 버스트(21 초과)하지 않습니다. A를 <b>1</b>로 다시 세면 되기 때문입니다.') + '</p>'
+        + tutRow(['A', '6', '10'], L('= ハード17', '= hard 17', '= 17 duro', '= 硬17點', '= 하드 17'))
+      ],
+      quiz: [
+        { cards: [['K', '7']], q: L('この2枚の合計はいくつ？', 'What is the total of these two cards?', '¿Cuánto suman estas dos cartas?', '這兩張牌合計幾點？', '이 두 장의 합계는?'),
+          choices: ['15', '16', '17', '18'], ans: 2,
+          why: L('Kは10と数えるので、10 + 7 = 17 です。', 'K counts as 10, so 10 + 7 = 17.', 'La K vale 10, así que 10 + 7 = 17.', 'K算10點，所以10 + 7 = 17。', 'K는 10으로 세므로 10 + 7 = 17입니다.') },
+        { cards: [['A', '8']], q: L('この2枚の合計はいくつ？', 'What is the total of these two cards?', '¿Cuánto suman estas dos cartas?', '這兩張牌合計幾點？', '이 두 장의 합계는?'),
+          choices: ['9', '18', L('9 または 19', '9 or 19', '9 o 19', '9或19', '9 또는 19'), '20'], ans: 2,
+          why: L('Aは1にも11にもなるので、9か19です。ふつうは大きい方の19（ソフト19）として考えます。', 'The Ace can be 1 or 11, so it is 9 or 19. You normally think of it as the bigger one, soft 19.', 'El As puede valer 1 u 11, así que es 9 o 19. Normalmente se piensa en el mayor: 19 blando.', 'A可以算1或11，所以是9或19。一般會當成較大的19（軟19點）。', 'A는 1도 11도 될 수 있으므로 9 또는 19입니다. 보통은 큰 쪽인 19(소프트 19)로 생각합니다.') },
+        { cards: [['Q', '5', 'A']], q: L('この3枚の合計はいくつ？', 'What is the total of these three cards?', '¿Cuánto suman estas tres cartas?', '這三張牌合計幾點？', '이 세 장의 합계는?'),
+          choices: ['6', '16', '17', '26'], ans: 1,
+          why: L('Aを11にすると10 + 5 + 11 = 26 で21を超えてしまうので、Aは1と数えます。10 + 5 + 1 = 16 です。', 'Counting the Ace as 11 gives 26, over 21, so the Ace counts as 1: 10 + 5 + 1 = 16.', 'Si el As vale 11 suman 26, más de 21, así que el As vale 1: 10 + 5 + 1 = 16.', 'A算11點會變成26點超過21，所以A算1點：10 + 5 + 1 = 16。', 'A를 11로 세면 26이 되어 21을 넘으므로 A는 1로 셉니다. 10 + 5 + 1 = 16입니다.') },
+        { cards: [['A', 'A']], q: L('この2枚の合計はいくつ？', 'What is the total of these two cards?', '¿Cuánto suman estas dos cartas?', '這兩張牌合計幾點？', '이 두 장의 합계는?'),
+          choices: ['2', '11', '12', '22'], ans: 2,
+          why: L('2枚とも11にすると22で21を超えるので、1枚だけ11、もう1枚は1と数えて 11 + 1 = 12（ソフト12）です。', 'Both as 11 would be 22, over 21, so one Ace is 11 and the other is 1: 11 + 1 = 12 (soft 12).', 'Si ambos valen 11 suman 22, más de 21, así que uno vale 11 y el otro 1: 11 + 1 = 12 (12 blando).', '兩張都算11會變成22點，所以一張算11、另一張算1：11 + 1 = 12（軟12點）。', '두 장 모두 11로 세면 22가 되므로, 한 장만 11, 다른 한 장은 1로 세어 11 + 1 = 12(소프트 12)입니다.') }
+      ] },
+
+    // 2. 勝負の流れと勝ち負け
+    { title: L('勝負の流れと勝ち負け', 'How a round works', 'Cómo se juega una mano', '一局的流程與輸贏', '한 판의 흐름과 승패'),
+      sub: L('21・バースト・引き分け・ブラックジャック', '21, bust, push and blackjack', '21, pasarse, empate y blackjack', '21點、爆牌、和局、黑傑克', '21·버스트·무승부·블랙잭'),
+      pages: [
+        '<p><b>' + L('勝負の流れ', 'The flow of a round', 'Cómo transcurre una mano', '一局的流程', '한 판의 흐름') + '</b></p><ol class="tut-ol">'
+        + '<li>' + L('賭け金を置きます。', 'Place your bet.', 'Haces tu apuesta.', '下注。', '베팅합니다.') + '</li>'
+        + '<li>' + L('あなたとディーラーに2枚ずつ配られます。ディーラーの1枚は表向き（<b>見せ札</b>）、もう1枚は裏向き（<b>伏せ札</b>）です。', 'You and the dealer each get two cards. One dealer card is face up (the <b>upcard</b>), the other face down (the <b>hole card</b>).', 'Tú y el crupier recibís dos cartas. Una del crupier está boca arriba (la <b>carta visible</b>) y la otra boca abajo (la <b>carta oculta</b>).', '你和莊家各發兩張牌。莊家一張正面朝上（<b>明牌</b>），另一張朝下（<b>暗牌</b>）。', '나와 딜러에게 2장씩 나누어 줍니다. 딜러의 1장은 앞면(<b>업카드</b>), 다른 1장은 뒷면(<b>홀카드</b>)입니다.') + '</li>'
+        + '<li>' + L('あなたが、カードを引くか止めるかを決めます。', 'You decide whether to take more cards or stop.', 'Decides si pides más cartas o te detienes.', '你決定要不要再拿牌。', '내가 카드를 더 받을지 멈출지 정합니다.') + '</li>'
+        + '<li>' + L('ディーラーが伏せ札をめくり、決まったルールどおりにカードを引きます。', 'The dealer turns over the hole card and draws by fixed rules.', 'El crupier descubre su carta oculta y pide según reglas fijas.', '莊家翻開暗牌，依照固定規則拿牌。', '딜러가 홀카드를 뒤집고 정해진 규칙대로 카드를 받습니다.') + '</li>'
+        + '<li>' + L('21に近い方が勝ちです。', 'Whoever is closer to 21 wins.', 'Gana quien esté más cerca de 21.', '點數接近21的一方贏。', '21에 가까운 쪽이 이깁니다.') + '</li></ol>',
+        '<p><b>' + L('勝ち負けのルール', 'Who wins', 'Quién gana', '輸贏規則', '승패 규칙') + '</b></p><ul class="tut-ul">'
+        + '<li>' + L('21を超えたら <b>バースト</b> で、その時点で負けです。あなたが先にバーストしたら、あとでディーラーがバーストしても負けのままです。', 'Going over 21 is a <b>bust</b> and you lose right away. If you bust first, you still lose even if the dealer busts later.', 'Superar 21 es <b>pasarse</b> y pierdes en ese momento. Si te pasas primero, pierdes aunque el crupier se pase después.', '超過21點就是<b>爆牌</b>，當下就輸。你先爆牌的話，就算莊家之後也爆牌，你還是輸。', '21을 넘으면 <b>버스트</b>로 그 순간 집니다. 내가 먼저 버스트하면, 나중에 딜러가 버스트해도 진 것은 그대로입니다.') + '</li>'
+        + '<li>' + L('合計が同じなら <b>引き分け</b>（プッシュ）で、賭け金は戻ってきます。', 'The same total is a <b>push</b> (tie), and you get your bet back.', 'Si sumáis lo mismo es <b>empate</b> y recuperas tu apuesta.', '點數相同就是<b>和局</b>，退回下注。', '합계가 같으면 <b>무승부</b>(푸시)이고 베팅은 돌려받습니다.') + '</li>'
+        + '<li>' + L('勝つと、賭け金と同じ額がもらえます（1対1）。', 'A win pays the same as your bet (1 to 1).', 'Si ganas, cobras lo mismo que apostaste (1 a 1).', '贏了可以拿到和下注一樣的金額（1比1）。', '이기면 베팅과 같은 금액을 받습니다(1대1).') + '</li>'
+        + '<li>' + L('最初の2枚がAと10点のカードなら <b>ブラックジャック</b>。いちばん強い手で、配当は3対2です（1,000円賭けたら1,500円もらえます）。', 'An Ace and a 10-value card as your first two cards is a <b>blackjack</b>, the best hand. It pays 3 to 2 (bet 10, win 15).', 'Un As y una carta de 10 como primeras dos cartas es <b>blackjack</b>, la mejor mano. Paga 3 a 2 (apuestas 10, cobras 15).', '前兩張是A和10點牌就是<b>黑傑克</b>，最強的牌，賠率3比2（下注100贏150）。', '처음 두 장이 A와 10점 카드면 <b>블랙잭</b>. 가장 강한 손패이고 배당은 3대2입니다(1만 원을 걸면 1만 5천 원).') + '</li></ul>'
+        + tutRow(['A', 'K'], L('= ブラックジャック', '= blackjack', '= blackjack', '= 黑傑克', '= 블랙잭'))
+      ],
+      quiz: [
+        { cards: [['10', '9'], ['10', '7']], labels: [you, dealer], q: L('勝負の結果は？', 'What is the result?', '¿Cuál es el resultado?', '結果是？', '결과는?'),
+          choices: WLP, ans: 0,
+          why: L('あなたは19、ディーラーは17。21に近いあなたの勝ちです。', 'You have 19 and the dealer has 17. You are closer to 21, so you win.', 'Tienes 19 y el crupier 17. Estás más cerca de 21, así que ganas.', '你19點，莊家17點。你比較接近21，所以你贏。', '나는 19, 딜러는 17. 21에 더 가까운 내가 이깁니다.') },
+        { cards: [['10', '6', '8'], ['10', '5', '9']], labels: [you, dealer], q: L('あなたが先に引いてバーストし、そのあとディーラーもバーストしました。結果は？', 'You drew first and busted, then the dealer busted too. What is the result?', 'Pediste primero y te pasaste, y luego el crupier también se pasó. ¿Resultado?', '你先拿牌爆牌，之後莊家也爆牌。結果是？', '내가 먼저 받아서 버스트했고, 그 뒤 딜러도 버스트했습니다. 결과는?'),
+          choices: WLP, ans: 1,
+          why: L('あなたは24でバースト。先にバーストした時点で負けが決まり、ディーラーがあとでバーストしても取り返せません。これがディーラー側の有利な点です。', 'You busted with 24. Busting first loses on the spot, even if the dealer busts later. This is where the house gets its edge.', 'Te pasaste con 24. Pasarse primero pierde en el acto aunque el crupier se pase después. Ahí está la ventaja de la casa.', '你24點爆牌。先爆牌就當場輸了，莊家之後爆牌也救不回來。這就是莊家的優勢所在。', '나는 24로 버스트. 먼저 버스트하면 그 자리에서 지고, 딜러가 나중에 버스트해도 되돌릴 수 없습니다. 이것이 카지노 측이 유리한 이유입니다.') },
+        { cards: [['10', '8'], ['9', '9']], labels: [you, dealer], q: L('勝負の結果は？', 'What is the result?', '¿Cuál es el resultado?', '結果是？', '결과는?'),
+          choices: WLP, ans: 2,
+          why: L('どちらも18なので引き分けです。賭け金はそのまま戻ってきます。', 'Both have 18, so it is a push. You get your bet back.', 'Ambos tenéis 18, así que es empate. Recuperas tu apuesta.', '雙方都是18點，和局，退回下注。', '둘 다 18이므로 무승부입니다. 베팅은 그대로 돌려받습니다.') },
+        { cards: [['A', 'K'], ['10', '6', '5']], labels: [you, dealer], q: L('ディーラーも3枚で21になりました。結果は？', 'The dealer also made 21 with three cards. What is the result?', 'El crupier también hizo 21 con tres cartas. ¿Resultado?', '莊家用三張牌也做到21點。結果是？', '딜러도 세 장으로 21을 만들었습니다. 결과는?'),
+          choices: [L('勝ち（3対2）', 'Win (3 to 2)', 'Ganas (3 a 2)', '贏（3比2）', '승리(3대2)'), L('勝ち（1対1）', 'Win (1 to 1)', 'Ganas (1 a 1)', '贏（1比1）', '승리(1대1)'), WLP[2], WLP[1]], ans: 0,
+          why: L('最初の2枚の21はブラックジャックで、3枚以上で作った21より強い手です。配当は3対2です。', 'A two-card 21 is a blackjack, which beats a 21 made with three or more cards. It pays 3 to 2.', 'Un 21 con dos cartas es blackjack, que gana a un 21 hecho con tres o más cartas. Paga 3 a 2.', '前兩張牌的21點是黑傑克，比三張以上做成的21點強。賠率3比2。', '처음 두 장의 21은 블랙잭으로, 세 장 이상으로 만든 21보다 강합니다. 배당은 3대2입니다.') }
+      ] },
+
+    // 3. 5つの行動
+    { title: L('ヒット・スタンドなど5つの行動', 'Hit, stand and the other plays', 'Pedir, plantarse y las demás jugadas', '要牌、停牌等5種動作', '히트·스탠드 등 5가지 행동'),
+      sub: L('ダブルダウン・スプリット・サレンダーも', 'Double down, split and surrender too', 'También doblar, separar y rendirse', '還有加倍、分牌、投降', '더블다운·스플릿·서렌더까지'),
+      pages: [
+        '<dl class="tut-dl"><dt>' + actionLabel('hit') + '</dt><dd>' + L('カードをもう1枚引きます。何度でも引けますが、21を超えたら負けです。', 'Take another card. You can keep hitting, but going over 21 loses.', 'Toma otra carta. Puedes seguir pidiendo, pero si superas 21 pierdes.', '再拿一張牌。可以一直要牌，但超過21點就輸。', '카드를 한 장 더 받습니다. 몇 번이든 받을 수 있지만 21을 넘으면 집니다.') + '</dd>'
+        + '<dt>' + actionLabel('stand') + '</dt><dd>' + L('カードを引かずに、今の合計で勝負します。', 'Take no more cards and play the total you have.', 'No pides más y juegas con lo que tienes.', '不再拿牌，用目前的點數決勝負。', '카드를 더 받지 않고 지금 합계로 승부합니다.') + '</dd></dl>'
+        + tutRow(['10', '6'], L('→ ヒットなら1枚引く、スタンドなら16で勝負', '→ hit takes a card, stand plays 16', '→ pedir toma una carta, plantarse juega 16', '→ 要牌就再拿一張，停牌就用16點決勝負', '→ 히트면 한 장 받고, 스탠드면 16으로 승부')),
+        '<dl class="tut-dl"><dt>' + actionLabel('double') + '</dt><dd>' + L('賭け金を2倍にして、カードを <b>1枚だけ</b> 引きます。勝てそうなときに攻める行動です。', 'Double your bet and take <b>exactly one</b> more card. It is how you press an advantage.', 'Duplicas la apuesta y recibes <b>solo una</b> carta más. Sirve para aprovechar una ventaja.', '下注加倍，只能再拿<b>一張</b>牌。是有利時加碼的動作。', '베팅을 두 배로 하고 카드를 <b>딱 한 장</b>만 받습니다. 유리할 때 공격하는 행동입니다.') + '</dd>'
+        + '<dt>' + actionLabel('split') + '</dt><dd>' + L('最初の2枚が同じ数字のとき、2つの手に分けます。新しい手にも同じ額を賭けます。', 'When your first two cards match, split them into two hands, with the same bet on the new hand.', 'Si tus dos primeras cartas son iguales, las separas en dos manos, con la misma apuesta en la nueva.', '前兩張點數相同時，分成兩手牌，新的一手也下同樣的注。', '처음 두 장이 같은 숫자일 때 두 개의 손패로 나눕니다. 새 손패에도 같은 금액을 겁니다.') + '</dd>'
+        + '<dt>' + actionLabel('surrender') + '</dt><dd>' + L('勝負を降りて、賭け金の半分を返してもらいます。使えないテーブルもあります。', 'Give up the hand and get half your bet back. Not every table allows it.', 'Abandonas la mano y recuperas la mitad de la apuesta. No todas las mesas lo permiten.', '放棄這一局，拿回一半的下注。有些牌桌不能投降。', '승부를 포기하고 베팅의 절반을 돌려받습니다. 쓸 수 없는 테이블도 있습니다.') + '</dd></dl>'
+        + '<p class="tut-note">' + L('ダブルダウン・スプリット・サレンダーは、<b>最初の2枚のときだけ</b> 選べます。', 'Double down, split and surrender are only possible <b>on your first two cards</b>.', 'Doblar, separar y rendirse solo se pueden hacer <b>con tus dos primeras cartas</b>.', '加倍、分牌、投降只有在<b>前兩張牌時</b>才能選。', '더블다운·스플릿·서렌더는 <b>처음 두 장일 때만</b> 고를 수 있습니다.') + '</p>'
+      ],
+      quiz: [
+        { q: L('カードをもう1枚引く行動は？', 'Which play takes one more card?', '¿Qué jugada toma una carta más?', '再拿一張牌的動作是？', '카드를 한 장 더 받는 행동은?'),
+          choices: tutActs(), ans: 0,
+          why: L('ヒットはカードを1枚引く行動です。スタンドは引かずに止めます。', 'Hit takes a card. Stand stops without taking one.', 'Pedir toma una carta. Plantarse se detiene sin tomarla.', '要牌是再拿一張；停牌是不拿牌。', '히트는 카드를 한 장 받는 행동입니다. 스탠드는 받지 않고 멈춥니다.') },
+        { q: L('ダブルダウンしたら、カードは何枚引ける？', 'After doubling down, how many cards do you get?', 'Después de doblar, ¿cuántas cartas recibes?', '加倍之後可以拿幾張牌？', '더블다운하면 카드를 몇 장 받을 수 있나요?'),
+          choices: [L('1枚だけ', 'Exactly one', 'Solo una', '只有一張', '딱 한 장'), L('2枚まで', 'Up to two', 'Hasta dos', '最多兩張', '두 장까지'), L('何枚でも', 'As many as you like', 'Las que quieras', '想拿幾張都可以', '몇 장이든'), L('引けない', 'None', 'Ninguna', '不能拿牌', '받을 수 없다')], ans: 0,
+          why: L('ダブルダウンは、賭け金を2倍にする代わりに、カードは1枚だけです。', 'Doubling down doubles your bet, and in exchange you get exactly one card.', 'Al doblar duplicas la apuesta y, a cambio, recibes solo una carta.', '加倍是把下注加倍，代價是只能再拿一張牌。', '더블다운은 베팅을 두 배로 하는 대신 카드는 한 장만 받습니다.') },
+        { cards: [['8', '8']], q: L('この手を2つの手に分ける行動は？', 'Which play turns this hand into two hands?', '¿Qué jugada convierte esta mano en dos?', '把這手牌分成兩手的動作是？', '이 손패를 두 개로 나누는 행동은?'),
+          choices: tutActs(), ans: 3,
+          why: L('同じ数字の2枚は、スプリットで2つの手に分けられます。', 'Two cards of the same rank can be split into two hands.', 'Dos cartas iguales se pueden separar en dos manos.', '點數相同的兩張牌可以分牌成兩手。', '같은 숫자 두 장은 스플릿으로 두 손패로 나눌 수 있습니다.') },
+        { q: L('サレンダーすると、賭け金はどうなる？', 'What happens to your bet when you surrender?', '¿Qué pasa con tu apuesta si te rindes?', '投降的話，下注會怎樣？', '서렌더하면 베팅은 어떻게 되나요?'),
+          choices: [L('半分戻る', 'Half comes back', 'Recuperas la mitad', '拿回一半', '절반을 돌려받는다'), L('全部戻る', 'All comes back', 'Recuperas todo', '全部拿回', '전부 돌려받는다'), L('全部失う', 'All is lost', 'Lo pierdes todo', '全部輸掉', '전부 잃는다'), L('2倍になる', 'It doubles', 'Se duplica', '變成兩倍', '두 배가 된다')], ans: 0,
+          why: L('サレンダーは、半分をあきらめて半分を取り戻す行動です。負けそうな手で損を小さくするために使います。', 'Surrender gives up half your bet and saves the other half. It limits the loss on a hand that is likely to lose.', 'Rendirse renuncia a la mitad y salva la otra mitad. Sirve para perder menos con una mano que probablemente pierda.', '投降是放棄一半、拿回一半。用在很可能輸的牌上，減少損失。', '서렌더는 절반을 포기하고 절반을 되찾는 행동입니다. 질 것 같은 손패에서 손해를 줄이려고 씁니다.') },
+        { cards: [['10', '3', '2']], q: L('3枚目を引いたあとで、選べる行動は？', 'After taking a third card, which plays can you choose?', 'Después de tomar una tercera carta, ¿qué jugadas puedes elegir?', '拿了第三張牌之後，可以選哪些動作？', '세 번째 카드를 받은 뒤 고를 수 있는 행동은?'),
+          choices: [L('ヒットとスタンドだけ', 'Only hit and stand', 'Solo pedir y plantarse', '只有要牌和停牌', '히트와 스탠드만'), L('ダブルダウンも選べる', 'Double down too', 'También doblar', '也可以加倍', '더블다운도 가능'), L('サレンダーも選べる', 'Surrender too', 'También rendirse', '也可以投降', '서렌더도 가능'), L('何でも選べる', 'Anything', 'Cualquiera', '什麼都可以', '무엇이든 가능')], ans: 0,
+          why: L('ダブルダウン・スプリット・サレンダーは最初の2枚のときだけです。3枚になったら、ヒットかスタンドだけです。', 'Double down, split and surrender are only for your first two cards. With three cards, you can only hit or stand.', 'Doblar, separar y rendirse solo valen con las dos primeras cartas. Con tres cartas, solo puedes pedir o plantarte.', '加倍、分牌、投降只限前兩張牌。三張牌時只能要牌或停牌。', '더블다운·스플릿·서렌더는 처음 두 장일 때만 가능합니다. 세 장이 되면 히트나 스탠드뿐입니다.') }
+      ] },
+
+    // 4. ディーラーのルール
+    { title: L('ディーラーのルール', 'How the dealer plays', 'Cómo juega el crupier', '莊家的規則', '딜러의 규칙'),
+      sub: L('17になるまで必ず引く', 'Always draws to 17', 'Siempre pide hasta 17', '一定補牌到17點', '17이 될 때까지 반드시 받는다'),
+      pages: [
+        '<p>' + L('ディーラーは自分で考えて選びません。決まったルールどおりに動きます。', 'The dealer makes no choices. They follow fixed rules.', 'El crupier no decide nada: sigue reglas fijas.', '莊家不會自己判斷，而是照固定規則行動。', '딜러는 스스로 판단하지 않고 정해진 규칙대로 움직입니다.') + '</p><ul class="tut-ul">'
+        + '<li>' + L('合計が <b>16以下</b> なら、必ずもう1枚引きます。', 'With <b>16 or less</b>, the dealer must take another card.', 'Con <b>16 o menos</b>, el crupier debe pedir otra carta.', '點數<b>16以下</b>一定要再拿一張。', '합계가 <b>16 이하</b>면 반드시 한 장 더 받습니다.') + '</li>'
+        + '<li>' + L('合計が <b>17以上</b> になったら、そこで止まります。', 'Once it reaches <b>17 or more</b>, the dealer stops.', 'Al llegar a <b>17 o más</b>, se detiene.', '點數到<b>17以上</b>就停。', '합계가 <b>17 이상</b>이 되면 거기서 멈춥니다.') + '</li>'
+        + '<li>' + L('ソフト17（A+6）で止まるか引くかはテーブルによって違います。止まるルールを <b>S17</b>、引くルールを <b>H17</b> と呼びます。', 'Whether the dealer stops or draws on soft 17 (A+6) depends on the table: stopping is <b>S17</b>, drawing is <b>H17</b>.', 'Si se planta o pide con 17 blando (A+6) depende de la mesa: plantarse es <b>S17</b> y pedir es <b>H17</b>.', '軟17點（A+6）停或要牌依牌桌而定：停牌叫<b>S17</b>，要牌叫<b>H17</b>。', '소프트 17(A+6)에서 멈출지 받을지는 테이블마다 다릅니다. 멈추는 규칙을 <b>S17</b>, 받는 규칙을 <b>H17</b>이라고 합니다.') + '</li></ul>'
+        + '<p>' + L('あなたに見えるのは見せ札だけです。伏せ札は <b>10点のカード</b> であることがいちばん多い（10・J・Q・Kの4種類で約3割）ので、「伏せ札は10かもしれない」と考えるのが基本です。', 'You only see the upcard. The hole card is most often a <b>10-value card</b> (10, J, Q and K, about 30%), so the basic habit is to assume it might be a 10.', 'Solo ves la carta visible. La carta oculta suele ser una <b>carta de 10</b> (10, J, Q y K, alrededor del 30 %), así que lo básico es suponer que puede ser un 10.', '你只看得到明牌。暗牌最常見的是<b>10點牌</b>（10、J、Q、K四種，約三成），所以基本上要想成「暗牌可能是10」。', '나에게 보이는 것은 업카드뿐입니다. 홀카드는 <b>10점 카드</b>일 때가 가장 많으므로(10·J·Q·K 4종류로 약 30%), 「홀카드는 10일지도 모른다」고 생각하는 것이 기본입니다.') + '</p>'
+      ],
+      quiz: [
+        { cards: [['10', '6']], labels: [dealer], q: L('ディーラーの合計は16。ディーラーはどうする？', 'The dealer has 16. What does the dealer do?', 'El crupier tiene 16. ¿Qué hace?', '莊家16點。莊家會怎麼做？', '딜러의 합계는 16. 딜러는 어떻게 하나요?'),
+          choices: [L('必ず引く', 'Must draw', 'Debe pedir', '一定要牌', '반드시 받는다'), L('必ず止まる', 'Must stop', 'Debe plantarse', '一定停牌', '반드시 멈춘다'), L('自由に選ぶ', 'Chooses freely', 'Elige libremente', '自己決定', '자유롭게 고른다')], ans: 0,
+          why: L('16以下なら、ディーラーは必ずもう1枚引きます。', 'With 16 or less, the dealer must always take another card.', 'Con 16 o menos, el crupier siempre debe pedir otra carta.', '16點以下，莊家一定要再拿一張。', '16 이하면 딜러는 반드시 한 장 더 받습니다.') },
+        { cards: [['10', '7']], labels: [dealer], q: L('ディーラーの合計は17。ディーラーはどうする？', 'The dealer has 17. What does the dealer do?', 'El crupier tiene 17. ¿Qué hace?', '莊家17點。莊家會怎麼做？', '딜러의 합계는 17. 딜러는 어떻게 하나요?'),
+          choices: [L('必ず引く', 'Must draw', 'Debe pedir', '一定要牌', '반드시 받는다'), L('必ず止まる', 'Must stop', 'Debe plantarse', '一定停牌', '반드시 멈춘다'), L('自由に選ぶ', 'Chooses freely', 'Elige libremente', '自己決定', '자유롭게 고른다')], ans: 1,
+          why: L('ハード17以上なら、ディーラーはそこで止まります。', 'On hard 17 or more, the dealer stops.', 'Con 17 duro o más, el crupier se planta.', '硬17點以上，莊家就停牌。', '하드 17 이상이면 딜러는 거기서 멈춥니다.') },
+        { cards: [['A', '6']], labels: [dealer], q: L('ディーラーはソフト17（A+6）。ディーラーはどうする？', 'The dealer has soft 17 (A+6). What does the dealer do?', 'El crupier tiene 17 blando (A+6). ¿Qué hace?', '莊家是軟17點（A+6）。莊家會怎麼做？', '딜러는 소프트 17(A+6). 딜러는 어떻게 하나요?'),
+          choices: [L('S17なら止まり、H17なら引く', 'Stops under S17, draws under H17', 'Se planta con S17, pide con H17', 'S17停牌，H17要牌', 'S17이면 멈추고 H17이면 받는다'), L('必ず引く', 'Must draw', 'Debe pedir', '一定要牌', '반드시 받는다'), L('必ず止まる', 'Must stop', 'Debe plantarse', '一定停牌', '반드시 멈춘다')], ans: 0,
+          why: L('ソフト17だけはテーブルのルールで決まります。このアプリでは、設定の「ハウスルール」で選べます。', 'Soft 17 is the one case set by the table rules. In this app you can choose it under House rules in Settings.', 'El 17 blando es el único caso que fijan las reglas de la mesa. En esta app puedes elegirlo en Reglas de la casa, en Ajustes.', '只有軟17點由牌桌規則決定。在本應用程式中，可以在設定的「賭場規則」選擇。', '소프트 17만은 테이블 규칙으로 정해집니다. 이 앱에서는 설정의 「하우스 룰」에서 고를 수 있습니다.') },
+        { q: L('ディーラーの伏せ札として、いちばん多いのは？', 'What is the dealer\'s hole card most likely to be?', '¿Qué es lo más probable que sea la carta oculta del crupier?', '莊家的暗牌最常見的是？', '딜러의 홀카드로 가장 많은 것은?'),
+          choices: [L('10点のカード', 'A 10-value card', 'Una carta de 10', '10點牌', '10점 카드'), 'A', '5', L('どれも同じ', 'All are equal', 'Todas igual', '都一樣', '모두 같다')], ans: 0,
+          why: L('10・J・Q・Kの4種類が10点なので、13種類のうち4種類で約3割。ほかの数字は1種類ずつ（約8%）です。', '10, J, Q and K are all worth 10, so 4 of 13 ranks, about 30%. Every other value is a single rank (about 8%).', '10, J, Q y K valen 10, así que son 4 de 13 valores, alrededor del 30 %. Cada uno de los demás es un solo valor (alrededor del 8 %).', '10、J、Q、K四種都是10點，13種中佔4種，約三成；其他點數各只有一種（約8%）。', '10·J·Q·K 4종류가 10점이므로 13종류 중 4종류로 약 30%. 다른 숫자는 1종류씩(약 8%)입니다.') }
+      ] },
+
+    // 5. 基本戦略へ
+    { title: L('基本戦略へ', 'On to basic strategy', 'Hacia la estrategia básica', '邁向基本策略', '기본 전략으로'),
+      sub: L('勘ではなく「正しい判断」を覚える', 'Learn the right play, not a hunch', 'Aprende la jugada correcta, no una corazonada', '記住「正確判斷」而不是靠感覺', '감이 아니라 「올바른 판단」을 익히기'),
+      pages: [
+        '<p>' + L('<b>基本戦略</b> は、あなたの手札とディーラーの見せ札の組み合わせごとに、長い目で見ていちばん損の少ない行動をまとめたものです。勘で打つより、ずっと負けにくくなります。', '<b>Basic strategy</b> lists, for every combination of your hand and the dealer\'s upcard, the play that loses least in the long run. It does far better than playing by feel.', 'La <b>estrategia básica</b> indica, para cada combinación de tu mano y la carta visible del crupier, la jugada que menos pierde a la larga. Funciona mucho mejor que jugar por intuición.', '<b>基本策略</b>是針對你的手牌與莊家明牌的每種組合，整理出長期來看損失最少的動作。比憑感覺打好得多。', '<b>기본 전략</b>은 내 손패와 딜러 업카드의 조합마다, 장기적으로 손해가 가장 적은 행동을 정리한 것입니다. 감으로 하는 것보다 훨씬 덜 집니다.') + '</p>'
+        + '<p>' + L('まずは大事な考え方をひとつ。ディーラーの見せ札が <b>2〜6</b> のときはディーラーが弱く（バーストしやすい）、<b>7〜A</b> のときは強い、と覚えておきましょう。', 'One key idea to start: when the dealer shows <b>2–6</b>, the dealer is weak (busts often); when it shows <b>7–A</b>, the dealer is strong.', 'Una idea clave para empezar: si el crupier muestra <b>2–6</b>, está débil (se pasa a menudo); si muestra <b>7–A</b>, está fuerte.', '先記住一個重要觀念：莊家明牌<b>2–6</b>時莊家較弱（容易爆牌），<b>7–A</b>時較強。', '먼저 중요한 생각 하나. 딜러의 업카드가 <b>2~6</b>이면 딜러가 약하고(버스트하기 쉽고), <b>7~A</b>면 강하다고 기억해 둡시다.') + '</p>'
+        + '<p>' + L('最後に、基本戦略の問題を4問解いてみましょう。', 'Finally, try four basic strategy questions.', 'Para terminar, prueba cuatro preguntas de estrategia básica.', '最後來試試4題基本策略問題。', '마지막으로 기본 전략 문제를 4문제 풀어 봅시다.') + '</p>'
+      ],
+      quiz: [
+        { cards: [['10', 'K'], ['6']], labels: [you, dealer], q: L('あなたは20、ディーラーの見せ札は6。正しい行動は？', 'You have 20 and the dealer shows 6. What is the right play?', 'Tienes 20 y el crupier muestra 6. ¿Cuál es la jugada correcta?', '你20點，莊家明牌6。正確的動作是？', '나는 20, 딜러의 업카드는 6. 올바른 행동은?'),
+          choices: tutActs(), ans: 1,
+          why: L('20はとても強い手です。ヒットするとほとんどバーストしてしまうのでスタンドします。10・10はスプリットもしません。', '20 is a very strong hand and hitting would almost always bust, so stand. Never split 10s either.', '20 es una mano muy fuerte y pedir casi siempre te haría pasarte, así que plántate. Tampoco separes los dieces.', '20點非常強，要牌幾乎都會爆牌，所以停牌。10、10也不分牌。', '20은 매우 강한 손패이고, 히트하면 거의 버스트하므로 스탠드합니다. 10·10은 스플릿도 하지 않습니다.') },
+        { cards: [['5', '3'], ['10']], labels: [you, dealer], q: L('あなたは8、ディーラーの見せ札は10。正しい行動は？', 'You have 8 and the dealer shows 10. What is the right play?', 'Tienes 8 y el crupier muestra 10. ¿Cuál es la jugada correcta?', '你8點，莊家明牌10。正確的動作是？', '나는 8, 딜러의 업카드는 10. 올바른 행동은?'),
+          choices: tutActs(), ans: 0,
+          why: L('8はどのカードを引いてもバーストしません。8のままでは勝てないので、ヒットします。', 'No card can bust an 8, and 8 cannot win as it is, so hit.', 'Ninguna carta te hace pasarte con 8, y 8 no gana tal cual, así que pide.', '8點拿哪張牌都不會爆牌，停在8點也贏不了，所以要牌。', '8은 어떤 카드를 받아도 버스트하지 않고, 8 그대로는 이길 수 없으므로 히트합니다.') },
+        { cards: [['6', '5'], ['6']], labels: [you, dealer], q: L('あなたは11、ディーラーの見せ札は6。正しい行動は？', 'You have 11 and the dealer shows 6. What is the right play?', 'Tienes 11 y el crupier muestra 6. ¿Cuál es la jugada correcta?', '你11點，莊家明牌6。正確的動作是？', '나는 11, 딜러의 업카드는 6. 올바른 행동은?'),
+          choices: tutActs(), ans: 2,
+          why: L('11は10点のカードを引けば21。ディーラーの6は弱いので、賭け金を2倍にするダブルダウンが正解です。', '11 makes 21 with a 10-value card, and a dealer 6 is weak, so double down.', 'Con 11, una carta de 10 da 21, y un 6 del crupier es débil, así que dobla.', '11點拿到10點牌就是21點，莊家6又很弱，所以加倍。', '11은 10점 카드를 받으면 21이고, 딜러의 6은 약하므로 더블다운이 정답입니다.') },
+        { cards: [['10', '6'], ['5']], labels: [you, dealer], q: L('あなたは16、ディーラーの見せ札は5。正しい行動は？', 'You have 16 and the dealer shows 5. What is the right play?', 'Tienes 16 y el crupier muestra 5. ¿Cuál es la jugada correcta?', '你16點，莊家明牌5。正確的動作是？', '나는 16, 딜러의 업카드는 5. 올바른 행동은?'),
+          choices: tutActs(), ans: 1,
+          why: L('ディーラーの5はバーストしやすい見せ札です。16は引くとバーストしやすいので、自分は引かずにディーラーのバーストを待ちます。', 'A dealer 5 busts often, and 16 busts easily if you hit, so stand and let the dealer take the risk.', 'Un 5 del crupier se pasa a menudo y 16 se pasa fácilmente si pides, así que plántate y deja el riesgo al crupier.', '莊家5容易爆牌，16點要牌又容易爆牌，所以停牌，等莊家爆牌。', '딜러의 5는 버스트하기 쉬운 업카드이고, 16은 히트하면 버스트하기 쉬우므로 스탠드하고 딜러의 버스트를 기다립니다.') }
+      ] }
+  ];
+}
+
+const tutView = document.getElementById('tutView');
+const tutBody = document.getElementById('tutBody');
+const tutBack = document.getElementById('backFromTut');
+
+function tutSave(){ saveState(); }
+function tutDoneCount(){ return tutState.done.length; }
+
+// メニューの案内: はじめて・途中は大きい案内、終えた・閉じたあとは小さいリンクだけ
+function updateTutMenu(){
+  const complete = tutDoneCount() >= TUT_COUNT;
+  const big = !complete && !tutState.dismissed;
+  document.getElementById('tutWrap').classList.toggle('is-hidden', !big);
+  document.getElementById('tutLink').classList.toggle('is-hidden', big);
+  document.getElementById('menuView').classList.toggle('has-tut', big);
+  const n = tutDoneCount();
+  document.getElementById('tutBadge').textContent = L('はじめての方へ', 'New to blackjack?', '¿Eres nuevo?', '新手入門', '처음이신가요?');
+  document.getElementById('tutBannerTitle').textContent = L('ブラックジャック入門', 'Blackjack basics', 'Blackjack desde cero', '21點入門', '블랙잭 입문');
+  document.getElementById('tutBannerSub').textContent = n === 0
+    ? L('ルールと用語を5つのレッスンで（約10分）', 'Rules and terms in 5 short lessons (about 10 min)', 'Reglas y términos en 5 lecciones (unos 10 min)', '用5堂課學會規則與用語（約10分鐘）', '규칙과 용어를 5개의 레슨으로(약 10분)')
+    : L(n + '/5 完了・続きから', n + '/5 done · continue', n + '/5 hechas · continuar', '已完成' + n + '/5・繼續', n + '/5 완료 · 이어서');
+  const close = document.getElementById('tutClose');
+  const cl = L('入門の案内を閉じる', 'Hide the basics banner', 'Ocultar el aviso', '關閉入門提示', '입문 안내 닫기');
+  close.setAttribute('aria-label', cl); close.title = cl;
+  document.querySelector('#tutLink .tl-long').textContent = L('ブラックジャック入門', 'Blackjack basics', 'Blackjack desde cero', '21點入門', '블랙잭 입문');
+  document.querySelector('#tutLink .tl-short').textContent = L('入門', 'Basics', 'Inicio', '入門', '입문');
+}
+
+function tutOpen(){ tutPos = null; showView('tut'); tutRender(); }
+document.getElementById('tutBanner').addEventListener('click', tutOpen);
+document.getElementById('tutLink').addEventListener('click', (e) => { e.preventDefault(); tutOpen(); });
+document.getElementById('tutClose').addEventListener('click', () => { tutState.dismissed = true; tutSave(); updateTutMenu(); });
+tutBack.addEventListener('click', () => {
+  if(tutPos){ tutPos = null; tutRender(); return; }
+  showView('menu'); updateMenuStats(); updateTutMenu();
+});
+
+function tutRender(){
+  const lessons = tutLessons();
+  document.getElementById('tutProg').innerHTML = lessons.map((_, i) => '<i class="' + (tutState.done.includes(i) ? 'd' : '') + '"></i>').join('');
+  tutBack.textContent = tutPos ? L('一覧', 'Lessons', 'Lecciones', '課程', '목록') : L('メニュー', 'Menu', 'Menú', '選單', '메뉴');
+  document.getElementById('tutMode').textContent = L('入門', 'Basics', 'Inicio', '入門', '입문');
+  let h = '';
+  if(!tutPos){
+    const next = lessons.findIndex((_, i) => !tutState.done.includes(i));
+    h = '<h2 class="tut-h">' + L('ブラックジャック入門', 'Blackjack basics', 'Blackjack desde cero', '21點入門', '블랙잭 입문') + '</h2>'
+      + '<p class="tut-lead">' + L('上から順に進めましょう。短い説明を読んで、その場で数問答える、の繰り返しです。', 'Go from the top. Each lesson is a short read followed by a few quick questions.', 'Empieza por arriba. Cada lección es una lectura breve y unas pocas preguntas.', '從上往下進行。每堂課先讀簡短說明，再當場回答幾題。', '위에서부터 차례로 진행하세요. 짧은 설명을 읽고 그 자리에서 몇 문제를 푸는 방식입니다.') + '</p>'
+      + lessons.map((ls, i) => {
+          const done = tutState.done.includes(i), now = i === next;
+          return '<button type="button" class="tut-lesson' + (done ? ' done' : '') + (now ? ' now' : '') + '" data-li="' + i + '"><span class="n">' + (done ? '✓' : (i + 1)) + '</span><span class="tl-text"><b>' + ls.title + '</b><small>' + ls.sub + '</small></span>'
+            + '<span class="st">' + (done ? L('完了', 'Done', 'Hecha', '完成', '완료') : now ? L('次はここ', 'Next', 'Siguiente', '下一課', '다음') + ' ›' : '') + '</span></button>';
+        }).join('')
+      + (tutDoneCount() >= TUT_COUNT ? '<div class="tut-fb ok"><b>' + L('入門はすべて完了です', 'You have finished the basics', 'Has terminado lo básico', '入門課程全部完成', '입문을 모두 마쳤습니다') + '</b><p>' + L('「判断練習」で基本戦略を身につけていきましょう。', 'Keep going with the Decision drill to learn basic strategy.', 'Sigue con la Práctica de jugadas para aprender la estrategia básica.', '接著用「判斷練習」學會基本策略吧。', '「판단 연습」으로 기본 전략을 익혀 나갑시다.') + '</p></div>'
+        + '<button type="button" class="tut-next" data-go="play">' + L('判断練習を始める', 'Start the Decision drill', 'Empezar la Práctica de jugadas', '開始判斷練習', '판단 연습 시작') + ' →</button>' : '');
+  } else {
+    const ls = lessons[tutPos.li], num = (tutPos.li + 1) + '. ';
+    if(tutPos.qi < 0){
+      const last = tutPos.page >= ls.pages.length - 1;
+      h = '<h2 class="tut-h">' + num + ls.title + '</h2><div class="tut-card">' + ls.pages[tutPos.page] + '</div>'
+        + '<button type="button" class="tut-next" data-go="page">' + (last
+          ? L('練習問題へ（' + ls.quiz.length + '問）', 'Practice questions (' + ls.quiz.length + ')', 'Preguntas de práctica (' + ls.quiz.length + ')', '練習題（' + ls.quiz.length + '題）', '연습 문제(' + ls.quiz.length + '문제)')
+          : L('次へ', 'Next', 'Siguiente', '下一頁', '다음')) + ' →</button>';
+    } else if(tutPos.qi >= ls.quiz.length){
+      const lastLesson = tutPos.li >= lessons.length - 1;
+      h = '<h2 class="tut-h">' + num + ls.title + '</h2>'
+        + '<div class="tut-fb ok"><b>' + L('レッスン完了！', 'Lesson complete!', '¡Lección completada!', '課程完成！', '레슨 완료!') + '</b><p>'
+        + L(ls.quiz.length + '問中 ' + tutPos.correct + '問 正解しました。', 'You got ' + tutPos.correct + ' of ' + ls.quiz.length + ' right.', 'Acertaste ' + tutPos.correct + ' de ' + ls.quiz.length + '.', ls.quiz.length + '題中答對' + tutPos.correct + '題。', ls.quiz.length + '문제 중 ' + tutPos.correct + '문제 정답입니다.') + '</p></div>'
+        + (lastLesson
+          ? '<p class="tut-lead">' + L('入門はこれで終わりです。次は「判断練習」で、いろいろな場面の基本戦略を練習しましょう。手札の合計が見えた方が安心なら、設定の「手札の合計を表示」をオンにできます。', 'That is the end of the basics. Next, practice basic strategy in many situations with the Decision drill. If seeing your hand total helps, turn on "Show hand totals" in Settings.', 'Aquí termina lo básico. Ahora practica la estrategia básica en muchas situaciones con la Práctica de jugadas. Si ver el total de tu mano te ayuda, activa «Mostrar el total de la mano» en Ajustes.', '入門到這裡結束。接下來用「判斷練習」練習各種情況的基本策略。如果想看到手牌點數，可以在設定開啟「顯示手牌點數」。', '입문은 여기까지입니다. 다음은 「판단 연습」으로 여러 상황의 기본 전략을 연습해 봅시다. 손패 합계가 보이는 편이 편하다면 설정에서 「손패 합계 표시」를 켤 수 있습니다.') + '</p>'
+            + '<button type="button" class="tut-next" data-go="play">' + L('判断練習を始める', 'Start the Decision drill', 'Empezar la Práctica de jugadas', '開始判斷練習', '판단 연습 시작') + ' →</button>'
+          : '<button type="button" class="tut-next" data-go="nextLesson">' + L('次のレッスンへ', 'Next lesson', 'Siguiente lección', '下一課', '다음 레슨') + ' →</button>')
+        + '<button type="button" class="tut-sub" data-go="list">' + L('レッスン一覧へ', 'Back to lessons', 'Volver a las lecciones', '回到課程列表', '레슨 목록으로') + '</button>';
+    } else {
+      const q = ls.quiz[tutPos.qi], answered = tutPos.picked !== null;
+      const rows = (q.cards || []).map((r, i) => '<div class="tut-hand">' + (q.labels ? '<div class="row-label">' + q.labels[i] + '</div>' : '') + tutCards(r) + '</div>').join('');
+      h = '<h2 class="tut-h">' + num + L('練習問題 ', 'Question ', 'Pregunta ', '練習題 ', '연습 문제 ') + (tutPos.qi + 1) + '/' + ls.quiz.length + '</h2>'
+        + (rows ? '<div class="tut-card tut-table">' + rows + '</div>' : '')
+        + '<div class="tut-q">' + q.q + '</div>'
+        + '<div class="tut-ans' + (q.choices.length === 3 ? ' three' : '') + '">' + q.choices.map((c, i) => {
+            const cls = answered ? (i === q.ans ? ' ok' : (i === tutPos.picked ? ' ng' : '')) : '';
+            return '<button type="button" class="tut-choice' + cls + '" data-ci="' + i + '"' + (answered ? ' disabled' : '') + '>' + c + (answered && i === q.ans ? ' ✓' : '') + '</button>';
+          }).join('') + '</div>'
+        + (answered ? '<div class="tut-fb ' + (tutPos.picked === q.ans ? 'ok' : 'ng') + '"><b>' + (tutPos.picked === q.ans ? L('正解！', 'Correct!', '¡Correcto!', '答對了！', '정답!') : L('おしい！ 正解は「' + q.choices[q.ans] + '」', 'Not quite. The answer is "' + q.choices[q.ans] + '"', 'Casi. La respuesta es «' + q.choices[q.ans] + '»', '可惜！正確答案是「' + q.choices[q.ans] + '」', '아쉬워요! 정답은 「' + q.choices[q.ans] + '」')) + '</b><p>' + q.why + '</p></div>'
+          + '<button type="button" class="tut-next" data-go="q">' + (tutPos.qi + 1 < ls.quiz.length ? L('次の問題', 'Next question', 'Siguiente pregunta', '下一題', '다음 문제') : L('結果を見る', 'See results', 'Ver resultado', '看結果', '결과 보기')) + ' →</button>' : '');
+    }
+  }
+  tutBody.innerHTML = h;
+  tutView.scrollTop = 0;
+}
+
+tutBody.addEventListener('click', (e) => {
+  const lb = e.target.closest('[data-li]');
+  if(lb){ tutPos = { li: +lb.dataset.li, page: 0, qi: -1, picked: null, correct: 0 }; tutRender(); return; }
+  const cb = e.target.closest('[data-ci]');
+  if(cb && tutPos && tutPos.picked === null){
+    tutPos.picked = +cb.dataset.ci;
+    if(tutPos.picked === tutLessons()[tutPos.li].quiz[tutPos.qi].ans) tutPos.correct++;
+    const sy = tutView.scrollTop; tutRender(); tutView.scrollTop = sy;
+    const fb = tutBody.querySelector('.tut-fb'); if(fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  const go = e.target.closest('[data-go]');
+  if(!go) return;
+  const ls = tutPos ? tutLessons()[tutPos.li] : null;
+  switch(go.dataset.go){
+    case 'page':
+      if(tutPos.page < ls.pages.length - 1) tutPos.page++; else { tutPos.qi = 0; tutPos.picked = null; }
+      break;
+    case 'q':
+      tutPos.qi++; tutPos.picked = null;
+      if(tutPos.qi >= ls.quiz.length && !tutState.done.includes(tutPos.li)){ tutState.done.push(tutPos.li); tutState.done.sort(); tutSave(); updateTutMenu(); }
+      break;
+    case 'nextLesson': tutPos = { li: tutPos.li + 1, page: 0, qi: -1, picked: null, correct: 0 }; break;
+    case 'list': tutPos = null; break;
+    case 'play': tutPos = null; document.getElementById('btnGoPlay').click(); return;
+  }
+  tutRender();
+});
+
+// ---------- 手札の合計を表示（初心者向けの設定） ----------
+function handTotalLabel(cards){
+  const t = handValue(cards);
+  if(isBlackjack(cards)) return L('ブラックジャック', 'Blackjack', 'Blackjack', '黑傑克', '블랙잭');
+  if(t.total > 21) return L(t.total + '（バースト）', t.total + ' (bust)', t.total + ' (te pasas)', t.total + '（爆牌）', t.total + ' (버스트)');
+  return (t.soft ? L('ソフト ', 'Soft ', 'Blanda ', '軟', '소프트 ') : L('ハード ', 'Hard ', 'Dura ', '硬', '하드 ')) + t.total;
+}
+function totUpdateUI(){
+  document.querySelectorAll('.tot-btn').forEach(b => b.classList.toggle('active', (b.dataset.tot === 'on') === showTotals));
+  document.getElementById('totLabel').textContent = L('手札の合計を表示', 'Show hand totals', 'Mostrar el total de la mano', '顯示手牌點數', '손패 합계 표시');
+  document.getElementById('totNote').textContent = L('初心者向けです。判断練習と実戦練習で、手札の合計（ハード・ソフト）をカードの下に表示します。実際のテーブルでは表示されないので、慣れてきたらオフにするのがおすすめです。', 'For beginners. Shows your hand total (hard or soft) under the cards in the Decision drill and the Full-hand drill. Real tables do not show it, so turn it off once you are comfortable.', 'Para principiantes. Muestra el total de tu mano (dura o blanda) bajo las cartas en la Práctica de jugadas y la Práctica de partida. Las mesas reales no lo muestran, así que desactívalo cuando te sientas cómodo.', '適合新手。在判斷練習與實戰練習中，於牌的下方顯示手牌點數（硬牌或軟牌）。實際牌桌不會顯示，熟悉後建議關閉。', '초보자용입니다. 판단 연습과 실전 연습에서 손패의 합계(하드·소프트)를 카드 아래에 표시합니다. 실제 테이블에서는 표시되지 않으므로 익숙해지면 끄는 것을 추천합니다.');
+  document.querySelectorAll('.tot-btn').forEach(b => { b.textContent = b.dataset.tot === 'on' ? L('オン', 'On', 'Sí', '開', '켜기') : L('オフ', 'Off', 'No', '關', '끄기'); });
+}
+document.querySelectorAll('.tot-btn').forEach(b => b.addEventListener('click', () => { showTotals = b.dataset.tot === 'on'; totUpdateUI(); saveState(); }));
+totUpdateUI();
+updateTutMenu();
+
 function runSelfTest(){
   const soft17Opts = ['S17','H17'];
   const dasOpts = ['yes','no'];
