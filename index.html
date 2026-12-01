@@ -1309,6 +1309,19 @@ footer .footer-links a:not(:first-child) {
   #sheetRules > #rulesBlock .rule-row{ padding:10px 0; }
   #sheetRules > #rulesBlock .rule-row + .rule-row{ border-top:1px solid var(--border); }
   #sheetRules > #rulesBlock .rule-note{ border-top:1px solid var(--border); padding:10px 0; margin:0; }
+  /* ===== 文字のリンク・ボタンの見た目のルール =====
+     枠あり＝ボタン（矢印なし。左上の戻るボタンだけ「‹」）／緑＝押すと画面が移る／灰色＝画面は移らない
+     「›」＝先へ進む／「‹」＝戻る／下線＝文章の途中のリンク／画面の一番下の案内は灰色・矢印なし（例外） */
+  #menuView > .info-link{ color:var(--link); font-weight:600; }
+  .chart-guide-link{ color:var(--link); opacity:1; }
+  .tut-back{ color:var(--link); font-weight:600; }
+  .tut-pop-never{ text-decoration:none; }
+  .menu-reset{ text-decoration:none; color:var(--muted); opacity:1; }
+  /* 横画面のメニューでも「使い方 ›」「入門 ›」は縦画面と同じ文字のリンク（枠付きの丸いボタンにしない） */
+  @media (orientation:landscape) and (max-height:520px){
+    #menuView > .info-link{ background:transparent !important; border:none !important; padding:0 4px !important; height:32px; color:var(--link) !important; font-weight:600; }
+    #menuView > .info-link::after{ content:" ›" !important; white-space:pre; }
+  }
 </style>
 </head>
 <body>
@@ -3897,7 +3910,7 @@ function tutRender(){
   let h = '', foot = '';
   const btn = (go, label) => '<div class="btn-row"><button type="button" class="btn-menu" data-menu="tut">' + L('メニュー', 'Menu', 'Menú', '選單', '메뉴') + '</button><button type="button" class="next-btn" data-go="' + go + '">' + label + '</button></div>';
   const playLabel = L('判断練習を始める', 'Start the Decision drill', 'Empezar la Práctica de jugadas', '開始判斷練習', '판단 연습 시작');
-  const hubLink = '<a class="tut-guide" href="' + LANG_DIR[LANG] + 'strategy-guide.html">' + L('攻略ガイドで基本戦略を学ぶ', 'Learn basic strategy in the Strategy Guide', 'Aprende la estrategia básica en la Guía de estrategia', '在策略指南學習基本策略', '공략 가이드에서 기본 전략 배우기') + ' ›</a>';
+  const hubLink = '<a class="tut-guide" href="' + LANG_DIR[LANG] + 'strategy-guide.html">' + L('攻略ガイドで基本戦略を学ぶ', 'Learn basic strategy in the Strategy Guide', 'Aprende la estrategia básica en la Guía de estrategia', '在策略指南學習基本策略', '공략 가이드에서 기본 전략 배우기') + '</a>';
   if(!tutPos){
     const next = lessons.findIndex((_, i) => !tutState.done.includes(i));
     h = '<h2 class="tut-h">' + L('ブラックジャック入門', 'Blackjack basics', 'Blackjack desde cero', '21點入門', '블랙잭 입문') + '</h2>'
@@ -3924,9 +3937,9 @@ function tutRender(){
         + '<div class="tut-fb ok"><b>' + L('レッスン完了！', 'Lesson complete!', '¡Lección completada!', '課程完成！', '레슨 완료!') + '</b><p>'
         + L(ls.quiz.length + '問中 ' + tutPos.correct + '問 正解しました。', 'You got ' + tutPos.correct + ' of ' + ls.quiz.length + ' right.', 'Acertaste ' + tutPos.correct + ' de ' + ls.quiz.length + '.', ls.quiz.length + '題中答對' + tutPos.correct + '題。', ls.quiz.length + '문제 중 ' + tutPos.correct + '문제 정답입니다.') + '</p></div>'
         + (lastLesson ? '<p class="tut-lead">' + L('入門はこれで終わりです。次は「判断練習」で、いろいろな場面の基本戦略を練習しましょう。手札の合計が見えた方が安心なら、設定の「手札の合計を表示」をオンにできます。', 'That is the end of the basics. Next, practice basic strategy in many situations with the Decision drill. If seeing your hand total helps, turn on "Show hand totals" in Settings.', 'Aquí termina lo básico. Ahora practica la estrategia básica en muchas situaciones con la Práctica de jugadas. Si ver el total de tu mano te ayuda, activa «Mostrar el total de la mano» en Ajustes.', '入門到這裡結束。接下來用「判斷練習」練習各種情況的基本策略。如果想看到手牌點數，可以在設定開啟「顯示手牌點數」。', '입문은 여기까지입니다. 다음은 「판단 연습」으로 여러 상황의 기본 전략을 연습해 봅시다. 손패 합계가 보이는 편이 편하다면 설정에서 「손패 합계 표시」를 켤 수 있습니다.') + '</p>' : '')
-        + '<a class="tut-guide" href="' + LANG_DIR[LANG] + g.page + '">' + L('もっと詳しく：', 'Learn more: ', 'Más información: ', '深入了解：', '더 알아보기: ') + g.name() + L('（攻略ガイド）', ' (Strategy Guide)', ' (Guía de estrategia)', '（策略指南）', ' (공략 가이드)') + ' ›</a>'
+        + '<a class="tut-guide" href="' + LANG_DIR[LANG] + g.page + '">' + L('もっと詳しく：', 'Learn more: ', 'Más información: ', '深入了解：', '더 알아보기: ') + g.name() + L('（攻略ガイド）', ' (Strategy Guide)', ' (Guía de estrategia)', '（策略指南）', ' (공략 가이드)') + '</a>'
         + (lastLesson ? hubLink : '')
-        + '<button type="button" class="tut-sub" data-go="list">' + L('レッスン一覧へ', 'Back to lessons', 'Volver a las lecciones', '回到課程列表', '레슨 목록으로') + '</button>';
+        + '<button type="button" class="tut-sub tut-back" data-go="list">‹ ' + L('レッスン一覧', 'Lessons', 'Lecciones', '課程列表', '레슨 목록') + '</button>';
       foot = lastLesson ? btn('play', playLabel) : btn('nextLesson', L('次のレッスンへ', 'Next lesson', 'Siguiente lección', '下一課', '다음 레슨'));
     } else {
       const q = ls.quiz[tutPos.qi];

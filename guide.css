@@ -168,3 +168,16 @@ dl.glossary dt{ font-weight:bold; color:var(--accent); font-size:calc(0.95rem * 
 dl.glossary dd{ margin:2px 0 0; padding-left:12px; border-left:2px solid var(--border); font-size:calc(0.92rem * var(--ts)); line-height:1.7; }
 ul.more-list{ padding-left:1.2em; margin:8px 0 16px; }
 ul.more-list li{ margin:4px 0; }
+
+/* ===== 文字のリンクの見た目のルール（トレーナーと共通） =====
+   枠あり（カード）＝矢印なし／緑＝押すと別のページへ／「›」＝先へ進む／「‹」＝戻る／
+   下線＝文章の途中のリンク／画面の一番下の案内は灰色・矢印なし（例外） */
+main a{ text-decoration:none; }
+main :is(p,li,dd,td,.note) a{ text-decoration:underline; text-underline-offset:2px; }
+/* カード型のリンク（目次の各記事など、枠のあるもの）は対象外 */
+main :is(.guide-index, .next-card) a, main a.next-card, main .guide-index a{ text-decoration:none; }
+main .chart-link a{ text-decoration:none; font-weight:600; }
+main :is(p,li,dd,td,.note) a:not(.guide-index a)::after, .rules-notice a::after, details.series a.series-index:not(.series-back)::after{ content:" ›"; display:inline-block; white-space:pre; text-decoration:none; }
+details.series a.series-back::before{ content:"‹ "; white-space:pre; }
+.rules-notice a, details.series a.series-index{ text-decoration:none; font-weight:600; }
+main .guide-index a::after{ content:none !important; }
