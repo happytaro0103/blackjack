@@ -1224,7 +1224,10 @@ footer .footer-links a:not(:first-child) {
     .tut-bigq{ padding:8px; }
   }
   /* はじめて開いた人への案内: メニューの下側に重ねる小さめのカード（画面全体は暗くしない） */
-  .tut-pop{ position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; justify-content:center; padding:0 12px calc(env(safe-area-inset-bottom) + 12px); pointer-events:none; }
+  /* ポップアップの外のタップは、画面全体に敷いた受け皿が受け止めて閉じるだけ（下のボタンは反応しない） */
+  .tut-pop{ position:fixed; top:0; left:0; right:0; bottom:0; z-index:60; display:none; align-items:flex-end; justify-content:center; padding:0 12px calc(env(safe-area-inset-bottom) + 12px); background:transparent; -webkit-tap-highlight-color:transparent; }
+  /* 自分で開いた復習のポップアップは、背景を少し暗くする（自動で出る入門の案内は暗くしない） */
+  #revPop.show{ background:rgba(0,0,0,0.45); }
   .tut-pop.show{ display:flex; }
   .tut-pop-box{ pointer-events:auto; width:100%; max-width:440px; background:#0f4535; border:1px solid rgba(143,214,180,0.55); border-radius:20px; padding:14px 16px; box-shadow:0 12px 32px rgba(0,0,0,0.5); animation:sheet-up .22s ease-out; }
   .tut-pop-badge{ display:inline-block; font-size:calc(0.7rem * var(--ts-ui)); font-weight:700; background:var(--link); color:#0a3d2e; border-radius:999px; padding:2px 9px; }
@@ -1242,7 +1245,8 @@ footer .footer-links a:not(:first-child) {
   @media (prefers-reduced-motion:reduce){ .tut-pop-box{ animation:none; } }
   /* 横画面: 「次へ」「閉じる」などのボタンは横に長くしすぎない（「メニュー」ボタンと同じ最大280px・中央） */
   @media (orientation:landscape) and (max-height:520px){
-    .modal-box .next-btn, .modal-box .modal-close-btn, .tut-foot .next-btn{ display:block; width:100%; max-width:280px; margin-left:auto; margin-right:auto; min-height:42px; padding-top:8px; padding-bottom:8px; }
+    /* 文字が長い言語では折り返さずに少しだけ広げる（高さと位置は変えない） */
+    .modal-box .next-btn, .modal-box .modal-close-btn, .tut-foot .next-btn{ display:block; width:fit-content; min-width:min(280px,100%); max-width:100%; white-space:nowrap; padding-left:20px; padding-right:20px; margin-left:auto; margin-right:auto; min-height:42px; padding-top:8px; padding-bottom:8px; }
   }
   /* 「解説を読む →」は解説の枠の外、ボタンのすぐ上（横画面で枠の中がスクロールしても隠れない） */
   .modal-guide{ text-align:center; margin:2px 0 8px; }
@@ -1260,7 +1264,7 @@ footer .footer-links a:not(:first-child) {
   .review-empty-btns .next-btn{ width:100%; margin:0; }
   .review-empty-menu{ display:block; width:100%; min-height:44px; margin:8px 0 0; border-radius:14px; border:1px solid var(--border); background:transparent; color:var(--muted); font-family:inherit; font-weight:600; font-size:calc(0.9rem * var(--ts-ui)); cursor:pointer; }
   @media (orientation:landscape) and (max-height:520px){
-    .review-empty-btns .next-btn, .review-empty-menu{ max-width:280px; margin-left:auto; margin-right:auto; }
+    .review-empty-btns .next-btn, .review-empty-menu{ width:fit-content; min-width:min(280px,100%); max-width:100%; white-space:nowrap; padding-left:20px; padding-right:20px; margin-left:auto; margin-right:auto; }
     .review-empty-btns .next-btn{ min-height:42px; padding-top:8px; padding-bottom:8px; }
     .review-empty-menu{ min-height:36px; margin-top:6px; }
   }
@@ -2760,8 +2764,8 @@ function revPopRender(){
 }
 const revPop = document.getElementById('revPop');
 document.getElementById('revPopClose').addEventListener('click', () => revPop.classList.remove('show'));
-// ポップアップの外を押したら閉じる（下に隠れたボタンも、もう一度押せば使える）
-document.addEventListener('pointerdown', (e) => { if(revPop.classList.contains('show') && !e.target.closest('#revPop .tut-pop-box') && !e.target.closest('#btnGoReview')) revPop.classList.remove('show'); }, true);
+// 外（受け皿）を押したら閉じるだけ
+revPop.addEventListener('click', (e) => { if(!e.target.closest('.tut-pop-box')) revPop.classList.remove('show'); });
 document.getElementById('revPopPlay').addEventListener('click', () => { revPop.classList.remove('show'); document.getElementById('btnGoPlay').click(); });
 document.getElementById('btnGoReview').addEventListener('click', () => {
   if(todayCount() === 0){
@@ -3551,7 +3555,8 @@ document.addEventListener('touchend', e => {
   const now = Date.now();
   if(now - lastTapEnd < 350 && !e.target.closest('select, input, textarea')){
     e.preventDefault();
-    const t = e.target.closest('button, a, [role="button"], th, td, label, summary');
+    // ポップアップの外側（受け皿そのもの）を押したときも、閉じる処理のためにクリックとして扱う
+    const t = e.target.closest('button, a, [role="button"], th, td, label, summary') || (e.target.classList && e.target.classList.contains('tut-pop') ? e.target : null);
     if(t) t.click();
   }
   lastTapEnd = now;
@@ -3798,6 +3803,8 @@ document.getElementById('tutPopStart').addEventListener('click', () => {
 // はじめての人の「閉じる」は次から出さない。途中の人の「あとで」は今回だけ閉じる
 document.getElementById('tutPopClose').addEventListener('click', () => { if(tutPopMode === 'first'){ tutState.dismissed = true; tutSave(); } tutPopHide(); });
 document.getElementById('tutPopNever').addEventListener('click', () => { tutState.resumeOff = true; tutSave(); tutPopHide(); });
+// 外（受け皿）を押したら閉じるだけ（はじめての案内は［閉じる］、続きの案内は［あとで］と同じ扱い）
+tutPop.addEventListener('click', (e) => { if(e.target.closest('.tut-pop-box')) return; if(tutPopMode === 'first'){ tutState.dismissed = true; tutSave(); } tutPopHide(); });
 // アプリを開いたときだけ出す（ほかの画面からメニューに戻ったときは出さない）
 setTimeout(() => {
   if(currentView !== 'menu') return;
