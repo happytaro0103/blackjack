@@ -1389,6 +1389,15 @@ footer .footer-links a:not(:first-child) {
   .rule-row > .toggle-group, .rule-row > .ts-control, .rule-row > .deck-select{ margin-left:auto; }
   #rulesSheetBody .settings-defaults{ margin:12px 0 2px; }
   .danger-btn{ color:#f08a86 !important; border-color:rgba(240,138,134,0.6) !important; width:calc(50% - 5px); display:block; margin:2px 0 12px; }
+  /* 戦略表の「解説を読む ›」は独立したリンクなので下線なし */
+  .chart-guide-link{ text-decoration:none !important; }
+  /* 実戦練習: 結果の1行は、判断練習の問題文と同じくボタンのすぐ上に */
+  .practice-table > .p-status > :last-child{ margin-bottom:0 !important; }
+  /* 縦画面: 余った高さは手札の上と間に回し、結果の行はボタンのすぐ上に置く */
+  @media (orientation:portrait){
+    .practice-table > .hand{ margin-top:auto; }
+    .practice-table > .p-status{ margin-top:auto; }
+  }
 </style>
 </head>
 <body>
@@ -3283,7 +3292,7 @@ function pRender(){
       + (showTotals ? ' <b class="p-total p-sum">' + handTotalLabel(h.cards) + '</b>' : '')
       + (h.doubled ? ' <b class="p-total">' + L('ダブルダウン', 'doubled', 'doblada', '加倍', '더블다운') + '</b>' : '');
     // 横向きでは、結果が出る前から結果の欄の場所を空けておく（結果が出たときにカードが上にずれないように）
-    const res = h.result ? '<div class="p-outcome">' + OUTCOME_TEXT[h.result]() + '</div>' : '<div class="p-outcome p-outcome-ph" aria-hidden="true">&nbsp;</div>';
+    const res = (h.result && multi) ? '<div class="p-outcome">' + OUTCOME_TEXT[h.result]() + '</div>' : '<div class="p-outcome p-outcome-ph" aria-hidden="true">&nbsp;</div>';
     return '<div class="' + cls.join(' ') + '"><div class="row-label">' + label + '</div>'
       + '<div class="cards-row' + (h.cards.length >= 4 ? ' tight' : h.cards.length === 3 ? ' c3' : '') + '">' + rowHTML(h.cards) + '</div>' + res + '</div>';
   }).join('');
