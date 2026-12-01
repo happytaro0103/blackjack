@@ -239,7 +239,7 @@ def page(lang, fn):
 </head>
 <body>
 <header class="site">
-  <div class="site-title">&spades; {L['site']} &hearts;</div>
+  <div class="site-title">{L['site']}</div>
   <div class="play-header"><a class="back-btn" href="{trainer_rel(lang)}">{L['menu']}</a><span class="mode-badge">{badge}</span></div>
 </header>
 <div class="page-content">
