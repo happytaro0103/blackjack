@@ -1361,6 +1361,10 @@ footer .footer-links a:not(:first-child) {
   #playView .table-area > .question-text{ min-height:0; }   /* 判断練習の問題文はいつも1行 */
   @media (orientation:portrait) and (max-height:700px){ :is(#playView, #tutView) .table-area > .question-text{ font-size:min(calc(clamp(0.85rem,2.3vw,1rem) * var(--ts)), 1rem) !important; } }
   @media (orientation:landscape) and (max-height:520px){ :is(#playView, #tutView) .table-area > .question-text{ font-size:min(calc(0.78rem * var(--ts)), 0.9rem) !important; } }
+  /* 縦向きで枠に入りきらないときだけ、カードを小さくする（--card-h は表示のたびに計算） */
+  @media not ((orientation:landscape) and (max-height:520px)){
+    .table-area .hand[style*="--card-h"] .card{ height:var(--card-h) !important; width:auto !important; aspect-ratio:68/98; }
+  }
 </style>
 </head>
 <body>
@@ -4101,6 +4105,21 @@ function fitCards(){
   const views = document.querySelectorAll('.view.active');
   views.forEach(v => v.querySelectorAll('.table-area .hand').forEach(h => h.style.removeProperty('--card-h')));
   views.forEach(v => v.querySelectorAll('.cards-row.fit').forEach(r => { r.classList.remove('fit'); r.style.removeProperty('--ov'); }));
+  // 縦向き: 手札・問題文・ボタンが枠に入りきらないときだけ、カードを小さくして収める（Safari のバーで見える高さが低いときなど）
+  if(!FIT_LAND.matches) views.forEach(v => {
+    v.querySelectorAll('.table-area').forEach(ta => {
+      const hands = [...ta.querySelectorAll(':scope > .hand')].filter(h => h.querySelector('.card'));
+      if(!hands.length) return;
+      const tr = ta.getBoundingClientRect(), pb = parseFloat(getComputedStyle(ta).paddingBottom) || 0;
+      const kids = [...ta.children].filter(k => getComputedStyle(k).display !== 'none' && k.getBoundingClientRect().height > 0);
+      const bottom = Math.max(...kids.map(k => k.getBoundingClientRect().bottom));
+      const over = bottom - (tr.bottom - pb);
+      if(over <= 0.5) return;
+      const ch = hands[0].querySelector('.card').getBoundingClientRect().height;
+      const h = Math.max(60, Math.floor(ch - over / hands.length - 2));
+      hands.forEach(x => x.style.setProperty('--card-h', h + 'px'));
+    });
+  });
   if(FIT_LAND.matches) views.forEach(v => {
     // 縦: 手札の枠の中身が枠より高ければ、その分だけカードを低くする。
     // ディーラーとあなたのカードは同じ大きさにそろえる（スプリットで小さくなった手札は別に合わせる）
