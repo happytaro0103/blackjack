@@ -1365,6 +1365,12 @@ footer .footer-links a:not(:first-child) {
   @media not ((orientation:landscape) and (max-height:520px)){
     .table-area .hand[style*="--card-h"] .card{ height:var(--card-h) !important; width:auto !important; aspect-ratio:68/98; }
   }
+  /* 設定を初期値に戻す（枠の外・中央）と、学習記録の枠（上に保存・移す、区切り線の下に削除） */
+  .settings-defaults{ text-align:center; margin:14px 0 4px; }
+  .settings-defaults .menu-reset{ font-size:calc(0.82rem * var(--ts-ui)); margin:0; }
+  .data-card .menu-backup-row{ margin:2px 0 12px; }
+  .data-card .data-del-row{ border-top:1px solid var(--border); }
+  .rule-label.danger{ color:#f08a86; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -1619,14 +1625,20 @@ footer .footer-links a:not(:first-child) {
       <p class="rule-note" data-i18n="cntNote">実戦練習では、設定したデッキ数の山札からカードを配り、残りが約4分の1になったら混ぜ直します。オンにすると、勝負の終わりにハイ・ロー法のランニングカウント（2〜6は+1、7〜9は0、10・絵札・Aは−1を、混ぜ直してから出たカード全部で足した数）を答える練習ができます。判断の正解は基本戦略のままです。</p>
     </div>
 
-    <div class="settings-title" data-i18n="dataTitle">進捗データ</div>
-    <p class="rule-note" data-i18n="dataNote">成績と復習リストは、この端末のブラウザに保存されています。機種変更などで別の端末に移すときは、エクスポートしたファイルを新しい端末でインポートしてください。</p>
-    <div class="menu-backup-row">
-      <button class="menu-btn secondary menu-backup-btn" id="exportProgressBtn" data-i18n="export">進捗をエクスポート</button>
-      <button class="menu-btn secondary menu-backup-btn" id="importProgressBtn" data-i18n="import">進捗をインポート</button>
-      <input type="file" id="importFileInput" accept="application/json" style="display:none;">
+    <div class="settings-defaults"><span class="menu-reset" id="resetSettingsBtn" role="button" tabindex="0">設定を初期値に戻す</span></div>
+
+    <div class="settings-title" data-i18n="dataTitle">学習記録</div>
+    <div class="settings-card data-card">
+      <div class="rule-row"><span class="rule-label" id="dataMoveLabel">別の端末に移す</span></div>
+      <p class="rule-note" data-i18n="dataNote">成績と復習リストは、この端末のブラウザに保存されています。機種変更などで別の端末に移すときは、エクスポートしたファイルを新しい端末でインポートしてください。</p>
+      <div class="menu-backup-row">
+        <button class="menu-btn secondary menu-backup-btn" id="exportProgressBtn" data-i18n="export">学習記録をエクスポート</button>
+        <button class="menu-btn secondary menu-backup-btn" id="importProgressBtn" data-i18n="import">学習記録をインポート</button>
+        <input type="file" id="importFileInput" accept="application/json" style="display:none;">
+      </div>
+      <div class="rule-row data-del-row"><span class="rule-label danger" id="resetStatsBtn" role="button" tabindex="0" data-i18n="reset">学習記録を削除</span></div>
+      <p class="rule-note" id="resetNote"></p>
     </div>
-    <div class="menu-reset" id="resetStatsBtn" role="button" tabindex="0" data-i18n="reset">統計・復習履歴・設定をリセット</div>
   </div>
 </div>
 
@@ -1777,12 +1789,12 @@ I18N.en = {
   pHands: 'Hands', pRecord: 'W-L-P', pAcc: 'Decision accuracy', pDealer: 'Dealer', pYou: 'You', pNext: 'Next hand',
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
-  rulesTitle: 'House rules', dataTitle: 'Progress data',
+  rulesTitle: 'House rules', dataTitle: 'Learning records',
   cntTitle: 'Full-hand drill', cntLabel: 'Card counting practice', cntOn: 'On', cntOff: 'Off', pShoe: 'Shoe', cntNote: 'In the full-hand drill, cards are dealt from a shoe with the number of decks you set, and it is reshuffled when about a quarter is left. Turn this on to practice the Hi-Lo running count at the end of each hand (2–6 count +1, 7–9 count 0, 10s, face cards and Aces count −1, added up over every card since the shuffle). The correct plays are still basic strategy.',
   dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Text such as explanations, results and reviews uses the size you choose; buttons and headings grow as far as the screen allows (card numbers and suits stay the same). The strategy guide pages use the same size.',
   dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
-  export: 'Export progress', import: 'Import progress',
-  reset: 'Reset stats, review history and settings',
+  export: 'Export learning records', import: 'Import learning records',
+  reset: 'Delete learning records',
   disclaimer: 'This site is for learning and entertainment only. It does not encourage gambling with real money. Basic strategy does not guarantee winning, and we accept no responsibility for any results of using the information on this site.',
   menu: 'Menu',
   dealerLabel: "Dealer's upcard", playerLabel: 'Your hand', question: "What's your call?",
@@ -1812,12 +1824,12 @@ I18N.es = {
   mReview: 'Repaso',
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
-  rulesTitle: 'Reglas de la casa', dataTitle: 'Datos de progreso',
+  rulesTitle: 'Reglas de la casa', dataTitle: 'Registro de aprendizaje',
   cntTitle: 'Práctica de partida', cntLabel: 'Práctica de conteo de cartas', cntOn: 'Sí', cntOff: 'No', pShoe: 'Sabot', cntNote: 'En la práctica de partida, las cartas salen de un sabot con el número de barajas elegido, y se baraja de nuevo cuando queda alrededor de una cuarta parte. Actívalo para practicar el conteo corrido Hi-Lo al final de cada mano (2–6 suman +1, 7–9 suman 0, los 10, figuras y Ases suman −1, contando todas las cartas desde que se barajó). Las jugadas correctas siguen siendo la estrategia básica.',
   dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Los textos como explicaciones, resultados y repasos usan el tamaño elegido; los botones y títulos crecen hasta donde cabe la pantalla (los números y palos de las cartas no cambian). Las páginas de la guía usan el mismo tamaño.',
   dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
-  export: 'Exportar progreso', import: 'Importar progreso',
-  reset: 'Restablecer estadísticas, historial de repaso y ajustes',
+  export: 'Exportar registro', import: 'Importar registro',
+  reset: 'Borrar el registro de aprendizaje',
   disclaimer: 'Este sitio es solo para aprendizaje y entretenimiento. No fomenta las apuestas con dinero real. La estrategia básica no garantiza ganar y no nos hacemos responsables de ningún resultado derivado del uso de la información de este sitio.',
   menu: 'Menú',
   dealerLabel: 'Carta visible del crupier', playerLabel: 'Tu mano', question: '¿Cuál es tu jugada?',
@@ -1847,12 +1859,12 @@ I18N['zh-Hant'] = {
   mReview: '複習',
   mChart: '策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
-  rulesTitle: '賭場規則', dataTitle: '進度資料',
+  rulesTitle: '賭場規則', dataTitle: '學習紀錄',
   cntTitle: '實戰練習', cntLabel: '算牌練習', cntOn: '開', cntOff: '關', pShoe: '牌靴', cntNote: '實戰練習會從設定副數的牌靴發牌，剩下約四分之一時重新洗牌。開啟後，每局結束時可以練習回答Hi-Lo法的流水數（2–6為+1、7–9為0、10、人頭牌與A為−1，把洗牌後出現的所有牌加總）。判斷的正確答案仍是基本策略。',
   dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '說明、結果與回顧等文字會使用所選大小；按鈕與標題會在畫面容得下的範圍內放大（牌上的數字與花色不變）。策略指南等頁面也會使用相同大小。',
   dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
-  export: '匯出進度', import: '匯入進度',
-  reset: '重設成績、複習紀錄與設定',
+  export: '匯出學習紀錄', import: '匯入學習紀錄',
+  reset: '刪除學習紀錄',
   disclaimer: '本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。基本策略並不保證獲勝，對於使用本網站資訊所產生的任何結果，本網站概不負責。',
   menu: '選單',
   dealerLabel: '莊家明牌', playerLabel: '你的手牌', question: '你要怎麼做？',
@@ -1882,12 +1894,12 @@ I18N.ko = {
   pHands: '판 수', pRecord: '승·패·무', pAcc: '판단 정답률', pDealer: '딜러', pYou: '나', pNext: '다음 판',
   mChart: '전략표', mChartSub: '전체 패턴', mGuide: '공략 가이드', mGuideSub: '판단의 이유를 해설',
   mRules: '설정', mRulesSub: '하우스 룰·백업·초기화',
-  rulesTitle: '하우스 룰', dataTitle: '진행 데이터',
+  rulesTitle: '하우스 룰', dataTitle: '학습 기록',
   cntTitle: '실전 연습', cntLabel: '카드 카운팅 연습', cntOn: '켜기', cntOff: '끄기', pShoe: '슈', cntNote: '실전 연습에서는 설정한 덱 수의 카드 슈에서 카드를 나누어 주고, 남은 카드가 약 4분의 1이 되면 다시 섞습니다. 켜면 판이 끝날 때 하이로우(Hi-Lo) 방식의 러닝 카운트(2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1을, 섞은 뒤 나온 모든 카드에 대해 더한 값)를 답하는 연습을 할 수 있습니다. 판단의 정답은 기본 전략 그대로입니다.',
   dispTitle: '표시', tsLabel: '글자 크기', tsSmall: '글자 작게', tsLarge: '글자 크게', tsNote: '해설·결과 설명·되돌아보기 같은 문장은 선택한 크기로, 버튼과 제목 등은 화면에 들어가는 범위에서 커집니다(카드의 숫자와 무늬는 바뀌지 않습니다). 공략 가이드 등의 해설 페이지에도 같은 크기가 적용됩니다.',
   dataNote: '성적과 복습 목록은 이 기기의 브라우저에 저장됩니다. 다른 기기로 옮길 때는 여기서 파일을 내보낸 뒤 새 기기에서 가져오세요.',
-  export: '진행 상황 내보내기', import: '진행 상황 가져오기',
-  reset: '통계·복습 기록·설정 초기화',
+  export: '학습 기록 내보내기', import: '학습 기록 가져오기',
+  reset: '학습 기록 삭제',
   disclaimer: '이 사이트는 학습·오락 목적의 정보 사이트입니다. 실제 돈을 거는 도박을 권장하지 않습니다. 기본 전략은 승리를 보장하지 않으며, 이 사이트의 정보를 이용한 결과에 대해 일절 책임지지 않습니다.',
   menu: '메뉴',
   dealerLabel: '딜러의 업카드', playerLabel: '내 손패', question: '어떻게 하시겠습니까?',
@@ -2172,6 +2184,7 @@ function setLang(lang){
   if(rulesModalOverlay.classList.contains('show')){ updateRulesChips(); sheetTexts(); }
   if(cntOverlay.classList.contains('show')) cntRender();
   tsUpdateUI();
+  resetTexts();
   totUpdateUI(); updateTutMenu();
   if(currentView === 'tut'){ tutRender(); if(tutModal.classList.contains('show')) tutModalRender(); }
   modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習', '복습') : L('判断練習', 'Decision drill', 'Práctica de jugadas', '判斷練習', '판단 연습');
@@ -2833,12 +2846,34 @@ document.addEventListener('keydown', (e) => {
   if(btn && btn.style.display !== 'none' && !btn.disabled){ e.preventDefault(); btn.click(); }
 });
 
+// 学習記録を削除: 成績・復習・苦手なマス・実戦練習の成績・入門の進み具合を消す（設定は残す）
 document.getElementById('resetStatsBtn').addEventListener('click', () => {
-  if(confirm(L('保存された統計・復習履歴・ハウスルール設定をリセットしますか？', 'Reset your saved stats, review history and house rules?', '¿Restablecer tus estadísticas, historial de repaso y reglas de la casa guardados?', '要重設已儲存的成績、複習紀錄與賭場規則嗎？', '저장된 통계·복습 기록·하우스 룰 설정을 초기화할까요?'))){
-    if(storageOK) localStorage.removeItem(STORAGE_KEY);
-    location.reload();
-  }
+  if(!confirm(L('学習記録を削除しますか？\n出題数・正答率・苦手なマス・復習リスト・実戦練習の成績・入門の進み具合が消えます。元に戻せません。', 'Delete your learning records?\nStats, weak spots, the review list, full-hand drill results and intro progress will be deleted. This cannot be undone.', '¿Borrar tu registro de aprendizaje?\nSe borrarán las estadísticas, los puntos débiles, la lista de repaso, los resultados de la práctica de partida y el progreso del inicio. No se puede deshacer.', '要刪除學習紀錄嗎？\n成績、弱點、複習清單、實戰練習成績與入門進度都會刪除，無法復原。', '학습 기록을 삭제할까요?\n통계·약점·복습 목록·실전 연습 성적·입문 진행 상황이 삭제됩니다. 되돌릴 수 없습니다.'))) return;
+  if(storageOK){ try{
+    const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'), t = st.tutorial || {};
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ rules: st.rules, showTotals: st.showTotals, practiceCounting: st.practiceCounting, tutorial: { done: [], dismissed: !!t.dismissed, resumeOff: !!t.resumeOff } }));
+  }catch(e){ localStorage.removeItem(STORAGE_KEY); } }
+  location.reload();
 });
+// 設定を初期値に戻す: ハウスルール・文字の大きさ・手札の合計・カウンティング練習・入門の案内（学習記録と言語は残す）
+document.getElementById('resetSettingsBtn').addEventListener('click', () => {
+  if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カウンティング練習・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, counting practice and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la práctica de conteo y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、算牌練習與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 카운팅 연습·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
+  if(storageOK){ try{
+    const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    delete st.rules; delete st.showTotals; delete st.practiceCounting;
+    if(st.tutorial){ st.tutorial.dismissed = false; st.tutorial.resumeOff = false; }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    localStorage.removeItem('bjTextScale');
+  }catch(e){} }
+  location.reload();
+});
+document.getElementById('resetSettingsBtn').addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.currentTarget.click(); } });
+function resetTexts(){
+  document.getElementById('dataMoveLabel').textContent = L('別の端末に移す', 'Move to another device', 'Pasar a otro dispositivo', '移到其他裝置', '다른 기기로 옮기기');
+  document.getElementById('resetSettingsBtn').textContent = L('設定を初期値に戻す', 'Restore default settings', 'Restablecer ajustes', '恢復預設設定', '설정을 초기값으로');
+  document.getElementById('resetNote').textContent = L('出題数・正答率・苦手なマス・復習リスト・実戦練習の成績・入門の進み具合を消します。元に戻せません。', 'Deletes stats, weak spots, the review list, full-hand drill results and intro progress. This cannot be undone.', 'Borra las estadísticas, los puntos débiles, la lista de repaso, los resultados de la práctica de partida y el progreso del inicio. No se puede deshacer.', '會刪除成績、弱點、複習清單、實戰練習成績與入門進度，無法復原。', '통계·약점·복습 목록·실전 연습 성적·입문 진행 상황을 삭제합니다. 되돌릴 수 없습니다.');
+}
+resetTexts();
 
 // ---------- View navigation ----------
 let currentView = 'menu';
