@@ -1388,6 +1388,7 @@ footer .footer-links a:not(:first-child) {
   /* 設定の行: 項目名とスイッチが1行に入らず2行になっても、スイッチは右端にそろえる */
   .rule-row > .toggle-group, .rule-row > .ts-control, .rule-row > .deck-select{ margin-left:auto; }
   #rulesSheetBody .settings-defaults{ margin:12px 0 2px; }
+  .danger-btn{ color:#f08a86 !important; border-color:rgba(240,138,134,0.6) !important; width:calc(50% - 5px); display:block; margin:2px 0 12px; }
 </style>
 </head>
 <body>
@@ -1654,8 +1655,9 @@ footer .footer-links a:not(:first-child) {
         <button class="menu-btn secondary menu-backup-btn" id="importProgressBtn" data-i18n="import">学習記録をインポート</button>
         <input type="file" id="importFileInput" accept="application/json" style="display:none;">
       </div>
-      <div class="rule-row data-del-row"><span class="rule-label danger" id="resetStatsBtn" role="button" tabindex="0" data-i18n="reset">学習記録を削除</span></div>
+      <div class="rule-row data-del-row"><span class="rule-label" data-i18n="reset">学習記録を削除</span></div>
       <p class="rule-note" id="resetNote"></p>
+      <button type="button" class="menu-btn secondary menu-backup-btn danger-btn" id="resetStatsBtn">削除する</button>
     </div>
   </div>
 </div>
@@ -2892,6 +2894,7 @@ document.getElementById('resetSettingsBtn').addEventListener('keydown', (e) => {
 function resetTexts(){
   document.getElementById('dataMoveLabel').textContent = L('別の端末に移す', 'Move to another device', 'Pasar a otro dispositivo', '移到其他裝置', '다른 기기로 옮기기');
   document.getElementById('resetSettingsBtn').textContent = L('設定を初期値に戻す', 'Restore default settings', 'Restablecer ajustes', '恢復預設設定', '설정을 초기값으로');
+  document.getElementById('resetStatsBtn').textContent = L('削除する', 'Delete', 'Borrar', '刪除', '삭제');
   document.getElementById('resetNote').textContent = L('出題数・正答率・苦手なマス・復習リスト・実戦練習の成績・入門の進み具合を消します。元に戻せません。', 'Deletes stats, weak spots, the review list, full-hand drill results and intro progress. This cannot be undone.', 'Borra las estadísticas, los puntos débiles, la lista de repaso, los resultados de la práctica de partida y el progreso del inicio. No se puede deshacer.', '會刪除成績、弱點、複習清單、實戰練習成績與入門進度，無法復原。', '통계·약점·복습 목록·실전 연습 성적·입문 진행 상황을 삭제합니다. 되돌릴 수 없습니다.');
 }
 resetTexts();
