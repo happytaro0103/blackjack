@@ -1348,6 +1348,10 @@ footer .footer-links a:not(:first-child) {
     #tutView .table-area.tut-quiz{ grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr) !important; grid-template-areas:"dealer player ." "dealer player question" "dealer player choices" "dealer player ." !important; }
     #tutView .table-area.tut-quiz > .question-text{ align-self:end; }
   }
+  /* 太字は見出し・カード・戦略表のマス・成績の大きな数字・結果の1行・強調語だけ。ほかは普通の太さ */
+  h1, .back-btn, .rules-chip-text, .mode-badge, .stats b, .menu-btn, .menu-btn span, button.choice, .next-btn, .btn-menu, .modal-close-btn,
+  .toggle-btn, .cnt-btn, .ts-step, .ts-step span, .ts-value, .settings-title, .chart-table th, .tut-list .tut-lesson b, .tut-eq, .p-outcome,
+  .stat-sub b, .tut-pop-close, .tut-pop-start, .p-why, .p-miss-item-head, .p-miss-item-head *{ font-weight:400 !important; }
 </style>
 </head>
 <body>
