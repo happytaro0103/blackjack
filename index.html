@@ -3555,8 +3555,9 @@ document.getElementById('cntBtn').addEventListener('click', () => {
 cntOverlay.addEventListener('click', (e) => { if(e.target === cntOverlay) cntOverlay.classList.remove('show'); });
 
 // 設定画面のオン・オフ
-function cntUpdateUI(){ document.querySelectorAll('.cnt-btn').forEach(b => b.classList.toggle('active', (b.dataset.cnt === 'on') === practiceCounting)); }
-document.querySelectorAll('.cnt-btn').forEach(b => b.addEventListener('click', () => { practiceCounting = b.dataset.cnt === 'on'; cntUpdateUI(); saveState(); }));
+// カウンティング練習のボタンだけを扱う（見た目をそろえるため「手札の合計」のボタンも cnt-btn を使っているので、data-cnt で区別する）
+function cntUpdateUI(){ document.querySelectorAll('.cnt-btn[data-cnt]').forEach(b => b.classList.toggle('active', (b.dataset.cnt === 'on') === practiceCounting)); }
+document.querySelectorAll('.cnt-btn[data-cnt]').forEach(b => b.addEventListener('click', () => { practiceCounting = b.dataset.cnt === 'on'; cntUpdateUI(); saveState(); }));
 cntUpdateUI();
 document.getElementById('pContinueBtn').addEventListener('click', () => { pModalOverlay.classList.remove('show'); pModalShown = null; });
 pModalOverlay.addEventListener('click', (e) => { if(e.target === pModalOverlay){ pModalOverlay.classList.remove('show'); pModalShown = null; } });
