@@ -215,3 +215,9 @@ details.series .series-links .series-index{ margin:0 !important; }
 .back-link a{ color:var(--link); font-weight:600; text-decoration:none !important; }
 .back-link a::before{ content:"‹ "; white-space:pre; }
 .back-link a::after{ content:none !important; }
+
+/* 文章中のリンクは緑の下線だけ（矢印は付けない）。押せる文字は普通の太さ */
+main :is(p,li,dd,td,.note) a:not(.guide-index a):not(details.series a):not(.chart-link a)::after{ content:none !important; }
+.rules-notice a::after{ content:" ›" !important; }
+.back-link a, details.series .series-index, .rules-notice a, main .chart-link a{ font-weight:400 !important; }
+main p.chart-link a::after{ content:" ›" !important; white-space:pre; }
