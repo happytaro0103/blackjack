@@ -1399,6 +1399,11 @@ footer .footer-links a:not(:first-child) {
   @media not all and (orientation:portrait) and (max-height:700px){ #menuView > .disclaimer{ font-size:0.75rem !important; } }
   /* 高さの低い縦画面（iPhone SE など）では、ボタンの説明は 11px、注意書きは元の大きさのままにして1画面に収める */
   @media (orientation:portrait) and (max-height:700px){ #menuView .menu-btn-sub{ font-size:11px !important; } }
+  /* 画面上部（メニューへ戻る・ルール表示・画面名・統計の行）は 0.75rem（12px）にそろえる。
+     統計の行は区切り線をやめて間隔で区切る（折り返したときに行頭へ線が残らないように） */
+  .back-btn, .rules-chip-text, .mode-badge, .stats{ font-size:0.75rem !important; }
+  .stats{ column-gap:14px !important; row-gap:2px !important; }
+  .stats > span{ border:none !important; padding:0 !important; }
   /* 縦画面: 余った高さは手札の上と間に回し、結果の行はボタンのすぐ上に置く */
   @media (orientation:portrait){
     .practice-table > .hand{ margin-top:auto; }
