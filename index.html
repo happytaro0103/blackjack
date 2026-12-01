@@ -1240,6 +1240,10 @@ footer .footer-links a:not(:first-child) {
     .tut-pop-close, .tut-pop-start{ min-height:40px; }
   }
   @media (prefers-reduced-motion:reduce){ .tut-pop-box{ animation:none; } }
+  /* 横画面: 「次へ」「閉じる」などのボタンは横に長くしすぎない（「メニュー」ボタンと同じ最大280px・中央） */
+  @media (orientation:landscape) and (max-height:520px){
+    .modal-box .next-btn, .modal-box .modal-close-btn, .tut-foot .next-btn{ display:block; width:100%; max-width:280px; margin-left:auto; margin-right:auto; min-height:42px; padding-top:8px; padding-bottom:8px; }
+  }
 </style>
 </head>
 <body>
