@@ -161,3 +161,10 @@ table.bs-chart td{ color:#fff; font-weight:700; }
 .bs-note{ font-size:calc(0.85rem * var(--ts)); opacity:0.85; }
 details.series .series-index + .series-index{ margin-left:14px; }
 @media (max-width:420px){ table.bs-chart{ font-size:calc(0.7rem * var(--ts)); border-spacing:1.5px; } table.bs-chart th.bs-corner{ width:3.8em; } }
+
+/* 用語集（用語と説明の一覧）と、「さらに学ぶ」の記事の一覧 */
+dl.glossary{ margin:10px 0 16px; }
+dl.glossary dt{ font-weight:bold; color:var(--accent); font-size:calc(0.95rem * var(--ts)); margin-top:12px; }
+dl.glossary dd{ margin:2px 0 0; padding-left:12px; border-left:2px solid var(--border); font-size:calc(0.92rem * var(--ts)); line-height:1.7; }
+ul.more-list{ padding-left:1.2em; margin:8px 0 16px; }
+ul.more-list li{ margin:4px 0; }
