@@ -1280,6 +1280,27 @@ footer .footer-links a:not(:first-child) {
     .stats{ margin-bottom:2px; }
     footer{ padding-top:4px; padding-bottom:calc(env(safe-area-inset-bottom) + 4px); }
   }
+  /* 下のボタンの行: 左に小さい［メニュー］、右に大きい「次へ」系のボタン（入門のポップアップと同じ並び） */
+  .btn-row{ display:flex; gap:10px; width:100%; align-items:stretch; }
+  .btn-row > .next-btn{ flex:1 1 auto; width:auto; min-width:0; margin:0; }
+  .btn-menu{ flex:0 0 auto; min-height:48px; padding:0 16px; border-radius:14px; border:1px solid var(--border); background:transparent; color:var(--muted); font-family:inherit; font-weight:600; font-size:calc(0.9rem * var(--ts-ui)); cursor:pointer; white-space:nowrap; }
+  .btn-menu:active{ background:var(--surface-2); }
+  #pChoices .p-next-row{ grid-column:1 / -1; }
+  @media (orientation:landscape) and (max-height:520px){
+    .btn-row{ max-width:380px; margin-left:auto; margin-right:auto; }
+    .modal-box .btn-row > .next-btn, .tut-foot .btn-row > .next-btn, .review-empty-btns.btn-row > .next-btn{ width:auto; min-width:0; max-width:none; flex:1 1 auto; margin:0; min-height:42px; padding:8px 14px; white-space:nowrap; }
+    .btn-menu{ min-height:42px; padding:0 14px; }
+    #pChoices .p-next-row{ max-width:none; }
+    #pChoices .p-next-row > .next-btn{ white-space:normal; min-height:44px; }
+    #pChoices .p-next-row > .btn-menu{ padding:0 10px; min-height:44px; }
+  }
+  /* 問題画面の設定の小窓 */
+  .sheet-sec{ font-weight:700; color:var(--muted); font-size:calc(0.78rem * var(--ts-ui)); letter-spacing:0.04em; margin:10px 2px 4px; text-align:left; }
+  .sheet-sec:first-child{ margin-top:2px; }
+  #sheetDisp .settings-card, #sheetCnt .settings-card{ margin:0 0 6px; }
+  #sheetDisp .rule-note, #sheetCnt .rule-note{ display:none; }
+  .btn-row > .next-btn{ white-space:nowrap; overflow:hidden; }
+  #pChoices .p-next-row > .next-btn{ white-space:normal; }
 </style>
 </head>
 <body>
@@ -1377,9 +1398,9 @@ footer .footer-links a:not(:first-child) {
 
   <div class="review-empty" id="reviewEmpty">
     <div class="review-empty-msg"><p id="reviewEmptyText" data-i18n="reviewNone">復習待ちの問題はありません。<br>間違えた問題はここに自動的に追加されます。</p></div>
-    <div class="review-empty-btns">
+    <div class="review-empty-btns btn-row">
+      <button type="button" class="btn-menu" id="reviewEmptyBackBtn" data-i18n="menu">メニュー</button>
       <button class="next-btn" id="reviewEmptyMainBtn"></button>
-      <button class="review-empty-menu" id="reviewEmptyBackBtn" data-i18n="menu">メニュー</button>
     </div>
   </div>
 </div>
@@ -1415,7 +1436,7 @@ footer .footer-links a:not(:first-child) {
       <button class="choice" data-paction="double" data-i18n="a_double">ダブルダウン</button>
       <button class="choice" data-paction="split" data-i18n="a_split">スプリット</button>
       <button class="choice" data-paction="surrender" id="pSurrenderBtn" style="display:none;" data-i18n="a_surrender">サレンダー</button>
-      <button class="next-btn p-next" id="pNextBtn" style="display:none;" data-i18n="pNext">次の勝負 &#x2192;</button>
+      <div class="btn-row p-next-row" id="pNextRow" style="display:none;"><button type="button" class="btn-menu" data-menu="practice" data-i18n="menu">メニュー</button><button class="next-btn p-next" id="pNextBtn" data-i18n="pNext">次の勝負</button></div>
     </div>
   </div>
 </div>
@@ -1500,7 +1521,8 @@ footer .footer-links a:not(:first-child) {
     </div>
 
     <div class="settings-title" data-i18n="dispTitle">表示</div>
-    <div class="settings-card">
+    <div id="dispHome"></div>
+    <div class="settings-card" id="dispCard">
       <div class="rule-row">
         <span class="rule-label" data-i18n="tsLabel">文字の大きさ</span>
         <div class="ts-control" role="group" data-i18n-label="tsLabel" aria-label="文字の大きさ">
@@ -1521,7 +1543,8 @@ footer .footer-links a:not(:first-child) {
     </div>
 
     <div class="settings-title" data-i18n="cntTitle">実戦練習</div>
-    <div class="settings-card">
+    <div id="cntHome"></div>
+    <div class="settings-card" id="cntCard">
       <div class="rule-row">
         <span class="rule-label" data-i18n="cntLabel">カウンティング練習</span>
         <div class="toggle-group cnt-group">
@@ -1549,7 +1572,7 @@ footer .footer-links a:not(:first-child) {
     <div class="modal-hand" id="modalHand"></div>
     <div class="modal-explain" id="modalExplain"></div>
     <div class="modal-guide" id="modalGuide"></div>
-    <button class="next-btn" id="nextBtn" data-i18n="next">次の問題 &#x2192;</button>
+    <div class="btn-row"><button type="button" class="btn-menu" data-menu="play" data-i18n="menu">メニュー</button><button class="next-btn" id="nextBtn" data-i18n="next">次の問題</button></div>
   </div>
 </div>
 
@@ -1558,7 +1581,7 @@ footer .footer-links a:not(:first-child) {
     <div class="modal-result" id="tutModalResult"></div>
     <div class="modal-hand" id="tutModalHand"></div>
     <div class="modal-explain" id="tutModalExplain"></div>
-    <button class="next-btn" id="tutModalNext"></button>
+    <div class="btn-row"><button type="button" class="btn-menu" data-menu="tut" data-i18n="menu">メニュー</button><button class="next-btn" id="tutModalNext"></button></div>
   </div>
 </div>
 
@@ -1586,7 +1609,7 @@ footer .footer-links a:not(:first-child) {
   <div class="modal-box cnt-box">
     <div class="modal-title" id="cntTitle"></div>
     <div class="modal-explain" id="cntBody"></div>
-    <button class="next-btn" id="cntBtn"></button>
+    <div class="btn-row"><button type="button" class="btn-menu" data-menu="practice" data-i18n="menu">メニュー</button><button class="next-btn" id="cntBtn"></button></div>
   </div>
 </div>
 
@@ -1602,8 +1625,12 @@ footer .footer-links a:not(:first-child) {
 
 <div class="modal-overlay" id="rulesModalOverlay">
   <div class="modal-box rules-modal-box">
-    <div class="modal-title" data-i18n="rulesTitle">ハウスルール</div>
-    <div id="rulesSheetBody"></div>
+    <div class="modal-title" id="sheetTitle">設定</div>
+    <div id="rulesSheetBody">
+      <div class="sheet-sec" id="sheetSecRules"></div><div id="sheetRules"></div>
+      <div class="sheet-sec" id="sheetSecDisp"></div><div id="sheetDisp"></div>
+      <div class="sheet-sec" id="sheetSecCnt"></div><div id="sheetCnt"></div>
+    </div>
     <button class="modal-close-btn" id="rulesModalClose" data-i18n="close">閉じる</button>
   </div>
 </div>
@@ -1683,7 +1710,7 @@ I18N.en = {
   mPlay: 'Decision drill', mPlaySub: 'Pick the right play, one hand at a time',
   mReview: 'Review',
   mPractice: 'Full-hand drill', mPracticeSub: 'Play each hand to the end',
-  pHands: 'Hands', pRecord: 'W-L-P', pAcc: 'Decision accuracy', pDealer: 'Dealer', pYou: 'You', pNext: 'Next hand &#x2192;',
+  pHands: 'Hands', pRecord: 'W-L-P', pAcc: 'Decision accuracy', pDealer: 'Dealer', pYou: 'You', pNext: 'Next hand',
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Progress data',
@@ -1703,7 +1730,7 @@ I18N.en = {
   tSurY: 'Allowed (LS)', tSurN: 'Not allowed', tDrAny: 'Any first two cards', tDr911: '9, 10, 11 only',
   d4: '4 decks', d6: '6 decks (common)', d8: '8 decks',
   ruleNote: 'Some decisions change with S17/H17, DAS, surrender and the double down restriction. The strategy in this app is for 4–8 decks (decisions are almost identical across 4–8 decks). The deck count sets the size of the shoe in the full-hand drill. Some decisions differ at 1–2 deck tables. Changes apply to the decision drill, review, the strategy chart and the full-hand drill.',
-  next: 'Next question &#x2192;',
+  next: 'Next question',
   close: 'Close',
   reviewNone: 'No questions to review.<br>Questions you miss are added here automatically.',
   fGuide: 'Strategy guide', fPrivacy: 'Privacy policy', fContact: 'Contact'
@@ -1717,7 +1744,7 @@ I18N.es = {
   howTo: 'Cómo usar',
   mPlay: 'Práctica de jugadas', mPlaySub: 'Elige la jugada correcta, mano a mano',
   mPractice: 'Práctica de partida', mPracticeSub: 'Juega cada mano hasta el final',
-  pHands: 'Manos', pRecord: 'G-P-E', pAcc: 'Decisiones correctas', pDealer: 'Crupier', pYou: 'Tú', pNext: 'Siguiente mano &#x2192;',
+  pHands: 'Manos', pRecord: 'G-P-E', pAcc: 'Decisiones correctas', pDealer: 'Crupier', pYou: 'Tú', pNext: 'Siguiente mano',
   mReview: 'Repaso',
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
@@ -1738,7 +1765,7 @@ I18N.es = {
   tSurY: 'Permitida (LS)', tSurN: 'No permitida', tDrAny: 'Cualquier par inicial', tDr911: 'Solo 9, 10, 11',
   d4: '4 barajas', d6: '6 barajas (habitual)', d8: '8 barajas',
   ruleNote: 'Algunas decisiones cambian con S17/H17, DAS, la rendición y la restricción para doblar. La estrategia de esta app es para 4–8 barajas (las decisiones son casi iguales entre 4 y 8 barajas). El número de barajas define el tamaño del sabot en la práctica de partida. Algunas decisiones cambian en mesas de 1–2 barajas. Los cambios se aplican a la práctica de jugadas, el repaso, la tabla de estrategia y la práctica de partida.',
-  next: 'Siguiente pregunta &#x2192;',
+  next: 'Siguiente pregunta',
   close: 'Cerrar',
   reviewNone: 'No hay preguntas para repasar.<br>Las preguntas que falles se añaden aquí automáticamente.',
   fGuide: 'Guía de estrategia', fPrivacy: 'Política de privacidad', fContact: 'Contacto'
@@ -1752,7 +1779,7 @@ I18N['zh-Hant'] = {
   howTo: '使用方法',
   mPlay: '判斷練習', mPlaySub: '一手一手選出正確的判斷',
   mPractice: '實戰練習', mPracticeSub: '把每一局玩到最後',
-  pHands: '局數', pRecord: '勝・負・和', pAcc: '判斷正確率', pDealer: '莊家', pYou: '你', pNext: '下一局 &#x2192;',
+  pHands: '局數', pRecord: '勝・負・和', pAcc: '判斷正確率', pDealer: '莊家', pYou: '你', pNext: '下一局',
   mReview: '複習',
   mChart: '策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
@@ -1773,7 +1800,7 @@ I18N['zh-Hant'] = {
   tSurY: '可以（LS）', tSurN: '不可以', tDrAny: '任意兩張', tDr911: '僅9、10、11',
   d4: '4副牌', d6: '6副牌（常見）', d8: '8副牌',
   ruleNote: '部分判斷會因S17/H17、DAS、投降與加倍限制而改變。本程式的基本策略適用於4–8副牌（4到8副牌之間的判斷幾乎相同）。牌副數會用於實戰練習的牌靴大小。1–2副牌的牌桌有部分判斷不同，請注意。設定變更會套用到判斷練習、複習、策略表與實戰練習。',
-  next: '下一題 &#x2192;',
+  next: '下一題',
   close: '關閉',
   reviewNone: '沒有需要複習的題目。<br>答錯的題目會自動加入這裡。',
   fGuide: '策略指南', fPrivacy: '隱私權政策', fContact: '聯絡我們'
@@ -1788,7 +1815,7 @@ I18N.ko = {
   mPlay: '판단 연습', mPlaySub: '한 손씩 올바른 판단 고르기',
   mReview: '복습',
   mPractice: '실전 연습', mPracticeSub: '한 판을 끝까지 플레이',
-  pHands: '판 수', pRecord: '승·패·무', pAcc: '판단 정답률', pDealer: '딜러', pYou: '나', pNext: '다음 판 &#x2192;',
+  pHands: '판 수', pRecord: '승·패·무', pAcc: '판단 정답률', pDealer: '딜러', pYou: '나', pNext: '다음 판',
   mChart: '전략표', mChartSub: '전체 패턴', mGuide: '공략 가이드', mGuideSub: '판단의 이유를 해설',
   mRules: '설정', mRulesSub: '하우스 룰·백업·초기화',
   rulesTitle: '하우스 룰', dataTitle: '진행 데이터',
@@ -1808,7 +1835,7 @@ I18N.ko = {
   tSurY: '가능(LS)', tSurN: '불가', tDrAny: '처음 두 장이면 모두', tDr911: '9·10·11만',
   d4: '4덱', d6: '6덱(일반적)', d8: '8덱',
   ruleNote: 'S17/H17·DAS·서렌더·더블다운 제한에 따라 판단이 바뀌는 칸이 있습니다. 이 앱의 기본 전략은 4~8덱용입니다(4~8덱 사이에서는 판단이 거의 같습니다). 덱 수는 실전 연습의 카드 슈(카드 더미) 크기에 사용됩니다. 1~2덱 테이블에서는 일부 판단이 달라지니 주의하세요. 설정 변경은 판단 연습·복습·전략표·실전 연습에 반영됩니다.',
-  next: '다음 문제 &#x2192;',
+  next: '다음 문제',
   close: '닫기',
   reviewNone: '복습할 문제가 없습니다.<br>틀린 문제는 여기에 자동으로 추가됩니다.',
   fGuide: '공략 가이드', fPrivacy: '개인정보 처리방침', fContact: '문의'
@@ -2078,7 +2105,7 @@ function setLang(lang){
   if(modalOverlay.classList.contains('show') && lastResultRender) lastResultRender();
   if(currentView === 'practice' && P){ pRender(); pRenderStatus(); pUpdateStats(); }
   if(pModalOverlay.classList.contains('show') && pModalShown){ if(pModalShown.all) pShowAllMisses(); else pShowMiss(pModalShown.one); }
-  if(rulesModalOverlay.classList.contains('show')) updateRulesChips();
+  if(rulesModalOverlay.classList.contains('show')){ updateRulesChips(); sheetTexts(); }
   if(cntOverlay.classList.contains('show')) cntRender();
   tsUpdateUI();
   totUpdateUI(); updateTutMenu();
@@ -2604,7 +2631,7 @@ function showReviewEmpty(){
   // 間違えた問題が残っていれば「もう一度復習する」、なければ「判断練習を始める」
   const again = todayCount() > 0, mb = document.getElementById('reviewEmptyMainBtn');
   mb.dataset.go = again ? 'review' : 'play';
-  mb.innerHTML = (again ? L('もう一度復習する', 'Review again', 'Repasar de nuevo', '再複習一次', '다시 복습하기') : L('判断練習を始める', 'Start the Decision drill', 'Empezar la Práctica de jugadas', '開始判斷練習', '판단 연습 시작')) + ' &#x2192;';
+  mb.innerHTML = (again ? L('もう一度復習する', 'Review again', 'Repasar de nuevo', '再複習一次', '다시 복습하기') : L('判断練習を始める', 'Start the Decision drill', 'Empezar la Práctica de jugadas', '開始判斷練習', '판단 연습 시작'));
   modalOverlay.classList.remove('show');
   tableArea.style.display = 'none';
   reviewEmpty.classList.add('show');
@@ -2721,7 +2748,7 @@ choiceButtons.forEach(btn => {
     lastResultRender();
     updateStats();
     saveState();
-    modalOverlay.classList.add('show');
+    modalOverlay.classList.add('show'); fitSoon();
   });
 });
 
@@ -2829,7 +2856,7 @@ const actionShortMap = { hit:'H', stand:'S', double:'D', split:'P', surrender:'R
 const dealerCols = [2,3,4,5,6,7,8,9,10,'A'];
 
 function buildChartTable(title, rows, getMeta, cat, guidePage){
-  const guideLink = '<a class="chart-guide-link" href="' + LANG_DIR[LANG] + guidePage + '">' + L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →', '해설 읽기 →') + '</a>';
+  const guideLink = '<a class="chart-guide-link" href="' + LANG_DIR[LANG] + guidePage + '">' + L('解説を読む ›','Read the guide ›','Leer la guía ›','閱讀說明 ›', '해설 읽기 ›') + '</a>';
   let html = '<div class="chart-title">'+title+guideLink+'</div><div class="chart-wrap"><table class="chart-table"><thead><tr><th>'+L('あなたの手', 'Your hand', 'Tu mano', '你的手牌', '내 손패')+'</th>';
   dealerCols.forEach(c => { html += '<th data-dv="'+c+'">'+c+'</th>'; });
   html += '</tr></thead><tbody>';
@@ -2907,7 +2934,7 @@ function applyChartSelection(){
     rule.textContent = meta.rule + ' ';
     const a = document.createElement('a');
     a.href = LANG_DIR[LANG] + GUIDE_PAGE[chartSel.cat];
-    a.textContent = L('解説を読む →','Read the guide →','Leer la guía →','閱讀說明 →', '해설 읽기 →');
+    a.textContent = L('解説を読む ›','Read the guide ›','Leer la guía ›','閱讀說明 ›', '해설 읽기 ›');
     rule.appendChild(a);
     box.append(title, rule);
     box.classList.add('full');
@@ -2964,13 +2991,28 @@ function updateRulesChips(){
 }
 const rulesModalOverlay = document.getElementById('rulesModalOverlay');
 const rulesBlock = document.getElementById('rulesBlock');
+// 問題画面の歯車の小窓: 設定画面と同じ部品（ハウスルール・表示・カウンティング）を小窓へ移して表示し、閉じたら元へ戻す
+function sheetTexts(){
+  document.getElementById('sheetTitle').textContent = L('設定', 'Settings', 'Ajustes', '設定', '설정');
+  document.getElementById('sheetSecRules').textContent = L('ハウスルール', 'House rules', 'Reglas de la casa', '賭場規則', '하우스 룰');
+  document.getElementById('sheetSecDisp').textContent = L('表示', 'Display', 'Pantalla', '顯示', '표시');
+  document.getElementById('sheetSecCnt').textContent = L('実戦練習', 'Full-hand drill', 'Práctica de partida', '實戰練習', '실전 연습');
+}
 function openRulesModal(){
-  document.getElementById('rulesSheetBody').appendChild(rulesBlock);   // 設定画面と同じ部品を小窓へ移す
+  sheetTexts();
+  document.getElementById('sheetRules').appendChild(rulesBlock);
+  document.getElementById('sheetDisp').appendChild(document.getElementById('dispCard'));
+  const cnt = currentView === 'practice';   // カウンティング練習は実戦練習の画面で開いたときだけ
+  document.getElementById('sheetSecCnt').classList.toggle('is-hidden', !cnt);
+  if(cnt) document.getElementById('sheetCnt').appendChild(document.getElementById('cntCard'));
+  document.getElementById('rulesSheetBody').scrollTop = 0;
   rulesModalOverlay.classList.add('show');
 }
 function closeRulesModal(){
   if(!rulesModalOverlay.classList.contains('show')) return;
   document.getElementById('rulesHome').after(rulesBlock);              // 設定画面の元の場所へ戻す
+  document.getElementById('dispHome').after(document.getElementById('dispCard'));
+  document.getElementById('cntHome').after(document.getElementById('cntCard'));
   rulesModalOverlay.classList.remove('show');
   if(currentView === 'chart') renderChart();
   if(currentView === 'practice') pUpdateButtons();
@@ -3131,10 +3173,10 @@ function pUpdateButtons(){
     b.disabled = !playing || pBusy || !can[b.dataset.paction];
     b.classList.remove('flash-correct', 'flash-wrong', 'flash-answer');
   });
-  pNextBtn.style.display = (P && P.phase === 'done') ? 'block' : 'none';
+  document.getElementById('pNextRow').style.display = (P && P.phase === 'done') ? 'flex' : 'none';
   pNextBtn.innerHTML = (P && P.phase === 'done' && practiceCounting && !P.countAnswered)
-    ? L('カウントを答える →', 'Answer the count →', 'Responder el conteo →', '回答流水數 →', '카운트 답하기 →')
-    : L('次の勝負 &#x2192;', 'Next hand &#x2192;', 'Siguiente mano &#x2192;', '下一局 &#x2192;', '다음 판 &#x2192;');
+    ? L('カウントを答える', 'Answer the count', 'Responder el conteo', '回答流水數', '카운트 답하기')
+    : L('次の勝負', 'Next hand', 'Siguiente mano', '下一局', '다음 판');
   pChoiceButtons.forEach(b => { if(P && P.phase === 'done') b.style.display = 'none'; else if(b.id !== 'pSurrenderBtn') b.style.display = ''; });
 }
 
@@ -3296,7 +3338,7 @@ function pMissHand(m){
 // 答えたあとの解説から、その手の種類の攻略ガイドの記事へ（ハード・ソフト・ペア）
 function guideReadLink(kind){
   const page = GUIDE_PAGE[kind];
-  return page ? '<a class="guide-read" href="' + LANG_DIR[LANG] + page + '">' + L('解説を読む', 'Read the guide', 'Leer la guía', '閱讀說明', '해설 읽기') + ' &#x2192;</a>' : '';
+  return page ? '<a class="guide-read" href="' + LANG_DIR[LANG] + page + '">' + L('解説を読む', 'Read the guide', 'Leer la guía', '閱讀說明', '해설 읽기') + ' ›</a>' : '';
 }
 function pMissExplain(m, withLink){
   const c = pCorrectCore({ cards: m.hc, fromSplit: m.fromSplit }, dealerCode(m.dealerCard), m.can);
@@ -3483,7 +3525,7 @@ function cntRender(){
     + '<p>' + L('残り ', 'About ', 'Quedan unas ', '剩下約', '남은 덱 약 ') + decks.toFixed(1) + L(' デッキ → トゥルーカウント ', ' decks left → true count ', ' barajas → conteo real ', '副 → 真數 ', '덱 → 트루 카운트 ') + fmtTrue(cntState.correct / Math.max(decks, 0.25))
     + '<span class="rule-context">' + L('トゥルーカウント＝ランニングカウント÷残りのデッキ数。プラスが大きいほど、残りの山札がプレイヤーに有利です。', 'True count = running count ÷ decks left. The higher it is, the better the rest of the shoe is for the player.', 'Conteo real = conteo corrido ÷ barajas restantes. Cuanto más alto, más favorable es el resto del sabot para el jugador.', '真數＝流水數÷剩餘副數。數值越高，剩下的牌對玩家越有利。', '트루 카운트 = 러닝 카운트 ÷ 남은 덱 수. 클수록 남은 카드가 플레이어에게 유리합니다.')
     + '<br>' + L('カウントの正解率: ', 'Count accuracy: ', 'Aciertos de conteo: ', '流水數正確率：', '카운트 정답률: ') + Math.round(s.countCorrect / Math.max(1, s.countAsked) * 100) + '%（' + s.countCorrect + '/' + s.countAsked + '）</span></p>';
-  btn.innerHTML = L('次の勝負 &#x2192;', 'Next hand &#x2192;', 'Siguiente mano &#x2192;', '下一局 &#x2192;', '다음 판 &#x2192;');
+  btn.innerHTML = L('次の勝負', 'Next hand', 'Siguiente mano', '下一局', '다음 판');
 }
 document.getElementById('cntBody').addEventListener('click', (e) => {
   const b = e.target.closest('.cnt-step'); if(!b || cntState) return;
@@ -3589,6 +3631,7 @@ function tsUpdateUI(){
   document.querySelectorAll('.ts-step').forEach(b => { b.disabled = (b.dataset.ts < 0 && i === 0) || (b.dataset.ts > 0 && i === TS_STEPS.length - 1); });
 }
 document.querySelectorAll('.ts-step').forEach(b => b.addEventListener('click', () => {
+  if(typeof fitSoon === 'function') setTimeout(fitSoon, 0);
   const i = Math.max(0, Math.min(TS_STEPS.length - 1, tsIndex() + Number(b.dataset.ts)));
   document.documentElement.style.setProperty('--ts', TS_STEPS[i]);
   try{ localStorage.setItem('bjTextScale', TS_STEPS[i]); }catch(e){}
@@ -3843,9 +3886,9 @@ function tutRender(){
   tutBack.textContent = tutPos ? L('一覧', 'Lessons', 'Lecciones', '課程', '목록') : L('メニュー', 'Menu', 'Menú', '選單', '메뉴');
   document.getElementById('tutMode').textContent = L('入門', 'Basics', 'Inicio', '入門', '입문');
   let h = '', foot = '';
-  const btn = (go, label) => '<button type="button" class="next-btn" data-go="' + go + '">' + label + ' &#x2192;</button>';
+  const btn = (go, label) => '<div class="btn-row"><button type="button" class="btn-menu" data-menu="tut">' + L('メニュー', 'Menu', 'Menú', '選單', '메뉴') + '</button><button type="button" class="next-btn" data-go="' + go + '">' + label + '</button></div>';
   const playLabel = L('判断練習を始める', 'Start the Decision drill', 'Empezar la Práctica de jugadas', '開始判斷練習', '판단 연습 시작');
-  const hubLink = '<a class="tut-guide" href="' + LANG_DIR[LANG] + 'strategy-guide.html">' + L('攻略ガイドで基本戦略を学ぶ', 'Learn basic strategy in the Strategy Guide', 'Aprende la estrategia básica en la Guía de estrategia', '在策略指南學習基本策略', '공략 가이드에서 기본 전략 배우기') + ' &#x2192;</a>';
+  const hubLink = '<a class="tut-guide" href="' + LANG_DIR[LANG] + 'strategy-guide.html">' + L('攻略ガイドで基本戦略を学ぶ', 'Learn basic strategy in the Strategy Guide', 'Aprende la estrategia básica en la Guía de estrategia', '在策略指南學習基本策略', '공략 가이드에서 기본 전략 배우기') + ' ›</a>';
   if(!tutPos){
     const next = lessons.findIndex((_, i) => !tutState.done.includes(i));
     h = '<h2 class="tut-h">' + L('ブラックジャック入門', 'Blackjack basics', 'Blackjack desde cero', '21點入門', '블랙잭 입문') + '</h2>'
@@ -3872,7 +3915,7 @@ function tutRender(){
         + '<div class="tut-fb ok"><b>' + L('レッスン完了！', 'Lesson complete!', '¡Lección completada!', '課程完成！', '레슨 완료!') + '</b><p>'
         + L(ls.quiz.length + '問中 ' + tutPos.correct + '問 正解しました。', 'You got ' + tutPos.correct + ' of ' + ls.quiz.length + ' right.', 'Acertaste ' + tutPos.correct + ' de ' + ls.quiz.length + '.', ls.quiz.length + '題中答對' + tutPos.correct + '題。', ls.quiz.length + '문제 중 ' + tutPos.correct + '문제 정답입니다.') + '</p></div>'
         + (lastLesson ? '<p class="tut-lead">' + L('入門はこれで終わりです。次は「判断練習」で、いろいろな場面の基本戦略を練習しましょう。手札の合計が見えた方が安心なら、設定の「手札の合計を表示」をオンにできます。', 'That is the end of the basics. Next, practice basic strategy in many situations with the Decision drill. If seeing your hand total helps, turn on "Show hand totals" in Settings.', 'Aquí termina lo básico. Ahora practica la estrategia básica en muchas situaciones con la Práctica de jugadas. Si ver el total de tu mano te ayuda, activa «Mostrar el total de la mano» en Ajustes.', '入門到這裡結束。接下來用「判斷練習」練習各種情況的基本策略。如果想看到手牌點數，可以在設定開啟「顯示手牌點數」。', '입문은 여기까지입니다. 다음은 「판단 연습」으로 여러 상황의 기본 전략을 연습해 봅시다. 손패 합계가 보이는 편이 편하다면 설정에서 「손패 합계 표시」를 켤 수 있습니다.') + '</p>' : '')
-        + '<a class="tut-guide" href="' + LANG_DIR[LANG] + g.page + '">' + L('もっと詳しく：', 'Learn more: ', 'Más información: ', '深入了解：', '더 알아보기: ') + g.name() + L('（攻略ガイド）', ' (Strategy Guide)', ' (Guía de estrategia)', '（策略指南）', ' (공략 가이드)') + ' &#x2192;</a>'
+        + '<a class="tut-guide" href="' + LANG_DIR[LANG] + g.page + '">' + L('もっと詳しく：', 'Learn more: ', 'Más información: ', '深入了解：', '더 알아보기: ') + g.name() + L('（攻略ガイド）', ' (Strategy Guide)', ' (Guía de estrategia)', '（策略指南）', ' (공략 가이드)') + ' ›</a>'
         + (lastLesson ? hubLink : '')
         + '<button type="button" class="tut-sub" data-go="list">' + L('レッスン一覧へ', 'Back to lessons', 'Volver a las lecciones', '回到課程列表', '레슨 목록으로') + '</button>';
       foot = lastLesson ? btn('play', playLabel) : btn('nextLesson', L('次のレッスンへ', 'Next lesson', 'Siguiente lección', '下一課', '다음 레슨'));
@@ -3913,7 +3956,7 @@ function tutModalRender(){
     : L('不正解。正解は ' + c + ' です。', 'Not quite. The answer is ' + c + '.', 'No exactamente. La respuesta es ' + c + '.', '答錯了。正確答案是' + c + '。', '오답. 정답은 ' + c + '입니다.');
   document.getElementById('tutModalHand').textContent = q.q;
   document.getElementById('tutModalExplain').innerHTML = q.why;
-  document.getElementById('tutModalNext').innerHTML = (tutPos.qi + 1 < ls.quiz.length ? L('次の問題', 'Next question', 'Siguiente pregunta', '下一題', '다음 문제') : L('結果を見る', 'See results', 'Ver resultado', '看結果', '결과 보기')) + ' &#x2192;';
+  document.getElementById('tutModalNext').innerHTML = (tutPos.qi + 1 < ls.quiz.length ? L('次の問題', 'Next question', 'Siguiente pregunta', '下一題', '다음 문제') : L('結果を見る', 'See results', 'Ver resultado', '看結果', '결과 보기'));
 }
 document.getElementById('tutModalNext').addEventListener('click', () => {
   tutModal.classList.remove('show');
@@ -3933,7 +3976,7 @@ function tutClick(e){
     if(tutPos.picked === tutLessons()[tutPos.li].quiz[tutPos.qi].ans) tutPos.correct++;
     tutBody.querySelectorAll('[data-ci]').forEach(b => b.disabled = true);
     tutModalRender();
-    tutModal.classList.add('show');
+    tutModal.classList.add('show'); fitSoon();
     return;
   }
   const go = e.target.closest('[data-go]');
@@ -3965,7 +4008,12 @@ function totUpdateUI(){
   document.getElementById('totNote').textContent = L('初心者向けです。判断練習と実戦練習で、手札の合計（ハード・ソフト）をカードの下に表示します。実際のテーブルでは表示されないので、慣れてきたらオフにするのがおすすめです。', 'For beginners. Shows your hand total (hard or soft) under the cards in the Decision drill and the Full-hand drill. Real tables do not show it, so turn it off once you are comfortable.', 'Para principiantes. Muestra el total de tu mano (dura o blanda) bajo las cartas en la Práctica de jugadas y la Práctica de partida. Las mesas reales no lo muestran, así que desactívalo cuando te sientas cómodo.', '適合新手。在判斷練習與實戰練習中，於牌的下方顯示手牌點數（硬牌或軟牌）。實際牌桌不會顯示，熟悉後建議關閉。', '초보자용입니다. 판단 연습과 실전 연습에서 손패의 합계(하드·소프트)를 카드 아래에 표시합니다. 실제 테이블에서는 표시되지 않으므로 익숙해지면 끄는 것을 추천합니다.');
   document.querySelectorAll('.tot-btn').forEach(b => { b.textContent = b.dataset.tot === 'on' ? L('オン', 'On', 'Sí', '開', '켜기') : L('オフ', 'Off', 'No', '關', '끄기'); });
 }
-document.querySelectorAll('.tot-btn').forEach(b => b.addEventListener('click', () => { showTotals = b.dataset.tot === 'on'; totUpdateUI(); saveState(); }));
+document.querySelectorAll('.tot-btn').forEach(b => b.addEventListener('click', () => {
+  showTotals = b.dataset.tot === 'on'; totUpdateUI(); saveState();
+  // 問題画面の設定の小窓で変えたときも、開いている画面にすぐ反映する
+  if(currentView === 'play' && currentItem && currentItem.question) playerTotalEl.textContent = showTotals ? handTotalLabel(currentItem.question.player) : '';
+  if(currentView === 'practice' && P) pRender();
+}));
 totUpdateUI();
 updateTutMenu();
 
@@ -4012,33 +4060,62 @@ function fitCards(){
         same.forEach(x => x.h.style.setProperty('--card-h', m + 'px'));
       }
     });
-    // 横: カードの列が枠の幅に入らなければ、重なりを深くする
-    v.querySelectorAll('.table-area .cards-row').forEach(r => {
-      const cards = r.querySelectorAll('.card'); if(cards.length < 2) return;
-      // 使える幅は手札の列全体の幅（スプリットのときは手札の数で分ける）
-      const box = r.closest('.table-area > .hand'); if(!box) return;
-      const bs = getComputedStyle(box);
-      let avail = box.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight) - 2;
-      const ph = r.closest('.phands');
-      if(ph && ph.classList.contains('split')){ const k = ph.querySelectorAll(':scope > .phand').length || 1; avail = (avail - (parseFloat(getComputedStyle(ph).columnGap) || 0) * (k - 1)) / k; }
-      const cw = cards[0].getBoundingClientRect().width;
-      const cur = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
-      // 左上の数字（「10」など）が次のカードに隠れない間隔
-      let need = 0;
-      const rg = document.createRange();
-      for(let i = 0; i < cards.length - 1; i++){ const rk = cards[i].querySelector('.rank-top'); if(!rk) continue; rg.selectNodeContents(rk); need = Math.max(need, rg.getBoundingClientRect().right - cards[i].getBoundingClientRect().left + 3); }
-      const room = (avail - cw) / (cards.length - 1);   // 枠に収まる最大の間隔
-      let step = null;
-      if(r.scrollWidth > avail + 0.5) step = Math.max(12, room);               // 枠に入らない → 重なりを深くして収める
-      else if(cur < need - 0.5) step = Math.max(cur, Math.min(need, room));    // 重なりすぎて数字が隠れる → 数字が見える間隔に
-      if(step === null) return;
-      r.style.setProperty('--ov', (step - cw) + 'px'); r.classList.add('fit');
-    });
+    // 横: カードの列が枠の幅に入らなければ重なりを深くし、数字（「10」など）が隠れるほど狭いときはカードを少し小さくする
+    const fitRows = (shrink) => {
+      const need = new Map();   // 手札の枠 → 数字が見える間隔をとるのに必要なカードの高さ
+      v.querySelectorAll('.table-area .cards-row').forEach(r => {
+        const cards = r.querySelectorAll('.card'); if(cards.length < 2) return;
+        // 使える幅は手札の列全体の幅（スプリットのときは手札の数で分ける）
+        const box = r.closest('.table-area > .hand'); if(!box) return;
+        const bs = getComputedStyle(box);
+        let avail = box.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight) - 2;
+        const ph = r.closest('.phands');
+        if(ph && ph.classList.contains('split')){ const k = ph.querySelectorAll(':scope > .phand').length || 1; avail = (avail - (parseFloat(getComputedStyle(ph).columnGap) || 0) * (k - 1)) / k; }
+        r.classList.remove('fit'); r.style.removeProperty('--ov');
+        const c0 = cards[0].getBoundingClientRect(), cw = c0.width, ch = c0.height;
+        const cur = cards[1].getBoundingClientRect().left - c0.left;
+        let gap = 0; const rg = document.createRange();
+        for(let i = 0; i < cards.length - 1; i++){ const rk = cards[i].querySelector('.rank-top'); if(!rk) continue; rg.selectNodeContents(rk); gap = Math.max(gap, rg.getBoundingClientRect().right - cards[i].getBoundingClientRect().left + 3); }
+        const room = (avail - cw) / (cards.length - 1);   // 枠に収まる最大の間隔
+        if(shrink && room < gap - 0.5){
+          // 数字の幅はカードの大きさに比例するので、比率で小さくする
+          const k = avail / (cw + (cards.length - 1) * gap);
+          if(k < 1) need.set(box, Math.max(46, Math.floor(ch * k)));
+        }
+        let step = null;
+        if(r.scrollWidth > avail + 0.5 || cur > room + 0.5) step = Math.max(12, Math.min(room, Math.max(cur, gap)));   // 枠に入らない → 収める
+        else if(cur < gap - 0.5) step = Math.min(gap, room);                                                     // 数字が隠れる → 見える間隔に
+        if(step === null) return;
+        r.style.setProperty('--ov', (step - cw) + 'px'); r.classList.add('fit');
+      });
+      return need;
+    };
+    const need = fitRows(true);
+    if(need.size){
+      v.querySelectorAll('.table-area').forEach(ta => {
+        const hands = [...ta.querySelectorAll(':scope > .hand')]; if(!hands.some(h => need.has(h))) return;
+        const same = hands.filter(h => !h.querySelector('.phands.split'));
+        const curH = (h) => { const c = h.querySelector('.card'); return c ? c.getBoundingClientRect().height : Infinity; };
+        // ディーラーとあなた（スプリット以外）は同じ大きさのまま小さくする
+        if(same.some(h => need.has(h))){ const m = Math.min(...same.map(h => need.has(h) ? need.get(h) : curH(h))); same.forEach(h => h.style.setProperty('--card-h', m + 'px')); }
+        hands.filter(h => !same.includes(h) && need.has(h)).forEach(h => h.style.setProperty('--card-h', need.get(h) + 'px'));
+      });
+      fitRows(false);
+    }
   });
   setTimeout(() => { fitting = false; }, 0);
 }
 let fitQueued = false;
-function fitSoon(){ if(fitQueued) return; fitQueued = true; requestAnimationFrame(() => requestAnimationFrame(() => { fitQueued = false; fitCards(); })); }
+// 下のボタンの行: 文字が長い言語でボタンに入りきらないときは、文字を少し小さくして1行に収める（高さと位置を変えない）
+function fitBtnText(){
+  document.querySelectorAll('.btn-row > .next-btn').forEach(b => {
+    b.style.removeProperty('font-size');
+    if(!b.offsetParent || b.closest('#pChoices')) return;   // 実戦練習の右の列は2行まで使う
+    let fs = parseFloat(getComputedStyle(b).fontSize);
+    for(let i = 0; i < 12 && b.scrollWidth > b.clientWidth + 1 && fs > 11; i++){ fs -= 0.5; b.style.fontSize = fs + 'px'; }
+  });
+}
+function fitSoon(){ if(fitQueued) return; fitQueued = true; requestAnimationFrame(() => requestAnimationFrame(() => { fitQueued = false; fitCards(); fitBtnText(); })); }
 setVh();
 window.addEventListener('resize', () => { setVh(); fitSoon(); });
 window.addEventListener('orientationchange', () => { setVh(); setTimeout(() => { setVh(); fitCards(); }, 300); });
@@ -4047,6 +4124,15 @@ if(window.visualViewport) window.visualViewport.addEventListener('resize', () =>
 new MutationObserver((ms) => { if(!fitting && ms.some(m => m.type === 'childList')) fitSoon(); }).observe(document.body, { childList:true, subtree:true });
 const _showView = showView;
 showView = function(v){ _showView(v); fitSoon(); };
+
+// ---------- 下の［メニュー］ボタン（答えたあとの小窓・入門・実戦練習・カウンティング） ----------
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.btn-menu[data-menu]'); if(!b) return;
+  const where = b.dataset.menu;
+  if(where === 'play'){ document.getElementById('backFromPlay').click(); return; }
+  if(where === 'practice'){ cntOverlay.classList.remove('show'); document.getElementById('backFromPractice').click(); return; }
+  if(where === 'tut'){ tutModal.classList.remove('show'); tutPos = null; showView('menu'); updateMenuStats(); }
+});
 
 function runSelfTest(){
   const soft17Opts = ['S17','H17'];
