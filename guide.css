@@ -228,3 +228,6 @@ ol.guide-index .gi-title, ol.guide-index .gi-num, .next-card .next-title, th, .b
 
 /* 見出しは白（アプリと同じ） */
 main h1, main h2, main h3, dl.glossary dt, details.series .series-title{ color:#fff; }
+
+/* 本文中の歯車アイコン（トレーナーの設定ボタンと同じ形） */
+.gear-inline{ display:inline-block; width:1em; height:1em; vertical-align:-0.15em; margin:0 0.1em; }
