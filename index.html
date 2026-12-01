@@ -1220,7 +1220,7 @@ footer .footer-links a:not(:first-child) {
       <button class="choice" data-action="split" data-i18n="a_split">スプリット</button>
       <button class="choice" data-action="surrender" id="surrenderBtn" style="display:none;" data-i18n="a_surrender">サレンダー</button>
     </div>
-    <div class="kbd-hint" data-i18n="kbd">キーボード: H ヒット / S スタンド / D ダブル / P スプリット / R サレンダー / Enter 次へ</div>
+    <div class="kbd-hint" data-i18n="kbd">キーボード: H ヒット / S スタンド / D ダブルダウン / P スプリット / R サレンダー / Enter 次へ</div>
   </div>
 
   <div class="review-empty" id="reviewEmpty">
@@ -1299,7 +1299,7 @@ footer .footer-links a:not(:first-child) {
       </div>
     </div>
     <div class="rule-row">
-      <span class="rule-label" data-i18n="rDas">スプリット後のダブル（DAS）</span>
+      <span class="rule-label" data-i18n="rDas">スプリット後のダブルダウン（DAS）</span>
       <div class="toggle-group" data-rule="das">
         <button class="toggle-btn" data-value="yes" data-i18n="tDasY">DASあり</button>
         <button class="toggle-btn" data-value="no" data-i18n="tDasN">DASなし</button>
@@ -1595,7 +1595,7 @@ I18N.ko = {
   menu: '메뉴',
   dealerLabel: '딜러의 업카드', playerLabel: '내 손패', question: '어떻게 하시겠습니까?',
   a_hit: '히트', a_stand: '스탠드', a_double: '더블다운', a_split: '스플릿', a_surrender: '서렌더',
-  kbd: '키보드: H 히트 / S 스탠드 / D 더블 / P 스플릿 / R 서렌더 / Enter 다음',
+  kbd: '키보드: H 히트 / S 스탠드 / D 더블다운 / P 스플릿 / R 서렌더 / Enter 다음',
   rSoft17: '딜러의 소프트 17', rDas: '스플릿 후 더블(DAS)', rSur: '서렌더(레이트 서렌더)',
   rDr: '더블다운 제한', rDecks: '덱 수',
   tS17: 'S17(스탠드)', tH17: 'H17(히트)', tDasY: 'DAS 가능', tDasN: 'DAS 불가',
@@ -1876,7 +1876,7 @@ function ruleSummaryText(){
   const s17label = rules.soft17 === 'S17' ? L('S17（ソフト17でスタンド）', 'S17 (dealer stands on soft 17)', 'S17 (el crupier se planta con 17 blando)', 'S17（莊家軟17停牌）', 'S17 (딜러는 소프트 17에서 스탠드)') : L('H17（ソフト17でもヒット）', 'H17 (dealer hits soft 17)', 'H17 (el crupier pide con 17 blando)', 'H17（莊家軟17要牌）', 'H17 (딜러는 소프트 17에서 히트)');
   const dasLabel = rules.das === 'yes' ? L('DASあり', 'DAS', 'con DAS', '可DAS', 'DAS 가능') : L('DASなし', 'no DAS', 'sin DAS', '不可DAS', 'DAS 불가');
   const srLabel = rules.surrender === 'yes' ? L('サレンダーあり', 'surrender', 'con rendición', '可投降', '서렌더 가능') : L('サレンダーなし', 'no surrender', 'sin rendición', '不可投降', '서렌더 불가');
-  const drLabel = rules.doubleRestriction === '9-11' ? L('ダブルは9-11のみ', 'double on 9-11 only', 'doblar solo con 9-11', '僅9-11可加倍', '더블다운은 9·10·11만') : L('ダブル制限なし', 'double any two cards', 'doblar con cualquier par inicial', '任意兩張可加倍', '더블다운 제한 없음');
+  const drLabel = rules.doubleRestriction === '9-11' ? L('ダブルダウンは9-11のみ', 'double on 9-11 only', 'doblar solo con 9-11', '僅9-11可加倍', '더블다운은 9·10·11만') : L('ダブルダウン制限なし', 'double any two cards', 'doblar con cualquier par inicial', '任意兩張可加倍', '더블다운 제한 없음');
   return '['+s17label+' / '+dasLabel+' / '+srLabel+' / '+drLabel+' / '+rules.decks+L('デッキ', ' decks', ' barajas', '副牌', '덱')+']';
 }
 
@@ -1948,7 +1948,7 @@ function correctActionForSoft(total, dealerV){
       return {action:'double', rule:L('ソフト13・14（A+2 / A+3）は、ディーラーの見せ札が5〜6のときダブルダウンです（この範囲の全マスが同一根拠）。それ以外はヒットです。', 'Soft 13–14 (A+2 / A+3): double down when the dealer shows 5–6; otherwise hit.', 'Blanda 13–14 (A+2 / A+3): dobla cuando el crupier muestra 5–6; en otro caso, pide.', '軟13–14點（A+2 / A+3）：莊家明牌為5–6時加倍，其他情況要牌。', '소프트 13~14(A+2 / A+3): 딜러의 업카드가 5~6이면 더블다운하고, 그 외에는 히트합니다.')};
     }
     if(dealerV!=='A' && inRange(dealerV,5,6) && !isDoubleAllowed(total)){
-      return {action:'hit', rule:L('ソフト13・14（A+2 / A+3） vs 5〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 13–14 (A+2 / A+3) vs 5–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 13–14 (A+2 / A+3) contra 5–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟13–14點（A+2 / A+3）對5–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。', '소프트 13~14(A+2 / A+3) 대 5~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 히트를 합니다.')};
+      return {action:'hit', rule:L('ソフト13・14（A+2 / A+3） vs 5〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルダウンできずヒットが次善手になります。', 'Soft 13–14 (A+2 / A+3) vs 5–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 13–14 (A+2 / A+3) contra 5–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟13–14點（A+2 / A+3）對5–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。', '소프트 13~14(A+2 / A+3) 대 5~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 히트를 합니다.')};
     }
     return {action:'hit', rule:L('ソフト13・14（A+2 / A+3）で、ディーラーの見せ札が5〜6以外のときはヒットです。', 'Soft 13–14 (A+2 / A+3): hit unless the dealer shows 5–6.', 'Blanda 13–14 (A+2 / A+3): pide salvo que el crupier muestre 5–6.', '軟13–14點（A+2 / A+3）：除非莊家明牌為5–6，否則要牌。', '소프트 13~14(A+2 / A+3): 딜러의 업카드가 5~6이 아니면 히트합니다.')};
   }
@@ -1957,7 +1957,7 @@ function correctActionForSoft(total, dealerV){
       return {action:'double', rule:L('ソフト15・16（A+4 / A+5）は、ディーラーの見せ札が4〜6のときダブルダウンです（この範囲の全マスが同一根拠：ディーラーが弱いため強化）。それ以外はヒットです。', 'Soft 15–16 (A+4 / A+5): double down when the dealer shows 4–6 (the dealer is weak); otherwise hit.', 'Blanda 15–16 (A+4 / A+5): dobla cuando el crupier muestra 4–6 (el crupier está débil); en otro caso, pide.', '軟15–16點（A+4 / A+5）：莊家明牌為4–6時加倍（莊家較弱），其他情況要牌。', '소프트 15~16(A+4 / A+5): 딜러의 업카드가 4~6(딜러가 약할 때)이면 더블다운하고, 그 외에는 히트합니다.')};
     }
     if(dealerV!=='A' && inRange(dealerV,4,6) && !isDoubleAllowed(total)){
-      return {action:'hit', rule:L('ソフト15・16（A+4 / A+5） vs 4〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 15–16 (A+4 / A+5) vs 4–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 15–16 (A+4 / A+5) contra 4–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟15–16點（A+4 / A+5）對4–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。', '소프트 15~16(A+4 / A+5) 대 4~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 히트를 합니다.')};
+      return {action:'hit', rule:L('ソフト15・16（A+4 / A+5） vs 4〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルダウンできずヒットが次善手になります。', 'Soft 15–16 (A+4 / A+5) vs 4–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 15–16 (A+4 / A+5) contra 4–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟15–16點（A+4 / A+5）對4–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。', '소프트 15~16(A+4 / A+5) 대 4~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 히트를 합니다.')};
     }
     return {action:'hit', rule:L('ソフト15・16（A+4 / A+5）で、ディーラーの見せ札が4〜6以外のときはヒットです。', 'Soft 15–16 (A+4 / A+5): hit unless the dealer shows 4–6.', 'Blanda 15–16 (A+4 / A+5): pide salvo que el crupier muestre 4–6.', '軟15–16點（A+4 / A+5）：除非莊家明牌為4–6，否則要牌。', '소프트 15~16(A+4 / A+5): 딜러의 업카드가 4~6이 아니면 히트합니다.')};
   }
@@ -1966,7 +1966,7 @@ function correctActionForSoft(total, dealerV){
       return {action:'double', rule:L('ソフト17（A+6）は、ディーラーの見せ札が3〜6のときダブルダウンです（この範囲の全マスが同一根拠）。それ以外はヒットです。', 'Soft 17 (A+6): double down when the dealer shows 3–6; otherwise hit.', 'Blanda 17 (A+6): dobla cuando el crupier muestra 3–6; en otro caso, pide.', '軟17點（A+6）：莊家明牌為3–6時加倍，其他情況要牌。', '소프트 17(A+6): 딜러의 업카드가 3~6이면 더블다운하고, 그 외에는 히트합니다.')};
     }
     if(dealerV!=='A' && inRange(dealerV,3,6) && !isDoubleAllowed(total)){
-      return {action:'hit', rule:L('ソフト17（A+6） vs 3〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずヒットが次善手になります。', 'Soft 17 (A+6) vs 3–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 17 (A+6) contra 3–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟17點（A+6）對3–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。', '소프트 17(A+6) 대 3~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 히트를 합니다.')};
+      return {action:'hit', rule:L('ソフト17（A+6） vs 3〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルダウンできずヒットが次善手になります。', 'Soft 17 (A+6) vs 3–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so hitting is the next best play.', 'Blanda 17 (A+6) contra 3–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que pedir es la siguiente mejor jugada.', '軟17點（A+6）對3–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以要牌是次佳選擇。', '소프트 17(A+6) 대 3~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 히트를 합니다.')};
     }
     return {action:'hit', rule:L('ソフト17（A+6）で、ディーラーの見せ札が3〜6以外（2・7〜A）のときはヒットです。', 'Soft 17 (A+6): hit when the dealer shows 2 or 7–A.', 'Blanda 17 (A+6): pide cuando el crupier muestra 2 o 7–A.', '軟17點（A+6）：莊家明牌為2或7–A時要牌。', '소프트 17(A+6): 딜러의 업카드가 2 또는 7~A이면 히트합니다.')};
   }
@@ -1974,13 +1974,13 @@ function correctActionForSoft(total, dealerV){
     if(dealerV!=='A' && dealerV===2){
       if(isH17()){
         if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト18（A+7） vs ディーラー2は、H17ルールではダブルダウンが正解です（S17ではスタンド）。H17ではディーラーがバーストしやすい2で、より強気に攻めます。', 'Soft 18 (A+7) vs dealer 2: double down under H17 (stand under S17). H17 makes a dealer 2 bust more often, so you press your advantage.', 'Blanda 18 (A+7) contra 2 del crupier: dobla con H17 (plántate con S17). H17 hace que un 2 del crupier se pase más a menudo, así que aprovechas la ventaja.', '軟18點（A+7）對莊家2：H17規則下加倍（S17下停牌）。H17時莊家2更容易爆牌，所以積極進攻。', '소프트 18(A+7) 대 딜러 2: H17에서는 더블다운합니다(S17에서는 스탠드). H17에서는 딜러의 2가 버스트하기 쉬우므로 유리한 상황을 살립니다.')};
-        return {action:'stand', rule:L('ソフト18（A+7） vs ディーラー2は、H17ルールでは本来ダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 18 (A+7) vs dealer 2: under H17 doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 18 (A+7) contra 2 del crupier: con H17 doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟18點（A+7）對莊家2：H17下本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。', '소프트 18(A+7) 대 딜러 2: H17에서는 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 스탠드를 합니다.')};
+        return {action:'stand', rule:L('ソフト18（A+7） vs ディーラー2は、H17ルールでは本来ダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルダウンできずスタンドが次善手になります。', 'Soft 18 (A+7) vs dealer 2: under H17 doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 18 (A+7) contra 2 del crupier: con H17 doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟18點（A+7）對莊家2：H17下本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。', '소프트 18(A+7) 대 딜러 2: H17에서는 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 스탠드를 합니다.')};
       }
       return {action:'stand', rule:L('ソフト18（A+7） vs ディーラー2は、S17ルールではスタンドです。同じ組み合わせでもH17ルールに変えるとダブルダウンに変わります。', 'Soft 18 (A+7) vs dealer 2: stand under S17. Switch to H17 and the same hand becomes a double down.', 'Blanda 18 (A+7) contra 2 del crupier: plántate con S17. Si cambias a H17, la misma mano pasa a ser doblar.', '軟18點（A+7）對莊家2：S17規則下停牌。改成H17時，同一手牌就變成加倍。', '소프트 18(A+7) 대 딜러 2: S17에서는 스탠드합니다. H17로 바꾸면 같은 손패가 더블다운으로 바뀝니다.')};
     }
     if(dealerV!=='A' && inRange(dealerV,3,6)){
       if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト18（A+7）は、ディーラーの見せ札が3〜6のときはダブルダウンです（この範囲の全マスが同一根拠：ディーラーが弱いため強化）。', 'Soft 18 (A+7): double down when the dealer shows 3–6 (the dealer is weak).', 'Blanda 18 (A+7): dobla cuando el crupier muestra 3–6 (el crupier está débil).', '軟18點（A+7）：莊家明牌為3–6時加倍（莊家較弱）。', '소프트 18(A+7): 딜러의 업카드가 3~6(딜러가 약할 때)이면 더블다운합니다.')};
-      return {action:'stand', rule:L('ソフト18（A+7） vs 3〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 18 (A+7) vs 3–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 18 (A+7) contra 3–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟18點（A+7）對3–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。', '소프트 18(A+7) 대 3~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 스탠드를 합니다.')};
+      return {action:'stand', rule:L('ソフト18（A+7） vs 3〜6は、本来はダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルダウンできずスタンドが次善手になります。', 'Soft 18 (A+7) vs 3–6: doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 18 (A+7) contra 3–6: doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟18點（A+7）對3–6：本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。', '소프트 18(A+7) 대 3~6: 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 스탠드를 합니다.')};
     }
     if(dealerV!=='A' && (dealerV===7 || dealerV===8)) return {action:'stand', rule:L('ソフト18（A+7）は、ディーラーの見せ札が7・8のときはスタンドです。', 'Soft 18 (A+7): stand when the dealer shows 7 or 8.', 'Blanda 18 (A+7): plántate cuando el crupier muestra 7 u 8.', '軟18點（A+7）：莊家明牌為7或8時停牌。', '소프트 18(A+7): 딜러의 업카드가 7 또는 8이면 스탠드합니다.')};
     return {action:'hit', rule:L('ソフト18（A+7）で、ディーラーの見せ札が9・10・Aのときはヒットです。', 'Soft 18 (A+7): hit when the dealer shows 9, 10 or A.', 'Blanda 18 (A+7): pide cuando el crupier muestra 9, 10 o A.', '軟18點（A+7）：莊家明牌為9、10或A時要牌。', '소프트 18(A+7): 딜러의 업카드가 9, 10 또는 A이면 히트합니다.')};
@@ -1988,7 +1988,7 @@ function correctActionForSoft(total, dealerV){
   if(total === 19){
     if(dealerV!=='A' && dealerV===6 && isH17()){
       if(isDoubleAllowed(total)) return {action:'double', rule:L('ソフト19（A+8） vs ディーラー6は、H17ルールではダブルダウンが正解です（S17ではスタンド）。H17によりディーラー6のバースト期待が上がるため強化されます。', 'Soft 19 (A+8) vs dealer 6: double down under H17 (stand under S17). H17 raises a dealer 6\'s chance of busting.', 'Blanda 19 (A+8) contra 6 del crupier: dobla con H17 (plántate con S17). H17 aumenta la probabilidad de que un 6 del crupier se pase.', '軟19點（A+8）對莊家6：H17規則下加倍（S17下停牌）。H17讓莊家6爆牌的機率提高。', '소프트 19(A+8) 대 딜러 6: H17에서는 더블다운합니다(S17에서는 스탠드). H17에서는 딜러의 6이 버스트할 확률이 높아집니다.')};
-      return {action:'stand', rule:L('ソフト19（A+8） vs ディーラー6は、H17ルールでは本来ダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルできずスタンドが次善手になります。', 'Soft 19 (A+8) vs dealer 6: under H17 doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 19 (A+8) contra 6 del crupier: con H17 doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟19點（A+8）對莊家6：H17下本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。', '소프트 19(A+8) 대 딜러 6: H17에서는 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 스탠드를 합니다.')};
+      return {action:'stand', rule:L('ソフト19（A+8） vs ディーラー6は、H17ルールでは本来ダブルダウンが最適ですが、「ダブルダウンは合計9・10・11のみ」というルール制限があるため、ダブルダウンできずスタンドが次善手になります。', 'Soft 19 (A+8) vs dealer 6: under H17 doubling would be best, but this table only allows doubling on 9, 10 and 11, so standing is the next best play.', 'Blanda 19 (A+8) contra 6 del crupier: con H17 doblar sería lo mejor, pero esta mesa solo permite doblar con 9, 10 y 11, así que plantarse es la siguiente mejor jugada.', '軟19點（A+8）對莊家6：H17下本來加倍最好，但這張桌子只允許9、10、11加倍，所以停牌是次佳選擇。', '소프트 19(A+8) 대 딜러 6: H17에서는 더블다운이 가장 좋지만, 이 테이블은 9·10·11에서만 더블다운할 수 있으므로 차선책인 스탠드를 합니다.')};
     }
     return {action:'stand', rule:L('ソフト19（A+8）は、ディーラーの見せ札に関わらずスタンドです（H17かつディーラー6の場合のみダブルダウンに変わります）。', 'Soft 19 (A+8): stand against any upcard (the only exception is a double down vs 6 under H17).', 'Blanda 19 (A+8): plántate contra cualquier carta (la única excepción es doblar contra 6 con H17).', '軟19點（A+8）：對任何明牌都停牌（唯一例外是H17下對6加倍）。', '소프트 19(A+8): 어떤 업카드에도 스탠드합니다(유일한 예외는 H17에서 6을 상대로 하는 더블다운).')};
   }
@@ -2695,7 +2695,7 @@ function rulesChipText(){
   const parts = [rules.soft17];
   parts.push(rules.das === 'yes' ? 'DAS' : L('DASなし', 'no DAS', 'sin DAS', '無DAS', 'DAS 불가'));
   if(rules.surrender === 'yes') parts.push('LS');
-  if(rules.doubleRestriction === '9-11') parts.push(L('ダブル9-11', 'Dbl 9-11', 'Doblar 9-11', '加倍9-11', '더블 9-11'));
+  if(rules.doubleRestriction === '9-11') parts.push(L('ダブル9-11', 'Double 9-11', 'Doblar 9-11', '加倍9-11', '더블다운 9-11'));
   // デッキ数は正解に影響しない参考表示なので、要約には含めない（小窓・設定画面で確認できる）
   return parts.join(sep);
 }
@@ -2853,7 +2853,7 @@ function pRender(){
     if(multi && P.phase === 'player' && i === P.active) cls.push('active');
     if(h.result) cls.push('res-' + h.result);
     const label = (multi ? L('手' + (i + 1), 'Hand ' + (i + 1), 'Mano ' + (i + 1), '第' + (i + 1) + '手', '핸드 ' + (i + 1)) : L('あなた', 'You', 'Tú', '你', '나'))
-      + (h.doubled ? ' <b class="p-total">' + L('ダブル', 'doubled', 'doblada', '加倍', '더블') + '</b>' : '');
+      + (h.doubled ? ' <b class="p-total">' + L('ダブルダウン', 'doubled', 'doblada', '加倍', '더블다운') + '</b>' : '');
     const res = h.result ? '<div class="p-outcome">' + OUTCOME_TEXT[h.result]() + '</div>' : '';
     return '<div class="' + cls.join(' ') + '"><div class="row-label">' + label + '</div>'
       + '<div class="cards-row' + (h.cards.length >= 4 ? ' tight' : h.cards.length === 3 ? ' c3' : '') + '">' + rowHTML(h.cards) + '</div>' + res + '</div>';

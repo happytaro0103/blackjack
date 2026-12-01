@@ -21,7 +21,7 @@ PAGES = ARTICLES + [HUB, CHART, HOWTO, "privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"]   # 言語の選択肢の並び順
 
 LANG = {
-  "ja": dict(dir="", locale="ja_JP", name="日本語", notice=dict(text="あなたの設定（{rules}）では、この記事の表と判断が異なるマスがあります。", link="トレーナーの戦略表で確認する →", sep="・", h17="H17", ls="サレンダーあり", dr="ダブルは9・10・11のみ", nodas="DASなし", h17ls="H17かつサレンダーあり"), menu="メニュー", tsSmall="文字を小さく", tsLarge="文字を大きく", tsGroup="文字の大きさ", howto="使い方", toguide="基本戦略を学ぶなら攻略ガイドへ →", short="ブラックジャック基本戦略トレーナー",
+  "ja": dict(dir="", locale="ja_JP", name="日本語", notice=dict(text="あなたの設定（{rules}）では、この記事の表と判断が異なるマスがあります。", link="トレーナーの戦略表で確認する →", sep="・", h17="H17", ls="サレンダーあり", dr="ダブルダウンは9・10・11のみ", nodas="DASなし", h17ls="H17かつサレンダーあり"), menu="メニュー", tsSmall="文字を小さく", tsLarge="文字を大きく", tsGroup="文字の大きさ", howto="使い方", toguide="基本戦略を学ぶなら攻略ガイドへ →", short="ブラックジャック基本戦略トレーナー",
              site="ブラックジャック基本戦略トレーナー", cta="トレーナーで練習する", series="攻略ガイド（全6記事）", index="攻略ガイドの目次へ →", next="次に読む", chart="現在のハウスルールの戦略表をトレーナーで見る →", finish="全6記事を読み終えました。トレーナーで練習しましょう →",
              foot=dict(trainer="トレーナー", guide="攻略ガイド", privacy="プライバシーポリシー", contact="お問い合わせ"),
              disc="当サイトは学習・娯楽目的の情報サイトです。実際の金銭を賭けるギャンブルを推奨するものではありません。基本戦略は勝利を保証するものではなく、当サイトの情報を利用した結果について一切の責任を負いません。"),
