@@ -1416,6 +1416,23 @@ footer .footer-links a:not(:first-child) {
   /* 答えたあとの解説（判断練習・実戦練習と共通） */
   .modal-hand{ font-size:calc(0.75rem * var(--ts)) !important; }
   .modal-explain{ font-size:calc(0.85rem * var(--ts)) !important; }
+  /* 設定画面と練習中の設定シート: 項目名と同じ 0.85rem にそろえる（シートには設定画面の部品を移して表示する） */
+  :is(#rulesView, #rulesSheetBody) :is(.toggle-btn, .cnt-btn, .ts-step, .ts-value, .menu-reset){ font-size:0.85rem !important; }
+  :is(#rulesView, #rulesSheetBody) .ts-step span{ font-size:0.75rem !important; }
+  /* 学習記録のボタン（エクスポート・インポート・削除する）は、ほかの設定と同じく右に寄せ、文字は 0.85rem */
+  #rulesView .menu-backup-row{ justify-content:flex-end; }
+  #rulesView .menu-backup-row > .menu-backup-btn{ flex:0 0 auto; min-width:7.5em; padding:9px 16px; font-size:0.85rem !important; }
+  #rulesView #resetStatsBtn{ display:block; width:auto !important; min-width:7.5em; padding:9px 16px; margin-left:auto; font-size:0.85rem !important; }
+  /* 幅340px以下の設定シートは横幅が狭く、スペイン語の選択ボタンが折り返すため 12px にする */
+  @media (max-width:340px){ #rulesSheetBody .toggle-btn{ font-size:0.75rem !important; } }
+  .sheet-sec{ font-size:0.75rem !important; font-weight:400 !important; }
+  .modal-title{ font-size:1rem !important; }
+  /* 補足の小さい文字は 0.75rem（判定ルールの注記、実戦練習の結果の行） */
+  .modal-explain .rule-context{ font-size:calc(0.75rem * var(--ts)) !important; }
+  .p-sub, .p-why{ font-size:0.75rem !important; }
+  /* ポップアップ（入門の案内・復習なし）: 本文 0.85rem、タイトル 1rem */
+  .tut-pop-text{ font-size:calc(0.85rem * var(--ts)) !important; }
+  .tut-pop-title{ font-size:1rem !important; }
   @media (min-width:341px){ #chartView table.chart-table th, #chartView table.chart-table td{ font-size:0.75rem !important; }
     #chartView table.chart-table td.cross{ font-size:calc(0.75rem * 1.15) !important; } }
   /* 縦画面: 余った高さは手札の上と間に回し、結果の行はボタンのすぐ上に置く */
@@ -1685,8 +1702,8 @@ footer .footer-links a:not(:first-child) {
       <div class="rule-row"><span class="rule-label" id="dataMoveLabel">別の端末に移す</span></div>
       <p class="rule-note" data-i18n="dataNote">成績と復習リストは、この端末のブラウザに保存されています。機種変更などで別の端末に移すときは、エクスポートしたファイルを新しい端末でインポートしてください。</p>
       <div class="menu-backup-row">
-        <button class="menu-btn secondary menu-backup-btn" id="exportProgressBtn" data-i18n="export">学習記録をエクスポート</button>
-        <button class="menu-btn secondary menu-backup-btn" id="importProgressBtn" data-i18n="import">学習記録をインポート</button>
+        <button class="menu-btn secondary menu-backup-btn" id="exportProgressBtn" data-i18n="export">エクスポート</button>
+        <button class="menu-btn secondary menu-backup-btn" id="importProgressBtn" data-i18n="import">インポート</button>
         <input type="file" id="importFileInput" accept="application/json" style="display:none;">
       </div>
       <div class="rule-row data-del-row"><span class="rule-label" data-i18n="reset">学習記録を削除</span></div>
@@ -1847,7 +1864,7 @@ I18N.en = {
   cntTitle: 'Full-hand drill', cntLabel: 'Card counting practice', cntOn: 'On', cntOff: 'Off', pShoe: 'Shoe', cntNote: 'In the full-hand drill, cards are dealt from a shoe with the number of decks you set, and it is reshuffled when about a quarter is left. Turn this on to practice the Hi-Lo running count at the end of each hand (2–6 count +1, 7–9 count 0, 10s, face cards and Aces count −1, added up over every card since the shuffle). The correct plays are still basic strategy.',
   dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Explanations, descriptions and questions use the size you choose (buttons and headings stay the same). The guide pages use the same size.',
   dataNote: "Your stats and review list are saved in this device's browser. To move them to another device, export a file here and import it on the new device.",
-  export: 'Export learning records', import: 'Import learning records',
+  export: 'Export', import: 'Import',
   reset: 'Delete learning records',
   disclaimer: 'This site is for learning and entertainment only. It does not encourage gambling with real money. Basic strategy does not guarantee winning, and we accept no responsibility for any results of using the information on this site.',
   menu: 'Menu',
@@ -1882,7 +1899,7 @@ I18N.es = {
   cntTitle: 'Práctica de partida', cntLabel: 'Práctica de conteo de cartas', cntOn: 'Sí', cntOff: 'No', pShoe: 'Sabot', cntNote: 'En la práctica de partida, las cartas salen de un sabot con el número de barajas elegido, y se baraja de nuevo cuando queda alrededor de una cuarta parte. Actívalo para practicar el conteo corrido Hi-Lo al final de cada mano (2–6 suman +1, 7–9 suman 0, los 10, figuras y Ases suman −1, contando todas las cartas desde que se barajó). Las jugadas correctas siguen siendo la estrategia básica.',
   dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Las explicaciones, descripciones y preguntas usan el tamaño que elijas (los botones y títulos no cambian). Las páginas de la guía usan el mismo tamaño.',
   dataNote: 'Tus estadísticas y tu lista de repaso se guardan en el navegador de este dispositivo. Para pasarlas a otro dispositivo, exporta un archivo aquí e impórtalo en el nuevo.',
-  export: 'Exportar registro', import: 'Importar registro',
+  export: 'Exportar', import: 'Importar',
   reset: 'Borrar el registro de aprendizaje',
   disclaimer: 'Este sitio es solo para aprendizaje y entretenimiento. No fomenta las apuestas con dinero real. La estrategia básica no garantiza ganar y no nos hacemos responsables de ningún resultado derivado del uso de la información de este sitio.',
   menu: 'Menú',
@@ -1917,7 +1934,7 @@ I18N['zh-Hant'] = {
   cntTitle: '實戰練習', cntLabel: '算牌練習', cntOn: '開', cntOff: '關', pShoe: '牌靴', cntNote: '實戰練習會從設定副數的牌靴發牌，剩下約四分之一時重新洗牌。開啟後，每局結束時可以練習回答Hi-Lo法的流水數（2–6為+1、7–9為0、10、人頭牌與A為−1，把洗牌後出現的所有牌加總）。判斷的正確答案仍是基本策略。',
   dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '說明、解說與題目等文字會使用所選大小（按鈕與標題大小不變）。策略指南等頁面也會使用相同大小。',
   dataNote: '成績與複習清單儲存在此裝置的瀏覽器中。要搬到其他裝置時，請在這裡匯出檔案，再到新裝置匯入。',
-  export: '匯出學習紀錄', import: '匯入學習紀錄',
+  export: '匯出', import: '匯入',
   reset: '刪除學習紀錄',
   disclaimer: '本網站僅供學習與娛樂之用，並不鼓勵以真錢賭博。基本策略並不保證獲勝，對於使用本網站資訊所產生的任何結果，本網站概不負責。',
   menu: '選單',
@@ -1952,7 +1969,7 @@ I18N.ko = {
   cntTitle: '실전 연습', cntLabel: '카드 카운팅 연습', cntOn: '켜기', cntOff: '끄기', pShoe: '슈', cntNote: '실전 연습에서는 설정한 덱 수의 카드 슈에서 카드를 나누어 주고, 남은 카드가 약 4분의 1이 되면 다시 섞습니다. 켜면 판이 끝날 때 하이로우(Hi-Lo) 방식의 러닝 카운트(2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1을, 섞은 뒤 나온 모든 카드에 대해 더한 값)를 답하는 연습을 할 수 있습니다. 판단의 정답은 기본 전략 그대로입니다.',
   dispTitle: '표시', tsLabel: '글자 크기', tsSmall: '글자 작게', tsLarge: '글자 크게', tsNote: '해설·설명·문제 등의 문장이 선택한 크기로 표시됩니다(버튼과 제목의 크기는 바뀌지 않습니다). 공략 가이드 등의 해설 페이지에도 같은 크기가 적용됩니다.',
   dataNote: '성적과 복습 목록은 이 기기의 브라우저에 저장됩니다. 다른 기기로 옮길 때는 여기서 파일을 내보낸 뒤 새 기기에서 가져오세요.',
-  export: '학습 기록 내보내기', import: '학습 기록 가져오기',
+  export: '내보내기', import: '가져오기',
   reset: '학습 기록 삭제',
   disclaimer: '이 사이트는 학습·오락 목적의 정보 사이트입니다. 실제 돈을 거는 도박을 권장하지 않습니다. 기본 전략은 승리를 보장하지 않으며, 이 사이트의 정보를 이용한 결과에 대해 일절 책임지지 않습니다.',
   menu: '메뉴',
