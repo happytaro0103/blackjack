@@ -1224,7 +1224,10 @@ footer .footer-links a:not(:first-child) {
     .tut-bigq{ padding:8px; }
   }
   /* はじめて開いた人への案内: メニューの下側に重ねる小さめのカード（画面全体は暗くしない） */
-  .tut-pop{ position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; justify-content:center; padding:0 12px calc(env(safe-area-inset-bottom) + 12px); pointer-events:none; }
+  /* ポップアップの外のタップは、画面全体に敷いた受け皿が受け止めて閉じるだけ（下のボタンは反応しない） */
+  .tut-pop{ position:fixed; top:0; left:0; right:0; bottom:0; z-index:60; display:none; align-items:flex-end; justify-content:center; padding:0 12px calc(env(safe-area-inset-bottom) + 12px); background:transparent; -webkit-tap-highlight-color:transparent; }
+  /* 自分で開いた復習のポップアップは、背景を少し暗くする（自動で出る入門の案内は暗くしない） */
+  #revPop.show{ background:rgba(0,0,0,0.45); }
   .tut-pop.show{ display:flex; }
   .tut-pop-box{ pointer-events:auto; width:100%; max-width:440px; background:#0f4535; border:1px solid rgba(143,214,180,0.55); border-radius:20px; padding:14px 16px; box-shadow:0 12px 32px rgba(0,0,0,0.5); animation:sheet-up .22s ease-out; }
   .tut-pop-badge{ display:inline-block; font-size:calc(0.7rem * var(--ts-ui)); font-weight:700; background:var(--link); color:#0a3d2e; border-radius:999px; padding:2px 9px; }
@@ -1242,7 +1245,8 @@ footer .footer-links a:not(:first-child) {
   @media (prefers-reduced-motion:reduce){ .tut-pop-box{ animation:none; } }
   /* 横画面: 「次へ」「閉じる」などのボタンは横に長くしすぎない（「メニュー」ボタンと同じ最大280px・中央） */
   @media (orientation:landscape) and (max-height:520px){
-    .modal-box .next-btn, .modal-box .modal-close-btn, .tut-foot .next-btn{ display:block; width:100%; max-width:280px; margin-left:auto; margin-right:auto; min-height:42px; padding-top:8px; padding-bottom:8px; }
+    /* 文字が長い言語では折り返さずに少しだけ広げる（高さと位置は変えない） */
+    .modal-box .next-btn, .modal-box .modal-close-btn, .tut-foot .next-btn{ display:block; width:fit-content; min-width:min(280px,100%); max-width:100%; white-space:nowrap; padding-left:20px; padding-right:20px; margin-left:auto; margin-right:auto; min-height:42px; padding-top:8px; padding-bottom:8px; }
   }
   /* 「解説を読む →」は解説の枠の外、ボタンのすぐ上（横画面で枠の中がスクロールしても隠れない） */
   .modal-guide{ text-align:center; margin:2px 0 8px; }
@@ -1253,6 +1257,17 @@ footer .footer-links a:not(:first-child) {
   .play-header::after, .chart-top::after{ opacity:0; transition:opacity .18s ease; }
   .view.is-scrolled .play-header::after, .view.is-scrolled .chart-top::after{ opacity:1; }
   @media (prefers-reduced-motion:reduce){ .play-header::after, .chart-top::after{ transition:none; } }
+  /* 復習を1周終えたあとの画面: 説明は真ん中、ボタンはほかの「次へ」と同じく下に（縦は幅いっぱい、横は最大280px） */
+  .review-empty{ justify-content:flex-start; padding:12px 2px 2px; gap:0; }
+  .review-empty-msg{ flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:0 12px; }
+  .review-empty-btns{ width:100%; flex-shrink:0; }
+  .review-empty-btns .next-btn{ width:100%; margin:0; }
+  .review-empty-menu{ display:block; width:100%; min-height:44px; margin:8px 0 0; border-radius:14px; border:1px solid var(--border); background:transparent; color:var(--muted); font-family:inherit; font-weight:600; font-size:calc(0.9rem * var(--ts-ui)); cursor:pointer; }
+  @media (orientation:landscape) and (max-height:520px){
+    .review-empty-btns .next-btn, .review-empty-menu{ width:fit-content; min-width:min(280px,100%); max-width:100%; white-space:nowrap; padding-left:20px; padding-right:20px; margin-left:auto; margin-right:auto; }
+    .review-empty-btns .next-btn{ min-height:42px; padding-top:8px; padding-bottom:8px; }
+    .review-empty-menu{ min-height:36px; margin-top:6px; }
+  }
 </style>
 </head>
 <body>
@@ -1349,8 +1364,11 @@ footer .footer-links a:not(:first-child) {
   </div>
 
   <div class="review-empty" id="reviewEmpty">
-    <p id="reviewEmptyText" data-i18n="reviewNone">復習待ちの問題はありません。<br>間違えた問題はここに自動的に追加されます。</p>
-    <button class="next-btn" id="reviewEmptyBackBtn" style="max-width:280px;" data-i18n="menu">メニュー</button>
+    <div class="review-empty-msg"><p id="reviewEmptyText" data-i18n="reviewNone">復習待ちの問題はありません。<br>間違えた問題はここに自動的に追加されます。</p></div>
+    <div class="review-empty-btns">
+      <button class="next-btn" id="reviewEmptyMainBtn"></button>
+      <button class="review-empty-menu" id="reviewEmptyBackBtn" data-i18n="menu">メニュー</button>
+    </div>
   </div>
 </div>
 
@@ -1538,6 +1556,15 @@ footer .footer-links a:not(:first-child) {
     <p class="tut-pop-text" id="tutPopText"></p>
     <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="tutPopClose"></button><button type="button" class="next-btn tut-pop-start" id="tutPopStart"></button></div>
     <button type="button" class="tut-pop-never" id="tutPopNever"></button>
+  </div>
+</div>
+
+<!-- 今日の復習がないときに［復習］を押したら、画面を移動せずに出す案内 -->
+<div class="tut-pop" id="revPop" role="dialog" aria-modal="false" aria-labelledby="revPopTitle">
+  <div class="tut-pop-box">
+    <div class="tut-pop-title" id="revPopTitle"></div>
+    <p class="tut-pop-text" id="revPopText"></p>
+    <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="revPopClose"></button><button type="button" class="next-btn tut-pop-start" id="revPopPlay"></button></div>
   </div>
 </div>
 
@@ -2044,6 +2071,7 @@ function setLang(lang){
   if(currentView === 'tut'){ tutRender(); if(tutModal.classList.contains('show')) tutModalRender(); }
   modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習', '복습') : L('判断練習', 'Decision drill', 'Práctica de jugadas', '判斷練習', '판단 연습');
   if(reviewEmpty.classList.contains('show')) showReviewEmpty();
+  if(revPop.classList.contains('show')) revPopRender();
 }
 document.getElementById('langSelect').addEventListener('change', (e) => setLang(e.target.value));
 
@@ -2559,6 +2587,10 @@ function showReviewEmpty(){
         : L('復習待ちの問題はありません。', 'No questions to review.', 'No hay preguntas para repasar.', '沒有需要複習的題目。', '복습할 문제가 없습니다.'))
       + L('<br>間違えた問題はここに自動的に追加されます。', '<br>Questions you miss are added here automatically.', '<br>Las preguntas que falles se añaden aquí automáticamente.', '<br>答錯的題目會自動加入這裡。', '<br>틀린 문제는 여기에 자동으로 추가됩니다.');
   }
+  // 間違えた問題が残っていれば「もう一度復習する」、なければ「判断練習を始める」
+  const again = todayCount() > 0, mb = document.getElementById('reviewEmptyMainBtn');
+  mb.dataset.go = again ? 'review' : 'play';
+  mb.innerHTML = (again ? L('もう一度復習する', 'Review again', 'Repasar de nuevo', '再複習一次', '다시 복습하기') : L('判断練習を始める', 'Start the Decision drill', 'Empezar la Práctica de jugadas', '開始判斷練習', '판단 연습 시작')) + ' &#x2192;';
   modalOverlay.classList.remove('show');
   tableArea.style.display = 'none';
   reviewEmpty.classList.add('show');
@@ -2708,6 +2740,7 @@ let currentView = 'menu';
 function showView(view){
   const nv = document.getElementById(view + 'View'); if(nv) nv.classList.toggle('is-scrolled', nv.scrollTop > 0);
   const tp = document.getElementById('tutPop'); if(tp && view !== 'menu') tp.classList.remove('show');
+  const rp = document.getElementById('revPop'); if(rp && view !== 'menu') rp.classList.remove('show');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(view+'View').classList.add('active');
   currentView = view;
@@ -2719,7 +2752,27 @@ document.getElementById('btnGoPlay').addEventListener('click', () => {
   showView('play');
   nextQuestion();
 });
+function revPopRender(){
+  document.getElementById('revPopTitle').textContent = L('今日の復習はありません', 'Nothing to review today', 'Hoy no hay nada que repasar', '今天沒有需要複習的題目', '오늘은 복습할 문제가 없습니다');
+  const n = longPendingCount();
+  document.getElementById('revPopText').textContent = (n > 0
+      ? L('日をあけて確認する問題は、次の確認日にここに出てきます（確認待ち ' + n + '問）。', 'Questions scheduled for a later check will appear here on their date (' + n + ' scheduled). ', 'Las preguntas programadas aparecerán aquí en su fecha (' + n + ' programadas). ', '間隔確認的題目會在下次確認日出現在這裡（待確認' + n + '題）。', '간격을 두고 확인할 문제는 다음 확인일에 여기에 나옵니다(확인 대기 ' + n + '문제). ')
+      : '')
+    + L('判断練習で間違えた問題は、自動で復習に追加されます。', 'Questions you miss in the Decision drill are added to Review automatically.', 'Las preguntas que falles en la Práctica de jugadas se añaden al Repaso automáticamente.', '在判斷練習答錯的題目會自動加入複習。', '판단 연습에서 틀린 문제는 자동으로 복습에 추가됩니다.');
+  document.getElementById('revPopPlay').textContent = L('判断練習を始める', 'Start the Decision drill', 'Empezar la Práctica de jugadas', '開始判斷練習', '판단 연습 시작');
+  document.getElementById('revPopClose').textContent = L('閉じる', 'Close', 'Cerrar', '關閉', '닫기');
+}
+const revPop = document.getElementById('revPop');
+document.getElementById('revPopClose').addEventListener('click', () => revPop.classList.remove('show'));
+// 外（受け皿）を押したら閉じるだけ
+revPop.addEventListener('click', (e) => { if(!e.target.closest('.tut-pop-box')) revPop.classList.remove('show'); });
+document.getElementById('revPopPlay').addEventListener('click', () => { revPop.classList.remove('show'); document.getElementById('btnGoPlay').click(); });
 document.getElementById('btnGoReview').addEventListener('click', () => {
+  if(todayCount() === 0){
+    document.getElementById('tutPop').classList.remove('show');
+    revPopRender(); revPop.classList.add('show');
+    return;
+  }
   isReviewMode = true;
   // 今日やるべき問題（短期の出し直し全部＋期日が来た長期の問題）を1周する
   reviewSession = reviewQueue.filter(isTodayItem)
@@ -2747,6 +2800,9 @@ document.getElementById('backFromPlay').addEventListener('click', () => {
 });
 document.getElementById('backFromChart').addEventListener('click', () => {
   showView('menu');
+});
+document.getElementById('reviewEmptyMainBtn').addEventListener('click', (e) => {
+  document.getElementById(e.currentTarget.dataset.go === 'review' ? 'btnGoReview' : 'btnGoPlay').click();
 });
 document.getElementById('reviewEmptyBackBtn').addEventListener('click', () => {
   showView('menu');
@@ -3499,7 +3555,8 @@ document.addEventListener('touchend', e => {
   const now = Date.now();
   if(now - lastTapEnd < 350 && !e.target.closest('select, input, textarea')){
     e.preventDefault();
-    const t = e.target.closest('button, a, [role="button"], th, td, label, summary');
+    // ポップアップの外側（受け皿そのもの）を押したときも、閉じる処理のためにクリックとして扱う
+    const t = e.target.closest('button, a, [role="button"], th, td, label, summary') || (e.target.classList && e.target.classList.contains('tut-pop') ? e.target : null);
     if(t) t.click();
   }
   lastTapEnd = now;
@@ -3746,6 +3803,8 @@ document.getElementById('tutPopStart').addEventListener('click', () => {
 // はじめての人の「閉じる」は次から出さない。途中の人の「あとで」は今回だけ閉じる
 document.getElementById('tutPopClose').addEventListener('click', () => { if(tutPopMode === 'first'){ tutState.dismissed = true; tutSave(); } tutPopHide(); });
 document.getElementById('tutPopNever').addEventListener('click', () => { tutState.resumeOff = true; tutSave(); tutPopHide(); });
+// 外（受け皿）を押したら閉じるだけ（はじめての案内は［閉じる］、続きの案内は［あとで］と同じ扱い）
+tutPop.addEventListener('click', (e) => { if(e.target.closest('.tut-pop-box')) return; if(tutPopMode === 'first'){ tutState.dismissed = true; tutSave(); } tutPopHide(); });
 // アプリを開いたときだけ出す（ほかの画面からメニューに戻ったときは出さない）
 setTimeout(() => {
   if(currentView !== 'menu') return;
