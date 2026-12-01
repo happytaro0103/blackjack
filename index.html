@@ -1244,6 +1244,10 @@ footer .footer-links a:not(:first-child) {
   @media (orientation:landscape) and (max-height:520px){
     .modal-box .next-btn, .modal-box .modal-close-btn, .tut-foot .next-btn{ display:block; width:100%; max-width:280px; margin-left:auto; margin-right:auto; min-height:42px; padding-top:8px; padding-bottom:8px; }
   }
+  /* 「解説を読む →」は解説の枠の外、ボタンのすぐ上（横画面で枠の中がスクロールしても隠れない） */
+  .modal-guide{ text-align:center; margin:2px 0 8px; }
+  .modal-guide:empty{ display:none; }
+  .modal-guide .guide-read{ margin-top:0; padding:4px 8px; }
 </style>
 </head>
 <body>
@@ -1507,6 +1511,7 @@ footer .footer-links a:not(:first-child) {
     <div class="modal-result" id="modalResult"></div>
     <div class="modal-hand" id="modalHand"></div>
     <div class="modal-explain" id="modalExplain"></div>
+    <div class="modal-guide" id="modalGuide"></div>
     <button class="next-btn" id="nextBtn" data-i18n="next">次の問題 &#x2192;</button>
   </div>
 </div>
@@ -1544,6 +1549,7 @@ footer .footer-links a:not(:first-child) {
     <div class="modal-result wrong" id="pModalResult"></div>
     <div class="modal-hand" id="pModalHand"></div>
     <div class="modal-explain" id="pModalExplain"></div>
+    <div class="modal-guide" id="pModalGuide"></div>
     <button class="modal-close-btn" id="pContinueBtn" data-i18n="close">閉じる</button>
   </div>
 </div>
@@ -2658,7 +2664,8 @@ choiceButtons.forEach(btn => {
       modalExplain.innerHTML = meta.rule
         + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：', '판정 규칙: ') + ruleSummaryText()
         + (noteFn ? '<br>' + noteFn() : '')
-        + '</span>' + guideReadLink(q.category);
+        + '</span>';
+      document.getElementById('modalGuide').innerHTML = guideReadLink(q.category);
     };
     lastResultRender();
     updateStats();
@@ -3215,10 +3222,10 @@ function guideReadLink(kind){
   const page = GUIDE_PAGE[kind];
   return page ? '<a class="guide-read" href="' + LANG_DIR[LANG] + page + '">' + L('解説を読む', 'Read the guide', 'Leer la guía', '閱讀說明', '해설 읽기') + ' &#x2192;</a>' : '';
 }
-function pMissExplain(m){
+function pMissExplain(m, withLink){
   const c = pCorrectCore({ cards: m.hc, fromSplit: m.fromSplit }, dealerCode(m.dealerCard), m.can);
   return c.rule + '<span class="rule-context">' + L('判定ルール: ', 'Rules: ', 'Reglas: ', '規則：', '판정 규칙: ') + ruleSummaryText()
-    + (m.reviewAdded ? '<br>' + L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。', '이 손패를 복습 목록에 추가했습니다.') : '') + '</span>' + guideReadLink(c.kind);
+    + (m.reviewAdded ? '<br>' + L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。', '이 손패를 복습 목록에 추가했습니다.') : '') + '</span>' + (withLink === false ? '' : guideReadLink(c.kind));
 }
 function pDecisionTitle(m){
   return m.ok
@@ -3241,7 +3248,8 @@ function pShowMiss(i){
   r.className = 'modal-result ' + (m.ok ? 'correct' : 'wrong');
   r.textContent = pDecisionTitle(m);
   document.getElementById('pModalHand').textContent = pMissHand(m);
-  document.getElementById('pModalExplain').innerHTML = pMissExplain(m);
+  document.getElementById('pModalExplain').innerHTML = pMissExplain(m, false);
+  document.getElementById('pModalGuide').innerHTML = guideReadLink(pCorrectCore({ cards: m.hc, fromSplit: m.fromSplit }, dealerCode(m.dealerCard), m.can).kind);
   pModalShown = { one: i };
   pModalOverlay.classList.add('show');
 }
@@ -3360,6 +3368,7 @@ function pShowAllMisses(){
   r.textContent = L('この勝負の判断（' + P.roundCorrect + '/' + P.decisions + ' 正解）', 'Decisions this hand (' + P.roundCorrect + '/' + P.decisions + ' correct)', 'Decisiones en esta mano (' + P.roundCorrect + '/' + P.decisions + ' correctas)', '本局判斷（' + P.decisions + '次中答對' + P.roundCorrect + '次）', '이번 판의 판단 (' + P.roundCorrect + '/' + P.decisions + ' 정답)');
   document.getElementById('pModalHand').textContent = '';
   document.getElementById('pModalExplain').innerHTML = P.mistakes.map(m => '<div class="p-miss-item ' + (m.ok ? 'ok' : 'ng') + '"><div class="p-miss-item-head">' + pDecisionLine(m) + '</div><div class="p-miss-item-hand">' + pMissHand(m) + '</div>' + pMissExplain(m) + '</div>').join('');
+  document.getElementById('pModalGuide').innerHTML = '';
   pModalShown = { all: true };
   pModalOverlay.classList.add('show');
 }
