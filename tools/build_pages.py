@@ -23,6 +23,8 @@ CHART = "strategy-chart.html"   # 基本戦略表（ハード・ソフト・ペ�
 # 6記事の続きとして読む「さらに学ぶ」の記事（攻略ガイドの目次ページの下側に並べる）。公開日は記事ごとに持つ
 EXTRA = ["card-counting.html", "glossary.html", "myths.html"]
 PUBLISHED = {f: "2026-12-01" for f in EXTRA}
+# 攻略ガイドの記事の左上のボタンの文字（目次へ戻る）
+TOC_LABEL = {"ja": "目次", "en": "Contents", "es": "Índice", "zh-Hant": "目錄", "zh-Hans": "目录", "ko": "목차"}
 PAGES = ARTICLES + [HUB, CHART] + EXTRA + [HOWTO, "privacy-policy.html", "contact.html"]
 ORDER = ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"]   # 言語の選択肢の並び順
 
@@ -189,6 +191,11 @@ def page(lang, fn):
         for l in ORDER)
     series = ""
     after = ""
+    # 左上のボタン: 攻略ガイドの記事（6記事・さらに学ぶ・基本戦略表）では、1つ上の「目次」へ戻る
+    # （入門のレッスン中に「一覧」へ戻るのと同じ考え方）。目次・使い方などは、トレーナーの「メニュー」へ戻る
+    in_guide = fn in ARTICLES or fn in EXTRA or fn == CHART
+    back_href = f"./{HUB}" if in_guide else trainer_rel(lang)
+    back_label = TOC_LABEL[lang] if in_guide else L["menu"]
     if fn == HOWTO:
         # 使い方を読んだ後は、攻略ガイドへ進める（練習に戻るのは上の「メニュー」ボタン）
         after = f'\n<a class="next-card" href="./{HUB}"><span class="next-title">{L["toguide"]}</span></a>'
@@ -216,6 +223,9 @@ def page(lang, fn):
         others = "".join(f'<li><a href="./{f}">{content[lang][f][0]}</a></li>' for f in EXTRA if f != fn)
         after += (f'\n<h2>{m["heading"]}</h2>\n<ul class="more-list">{others}</ul>'
                   f'\n<p class="back-link"><a class="series-back" href="./{HUB}">{L["index"]}</a></p>')
+    # 記事の最後: どの記事も、最後に「攻略ガイドの目次」へ戻るリンクを置く（さらに学ぶの記事は上で追加済み）
+    if fn in ARTICLES or fn == CHART:
+        after += f'\n<p class="back-link"><a class="series-back" href="./{HUB}">{L["index"]}</a></p>'
     # 表を載せている記事: 読んでいる人の設定が記事の前提と違うときだけ、表の上に案内を出す
     NOTICE_KIND = {"hard-hands.html": "hard", "soft-hands.html": "soft", "pairs.html": "pair"}
     notice_script = ""
@@ -279,7 +289,7 @@ def page(lang, fn):
 <body>
 <header class="site">
   <div class="site-title">{L['site']}</div>
-  <div class="play-header"><a class="back-btn" href="{trainer_rel(lang)}">{L['menu']}</a><span class="mode-badge">{badge}</span></div>
+  <div class="play-header"><a class="back-btn" href="{back_href}">{back_label}</a><span class="mode-badge">{badge}</span></div>
 </header>
 <div class="page-content">
 <main>
