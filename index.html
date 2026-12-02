@@ -3363,26 +3363,27 @@ function pRender(){
 
 // 縦向き: 結果の文字とボタンの欄（下の欄）の高さを、勝負中の高さにそろえる
 // 結果が出るとボタンが2段から1段になり、下の欄が低くなった分だけ手札が下にずれてしまうため。
-// 勝負中の高さは「間違えたときの表示（2行）」が出ても変わらないように、その表示で測っておく
+// 勝負中の高さは「間違えたときの表示」が出ても変わらないように、その表示で測っておく
 let pBottomBase = { key: '', h: 0 };
+// 高さは、狭い画面で文字の欄が押しつぶされていても変わらないよう、中身の本来の高さ（scrollHeight）で測る。
+// 勝負中の高さは画面の大きさ・文字の大きさ・言語ごとに一度だけ決める（勝負を重ねても変わらない）
 function pLockBottom(){
   const st = pStatusEl, ch = document.getElementById('pChoices');
   st.style.minHeight = '';
   if(!P || FIT_LAND.matches || !st.offsetParent) return;
   const key = window.innerWidth + 'x' + window.innerHeight + '|' + getComputedStyle(document.documentElement).getPropertyValue('--ts') + '|' + hasSurrender() + '|' + LANG;
   if(pBottomBase.key !== key) pBottomBase = { key: key, h: 0 };
-  if(P.phase === 'player'){
+  const gap = parseFloat(getComputedStyle(st.parentElement).rowGap) || 0;
+  if(P.phase === 'player' && !pBottomBase.h){
     const saved = st.innerHTML;
-    st.innerHTML = '<span class="p-miss-banner">✕ ' + actionLabel('double') + '<button type="button" class="p-why" tabindex="-1">' + L('理由', 'Why', 'Por qué', '理由', '이유') + '</button></span><span class="p-sub">' + L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了', '당신의 차례입니다') + '</span>';
-    const probe = st.getBoundingClientRect().height;
+    st.innerHTML = '<span class="p-miss-banner">✕ ' + actionLabel('double') + '<button type="button" class="p-why" tabindex="-1">' + L('理由', 'Why', 'Por qué', '理由', '이유') + '</button></span>';
+    const probe = st.scrollHeight;
     st.innerHTML = saved;
-    const s = st.getBoundingClientRect(), c = ch.getBoundingClientRect();
-    pBottomBase.h = Math.max(pBottomBase.h, (c.bottom - s.top) + Math.max(0, probe - s.height));
+    pBottomBase.h = Math.max(probe, st.scrollHeight) + gap + ch.getBoundingClientRect().height;
   }
   if(!pBottomBase.h) return;
-  const s = st.getBoundingClientRect(), c = ch.getBoundingClientRect();
-  const need = pBottomBase.h - (c.bottom - s.top);
-  if(need > 0.5) st.style.minHeight = (s.height + need) + 'px';
+  const need = pBottomBase.h - (st.scrollHeight + gap + ch.getBoundingClientRect().height);
+  if(need > 0.5) st.style.minHeight = (st.scrollHeight + need) + 'px';
 }
 
 function pUpdateButtons(){
@@ -3739,7 +3740,7 @@ function pNoteText(k){
 function pRenderStatus(){
   if(!P) return;
   if(P.phase === 'ins'){
-    pStatusEl.innerHTML = '<span>' + insQuestion() + '</span>' + (P.shuffled ? '<span class="p-sub">' + pShuffleText() + '</span>' : '');
+    pStatusEl.innerHTML = '<span>' + insQuestion() + '</span>';
     return;
   }
   if(P.phase === 'player'){
@@ -3747,8 +3748,10 @@ function pRenderStatus(){
     const turn = P.hands.length > 1
       ? L('手' + (next + 1) + 'の番です', 'Playing hand ' + (next + 1), 'Juegas la mano ' + (next + 1), '輪到第' + (next + 1) + '手', '핸드 ' + (next + 1) + ' 차례입니다')
       : L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了', '당신의 차례입니다');
-    if(P.showMiss !== null && P.showMiss !== undefined) pStatusEl.innerHTML = pMissBanner(P.showMiss) + '<span class="p-sub">' + turn + '</span>';
-    else if(P.shuffled && P.decisions === 0) pStatusEl.innerHTML = '<span>' + turn + '</span><span class="p-sub">' + pShuffleText() + '</span>';
+    // 勝負中の表示は1行にする（狭い画面でもカードを小さくしすぎないように）。
+    // 間違えたときは正解の表示だけ（スプリット中はどの手の番かも出す）、混ぜ直した直後はその知らせだけを出す
+    if(P.showMiss !== null && P.showMiss !== undefined) pStatusEl.innerHTML = pMissBanner(P.showMiss) + (P.hands.length > 1 ? '<span class="p-sub">' + turn + '</span>' : '');
+    else if(P.shuffled && P.decisions === P.mistakes.filter(m => m.ins).length) pStatusEl.innerHTML = '<span>' + pShuffleText() + '</span>';   // インシュランスの答えは数えない
     else pStatusEl.textContent = turn;
     return;
   }
@@ -4365,6 +4368,7 @@ function lockStatsRows(){
 function fitCards(){
   fitting = true;
   lockStatsRows();
+  if(currentView === 'practice') pLockBottom();   // 実戦練習を開いた最初から、下の欄の高さをそろえてからカードを合わせる
   const views = document.querySelectorAll('.view.active');
   views.forEach(v => v.querySelectorAll('.table-area .hand').forEach(h => h.style.removeProperty('--card-h')));
   views.forEach(v => v.querySelectorAll('.cards-row.fit').forEach(r => { r.classList.remove('fit'); r.style.removeProperty('--ov'); }));
@@ -4381,6 +4385,26 @@ function fitCards(){
       const ch = hands[0].querySelector('.card').getBoundingClientRect().height;
       const h = Math.max(60, Math.floor(ch - over / hands.length - 2));
       hands.forEach(x => x.style.setProperty('--card-h', h + 'px'));
+    });
+  });
+  // 縦向き: カードが小さいと、重なりの幅は同じでも左のカードの見える部分が狭くなり、「10」の「0」などが隠れる。
+  // 数字が全部見える間隔より狭いときだけ、手札の枠の幅に入る範囲で重なりを浅くする
+  if(!FIT_LAND.matches) views.forEach(v => {
+    v.querySelectorAll('.table-area .cards-row').forEach(r => {
+      const cards = r.querySelectorAll('.card'); if(cards.length < 2) return;
+      const box = r.closest('.table-area > .hand'); if(!box) return;
+      const c0 = cards[0].getBoundingClientRect(), cw = c0.width;
+      const step = cards[1].getBoundingClientRect().left - c0.left;
+      let gap = 0; const rg = document.createRange();
+      for(let i = 0; i < cards.length - 1; i++){ const rk = cards[i].querySelector('.rank-top'); if(!rk) continue; rg.selectNodeContents(rk); gap = Math.max(gap, rg.getBoundingClientRect().right - cards[i].getBoundingClientRect().left); }
+      const want = gap + 4;
+      if(!gap || step >= want - 0.5) return;
+      const ph = r.closest('.phands');
+      let avail = box.clientWidth - 4;
+      if(ph && ph.classList.contains('split')){ const k = ph.querySelectorAll(':scope > .phand').length || 1; avail = (avail - (parseFloat(getComputedStyle(ph).columnGap) || 0) * (k - 1)) / k; }
+      const fitStep = Math.min(want, (avail - cw) / (cards.length - 1));
+      if(fitStep <= step + 0.5) return;
+      r.style.setProperty('--ov', (fitStep - cw) + 'px'); r.classList.add('fit');
     });
   });
   if(FIT_LAND.matches) views.forEach(v => {
