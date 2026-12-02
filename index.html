@@ -3358,6 +3358,31 @@ function pRender(){
       + '<div class="cards-row' + (h.cards.length >= 4 ? ' tight' : h.cards.length === 3 ? ' c3' : '') + '">' + rowHTML(h.cards) + '</div>' + res + '</div>';
   }).join('');
   pUpdateButtons();
+  pLockBottom();
+}
+
+// 縦向き: 結果の文字とボタンの欄（下の欄）の高さを、勝負中の高さにそろえる
+// 結果が出るとボタンが2段から1段になり、下の欄が低くなった分だけ手札が下にずれてしまうため。
+// 勝負中の高さは「間違えたときの表示（2行）」が出ても変わらないように、その表示で測っておく
+let pBottomBase = { key: '', h: 0 };
+function pLockBottom(){
+  const st = pStatusEl, ch = document.getElementById('pChoices');
+  st.style.minHeight = '';
+  if(!P || FIT_LAND.matches || !st.offsetParent) return;
+  const key = window.innerWidth + 'x' + window.innerHeight + '|' + getComputedStyle(document.documentElement).getPropertyValue('--ts') + '|' + hasSurrender() + '|' + LANG;
+  if(pBottomBase.key !== key) pBottomBase = { key: key, h: 0 };
+  if(P.phase === 'player'){
+    const saved = st.innerHTML;
+    st.innerHTML = '<span class="p-miss-banner">✕ ' + actionLabel('double') + '<button type="button" class="p-why" tabindex="-1">' + L('理由', 'Why', 'Por qué', '理由', '이유') + '</button></span><span class="p-sub">' + L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了', '당신의 차례입니다') + '</span>';
+    const probe = st.getBoundingClientRect().height;
+    st.innerHTML = saved;
+    const s = st.getBoundingClientRect(), c = ch.getBoundingClientRect();
+    pBottomBase.h = Math.max(pBottomBase.h, (c.bottom - s.top) + Math.max(0, probe - s.height));
+  }
+  if(!pBottomBase.h) return;
+  const s = st.getBoundingClientRect(), c = ch.getBoundingClientRect();
+  const need = pBottomBase.h - (c.bottom - s.top);
+  if(need > 0.5) st.style.minHeight = (s.height + need) + 'px';
 }
 
 function pUpdateButtons(){
@@ -4321,8 +4346,25 @@ function setVh(){
 // 横向きでは、手札の枠に入る大きさにカードを合わせ（--card-h）、枚数が多くて横に入らないときは重なりを深くする（--ov）
 const FIT_LAND = window.matchMedia('(orientation:landscape) and (max-height:520px)');
 let fitting = false;
+// 上の成績の行: 数字の桁が増えると1行から2行に折り返し、下の枠ごとずれるため、
+// 数字が最も長くなったとき（3桁・100%・8.8デッキ）の高さを先に確保しておく
+function lockStatsRows(){
+  document.querySelectorAll('.view.active .stats').forEach(st => {
+    st.style.minHeight = '';
+    if(!st.offsetParent) return;
+    const bs = [...st.querySelectorAll('b')], saved = bs.map(b => b.textContent);
+    bs.forEach(b => {
+      const t = b.textContent;
+      b.textContent = (t === '-' || t.includes('%')) ? '100%' : t.replace(/\d+(\.\d+)?/g, (m, d) => d ? '8.8' : '888');
+    });
+    const h = st.getBoundingClientRect().height;
+    bs.forEach((b, i) => { b.textContent = saved[i]; });
+    st.style.minHeight = h + 'px';
+  });
+}
 function fitCards(){
   fitting = true;
+  lockStatsRows();
   const views = document.querySelectorAll('.view.active');
   views.forEach(v => v.querySelectorAll('.table-area .hand').forEach(h => h.style.removeProperty('--card-h')));
   views.forEach(v => v.querySelectorAll('.cards-row.fit').forEach(r => { r.classList.remove('fit'); r.style.removeProperty('--ov'); }));
