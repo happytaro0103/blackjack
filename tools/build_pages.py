@@ -128,7 +128,8 @@ for lang in ORDER:
     ct = chart_page.T[lang]
     m = HUB_MORE[lang]
     more = "".join(
-        f'<li><a href="./{f}"><span class="gi-body">'
+        # 「さらに学ぶ」は順番に読む記事ではないので、番号のかわりに「+」の印を付ける（バカラ版と同じ）
+        f'<li><a href="./{f}"><span class="gi-num">+</span><span class="gi-body">'
         f'<span class="gi-title">{content[lang][f][0]}</span><span class="gi-desc">{m["items"][f]}</span></span></a></li>'
         for f in EXTRA)
     t = LIST_TEXT[lang]
