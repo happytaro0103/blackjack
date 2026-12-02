@@ -4387,6 +4387,26 @@ function fitCards(){
       hands.forEach(x => x.style.setProperty('--card-h', h + 'px'));
     });
   });
+  // 縦向き: カードが小さいと、重なりの幅は同じでも左のカードの見える部分が狭くなり、「10」の「0」などが隠れる。
+  // 数字が全部見える間隔より狭いときだけ、手札の枠の幅に入る範囲で重なりを浅くする
+  if(!FIT_LAND.matches) views.forEach(v => {
+    v.querySelectorAll('.table-area .cards-row').forEach(r => {
+      const cards = r.querySelectorAll('.card'); if(cards.length < 2) return;
+      const box = r.closest('.table-area > .hand'); if(!box) return;
+      const c0 = cards[0].getBoundingClientRect(), cw = c0.width;
+      const step = cards[1].getBoundingClientRect().left - c0.left;
+      let gap = 0; const rg = document.createRange();
+      for(let i = 0; i < cards.length - 1; i++){ const rk = cards[i].querySelector('.rank-top'); if(!rk) continue; rg.selectNodeContents(rk); gap = Math.max(gap, rg.getBoundingClientRect().right - cards[i].getBoundingClientRect().left); }
+      const want = gap + 4;
+      if(!gap || step >= want - 0.5) return;
+      const ph = r.closest('.phands');
+      let avail = box.clientWidth - 4;
+      if(ph && ph.classList.contains('split')){ const k = ph.querySelectorAll(':scope > .phand').length || 1; avail = (avail - (parseFloat(getComputedStyle(ph).columnGap) || 0) * (k - 1)) / k; }
+      const fitStep = Math.min(want, (avail - cw) / (cards.length - 1));
+      if(fitStep <= step + 0.5) return;
+      r.style.setProperty('--ov', (fitStep - cw) + 'px'); r.classList.add('fit');
+    });
+  });
   if(FIT_LAND.matches) views.forEach(v => {
     // 縦: 手札の枠の中身が枠より高ければ、その分だけカードを低くする。
     // ディーラーとあなたのカードは同じ大きさにそろえる（スプリットで小さくなった手札は別に合わせる）
