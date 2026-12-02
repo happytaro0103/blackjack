@@ -12,7 +12,7 @@ import es_content, zh_content, ko_content, chart_page, extra_content
 from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "39"
+CSS_VER = "40"
 # トレーナーの歯車アイコン（index.html の .gear-ico と同じ形）
 GEAR_SVG = '<svg class="gear-inline" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
@@ -194,21 +194,21 @@ def page(lang, fn):
     # 左上のボタン: 攻略ガイドの記事（6記事・さらに学ぶ・基本戦略表）では、1つ上の「目次」へ戻る
     # （入門のレッスン中に「一覧」へ戻るのと同じ考え方）。目次・使い方などは、トレーナーの「メニュー」へ戻る
     in_guide = fn in ARTICLES or fn in EXTRA or fn == CHART
+    # 6記事: 上部に、入門と同じ進み具合のバー（全6本。今読んでいる記事までを塗る）
+    prog = ""
+    if fn in ARTICLES:
+        i_ = ARTICLES.index(fn)
+        prog = (f'<div class="tut-prog" role="img" aria-label="{i_ + 1}/{len(ARTICLES)}">'
+                + "".join(f'<i class="d"></i>' if k <= i_ else '<i></i>' for k in range(len(ARTICLES))) + '</div>')
     back_href = f"./{HUB}" if in_guide else trainer_rel(lang)
     back_label = TOC_LABEL[lang] if in_guide else L["menu"]
     if fn == HOWTO:
         # 使い方を読んだ後は、攻略ガイドへ進める（練習に戻るのは上の「メニュー」ボタン）
         after = f'\n<a class="next-card" href="./{HUB}"><span class="next-title">{L["toguide"]}</span></a>'
     if fn in ARTICLES:
-        # 記事の上部: 全6記事の目次（学ぶ順、現在地つき）。スマホで本文を押し下げないよう普段は1行に折りたたむ
+        # 記事の上部の現在地は、ヘッダーの進み具合のバーで示す（上の prog）
         idx = ARTICLES.index(fn)
-        items = "".join(
-            (f'<li class="current" aria-current="page" data-now="{LIST_TEXT[lang]["now"]}"><span>{content[lang][f][0]}</span></li>' if f == fn
-             else f'<li><a href="./{f}">{content[lang][f][0]}</a></li>') for f in ARTICLES)
-        series = (f'<details class="series"><summary><span class="series-title">{L["series"]}</span>'
-                  f'<span class="series-pos">{idx + 1}/{len(ARTICLES)} {title}</span></summary><ol>{items}</ol>'
-                  f'<div class="series-links"><a class="series-index series-back" href="./{HUB}">{L["index"]}</a>'
-                  f'<a class="series-index" href="./{CHART}">{chart_page.T[lang]["badge"]}</a></div></details>\n')
+        # 上部の折りたたみの目次はやめ、ヘッダーの進み具合のバーで現在地を示す（目次へは左上の「目次」と記事の最後のリンクから）
         # 記事の最後: 戦略表へのリンク（該当記事のみ）と「次に読む」
         if fn in ("hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"):
             after += f'\n<p class="chart-link"><a href="{trainer_rel(lang)}#chart">{L["chart"]}</a></p>'
@@ -289,7 +289,7 @@ def page(lang, fn):
 <body>
 <header class="site">
   <div class="site-title">{L['site']}</div>
-  <div class="play-header"><a class="back-btn" href="{back_href}">{back_label}</a><span class="mode-badge">{badge}</span></div>
+  <div class="play-header"><a class="back-btn" href="{back_href}">{back_label}</a>{prog}<span class="mode-badge">{badge}</span></div>
 </header>
 <div class="page-content">
 <main>
