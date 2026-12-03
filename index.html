@@ -1462,8 +1462,9 @@ footer .footer-links a:not(:first-child) {
   .card.turning{ transform:scaleX(0); transition:transform .14s ease-in; }
   .card.turned{ animation:turnOpen .16s ease-out; }
   @keyframes turnOpen{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
-  /* 実戦練習で新しく配られたカード（ヒット・ダブルダウン・スプリット・ディーラーが引くカード）が、右上から薄く現れて0.2秒で定位置に止まる */
-  .card.dealt{ animation:dealIn .2s ease-out both; }
+  /* 実戦練習で新しく配られたカード（ヒット・ダブルダウン・スプリット・ディーラーが引くカード）が、右上から薄く現れて0.4秒で定位置に止まる
+     （ディーラーが引く間隔 0.45秒の中で、なるべくゆっくり。次のカードが来る前に止まる） */
+  .card.dealt{ animation:dealIn .4s ease-out both; }
   @keyframes dealIn{ from{ transform:translate(28px,-18px); opacity:0; } to{ transform:none; opacity:1; } }
 </style>
 </head>
