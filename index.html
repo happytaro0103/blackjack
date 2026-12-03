@@ -54,6 +54,9 @@
   *{box-sizing:border-box;}
   /* iPhone で横向き→縦向きに戻したとき、Safari が文字を自動で拡大したままにしないように */
   html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  /* ページの外側（Safari の下のバーの裏など）の色。指定しないと背景のグラデーションがもう一度上の明るい緑から始まり、
+     フッターの下に明るい帯が出るため、グラデーションの一番下と同じ色にしておく */
+  html{ background:#072b20; }
   html,body{
     margin:0;
     height:100%;
