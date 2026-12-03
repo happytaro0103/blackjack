@@ -1373,7 +1373,6 @@ footer .footer-links a:not(:first-child) {
   .settings-defaults .menu-reset{ font-size:calc(0.82rem * var(--ts-ui)); margin:0; }
   .data-card .menu-backup-row{ margin:2px 0 12px; }
   .data-card .data-del-row{ border-top:1px solid var(--border); }
-  #cntCard .cnt-row{ border-top:1px solid var(--border); margin-top:10px; }
   .rule-label.danger{ color:#f08a86; cursor:pointer; }
   /* ===== 文字の大きさ・色のルール =====
      本文 0.85rem（白）／補足 0.75rem（灰色）／ボタン 0.9rem／見出し 1rem（白）／押せる文字は緑 */
@@ -1444,6 +1443,10 @@ footer .footer-links a:not(:first-child) {
     .practice-table > .hand{ margin-top:auto; }
     .practice-table > .p-status{ margin-top:auto; }
   }
+  /* 設定の枠の中の線の決まり（バカラ版と同じ）: 説明文はすぐ上の項目の続きとして線を引かず、
+     説明文のあとに続く項目の上に線を引く。設定画面・練習中の小窓のハウスルールも同じ */
+  .settings-card .rule-note, .rules-panel-page > #rulesBlock .rule-note, #sheetRules > #rulesBlock .rule-note{ border-top:none !important; padding:0 0 10px !important; margin:0 !important; }
+  .settings-card .rule-note + .rule-row, #rulesBlock .rule-note + .rule-row{ border-top:1px solid var(--border); }
 </style>
 </head>
 <body>
