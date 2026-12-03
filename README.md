@@ -24,10 +24,10 @@
 ## ファイル構成
 - `index.html` … トレーナー本体（HTML・CSS・JavaScript を1ファイルに格納）
 - `guide.html` ほか解説ページ6つ、共通スタイル `guide.css`
-- `privacy-policy.html`、`contact.html`
-- `en/`・`zh-hans/`・`zh-hant/`・`ko/`・`es/` … 解説ページ・プライバシーポリシー・お問い合わせの各言語版（トレーナーは `/?lang=en` などで言語を指定）
+- プライバシーポリシー・お問い合わせは、親ページ（https://happytaro0103.github.io/ 、リポジトリ happytaro0103.github.io）の全アプリ共通のページを使う（このリポジトリには置かない）
+- `en/`・`zh-hans/`・`zh-hant/`・`ko/`・`es/` … 解説ページの各言語版（トレーナーは `/?lang=en` などで言語を指定）
 - `sw.js`、`manifest.webmanifest` … PWA用
 - `sitemap.xml`
-- `tools/` … 解説ページ・プライバシーポリシー・お問い合わせ（6言語×11ページ：解説6記事・攻略ガイドの目次・基本戦略表・トレーナーの使い方・プライバシーポリシー・お問い合わせ）と sitemap を生成する仕組み。本文を直したら `python3 tools/build_pages.py` で全ページを作り直す。韓国語は `ko_content.py`、簡体字中国語は繁体字（`zh_content.py`）を `t2s.py` の対応表で変換して作る（トレーナーも同じ対応表を使う）
+- `tools/` … 解説ページ（6言語×12ページ：解説6記事・さらに学ぶ3記事・攻略ガイドの目次・基本戦略表・トレーナーの使い方）と sitemap を生成する仕組み。本文を直したら `python3 tools/build_pages.py` で全ページを作り直す。韓国語は `ko_content.py`、簡体字中国語は繁体字（`zh_content.py`）を `t2s.py` の対応表で変換して作る（トレーナーも同じ対応表を使う）
 
 ※ `ads.txt` と `robots.txt` はドメイン直下に置く必要があるため、[happytaro0103.github.io](https://github.com/happytaro0103/happytaro0103.github.io) リポジトリで管理しています。
