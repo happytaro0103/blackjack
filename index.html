@@ -1448,6 +1448,8 @@ footer .footer-links a:not(:first-child) {
   /* ハウスルール: 項目名とボタンを1行に並べ、意味は下の小さい説明で補う */
   #rulesBlock .rule-row{ flex-wrap:nowrap !important; }
   #rulesBlock .rule-row > .rule-label{ flex:1 1 auto; min-width:0; }
+  /* 設定の説明文の行の高さ（バカラ版と同じ 1.55。2行以上の日本語が詰まって見えないように） */
+  .rule-note, .rules-panel-page p.rule-note{ line-height:1.55 !important; }
 </style>
 </head>
 <body>
