@@ -3480,7 +3480,8 @@ function pInsAct(choice){
   document.querySelector('#pChoices button.ins-choice[data-ins="' + choice + '"]').classList.add(ok ? 'flash-correct' : 'flash-wrong');
   if(!ok) document.querySelector('#pChoices button.ins-choice[data-ins="no"]').classList.add('flash-answer');
   const tok = pToken;
-  setTimeout(() => { if(tok !== pToken) return; pBusy = false; pAfterDeal(); }, ok ? 260 : 650);
+  P.pendingIns = true;
+  setTimeout(() => { if(tok !== pToken) return; pBusy = false; P.pendingIns = false; pAfterDeal(); }, ok ? 260 : 650);
   saveState();
   pUpdateStats();
 }
@@ -3504,7 +3505,8 @@ function pAct(action){
     pChoiceButtons.forEach(b => b.disabled = true);
     btn.classList.add('flash-correct');
     const tok = pToken;
-    setTimeout(() => { if(tok !== pToken) return; pBusy = false; pApply(action); }, 260);
+    P.pending = action;   // 反映する前にメニューへ戻ったときは、再開時に反映する
+    setTimeout(() => { if(tok !== pToken) return; pBusy = false; P.pending = null; pApply(action); }, 260);
   } else {
     pBusy = true;
     pChoiceButtons.forEach(b => b.disabled = true);
@@ -3515,7 +3517,8 @@ function pAct(action){
     pLogDecision(hand, action, correct, false, note);
     P.showMiss = P.mistakes.length - 1;
     const tok = pToken;
-    setTimeout(() => { if(tok !== pToken) return; pBusy = false; pApply(action); }, 650);
+    P.pending = action;
+    setTimeout(() => { if(tok !== pToken) return; pBusy = false; P.pending = null; pApply(action); }, 650);
   }
   saveState();
   pUpdateStats();
@@ -3876,8 +3879,22 @@ pStatusEl.addEventListener('click', (e) => {
 document.getElementById('btnGoPractice').addEventListener('click', () => {
   showView('practice');
   pUpdateStats();
-  pNewRound();
+  // 勝負の途中でメニューに戻っていたら、新しく配らずに、その勝負の続きから始める
+  // （配ったカードを無駄に減らさない・見ていない伏せ札をカウントに入れない・配り直して手を選べないようにする）。
+  // デッキ数を変えて山札を作り直すときだけ、新しい勝負にする
+  if(P && P.phase !== 'done' && !shoeNeedsShuffle()) pResume();
+  else pNewRound();
 });
+// 途中の勝負を再開する。戻ったときに止まった待ち時間（答えの反映・ディーラーの引き）もここで続ける
+function pResume(){
+  pToken++;
+  pBusy = false;
+  if(P.pendingIns){ P.pendingIns = false; pAfterDeal(); return; }
+  if(P.pending){ const a = P.pending; P.pending = null; pApply(a); return; }
+  if(P.phase === 'dealer'){ pDealerPlay(); return; }
+  pRenderStatus();
+  pRender();
+}
 document.getElementById('backFromPractice').addEventListener('click', () => {
   pToken++;
   pModalOverlay.classList.remove('show');
