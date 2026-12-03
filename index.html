@@ -1462,6 +1462,9 @@ footer .footer-links a:not(:first-child) {
   .card.turning{ transform:scaleX(0); transition:transform .14s ease-in; }
   .card.turned{ animation:turnOpen .16s ease-out; }
   @keyframes turnOpen{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  /* 実戦練習で新しく配られたカード（ヒット・ダブルダウン・スプリット・ディーラーが引くカード）が、右上から薄く現れて0.2秒で定位置に止まる */
+  .card.dealt{ animation:dealIn .2s ease-out both; }
+  @keyframes dealIn{ from{ transform:translate(28px,-18px); opacity:0; } to{ transform:none; opacity:1; } }
 </style>
 </head>
 <body>
@@ -3381,6 +3384,8 @@ const OUTCOME_TEXT = {
   surrender: () => L('サレンダー（半分負け）', 'Surrendered (half lost)', 'Te rindes (pierdes la mitad)', '投降（輸一半）', '서렌더 (절반 패배)')
 };
 
+// 新しく配られたカードに「出てくる動き」を付けるため、前に描いたカードを覚えておく（勝負が変わったら覚え直し、最初の配りは動かさない）
+let pSeen = { P: null, cards: new Set() };
 function pRender(){
   pUpdateStats();   // 山札の残りも更新
   const showHole = P.phase !== 'player' && P.phase !== 'ins';
@@ -3416,6 +3421,14 @@ function pRender(){
     return '<div class="' + cls.join(' ') + '"><div class="row-label">' + label + '</div>'
       + '<div class="cards-row' + (h.cards.length >= 4 ? ' tight' : h.cards.length === 3 ? ' c3' : '') + '">' + rowHTML(h.cards) + '</div>' + res + '</div>';
   }).join('');
+  // 前に描いたときより増えたカード（＝今配られたカード）に動きを付ける。めくる動きの最中のディーラーの2枚目は除く
+  // 伏せ札（ディーラーの2枚目）は配られたときから覚えておき、めくるときには動かさない
+  const fresh = pSeen.P === P;
+  if(!fresh) pSeen = { P, cards: new Set() };
+  const mark = (el, card) => { if(fresh && !pSeen.cards.has(card)) el.classList.add('dealt'); pSeen.cards.add(card); };
+  if(!flip) [...pDealerCardsEl.children].forEach((c, i) => { if(P.dealer[i]) mark(c, P.dealer[i]); });
+  P.dealer.slice(0, 2).forEach(c => pSeen.cards.add(c));
+  pHandsEl.querySelectorAll('.cards-row').forEach((row, i) => [...row.children].forEach((c, k) => mark(c, P.hands[i].cards[k])));
   pUpdateButtons();
   pLockBottom();
 }
