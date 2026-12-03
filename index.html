@@ -3304,7 +3304,8 @@ function pAllowed(hand){
     stand: true,
     double: two && (!hand.fromSplit || hasDAS()) && isDoubleAllowed(t.total),
     split: two && P.hands.length === 1 && hand.cards[0].value === hand.cards[1].value,
-    surrender: hasSurrender() && two && P.hands.length === 1 && P.decisions === 0
+    // サレンダーは最初の判断のときだけ（インシュランスの答えは数えない。レイトサレンダーは伏せ札の確認のあとに降りるため）
+    surrender: hasSurrender() && two && P.hands.length === 1 && P.decisions === P.mistakes.filter(m => m.ins).length
   };
 }
 
