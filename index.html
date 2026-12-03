@@ -3560,8 +3560,11 @@ function pInsAct(choice){
 }
 pInsButtons.forEach(b => b.addEventListener('click', () => pInsAct(b.dataset.ins)));
 
+let pLastAct = 0;   // 最後に答えた時刻（すぐ反映するため、うっかり2回押したときの2回目を無視する）
 function pAct(action){
   if(!P || P.phase !== 'player' || pBusy) return;
+  if(performance.now() - pLastAct < 250) return;
+  pLastAct = performance.now();
   const hand = pActive();
   if(!pAllowed(hand)[action]) return;
   P.showMiss = null;
@@ -3573,13 +3576,12 @@ function pAct(action){
   pCountInOverall(hand, correct, isCorrect);
   const btn = document.querySelector('#pChoices button.choice[data-paction="' + action + '"]');
   if(isCorrect){
+    // 正解のときは待たずにすぐ反映する（ヒットならすぐカードが配られ始める）。押したボタンは、反映したあとに 0.26 秒だけ光らせる
     pLogDecision(hand, action, correct, true, '');
-    pBusy = true;
-    pChoiceButtons.forEach(b => b.disabled = true);
+    pApply(action);
     btn.classList.add('flash-correct');
-    const tok = pToken;
-    P.pending = action;   // 反映する前にメニューへ戻ったときは、再開時に反映する
-    setTimeout(() => { if(tok !== pToken) return; pBusy = false; P.pending = null; pApply(action); }, 260);
+    clearTimeout(btn.flashTimer);
+    btn.flashTimer = setTimeout(() => btn.classList.remove('flash-correct'), 260);
   } else {
     pBusy = true;
     pChoiceButtons.forEach(b => b.disabled = true);
