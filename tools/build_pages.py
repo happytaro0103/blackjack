@@ -13,6 +13,8 @@ from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
 CSS_VER = "40"
+# アイコンの画像の版（ロゴを差し替えたら上げる。同じ名前の画像を Safari が覚えたまま使うのを防ぐ）
+ICON_VER = "2"
 # トレーナーの歯車アイコン（index.html の .gear-ico と同じ形）
 GEAR_SVG = '<svg class="gear-inline" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 ARTICLES = ["blackjack-rules.html", "guide.html", "hard-hands.html", "soft-hands.html", "pairs.html", "house-rules.html"]
@@ -257,7 +259,7 @@ def page(lang, fn):
     if fn in ARTICLES or fn in EXTRA or fn in (CHART, HOWTO):
         person = {"@type": "Person", "name": "happytaro0103", "url": "https://github.com/happytaro0103"}
         graph.append({"@type": "Article", "headline": title, "description": desc, "inLanguage": lang, "url": url,
-                      "mainEntityOfPage": url, "image": BASE + "icon-512.png", "datePublished": PUBLISHED.get(fn, "2026-07-11"),
+                      "mainEntityOfPage": url, "image": BASE + "icon-512.png?v=" + ICON_VER, "datePublished": PUBLISHED.get(fn, "2026-07-11"),
                       "dateModified": TODAY, "author": person, "publisher": person})
     elif fn == HUB:
         graph.append({"@type": "CollectionPage", "name": title, "description": desc, "inLanguage": lang, "url": url})
@@ -279,9 +281,9 @@ def page(lang, fn):
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}icon-512.png">
+<meta property="og:image" content="{BASE}icon-512.png?v={ICON_VER}">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="{up}icon-192.png">
+<link rel="icon" href="{up}icon-192.png?v={ICON_VER}">
 <link rel="stylesheet" href="{up}guide.css?v={CSS_VER}">
 <script type="application/ld+json">{ld}</script>
 {redirect}

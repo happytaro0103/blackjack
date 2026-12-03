@@ -23,6 +23,7 @@ GitHub Pages では公開しません（`_config.yml` の `exclude` で外して
 
 ## 変更するときに必ずやること
 - トレーナー（index.html）を変えたら、`sw.js` の `CACHE_NAME` の数字を1つ上げる。
+- ロゴ・アイコンの画像を差し替えたら、`tools/build_pages.py` の `ICON_VER` と、index.html・manifest.webmanifest の画像のアドレスの `?v=` の番号を上げ、記事ページを作り直す（同じ名前の画像を Safari が覚えたまま使い続けるため）。
 - `guide.css` を変えたら、`tools/build_pages.py` の `CSS_VER` を上げる。
 - 記事の本文・ヘッダー・リンクを変えたら、`python3 tools/build_pages.py` で全言語のページと sitemap.xml を作り直す（HTML を手で直さない）。
 - 中国語（繁体字）の文章を足したら、簡体字に変換されずに残った字がないか確認し、`tools/t2s.py` と index.html の `T2S_PAIRS` の両方に足す。
