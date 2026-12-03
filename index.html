@@ -1816,8 +1816,8 @@ footer .footer-links a:not(:first-child) {
 
   <footer>
     <p class="footer-links">
-      <a href="./privacy-policy.html" data-i18n="fPrivacy" data-page="privacy-policy.html">プライバシーポリシー</a>
-      <a href="./contact.html" data-i18n="fContact" data-page="contact.html">お問い合わせ</a>
+      <a href="https://happytaro0103.github.io/privacy-policy.html" data-i18n="fPrivacy" data-site-page="privacy-policy.html">プライバシーポリシー</a>
+      <a href="https://happytaro0103.github.io/contact.html" data-i18n="fContact" data-site-page="contact.html">お問い合わせ</a>
     </p>
     <label class="lang-picker" title="Language">
       <svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2c2.8 2.9 4.2 6.2 4.2 10S14.8 19.1 12 22M12 2C9.2 4.9 7.8 8.2 7.8 12s1.4 7.1 4.2 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -2056,6 +2056,10 @@ function applyStaticI18n(){
   // フッターのリンク先を、表示中の言語のページにする
   document.querySelectorAll('[data-page]').forEach(el => {
     el.setAttribute('href', LANG_DIR[LANG] + el.dataset.page);
+  });
+  // プライバシーポリシー・お問い合わせは、親ページ（ゲーム学習トレーナー）の全アプリ共通のページ
+  document.querySelectorAll('[data-site-page]').forEach(el => {
+    el.setAttribute('href', 'https://happytaro0103.github.io/' + LANG_DIR[LANG].replace('./', '') + el.dataset.sitePage);
   });
   const m = META[LANG] || META_JA;
   document.title = m.title;

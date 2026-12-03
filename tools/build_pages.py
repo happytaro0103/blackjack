@@ -27,7 +27,9 @@ EXTRA = ["card-counting.html", "glossary.html", "myths.html"]
 PUBLISHED = {f: "2026-12-01" for f in EXTRA}
 # 攻略ガイドの記事の左上のボタンの文字（目次へ戻る）
 TOC_LABEL = {"ja": "目次", "en": "Contents", "es": "Índice", "zh-Hant": "目錄", "zh-Hans": "目录", "ko": "목차"}
-PAGES = ARTICLES + [HUB, CHART] + EXTRA + [HOWTO, "privacy-policy.html", "contact.html"]
+PAGES = ARTICLES + [HUB, CHART] + EXTRA + [HOWTO]
+# プライバシーポリシー・お問い合わせは、親ページ（ゲーム学習トレーナー）の全アプリ共通のページを使う（このリポジトリには置かない）
+SITE = "https://happytaro0103.github.io/"
 ORDER = ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"]   # 言語の選択肢の並び順
 
 LANG = {
@@ -61,10 +63,6 @@ content["ko"] = {k: list(v) for k, v in ko_content.C.items()}
 for _l, _pages in extra_content.E.items():
     for _f, _v in _pages.items():
         content[_l][_f] = list(_v)
-for lang in ("ja", "en"):
-    # 移転後はお問い合わせ先も blackjack-trainer リポジトリの Issues
-    content[lang]["contact.html"][2] = content[lang]["contact.html"][2].replace(
-        "happytaro0103/happytaro0103.github.io/issues", "happytaro0103/blackjack-trainer/issues")
 # ---- 攻略ガイドの目次ページ（本文はここで組み立てる） ----
 HUB_TEXT = {
   "ja": dict(title="攻略ガイド",
@@ -184,11 +182,10 @@ def page(lang, fn):
                 "if(w!==P)location.replace(M[w]);}catch(e){}})();</script>")
     # トレーナーへ戻るのはヘッダーの「メニュー」ボタン。フッターはトレーナーと同じ3つ（表示中のページは除く）
     links = []
-    badge = (L["foot"]["privacy"] if fn == "privacy-policy.html" else L["foot"]["contact"] if fn == "contact.html"
-             else L["howto"] if fn == HOWTO else chart_page.T[lang]["badge"] if fn == CHART else L["foot"]["guide"])
+    badge = (L["howto"] if fn == HOWTO else chart_page.T[lang]["badge"] if fn == CHART else L["foot"]["guide"])
     # 攻略ガイドの入口はトレーナーのメニューと記事上部の目次にあるため、フッターには置かない
-    if fn != "privacy-policy.html": links.append(f'<a href="./privacy-policy.html">{L["foot"]["privacy"]}</a>')
-    if fn != "contact.html": links.append(f'<a href="./contact.html">{L["foot"]["contact"]}</a>')
+    links.append(f'<a href="{SITE}{L["dir"]}privacy-policy.html">{L["foot"]["privacy"]}</a>')
+    links.append(f'<a href="{SITE}{L["dir"]}contact.html">{L["foot"]["contact"]}</a>')
     options = "".join(
         f'<option value="{l}" lang="{l}" data-href="{rel(lang, l, fn)}"{" selected" if l == lang else ""}>{LANG[l]["name"]}</option>'
         for l in ORDER)
@@ -251,7 +248,7 @@ def page(lang, fn):
     # 構造化データ: ページの位置（トレーナー > 攻略ガイド > 記事）と、記事としての情報
     trainer_abs = BASE + ("" if lang == "ja" else "?lang=" + lang)
     crumbs = [(L["foot"]["trainer"], trainer_abs)]
-    if fn != HUB and fn not in ("privacy-policy.html", "contact.html"):
+    if fn != HUB:
         crumbs.append((L["foot"]["guide"], BASE + L["dir"] + HUB))
     crumbs.append((title, url))
     graph = [{"@type": "BreadcrumbList", "itemListElement": [
