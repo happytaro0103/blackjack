@@ -1456,6 +1456,8 @@ footer .footer-links a:not(:first-child) {
   footer .footer-links a:not(:first-child){ margin-left:8px !important; padding-left:8px !important; }
   /* とても低い縦画面（高さ500px以下）では、一番上のサイト名を出さない（バカラ版と同じ） */
   @media (orientation:portrait) and (max-height:500px){ body > h1{ display:none; } }
+  /* ヘッダー「ゲーム学習トレーナー / ブラックジャック」: 親ページ（全アプリ共通の入口）へのリンクは、ほかの文字のリンクと同じ普通の太さの緑・下線なし */
+  body > h1 .site-parent{ color:var(--link); font-weight:400; text-decoration:none; }
   /* 伏せ札を表に返すとき：横に縮めて、表の絵に替えて広げる（バカラ版と同じ。0.15秒＋0.16秒） */
   .card.turning{ transform:scaleX(0); transition:transform .14s ease-in; }
   .card.turned{ animation:turnOpen .16s ease-out; }
@@ -1464,7 +1466,7 @@ footer .footer-links a:not(:first-child) {
 </head>
 <body>
 
-<h1 data-i18n="h1">ブラックジャック基本戦略トレーナー</h1>
+<h1><a class="site-parent" href="https://happytaro0103.github.io/" data-i18n="siteParent">ゲーム学習トレーナー</a> / <span data-i18n="h1">ブラックジャック</span></h1>
 
 <div class="storage-warning" id="storageWarning" data-i18n="storageWarning">この端末ではデータ保存が無効になっています（プライベートブラウズ中など）。進捗は記録されません。</div>
 
@@ -1880,7 +1882,7 @@ function L(ja, en, es, zh, ko){
 }
 const I18N = {};
 I18N.en = {
-  h1: 'Blackjack Basic Strategy Trainer',
+  h1: 'Blackjack', siteParent: 'Game Learning Trainer',
   storageWarning: 'Saving is disabled on this device (private browsing, etc.). Your progress will not be recorded.',
   iconAlt: 'App icon',
   sTotal: 'Played', sRate: 'Accuracy', sBest: 'Best streak', sStreak: 'Streak', sToday: 'Due today',
@@ -1916,7 +1918,7 @@ I18N.en = {
   fGuide: 'Strategy guide', fPrivacy: 'Privacy policy', fContact: 'Contact'
 };
 I18N.es = {
-  h1: 'Entrenador de estrategia básica de blackjack',
+  h1: 'Blackjack', siteParent: 'Game Learning Trainer',
   storageWarning: 'El guardado está desactivado en este dispositivo (navegación privada, etc.). Tu progreso no se registrará.',
   iconAlt: 'Icono de la app',
   sTotal: 'Jugadas', sRate: 'Aciertos', sBest: 'Mejor racha', sStreak: 'Racha', sToday: 'Para hoy',
@@ -1952,7 +1954,7 @@ I18N.es = {
   fGuide: 'Guía de estrategia', fPrivacy: 'Política de privacidad', fContact: 'Contacto'
 };
 I18N['zh-Hant'] = {
-  h1: '21點基本策略訓練器',
+  h1: '21點', siteParent: 'Game Learning Trainer',
   storageWarning: '此裝置無法儲存資料（例如正在使用私密瀏覽）。你的進度不會被記錄。',
   iconAlt: '應用程式圖示',
   sTotal: '題數', sRate: '正確率', sBest: '最高連勝', sStreak: '連續答對', sToday: '今日複習',
@@ -1988,7 +1990,7 @@ I18N['zh-Hant'] = {
   fGuide: '策略指南', fPrivacy: '隱私權政策', fContact: '聯絡我們'
 };
 I18N.ko = {
-  h1: '블랙잭 기본 전략 트레이너',
+  h1: '블랙잭', siteParent: 'Game Learning Trainer',
   storageWarning: '이 기기에서는 저장이 꺼져 있습니다(시크릿 모드 등). 진행 상황이 기록되지 않습니다.',
   iconAlt: '앱 아이콘',
   sTotal: '출제 수', sRate: '정답률', sBest: '최고 연속', sStreak: '연속 정답', sToday: '오늘 복습',

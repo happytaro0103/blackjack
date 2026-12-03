@@ -12,7 +12,7 @@ import es_content, zh_content, ko_content, chart_page, extra_content
 from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "40"
+CSS_VER = "41"
 # アイコンの画像の版（ロゴを差し替えたら上げる。同じ名前の画像を Safari が覚えたまま使うのを防ぐ）
 ICON_VER = "2"
 # トレーナーの歯車アイコン（index.html の .gear-ico と同じ形）
@@ -26,6 +26,9 @@ CHART = "strategy-chart.html"   # 基本戦略表（ハード・ソフト・ペ�
 EXTRA = ["card-counting.html", "glossary.html", "myths.html"]
 PUBLISHED = {f: "2026-12-01" for f in EXTRA}
 # 攻略ガイドの記事の左上のボタンの文字（目次へ戻る）
+# ヘッダーの「ゲーム学習トレーナー / ブラックジャック」（親ページの名前と、このアプリの短い名前）
+PARENT = {l: ("ゲーム学習トレーナー" if l == "ja" else "Game Learning Trainer") for l in ("ja", "en", "es", "zh-Hant", "zh-Hans", "ko")}
+APP = {"ja": "ブラックジャック", "en": "Blackjack", "es": "Blackjack", "zh-Hant": "21點", "zh-Hans": "21点", "ko": "블랙잭"}
 TOC_LABEL = {"ja": "目次", "en": "Contents", "es": "Índice", "zh-Hant": "目錄", "zh-Hans": "目录", "ko": "목차"}
 PAGES = ARTICLES + [HUB, CHART] + EXTRA + [HOWTO]
 # プライバシーポリシー・お問い合わせは、親ページ（ゲーム学習トレーナー）の全アプリ共通のページを使う（このリポジトリには置かない）
@@ -288,7 +291,7 @@ def page(lang, fn):
 </head>
 <body>
 <header class="site">
-  <div class="site-title">{L['site']}</div>
+  <div class="site-title"><a class="site-parent" href="{SITE}">{PARENT[lang]}</a> / {APP[lang]}</div>
   <div class="play-header"><a class="back-btn" href="{back_href}">{back_label}</a>{prog}<span class="mode-badge">{badge}</span></div>
 </header>
 <div class="page-content">
