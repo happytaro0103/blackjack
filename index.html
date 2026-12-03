@@ -1373,7 +1373,6 @@ footer .footer-links a:not(:first-child) {
   .settings-defaults .menu-reset{ font-size:calc(0.82rem * var(--ts-ui)); margin:0; }
   .data-card .menu-backup-row{ margin:2px 0 12px; }
   .data-card .data-del-row{ border-top:1px solid var(--border); }
-  #cntCard .cnt-row{ border-top:1px solid var(--border); margin-top:10px; }
   .rule-label.danger{ color:#f08a86; cursor:pointer; }
   /* ===== 文字の大きさ・色のルール =====
      本文 0.85rem（白）／補足 0.75rem（灰色）／ボタン 0.9rem／見出し 1rem（白）／押せる文字は緑 */
@@ -1444,6 +1443,13 @@ footer .footer-links a:not(:first-child) {
     .practice-table > .hand{ margin-top:auto; }
     .practice-table > .p-status{ margin-top:auto; }
   }
+  /* 設定の枠の中の線の決まり（バカラ版と同じ）: 説明文はすぐ上の項目の続きとして線を引かず、
+     説明文のあとに続く項目の上に線を引く。設定画面・練習中の小窓のハウスルールも同じ */
+  .settings-card .rule-note, .rules-panel-page > #rulesBlock .rule-note, #sheetRules > #rulesBlock .rule-note{ border-top:none !important; padding:0 0 10px !important; margin:0 !important; }
+  .settings-card .rule-note + .rule-row, #rulesBlock .rule-note + .rule-row{ border-top:1px solid var(--border); }
+  /* ハウスルール: 項目名とボタンを1行に並べ、意味は下の小さい説明で補う */
+  #rulesBlock .rule-row{ flex-wrap:nowrap !important; }
+  #rulesBlock .rule-row > .rule-label{ flex:1 1 auto; min-width:0; }
 </style>
 </head>
 <body>
@@ -1627,31 +1633,35 @@ footer .footer-links a:not(:first-child) {
     <div class="rule-row">
       <span class="rule-label" data-i18n="rSoft17">ディーラーのソフト17</span>
       <div class="toggle-group" data-rule="soft17">
-        <button class="toggle-btn" data-value="S17" data-i18n="tS17">S17（スタンド）</button>
-        <button class="toggle-btn" data-value="H17" data-i18n="tH17">H17（ヒット）</button>
+        <button class="toggle-btn" data-value="S17" data-i18n="tS17">S17</button>
+        <button class="toggle-btn" data-value="H17" data-i18n="tH17">H17</button>
       </div>
     </div>
+    <p class="rule-note" data-i18n="nS17">S17：ディーラーはソフト17で止まる（一般的）。H17：ソフト17でも引く。</p>
     <div class="rule-row">
-      <span class="rule-label" data-i18n="rDas">スプリット後のダブルダウン（DAS）</span>
+      <span class="rule-label" data-i18n="rDas">スプリット後のダブル</span>
       <div class="toggle-group" data-rule="das">
-        <button class="toggle-btn" data-value="yes" data-i18n="tDasY">DASあり</button>
-        <button class="toggle-btn" data-value="no" data-i18n="tDasN">DASなし</button>
+        <button class="toggle-btn" data-value="yes" data-i18n="tDasY">あり</button>
+        <button class="toggle-btn" data-value="no" data-i18n="tDasN">なし</button>
       </div>
     </div>
+    <p class="rule-note" data-i18n="nDas">スプリットしたあとの手でも、ダブルダウンできるか（DAS）。</p>
     <div class="rule-row">
-      <span class="rule-label" data-i18n="rSur">サレンダー（レイトサレンダー）</span>
+      <span class="rule-label" data-i18n="rSur">サレンダー</span>
       <div class="toggle-group" data-rule="surrender">
-        <button class="toggle-btn" data-value="yes" data-i18n="tSurY">あり（LS）</button>
+        <button class="toggle-btn" data-value="yes" data-i18n="tSurY">あり</button>
         <button class="toggle-btn" data-value="no" data-i18n="tSurN">なし</button>
       </div>
     </div>
+    <p class="rule-note" data-i18n="nSur">最初の2枚のとき、賭け金の半分を払って降りられるか（レイトサレンダー）。</p>
     <div class="rule-row">
-      <span class="rule-label" data-i18n="rDr">ダブルダウン制限</span>
+      <span class="rule-label" data-i18n="rDr">ダブルダウン</span>
       <div class="toggle-group" data-rule="doubleRestriction">
-        <button class="toggle-btn" data-value="any" data-i18n="tDrAny">2枚ならどれでも</button>
-        <button class="toggle-btn" data-value="9-11" data-i18n="tDr911">9・10・11のみ</button>
+        <button class="toggle-btn" data-value="any" data-i18n="tDrAny">どれでも</button>
+        <button class="toggle-btn" data-value="9-11" data-i18n="tDr911">9〜11のみ</button>
       </div>
     </div>
+    <p class="rule-note" data-i18n="nDr">ダブルダウンできる最初の2枚の合計。「9〜11のみ」は合計9・10・11のときだけ。</p>
     <div class="rule-row">
       <span class="rule-label" data-i18n="rDecks">デッキ数</span>
       <select class="deck-select" id="deckSelect">
@@ -1660,9 +1670,7 @@ footer .footer-links a:not(:first-child) {
         <option value="8" data-i18n="d8">8デッキ</option>
       </select>
     </div>
-    <div class="rule-note" data-i18n="ruleNote">
-      S17/H17・DAS・サレンダー・ダブルダウン制限の有無で判断が変わるマスがあります。このアプリの基本戦略は4〜8デッキ用です（4〜8デッキの間では判断はほぼ同じです）。デッキ数は、実戦練習の山札の数に使います。1〜2デッキのテーブルでは一部の判断が変わるのでご注意ください。設定変更は判断練習・復習・基本戦略表・実戦練習に反映されます。
-    </div>
+    <div class="rule-note" data-i18n="ruleNote">このアプリの基本戦略は4〜8デッキ用です（1〜2デッキでは一部の判断が変わります）。デッキ数は、実戦練習の山札の数に使います。設定は判断練習・復習・基本戦略表・実戦練習に反映されます。</div>
     </div>
 
     <div class="settings-title" data-i18n="dispTitle">表示</div>
@@ -1886,12 +1894,12 @@ I18N.en = {
   dealerLabel: "Dealer's upcard", playerLabel: 'Your hand', question: "What's your call?",
   a_hit: 'Hit', a_stand: 'Stand', a_double: 'Double down', a_split: 'Split', a_surrender: 'Surrender',
   kbd: 'Keyboard: H hit / S stand / D double / P split / R surrender / Enter next',
-  rSoft17: 'Dealer soft 17', rDas: 'Double after split (DAS)', rSur: 'Surrender (late surrender)',
-  rDr: 'Double down restriction', rDecks: 'Decks',
-  tS17: 'S17 (stands)', tH17: 'H17 (hits)', tDasY: 'DAS allowed', tDasN: 'No DAS',
-  tSurY: 'Allowed (LS)', tSurN: 'Not allowed', tDrAny: 'Any first two cards', tDr911: '9, 10, 11 only',
+  rSoft17: 'Dealer soft 17', rDas: 'Double after split', rSur: 'Surrender',
+  rDr: 'Double down', rDecks: 'Decks',
+  tS17: 'S17', tH17: 'H17', tDasY: 'Yes', tDasN: 'No',
+  tSurY: 'Yes', tSurN: 'No', tDrAny: 'Any', tDr911: '9–11 only',
   d4: '4 decks', d6: '6 decks (common)', d8: '8 decks',
-  ruleNote: 'Some decisions change with S17/H17, DAS, surrender and the double down restriction. The strategy in this app is for 4–8 decks (decisions are almost identical across 4–8 decks). The deck count sets the size of the shoe in the full-hand drill. Some decisions differ at 1–2 deck tables. Changes apply to the decision drill, review, the strategy chart and the full-hand drill.',
+  ruleNote: 'The strategy in this app is for 4–8 decks (some decisions differ at 1–2 deck tables). The deck count sets the shoe size in the full-hand drill. Changes apply to the decision drill, review, the strategy chart and the full-hand drill.', nS17: 'S17: the dealer stands on soft 17 (most common). H17: the dealer hits soft 17.', nDas: 'Whether you can double down on a hand after splitting (DAS).', nSur: 'Whether you can give up half your bet on your first two cards (late surrender).', nDr: 'Which first-two-card totals you can double on. “9–11 only” means totals of 9, 10 and 11.',
   next: 'Next question',
   close: 'Close',
   reviewNone: 'No questions to review.<br>Questions you miss are added here automatically.',
@@ -1922,12 +1930,12 @@ I18N.es = {
   dealerLabel: 'Carta visible del crupier', playerLabel: 'Tu mano', question: '¿Cuál es tu jugada?',
   a_hit: 'Pedir', a_stand: 'Plantarse', a_double: 'Doblar', a_split: 'Separar', a_surrender: 'Rendirse',
   kbd: 'Teclado: H pedir / S plantarse / D doblar / P separar / R rendirse / Enter siguiente',
-  rSoft17: '17 blando del crupier', rDas: 'Doblar tras separar (DAS)', rSur: 'Rendición (tardía)',
-  rDr: 'Restricción para doblar', rDecks: 'Barajas',
-  tS17: 'S17 (se planta)', tH17: 'H17 (pide)', tDasY: 'Con DAS', tDasN: 'Sin DAS',
-  tSurY: 'Permitida (LS)', tSurN: 'No permitida', tDrAny: 'Cualquier par inicial', tDr911: 'Solo 9, 10, 11',
+  rSoft17: '17 blando del crupier', rDas: 'Doblar tras separar', rSur: 'Rendición',
+  rDr: 'Doblar', rDecks: 'Barajas',
+  tS17: 'S17', tH17: 'H17', tDasY: 'Sí', tDasN: 'No',
+  tSurY: 'Sí', tSurN: 'No', tDrAny: 'Cualquiera', tDr911: 'Solo 9–11',
   d4: '4 barajas', d6: '6 barajas (habitual)', d8: '8 barajas',
-  ruleNote: 'Algunas decisiones cambian con S17/H17, DAS, la rendición y la restricción para doblar. La estrategia de esta app es para 4–8 barajas (las decisiones son casi iguales entre 4 y 8 barajas). El número de barajas define el tamaño del sabot en la práctica de partida. Algunas decisiones cambian en mesas de 1–2 barajas. Los cambios se aplican a la práctica de jugadas, el repaso, la tabla de estrategia y la práctica de partida.',
+  ruleNote: 'La estrategia de esta app es para 4–8 barajas (algunas decisiones cambian en mesas de 1–2 barajas). El número de barajas define el tamaño del sabot en la práctica de partida. Los cambios se aplican a la práctica de jugadas, el repaso, la tabla de estrategia y la práctica de partida.', nS17: 'S17: el crupier se planta con 17 blando (lo más común). H17: pide con 17 blando.', nDas: 'Si puedes doblar en una mano después de separar (DAS).', nSur: 'Si puedes retirarte con tus dos primeras cartas pagando la mitad de la apuesta (rendición tardía).', nDr: 'Con qué totales de las dos primeras cartas puedes doblar. «Solo 9–11» significa totales de 9, 10 y 11.',
   next: 'Siguiente pregunta',
   close: 'Cerrar',
   reviewNone: 'No hay preguntas para repasar.<br>Las preguntas que falles se añaden aquí automáticamente.',
@@ -1958,12 +1966,12 @@ I18N['zh-Hant'] = {
   dealerLabel: '莊家明牌', playerLabel: '你的手牌', question: '你要怎麼做？',
   a_hit: '要牌', a_stand: '停牌', a_double: '加倍', a_split: '分牌', a_surrender: '投降',
   kbd: '鍵盤：H 要牌 / S 停牌 / D 加倍 / P 分牌 / R 投降 / Enter 下一題',
-  rSoft17: '莊家軟17', rDas: '分牌後加倍（DAS）', rSur: '投降（晚投降）',
-  rDr: '加倍限制', rDecks: '牌副數',
-  tS17: 'S17（停牌）', tH17: 'H17（要牌）', tDasY: '可DAS', tDasN: '不可DAS',
-  tSurY: '可以（LS）', tSurN: '不可以', tDrAny: '任意兩張', tDr911: '僅9、10、11',
+  rSoft17: '莊家軟17', rDas: '分牌後加倍', rSur: '投降',
+  rDr: '加倍', rDecks: '牌副數',
+  tS17: 'S17', tH17: 'H17', tDasY: '可以', tDasN: '不可以',
+  tSurY: '可以', tSurN: '不可以', tDrAny: '任意', tDr911: '僅9～11',
   d4: '4副牌', d6: '6副牌（常見）', d8: '8副牌',
-  ruleNote: '部分判斷會因S17/H17、DAS、投降與加倍限制而改變。本程式的基本策略適用於4–8副牌（4到8副牌之間的判斷幾乎相同）。牌副數會用於實戰練習的牌靴大小。1–2副牌的牌桌有部分判斷不同，請注意。設定變更會套用到判斷練習、複習、基本策略表與實戰練習。',
+  ruleNote: '本程式的基本策略適用於4–8副牌（1–2副牌時部分判斷不同）。牌副數會用於實戰練習的牌靴大小。設定會套用到判斷練習、複習、基本策略表與實戰練習。', nS17: 'S17：莊家軟17停牌（最常見）。H17：軟17也要牌。', nDas: '分牌之後的手牌能否加倍（DAS）。', nSur: '前兩張牌時，能否付出一半賭注放棄（晚投降）。', nDr: '可以加倍的前兩張牌點數。「僅9～11」表示只有9、10、11點時可以。',
   next: '下一題',
   close: '關閉',
   reviewNone: '沒有需要複習的題目。<br>答錯的題目會自動加入這裡。',
@@ -1994,12 +2002,12 @@ I18N.ko = {
   dealerLabel: '딜러의 업카드', playerLabel: '내 손패', question: '어떻게 하시겠습니까?',
   a_hit: '히트', a_stand: '스탠드', a_double: '더블다운', a_split: '스플릿', a_surrender: '서렌더',
   kbd: '키보드: H 히트 / S 스탠드 / D 더블다운 / P 스플릿 / R 서렌더 / Enter 다음',
-  rSoft17: '딜러의 소프트 17', rDas: '스플릿 후 더블(DAS)', rSur: '서렌더(레이트 서렌더)',
-  rDr: '더블다운 제한', rDecks: '덱 수',
-  tS17: 'S17(스탠드)', tH17: 'H17(히트)', tDasY: 'DAS 가능', tDasN: 'DAS 불가',
-  tSurY: '가능(LS)', tSurN: '불가', tDrAny: '처음 두 장이면 모두', tDr911: '9·10·11만',
+  rSoft17: '딜러의 소프트 17', rDas: '스플릿 후 더블', rSur: '서렌더',
+  rDr: '더블다운', rDecks: '덱 수',
+  tS17: 'S17', tH17: 'H17', tDasY: '가능', tDasN: '불가',
+  tSurY: '가능', tSurN: '불가', tDrAny: '모두', tDr911: '9~11만',
   d4: '4덱', d6: '6덱(일반적)', d8: '8덱',
-  ruleNote: 'S17/H17·DAS·서렌더·더블다운 제한에 따라 판단이 바뀌는 칸이 있습니다. 이 앱의 기본 전략은 4~8덱용입니다(4~8덱 사이에서는 판단이 거의 같습니다). 덱 수는 실전 연습의 카드 슈(카드 더미) 크기에 사용됩니다. 1~2덱 테이블에서는 일부 판단이 달라지니 주의하세요. 설정 변경은 판단 연습·복습·기본 전략표·실전 연습에 반영됩니다.',
+  ruleNote: '이 앱의 기본 전략은 4~8덱용입니다(1~2덱에서는 일부 판단이 달라집니다). 덱 수는 실전 연습의 카드 슈 크기에 사용됩니다. 설정은 판단 연습·복습·기본 전략표·실전 연습에 반영됩니다.', nS17: 'S17: 딜러가 소프트 17에서 멈춤(일반적). H17: 소프트 17에서도 히트.', nDas: '스플릿한 뒤의 손패에서도 더블다운할 수 있는지(DAS).', nSur: '처음 두 장일 때 베팅의 절반을 내고 포기할 수 있는지(레이트 서렌더).', nDr: '더블다운할 수 있는 처음 두 장의 합계. 「9~11만」은 합계 9·10·11일 때만.',
   next: '다음 문제',
   close: '닫기',
   reviewNone: '복습할 문제가 없습니다.<br>틀린 문제는 여기에 자동으로 추가됩니다.',
