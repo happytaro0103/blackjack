@@ -1457,7 +1457,7 @@ footer .footer-links a:not(:first-child) {
     <div class="stat-main">
       <div class="stat"><b id="menuStatTotal">0</b><span data-i18n="sTotal">出題数</span></div>
       <div class="stat"><b id="menuStatRate">0%</b><span data-i18n="sRate">正答率</span></div>
-      <div class="stat"><b id="menuStatBestStreak">0</b><span data-i18n="sBest">最高連続</span></div>
+      <div class="stat"><b id="menuStatToday">0</b><span data-i18n="sToday">今日の復習</span></div>
     </div>
     <div class="stat-sub">
       <span><span data-i18n="sHard">ハード</span> <b id="menuHardRate">-</b></span>
@@ -2845,7 +2845,7 @@ function updateMenuStats(){
   document.getElementById('menuStatTotal').textContent = statTotal;
   const rate = statTotal===0 ? 0 : Math.round((statCorrect/statTotal)*100);
   document.getElementById('menuStatRate').textContent = rate + '%';
-  document.getElementById('menuStatBestStreak').textContent = bestStreak;
+  document.getElementById('menuStatToday').textContent = todayCount();   // 最高連続のかわりに今日の復習の数を出す（バカラ版と同じ）
   const pending = longPendingCount();
   setText('btnReviewSub', L('今日の復習 ' + todayCount() + '問', todayCount() + ' due today', todayCount() + ' para hoy', '今日複習 ' + todayCount() + '題', '오늘 복습 ' + todayCount() + '문제')
     + (pending > 0 ? L(' ／ 確認待ち ' + pending + '問', ' / ' + pending + ' scheduled', ' / ' + pending + ' programadas', ' ／ 待確認 ' + pending + '題', ' / 확인 대기 ' + pending + '문제') : ''));
