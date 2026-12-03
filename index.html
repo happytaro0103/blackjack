@@ -2162,7 +2162,8 @@ function saveState(){
 // ---------- Export / Import progress ----------
 function exportProgress(){
   try{
-    const data = JSON.stringify(buildStateObject(), null, 2);
+    // app：どのアプリのファイルかの印（バカラ版のファイルを取り違えて読み込まないため）
+    const data = JSON.stringify(Object.assign({ app:'blackjack-trainer', v:1 }, buildStateObject()), null, 2);
     const blob = new Blob([data], {type:'application/json'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -2182,7 +2183,15 @@ function importProgress(file){
   const reader = new FileReader();
   reader.onload = function(e){
     try{
-      const data = JSON.parse(e.target.result);
+      let data = null;
+      try{ data = JSON.parse(e.target.result); }catch(err){}
+      // 別のアプリ（バカラ版など）のファイルや、学習記録でないファイルは断る。印のない古いファイルは、中身で見分けて読み込む
+      const ok = data && typeof data === 'object' && (data.app === 'blackjack-trainer' || (data.app === undefined && (typeof data.statTotal === 'number' || (data.rules && typeof data.rules === 'object'))));
+      if(!ok){
+        alert(L('このファイルは読み込めませんでした。このアプリでエクスポートしたファイルを選んでください。', 'This file could not be imported. Please choose a file exported from this app.', 'No se pudo importar este archivo. Elige un archivo exportado desde esta aplicación.', '無法匯入這個檔案。請選擇從本應用程式匯出的檔案。', '이 파일은 가져올 수 없습니다. 이 앱에서 내보낸 파일을 선택하세요.'));
+        return;
+      }
+      if(!confirm(L('ファイルの学習記録を読み込みますか？\nこの端末の今の学習記録と設定は、ファイルの内容に置き換わります。', 'Import the learning records from this file?\nThe learning records and settings on this device will be replaced with the file\'s contents.', '¿Importar el registro de aprendizaje de este archivo?\nEl registro de aprendizaje y los ajustes de este dispositivo se reemplazarán por el contenido del archivo.', '要匯入檔案中的學習紀錄嗎？\n這個裝置目前的學習紀錄與設定，會被檔案的內容取代。', '파일의 학습 기록을 가져올까요?\n이 기기의 현재 학습 기록과 설정이 파일 내용으로 바뀝니다.'))) return;
       if(typeof data.statTotal === 'number') statTotal = data.statTotal;
       if(typeof data.statCorrect === 'number') statCorrect = data.statCorrect;
       if(Array.isArray(data.reviewQueue)) reviewQueue = normalizeQueue(data.reviewQueue);
