@@ -1,6 +1,6 @@
 {
   "name": "ブラックジャック基本戦略トレーナー",
-  "short_name": "BJ戦略",
+  "short_name": "Blackjack",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0a3d2e",
