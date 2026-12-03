@@ -3641,7 +3641,7 @@ function pApply(action){
     hand.done = true;
     hand.result = 'surrender';
   }
-  pNextHand();
+  pNextHand(action === 'hit' || action === 'double' || action === 'split');
 }
 
 // 勝負の中の判断をすべて記録する（勝負の最後に、正解・不正解とも理由付きで振り返れるように）
@@ -3752,13 +3752,24 @@ function pShowMiss(i){
   pModalOverlay.classList.add('show');
 }
 
-function pNextHand(){
+// drew: 今の操作でカードを引いた（ヒット・ダブルダウン・スプリット）
+function pNextHand(drew){
   P.hands.forEach(h => { if(!h.done && handValue(h.cards).total === 21) h.done = true; });
   const next = P.hands.findIndex(h => !h.done);
   if(next >= 0){
     P.active = next;
     pRenderStatus();
     pRender();
+    return;
+  }
+  // カードを引いて手が終わったときは、引いたカードが配り終わる（0.4秒）のを待ち、少し間を置いてからディーラーの番にする
+  // （自分のカードとディーラーの伏せ札が同時に動かないように）。待つ間は操作できない
+  if(drew){
+    pBusy = true;
+    pRenderStatus();
+    pRender();
+    const tok = pToken;
+    setTimeout(() => { if(tok !== pToken) return; pDealerPlay(); }, 600);
     return;
   }
   pDealerPlay();
@@ -3964,7 +3975,8 @@ function pResume(){
   pBusy = false;
   if(P.pendingIns){ P.pendingIns = false; pAfterDeal(); return; }
   if(P.pending){ const a = P.pending; P.pending = null; pApply(a); return; }
-  if(P.phase === 'dealer'){ pDealerPlay(); return; }
+  // ディーラーの番を待つ間（手が全部終わったあと）に戻ったときも、ディーラーの番から続ける
+  if(P.phase === 'dealer' || (P.phase === 'player' && P.hands.every(h => h.done))){ pDealerPlay(); return; }
   pRenderStatus();
   pRender();
 }
