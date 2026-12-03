@@ -276,7 +276,7 @@ def page(lang, fn):
 <link rel="canonical" href="{url}">
 {alts}
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="{L['site']}">
+<meta property="og:site_name" content="{PARENT[lang]}">
 <meta property="og:locale" content="{L['locale']}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
