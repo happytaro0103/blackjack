@@ -2244,7 +2244,8 @@ let practiceStats = { hands:0, wins:0, losses:0, pushes:0, decisions:0, correct:
 let practiceCounting = !!(savedState && savedState.practiceCounting);   // カウンティング練習（実戦練習）
 let practiceInsurance = !!(savedState && savedState.practiceInsurance);   // インシュランス（実戦練習。イーブンマネーも含む）
 // 手札の合計を表示（初心者向け・標準はオフ）
-let showTotals = !!(savedState && savedState.showTotals);
+// 手札の合計の表示: はじめての人に親切なように、最初はオン（オフにした人の設定はそのまま。バカラ版と同じ）
+let showTotals = !(savedState && savedState.showTotals === false);
 let tutState = { done: [], dismissed: false };
 if(savedState && savedState.tutorial && typeof savedState.tutorial === 'object'){
   tutState.done = Array.isArray(savedState.tutorial.done) ? savedState.tutorial.done.filter(n => Number.isInteger(n) && n >= 0 && n < 5) : [];
@@ -2983,7 +2984,7 @@ document.getElementById('resetStatsBtn').addEventListener('click', () => {
 document.getElementById('resetSettingsBtn').addEventListener('click', () => {
   if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カウンティング練習・インシュランス・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, counting practice, insurance and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la práctica de conteo, el seguro y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、算牌練習、保險與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 카운팅 연습·인슈어런스·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
   Object.assign(rules, { soft17:'S17', das:'yes', surrender:'no', doubleRestriction:'any', decks:6 });
-  showTotals = false; practiceCounting = false; practiceInsurance = false;
+  showTotals = true; practiceCounting = false; practiceInsurance = false;
   tutState.dismissed = false; tutState.resumeOff = false;
   document.documentElement.style.setProperty('--ts', 1);
   try{ localStorage.setItem('bjTextScale', 1); }catch(e){}
