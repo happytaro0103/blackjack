@@ -26,6 +26,7 @@ const BAC = [process.argv[2], path.join(BJ, '..', 'baccarat-trainer'), path.join
 const PARTS = [
   ['ページの背景', 'menu', 'body', 'body'],
   ['サイト名', 'menu', 'h1', 'h1'],
+  ['サイト名の親ページへのリンク', 'menu', 'h1 .site-parent', 'h1 .site-parent'],
   ['歯車（設定）', 'menu', '.menu-gear', '.menu-gear'],
   ['歯車の絵', 'menu', '.menu-gear .gear-ico', '.menu-gear .gear-ico', ['width', 'height']],
   ['成績の枠', 'menu', '.stat-card', '.stat-card'],
