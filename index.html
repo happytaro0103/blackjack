@@ -1450,6 +1450,11 @@ footer .footer-links a:not(:first-child) {
   #rulesBlock .rule-row > .rule-label{ flex:1 1 auto; min-width:0; }
   /* 設定の説明文の行の高さ（バカラ版と同じ 1.55。2行以上の日本語が詰まって見えないように） */
   .rule-note, .rules-panel-page p.rule-note{ line-height:1.55 !important; }
+  /* フッター: 幅375px（iPhone SE）でも1行に収まるよう、項目の間隔を詰める（日本語だけ2行になっていた） */
+  footer{ column-gap:10px !important; }
+  footer .footer-links a:not(:first-child){ margin-left:8px !important; padding-left:8px !important; }
+  /* とても低い縦画面（高さ500px以下）では、一番上のサイト名を出さない（バカラ版と同じ） */
+  @media (orientation:portrait) and (max-height:500px){ body > h1{ display:none; } }
 </style>
 </head>
 <body>
@@ -3229,6 +3234,15 @@ document.getElementById('rulesModalClose').addEventListener('click', closeRulesM
 rulesModalOverlay.addEventListener('click', (e) => { if(e.target === rulesModalOverlay) closeRulesModal(); });
 document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeRulesModal(); });
 document.querySelectorAll('.toggle-btn').forEach(b => b.addEventListener('click', updateRulesChips));
+// 2択の切り替え（はい／いいえなど）は、選んでいる側を押しても、もう一方に切り替わるようにする（2つで1つのスイッチとして使える）
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.toggle-group > .toggle-btn, .toggle-group > .cnt-btn');
+  if(!btn || !btn.classList.contains('active')) return;
+  const opts = [...btn.parentElement.children].filter(b => b.matches('.toggle-btn, .cnt-btn') && b.offsetParent);
+  if(opts.length !== 2) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  opts.find(b => b !== btn).click();
+}, true);
 document.getElementById('deckSelect').addEventListener('change', updateRulesChips);
 
 // ---------- 実戦練習（1回の勝負を最後までプレイする） ----------
