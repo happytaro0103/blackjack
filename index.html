@@ -54,13 +54,10 @@
   *{box-sizing:border-box;}
   /* iPhone で横向き→縦向きに戻したとき、Safari が文字を自動で拡大したままにしないように */
   html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-  /* ページの外側（Safari の下のバーの裏など）の色。指定しないと背景のグラデーションがもう一度上の明るい緑から始まり、
-     フッターの下に明るい帯が出るため、グラデーションの一番下と同じ色にしておく */
-  html{ background:#072b20; }
+  /* html には高さ・スクロールの指定をしない（バカラ版と同じ）。html を高さ100%・スクロールなしにすると、
+     Safari の下のバーの裏が画面の外になり、フッターの下に上のバーの色の帯が出るため。画面の固定は body で行う */
   html,body{
     margin:0;
-    height:100%;
-    overflow:hidden;
     overscroll-behavior:none;
     touch-action:manipulation;   /* ダブルタップでの拡大をしない（ピンチでの拡大は下のスクリプトで止める） */
   }
@@ -74,6 +71,7 @@
     position:fixed;
     top:0; right:0; bottom:0; left:0;
     height:auto;
+    overflow:hidden;
     display:flex;
     flex-direction:column;
     align-items:center;
