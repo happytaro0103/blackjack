@@ -21,12 +21,12 @@
 <meta property="og:title" content="ブラックジャック 基本戦略を無料で練習｜戦略表・カウンティング">
 <meta property="og:description" content="ブラックジャックの基本戦略（ベーシックストラテジー）を無料で練習できるトレーナー。1手ずつの判断練習、勝負を最後までプレイする実戦練習、忘却曲線に基づく復習、基本戦略表、カードカウンティングの練習に対応。S17/H17・DAS・サレンダーなどのハウスルールにも対応しています。">
 <meta property="og:url" content="https://happytaro0103.github.io/blackjack/">
-<meta property="og:image" content="https://happytaro0103.github.io/blackjack/icon-512.png?v=4">
+<meta property="og:image" content="https://happytaro0103.github.io/blackjack/icon-512.png?v=5">
 <meta name="twitter:card" content="summary">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>ブラックジャック 基本戦略を無料で練習｜戦略表・カウンティング</title>
 <!-- 構造化データ: 検索エンジンに「無料の学習用ウェブアプリ」であることを伝える -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ブラックジャック", "alternateName": "Blackjack", "url": "https://happytaro0103.github.io/blackjack/", "description": "ブラックジャックの基本戦略（ベーシックストラテジー）を無料で練習できるトレーナー。1手ずつの判断練習、勝負を最後までプレイする実戦練習、忘却曲線に基づく復習、基本戦略表、カードカウンティングの練習に対応。S17/H17・DAS・サレンダーなどのハウスルールにも対応しています。", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://happytaro0103.github.io/blackjack/icon-512.png?v=4", "author": {"@type": "Person", "name": "happytaro0103", "url": "https://github.com/happytaro0103"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ブラックジャック", "alternateName": "Blackjack", "url": "https://happytaro0103.github.io/blackjack/", "description": "ブラックジャックの基本戦略（ベーシックストラテジー）を無料で練習できるトレーナー。1手ずつの判断練習、勝負を最後までプレイする実戦練習、忘却曲線に基づく復習、基本戦略表、カードカウンティングの練習に対応。S17/H17・DAS・サレンダーなどのハウスルールにも対応しています。", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "image": "https://happytaro0103.github.io/blackjack/icon-512.png?v=5", "author": {"@type": "Person", "name": "happytaro0103", "url": "https://github.com/happytaro0103"}}</script>
 <link rel="manifest" href="./manifest.webmanifest?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,8 +36,8 @@
 <meta name="theme-color" content="#0a3d2e">
 <script>/* 文字の大きさ（解説ページと共通の設定）を表示前に反映 */try{var t=parseFloat(localStorage.getItem('bjTextScale'));if(t>=0.85&&t<=1.8)document.documentElement.style.setProperty('--ts',t);}catch(e){}</script>
 <!-- 画像は同じ名前で差し替えると、Safari が古い画像を使い続けるため、?v= の番号を付ける（ロゴを変えたら番号を上げる） -->
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=4">
-<link rel="icon" type="image/png" href="./icon-192.png?v=4">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=5">
+<link rel="icon" type="image/png" href="./icon-192.png?v=5">
 
 <style>
   :root{
@@ -114,9 +114,10 @@
   }
   .storage-warning.show{ display:block; }
 
+  /* メニューのロゴは文字だけの横長の画像。高さで大きさを決め、横幅は画像に合わせる */
   .menu-icon{
-    width:clamp(120px,38vw,180px);
-    height:clamp(120px,38vw,180px);
+    width:auto;
+    height:clamp(40px,11vw,52px);
     border-radius:0;
     box-shadow:none;
     margin:8px 0 14px 0;
@@ -644,11 +645,11 @@ footer .footer-links a:not(:first-child) {
   /* 縦長だが高さが小さい画面（iPhone SE など）: カードとアイコンを縮めて回答ボタンを画面内に収める */
   /* 縦向きでフッターが2行になる高さ: メニューのアイコンを小さくしてボタンを画面内に収める */
   @media (orientation: portrait) and (max-height: 720px){
-    .menu-icon{ width:96px; height:96px; margin:4px 0 10px 0; }
+    .menu-icon{ width:auto; height:36px; margin:4px 0 10px 0; }
   }
   @media (orientation: portrait) and (max-height: 640px){
     h1{ margin-bottom:4px; }
-    .menu-icon{ width:64px; height:64px; margin:0 0 6px 0; }
+    .menu-icon{ width:auto; height:26px; margin:0 0 6px 0; }
     .menu-buttons{ gap:8px; margin-bottom:10px; }
     .menu-btn{ padding:10px 10px; }
     .menu-stats{ margin-bottom:8px; }
@@ -674,7 +675,7 @@ footer .footer-links a:not(:first-child) {
       align-content:start;
       align-items:start;
     }
-    #menuView > .menu-icon{ grid-area:icon; justify-self:center; width:56px; height:56px; margin:0 0 4px 0; }
+    #menuView > .menu-icon{ grid-area:icon; justify-self:center; width:auto; height:24px; margin:0 0 4px 0; }
     #menuView > .stat-card{ grid-area:stats; margin-bottom:4px; }
     #menuView > .info-link{ grid-area:sub; margin:2px 0 0; }
     #menuView > .disclaimer{ grid-area:disc; margin:6px 0 0 0; font-size:calc(0.6rem * var(--ts-menu)); }
@@ -706,7 +707,7 @@ footer .footer-links a:not(:first-child) {
   }
   @media (orientation: landscape) and (max-height: 520px){
     h1{ font-size:calc(0.78rem * var(--ts-head)); margin-bottom:4px; }
-    .menu-icon{ width:80px; height:80px; margin-bottom:8px; border-radius:0; box-shadow:none; }
+    .menu-icon{ width:auto; height:32px; margin-bottom:8px; border-radius:0; box-shadow:none; }
     .stats{ font-size:calc(0.58rem * var(--ts-head)); gap:4px; }
     .table-area{ padding:6px; gap:4px; }
     .row-label{ font-size:calc(0.68rem * var(--ts-ui)); margin-bottom:2px; }
@@ -754,7 +755,7 @@ footer .footer-links a:not(:first-child) {
   .rules-chip{ background:var(--surface); border-color:var(--border); font-weight:600; }
 
   /* メニュー */
-  .menu-icon{ width:clamp(96px,28vw,140px); height:clamp(96px,28vw,140px); border-radius:24px; margin:6px 0 14px; }
+  .menu-icon{ width:auto; height:clamp(36px,10vw,46px); border-radius:0; margin:6px 0 14px; }
   .menu-gear{ width:40px; height:40px; background:var(--surface); border-color:var(--border); font-size:calc(1.15rem * var(--ts-menu)); }
   .stat-card{ width:100%; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 8px 10px; margin-bottom:14px; }
   .stat-main{ display:grid; grid-template-columns:repeat(3,1fr); text-align:center; }
@@ -840,10 +841,10 @@ footer .footer-links a:not(:first-child) {
 
   /* 小さい画面・横向き（上の調整より後に書いて優先させる） */
   @media (orientation:portrait) and (max-height:720px){
-    .menu-icon{ width:88px; height:88px; border-radius:18px; margin:2px 0 10px; }
+    .menu-icon{ width:auto; height:34px; border-radius:0; margin:2px 0 10px; }
   }
   @media (orientation:portrait) and (max-height:640px){
-    .menu-icon{ width:56px; height:56px; border-radius:12px; margin:0 0 8px; }
+    .menu-icon{ width:auto; height:24px; border-radius:0; margin:0 0 8px; }
     .stat-card{ padding:8px 6px 6px; margin-bottom:10px; }
     .stat-sub{ margin-top:6px; padding-top:6px; }
     .menu-btn{ padding:11px 10px; }
@@ -904,7 +905,7 @@ footer .footer-links a:not(:first-child) {
       align-content:stretch;
       align-items:center;
     }
-    #menuView > .menu-icon{ grid-area:icon; justify-self:center; width:min(calc(var(--vh,1vh) * 24),96px); height:min(calc(var(--vh,1vh) * 24),96px); border-radius:18px; margin:0 0 8px; }
+    #menuView > .menu-icon{ grid-area:icon; justify-self:center; width:auto; height:min(calc(var(--vh,1vh) * 8),36px); border-radius:0; margin:0 0 8px; }
     #menuView > .stat-card{ grid-area:stats; margin:0 0 6px; }
     #menuView > .info-link, #menuView > .menu-gear{ align-self:start; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:32px; padding:0 14px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:#fff; font-size:calc(0.78rem * var(--ts-menu)); font-weight:600; text-decoration:none; width:auto; margin:0; }
     #menuView > .info-link{ grid-area:link; justify-self:end; }
@@ -1112,12 +1113,12 @@ footer .footer-links a:not(:first-child) {
     .menu-buttons{ margin-bottom:6px; }
   }
   @media (orientation:portrait) and (max-height:640px){
-    .menu-icon{ width:46px; height:46px; margin:0 0 6px; }
+    .menu-icon{ width:auto; height:30px; margin:0 0 6px; }
     .stat-card{ margin-bottom:8px; }
     .menu-buttons{ margin-bottom:6px; }
   }
   @media (orientation:landscape) and (max-height:520px){
-    #menuView > .menu-icon{ width:min(calc(var(--vh,1vh) * 18),64px); height:min(calc(var(--vh,1vh) * 18),64px); margin:0 0 6px; }
+    #menuView > .menu-icon{ width:auto; height:min(calc(var(--vh,1vh) * 7),26px); margin:0 0 6px; }
     #menuView > .disclaimer{ margin:4px 0 0; line-height:1.4; }
   }
   .p-miss-item-hand{ font-size:0.85em; color:var(--muted); margin:-2px 0 6px; }
@@ -1496,7 +1497,7 @@ footer .footer-links a:not(:first-child) {
 
 <div class="view active" id="menuView">
   <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><svg class="gear-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="gear-label" aria-hidden="true" data-i18n="mRules">設定</span></button>
-  <img class="menu-icon" src="./icon-menu.png?v=4" alt="アプリアイコン" data-i18n-alt="iconAlt">
+  <img class="menu-icon" src="./icon-menu.png?v=5" alt="アプリアイコン" data-i18n-alt="iconAlt">
 
   <div class="stat-card">
     <div class="stat-main">
