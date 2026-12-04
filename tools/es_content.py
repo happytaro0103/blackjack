@@ -258,8 +258,8 @@ C["house-rules.html"] = ("Cómo cambian la estrategia básica las reglas de la c
 <p>Si conoces las reglas de la mesa en la que vas a jugar, ajusta las reglas de la casa del <a href="../?lang=es">entrenador</a> para practicar de forma más eficaz. Si no las conoces, empieza con S17, DAS permitido, sin restricción para doblar y sin rendición.</p>
 """)
 
-C["how-to-use.html"] = ('Cómo usar el entrenador', 'Cómo usar el Entrenador de estrategia básica de blackjack: respuestas y explicaciones, repaso espaciado, la tabla de estrategia, cambiar las reglas de la casa y guardar tu progreso.', """
-<p class="lead">En el <a href="../?lang=es">Entrenador de estrategia básica de blackjack</a>, miras una mano aleatoria y la carta visible del crupier y eliges la acción correcta.</p>
+C["how-to-use.html"] = ('Cómo usar el entrenador', 'Cómo usar el entrenador de blackjack: respuestas y explicaciones, repaso espaciado, la tabla de estrategia, cambiar las reglas de la casa y guardar tu progreso.', """
+<p class="lead">En el <a href="../?lang=es">entrenador de blackjack</a>, miras una mano aleatoria y la carta visible del crupier y eliges la acción correcta.</p>
 
 <h2>Blackjack desde cero</h2>
 <p>¿Es tu primera vez con el blackjack? Empieza por «Blackjack desde cero» en el menú. Cinco lecciones cortas explican cómo contar las cartas, cómo se juega una mano, pedir, plantarse y las demás jugadas, y cómo juega el crupier, y te llevan hasta la estrategia básica.</p>
