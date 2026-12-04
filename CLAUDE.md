@@ -5,6 +5,8 @@
 このファイルは、このリポジトリで作業する Claude が最初に読むメモです。
 GitHub Pages では公開しません（`_config.yml` の `exclude` で外しています）。
 
+**全アプリ共通の決まり（進め方・新しいゲームを作るときの進め方）は、親ページのリポジトリ（happytaro0103/happytaro0103.github.io）の `CLAUDE.md` にまとめています。あわせて従う。**
+
 ## 仕様書
 - 仕様書（非公開の Artifact）: https://claude.ai/artifact/8AvkEbTAuusZPE66Lk6ho2
 - 作業を始める前に、Artifact ツールの `read` でこの URL を読み、仕様と決まりを確認する。
