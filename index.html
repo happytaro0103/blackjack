@@ -4453,6 +4453,8 @@ function tutRender(){
   document.getElementById('tutMode').textContent = L('入門', 'Basics', 'Inicio', '入門', '입문');
   let h = '', foot = '';
   const btn = (go, label) => '<div class="btn-row"><button type="button" class="btn-menu" data-menu="tut">' + L('メニュー', 'Menu', 'Menú', '選單', '메뉴') + '</button><button type="button" class="next-btn" data-go="' + go + '">' + label + '</button></div>';
+  // 説明のページ：左は「戻る」（1ページ前へ。最初のページならレッスンの一覧へ）、右は「次へ」
+  const btnBack = (label) => '<div class="btn-row"><button type="button" class="btn-menu" data-go="prev">' + L('戻る', 'Back', 'Atrás', '上一頁', '이전') + '</button><button type="button" class="next-btn" data-go="page">' + label + '</button></div>';
   const playLabel = L('判断練習を始める', 'Start the Decision drill', 'Empezar la Práctica de jugadas', '開始判斷練習', '판단 연습 시작');
   const hubLink = '<a class="tut-guide" href="' + LANG_DIR[LANG] + 'strategy-guide.html">' + L('攻略ガイドで基本戦略を学ぶ', 'Learn basic strategy in the Strategy Guide', 'Aprende la estrategia básica en la Guía de estrategia', '在策略指南學習基本策略', '공략 가이드에서 기본 전략 배우기') + '</a>';
   if(!tutPos){
@@ -4471,7 +4473,7 @@ function tutRender(){
     if(tutPos.qi < 0){
       const last = tutPos.page >= ls.pages.length - 1;
       h = '<h2 class="tut-h">' + num + ls.title + '</h2><div class="tut-card">' + ls.pages[tutPos.page] + '</div>';
-      foot = btn('page', last
+      foot = btnBack(last
           ? L('練習問題へ（' + ls.quiz.length + '問）', 'Practice questions (' + ls.quiz.length + ')', 'Preguntas de práctica (' + ls.quiz.length + ')', '練習題（' + ls.quiz.length + '題）', '연습 문제(' + ls.quiz.length + '문제)')
           : L('次へ', 'Next', 'Siguiente', '下一頁', '다음'));
     } else if(tutPos.qi >= ls.quiz.length){
@@ -4548,6 +4550,10 @@ function tutClick(e){
   if(!go) return;
   const ls = tutPos ? tutLessons()[tutPos.li] : null;
   switch(go.dataset.go){
+    case 'prev':
+      // 説明のページを1つ戻る。最初のページなら、レッスンの一覧へ
+      if(tutPos.page > 0) tutPos.page--; else tutPos = null;
+      break;
     case 'page':
       if(tutPos.page < ls.pages.length - 1) tutPos.page++; else { tutPos.qi = 0; tutPos.picked = null; }
       break;
