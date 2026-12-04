@@ -2,7 +2,7 @@
 
 ブラックジャックの基本戦略（ベーシックストラテジー）を問題形式で練習できるWebアプリと、基本戦略の解説ページです。
 
-公開URL: https://happytaro0103.github.io/blackjack-trainer/
+公開URL: https://happytaro0103.github.io/blackjack/
 
 ## 主な機能
 - ハード・ソフト・ペアの問題をランダムに出題し、正解と理由を表示
