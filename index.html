@@ -3456,7 +3456,10 @@ function pLockBottom(){
   }
   if(!pBottomBase.h) return;
   const need = pBottomBase.h - (st.scrollHeight + gap + ch.getBoundingClientRect().height);
-  if(need > 0.5) st.style.minHeight = (st.scrollHeight + need) + 'px';
+  // 勝負の途中は、文字の欄を中身より低くしない（低くなると、間違えたときの表示がボタンに隠れる）。高さが足りないときはカードのほうを小さくする（fitCards）。
+  // 勝負のあとの結果の欄は、長いときは欄の中でスクロールさせる（今までどおり）
+  if(P.phase === 'player') st.style.minHeight = (st.scrollHeight + Math.max(0, need)) + 'px';
+  else if(need > 0.5) st.style.minHeight = (st.scrollHeight + need) + 'px';
 }
 
 function pUpdateButtons(){
@@ -3826,8 +3829,9 @@ function pRenderStatus(){
       ? L('手' + (next + 1) + 'の番です', 'Playing hand ' + (next + 1), 'Juegas la mano ' + (next + 1), '輪到第' + (next + 1) + '手', '핸드 ' + (next + 1) + ' 차례입니다')
       : L('あなたの番です', 'Your turn', 'Tu turno', '輪到你了', '당신의 차례입니다');
     // 勝負中の表示は1行にする（狭い画面でもカードを小さくしすぎないように）。
-    // 間違えたときは正解の表示だけ（スプリット中はどの手の番かも出す）、混ぜ直した直後はその知らせだけを出す
-    if(P.showMiss !== null && P.showMiss !== undefined) pStatusEl.innerHTML = pMissBanner(P.showMiss) + (P.hands.length > 1 ? '<span class="p-sub">' + turn + '</span>' : '');
+    // 間違えたときは正解の表示だけ、混ぜ直した直後はその知らせだけを出す。
+    // スプリット中に間違えたときも1行にする（どの手の番かは手札の枠で分かる。2行にすると小さい画面でボタンに隠れるため）
+    if(P.showMiss !== null && P.showMiss !== undefined) pStatusEl.innerHTML = pMissBanner(P.showMiss);
     else if(P.shuffled && P.decisions === P.mistakes.filter(m => m.ins).length) pStatusEl.innerHTML = '<span>' + pShuffleText() + '</span>';   // インシュランスの答えは数えない
     else pStatusEl.textContent = turn;
     return;
@@ -4474,9 +4478,9 @@ function fitCards(){
       const bottom = Math.max(...kids.map(k => k.getBoundingClientRect().bottom));
       const over = bottom - (tr.bottom - pb);
       if(over <= 0.5) return;
-      const ch = hands[0].querySelector('.card').getBoundingClientRect().height;
-      const h = Math.max(60, Math.floor(ch - over / hands.length - 2));
-      hands.forEach(x => x.style.setProperty('--card-h', h + 'px'));
+      // 手札ごとに、今のカードの高さから同じだけ低くする（スプリットした手のカードはもともと小さいので、ディーラーの高さに合わせると逆に大きくなってはみ出す）
+      const hs = hands.map(x => x.querySelector('.card').getBoundingClientRect().height);
+      hands.forEach((x, i) => x.style.setProperty('--card-h', Math.max(60, Math.floor(hs[i] - over / hands.length - 2)) + 'px'));
     });
   });
   // 縦向き: カードが小さいと、重なりの幅は同じでも左のカードの見える部分が狭くなり、「10」の「0」などが隠れる。
