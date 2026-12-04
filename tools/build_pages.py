@@ -11,7 +11,7 @@ sys.path.insert(0, NS)
 import es_content, zh_content, ko_content, chart_page, extra_content
 from t2s import to_hans
 
-BASE = "https://happytaro0103.github.io/blackjack-trainer/"
+BASE = "https://happytaro0103.github.io/blackjack/"
 CSS_VER = "44"
 # アイコンの画像の版（ロゴを差し替えたら上げる。同じ名前の画像を Safari が覚えたまま使うのを防ぐ）
 ICON_VER = "4"
