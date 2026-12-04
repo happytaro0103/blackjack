@@ -2180,6 +2180,7 @@ function buildStateObject(){
     questionCounter: questionCounter,
     rules: rules,
     categoryStats: categoryStats,
+    drillStats: drillStats,
     cellStats: cellStats,
     currentStreak: currentStreak,
     bestStreak: bestStreak,
@@ -2241,6 +2242,7 @@ function importProgress(file){
       if(data.rules) Object.assign(rules, data.rules);
       if(![4,6,8].includes(rules.decks)) rules.decks = 6;
       if(data.categoryStats) Object.assign(categoryStats, data.categoryStats);
+      drillStats = data.drillStats ? normDrillStats(data.drillStats) : drillStatsFromOld(statTotal, statCorrect, categoryStats, reviewQueue);
       if(data.cellStats) Object.assign(cellStats, data.cellStats);
       if(typeof data.currentStreak === 'number') currentStreak = data.currentStreak;
       if(typeof data.bestStreak === 'number') bestStreak = data.bestStreak;
@@ -2739,10 +2741,11 @@ function normalizeQueue(list){
     const key = questionKey(it.question);
     if(seen.has(key)) return;
     seen.add(key);
+    const miss = Number.isInteger(it.miss) && it.miss > 0 ? it.miss : 0;   // 判断練習・実戦練習で間違えた回数（定着したら正解に数え直す）
     if(it.phase === 'long' && typeof it.level === 'number' && typeof it.dueTime === 'number'){
-      out.push({ question: it.question, phase:'long', level: it.level, dueTime: it.dueTime });
+      out.push({ question: it.question, phase:'long', level: it.level, dueTime: it.dueTime, miss });
     } else {
-      out.push({ question: it.question, phase:'short', dueAt: typeof it.dueAt === 'number' ? it.dueAt : 0 });
+      out.push({ question: it.question, phase:'short', dueAt: typeof it.dueAt === 'number' ? it.dueAt : 0, miss });
     }
   });
   return out;
@@ -2775,9 +2778,11 @@ function removeFromQueue(refItem){
 }
 
 // 間違えたとき: 短期に戻して数問後に出し直す。返り値は案内文
-function scheduleWrong(q){
+// fresh：判断練習・実戦練習で初めて答えた問い（復習で答えた問いではない）。そのときだけ miss を数える
+function scheduleWrong(q, fresh){
   let it = findQueued(q);
-  if(!it){ it = { question:q }; reviewQueue.push(it); }
+  if(!it){ it = { question:q, miss:0 }; reviewQueue.push(it); }
+  if(fresh) it.miss = (it.miss || 0) + 1;
   it.phase = 'short';
   it.dueAt = questionCounter + SHORT_GAP;
   delete it.level; delete it.dueTime;
@@ -2795,6 +2800,7 @@ function scheduleCorrect(it){
     it.level++;
   }
   if(it.level >= LONG_INTERVAL_DAYS.length){
+    creditMastered(it);
     removeFromQueue(it);
     return () => L('30日後の確認にも正解しました。この問題は定着したので、復習リストから外れます。', 'Correct again after 30 days. This one is learned, so it leaves your review list.', 'Correcto de nuevo después de 30 días. Ya la dominas, así que sale de tu lista de repaso.', '30天後再次答對。這題已經記住，將從複習清單中移除。', '30일 후 확인에서도 맞혔습니다. 이 문제는 익혔으므로 복습 목록에서 빠집니다.');
   }
@@ -2919,14 +2925,14 @@ function updateStats(){
 }
 
 function updateMenuStats(){
-  document.getElementById('menuStatTotal').textContent = statTotal;
-  document.getElementById('menuStatRate').textContent = statTotal === 0 ? '-' : Math.round((statCorrect/statTotal)*100) + '%';
+  document.getElementById('menuStatTotal').textContent = drillStats.total;
+  document.getElementById('menuStatRate').textContent = drillStats.total === 0 ? '-' : Math.round((drillStats.correct/drillStats.total)*100) + '%';
   document.getElementById('menuStatToday').textContent = todayCount();   // 最高連続のかわりに今日の復習の数を出す（バカラ版と同じ）
   const pending = longPendingCount();
   setText('btnReviewSub', L('今日の復習 ' + todayCount() + '問', todayCount() + ' due today', todayCount() + ' para hoy', '今日複習 ' + todayCount() + '題', '오늘 복습 ' + todayCount() + '문제')
     + (pending > 0 ? L(' ／ 確認待ち ' + pending + '問', ' / ' + pending + ' scheduled', ' / ' + pending + ' programadas', ' ／ 待確認 ' + pending + '題', ' / 확인 대기 ' + pending + '문제') : ''));
   ['hard','soft','pair'].forEach(cat => {
-    const s = categoryStats[cat];
+    const s = drillStats.cat[cat];
     setText('menu' + cat.charAt(0).toUpperCase() + cat.slice(1) + 'Rate',
       (!s || s.total === 0) ? '-' : Math.round((s.correct/s.total)*100) + '%');
   });
@@ -2941,6 +2947,37 @@ if(savedState && Array.isArray(savedState.reviewQueue)){
 }
 if(savedState && typeof savedState.questionCounter === 'number'){
   questionCounter = savedState.questionCounter;
+}
+// メニューの成績（出題数・正答率・ハード/ソフト/ペア別。バカラ版と同じ数え方）
+// ・判断練習と実戦練習で初めて答えた問いだけを数える。復習で答えた分は数えない（新しい出題ではないため）
+// ・間違えた問題が復習で最後の確認まで正解して外れたら、間違えた回数ぶんを正解に数え直す（最後まで復習すれば100%に届く）
+// ・前の記録（drillStats がない保存データ）は、今までの合計をそのまま引き継ぎ、復習リストにある問題は miss=1 とする
+function newDrillStats(){ return { total:0, correct:0, cat:{ hard:{total:0,correct:0}, soft:{total:0,correct:0}, pair:{total:0,correct:0} } }; }
+function normDrillStats(d){
+  const o = newDrillStats(), n = v => (Number.isInteger(v) && v >= 0) ? v : 0;
+  if(!d || typeof d !== 'object') return o;
+  o.total = n(d.total); o.correct = Math.min(n(d.correct), o.total);
+  ['hard','soft','pair'].forEach(c => { const x = d.cat && d.cat[c]; if(x){ o.cat[c].total = n(x.total); o.cat[c].correct = Math.min(n(x.correct), o.cat[c].total); } });
+  return o;
+}
+// 前の形の記録から引き継ぐ（出題数・正答率・ハード/ソフト/ペア別の今の合計）
+function drillStatsFromOld(total, correct, cats, queue){
+  queue.forEach(it => { if(!it.miss) it.miss = 1; });
+  return normDrillStats({ total, correct, cat: cats });
+}
+let drillStats = !savedState ? newDrillStats()
+  : savedState.drillStats ? normDrillStats(savedState.drillStats)
+  : drillStatsFromOld(statTotal, statCorrect, categoryStats, reviewQueue);
+function countDrill(category, isCorrect){
+  drillStats.total++; if(isCorrect) drillStats.correct++;
+  const c = drillStats.cat[category];
+  if(c){ c.total++; if(isCorrect) c.correct++; }
+}
+function creditMastered(it){
+  const n = it.miss || 0; if(!n) return;
+  const add = o => { o.correct = Math.min(o.correct + n, o.total); };
+  add(drillStats);
+  if(it.question && drillStats.cat[it.question.category]) add(drillStats.cat[it.question.category]);
 }
 const ACTION_JA = { hit:'ヒット', stand:'スタンド', double:'ダブルダウン', split:'スプリット', surrender:'サレンダー' };
 function actionLabel(a){ return LANG === 'ja' ? ACTION_JA[a] : I18N[LANG]['a_' + a]; }
@@ -2960,6 +2997,7 @@ choiceButtons.forEach(btn => {
     cat.total++;
 
     const isCorrect = action === correctAction;
+    if(!currentItem.fromReview) countDrill(q.category, isCorrect);   // メニューの成績は、初めて答えた問いだけ
     recordCellResult(q.category, q.cellValue, q.dealerV, isCorrect);
     let noteFn = null;
     if(isCorrect){
@@ -2971,7 +3009,7 @@ choiceButtons.forEach(btn => {
       if(currentItem.fromReview) noteFn = scheduleCorrect(currentItem.refItem);
     } else {
       currentStreak = 0;
-      noteFn = scheduleWrong(q);
+      noteFn = scheduleWrong(q, !currentItem.fromReview);
     }
     // 小窓の中身（今の言語で作る。言語を変えたときにも呼び直す）
     lastResultRender = () => {
@@ -3711,7 +3749,7 @@ function pAddToReview(hand, correct){
   const q = { dealer: P.dealer[0], player: hand.cards.slice(), category: category, cellValue: cellValue, dealerV: pDealerV(),
               totalLabel: '', correct: correct.action, rule: '', rulesSnapshot: ruleSummaryText() };
   if(!original){ q.multi = true; if(hand.fromSplit) q.fromSplit = true; }
-  scheduleWrong(q);
+  scheduleWrong(q, true);
   updateMenuStats();
   return L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。', '이 손패를 복습 목록에 추가했습니다.');
 }
@@ -3751,6 +3789,7 @@ function pCountInOverall(hand, correct, isCorrect){
   const category = correct.kind === 'pair' ? 'pair' : correct.kind === 'soft' ? 'soft' : 'hard';
   const cellValue = category === 'pair' ? pairKey(hand.cards[0]) : t.total;
   statTotal++;
+  countDrill(category, isCorrect);   // 実戦練習の判断も、その場で初めて答えた問いなのでメニューの成績に数える
   if(categoryStats[category]) categoryStats[category].total++;
   recordCellResult(category, cellValue, pDealerV(), isCorrect);
   if(isCorrect){
