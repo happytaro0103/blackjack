@@ -2897,16 +2897,6 @@ function renderQuestion(){
   // 合計は普段は表示しない（実際のテーブルと同じく、自分で数える練習にするため）。設定でオンにしたときだけ表示する
   dealerCardsEl.innerHTML = cardHTML(q.dealer) + cardBackHTML();
   playerCardsEl.innerHTML = q.player.map(cardHTML).join('');
-  // 配る動き（実戦練習の配り始めと同じ）: あなた→ディーラー（表）→あなた→ディーラー（伏せ札）→あなたの3枚目以降の順に、
-  // 0.22秒おき・1枚0.2秒で置く。ずらしは animation-delay なので、答えのボタンは最初から押せる。設定「カードの動き」がオフなら動かさない
-  if(cardMotion){
-    const pc = [...playerCardsEl.children], dc = [...dealerCardsEl.children];
-    [pc[0], dc[0], pc[1], dc[1], ...pc.slice(2)].forEach((el, k) => {
-      if(!el) return;
-      el.classList.add('dealt', 'dealt-fast');
-      el.style.animationDelay = (k * 220) + 'ms';
-    });
-  }
   playerTotalEl.textContent = showTotals ? handTotalLabel(q.player) : '';
 
   updateSurrenderVisibility();
@@ -4584,11 +4574,11 @@ function motUpdateUI(){
   document.documentElement.classList.toggle('no-motion', !cardMotion);
   document.querySelectorAll('.mot-btn').forEach(b => b.classList.toggle('active', (b.dataset.mot === 'on') === cardMotion));
   document.getElementById('motLabel').textContent = L('カードの動き', 'Card animations', 'Animación de cartas', '卡牌動畫', '카드 움직임');
-  document.getElementById('motNote').textContent = L('判断練習と実戦練習で、配られたカードが右上から出てくる動きと、伏せたカードをめくる動きです。オフにすると、カードはすぐにその場に出ます。',
-    'In the Decision drill and the Full-hand drill, dealt cards slide in from the top right and face-down cards flip over. Turn this off to show cards in place right away.',
-    'En la Práctica de jugadas y la Práctica de partida, las cartas repartidas entran desde arriba a la derecha y las cartas boca abajo se dan la vuelta. Desactívala para que aparezcan en su sitio al instante.',
-    '在判斷練習與實戰練習中，發出的牌會從右上方滑入，背面朝上的牌會翻開。關閉後，牌會直接出現在位置上。',
-    '판단 연습과 실전 연습에서 나눠 준 카드가 오른쪽 위에서 들어오고, 엎어 둔 카드가 뒤집히는 움직임입니다. 끄면 카드가 바로 제자리에 나타납니다.');
+  document.getElementById('motNote').textContent = L('実戦練習で、配られたカードが右上から出てくる動きと、伏せたカードをめくる動きです。オフにすると、カードはすぐにその場に出ます。',
+    'In the Full-hand drill, dealt cards slide in from the top right and face-down cards flip over. Turn this off to show cards in place right away.',
+    'En la Práctica de partida, las cartas repartidas entran desde arriba a la derecha y las cartas boca abajo se dan la vuelta. Desactívala para que aparezcan en su sitio al instante.',
+    '在實戰練習中，發出的牌會從右上方滑入，背面朝上的牌會翻開。關閉後，牌會直接出現在位置上。',
+    '실전 연습에서 나눠 준 카드가 오른쪽 위에서 들어오고, 엎어 둔 카드가 뒤집히는 움직임입니다. 끄면 카드가 바로 제자리에 나타납니다.');
   document.querySelectorAll('.mot-btn').forEach(b => { b.textContent = b.dataset.mot === 'on' ? L('オン', 'On', 'Sí', '開', '켜기') : L('オフ', 'Off', 'No', '關', '끄기'); });
 }
 document.querySelectorAll('.mot-btn').forEach(b => b.addEventListener('click', () => { cardMotion = b.dataset.mot === 'on'; motUpdateUI(); saveState(); }));
