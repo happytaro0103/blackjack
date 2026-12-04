@@ -2229,8 +2229,8 @@ function importProgress(file){
     try{
       let data = null;
       try{ data = JSON.parse(e.target.result); }catch(err){}
-      // 別のアプリ（バカラ版など）のファイルや、学習記録でないファイルは断る。印は今は 'blackjack'。名前を変える前の 'blackjack-trainer' と、印のない古いファイル（中身で見分ける）も読み込む
-      const ok = data && typeof data === 'object' && (data.app === 'blackjack' || data.app === 'blackjack-trainer' || (data.app === undefined && (typeof data.statTotal === 'number' || (data.rules && typeof data.rules === 'object'))));
+      // 別のアプリ（バカラ版など）のファイルや、学習記録でないファイルは断る。印が 'blackjack' のファイルだけを読み込む
+      const ok = data && typeof data === 'object' && data.app === 'blackjack';
       if(!ok){
         alert(L('このファイルは読み込めませんでした。このアプリでエクスポートしたファイルを選んでください。', 'This file could not be imported. Please choose a file exported from this app.', 'No se pudo importar este archivo. Elige un archivo exportado desde esta aplicación.', '無法匯入這個檔案。請選擇從本應用程式匯出的檔案。', '이 파일은 가져올 수 없습니다. 이 앱에서 내보낸 파일을 선택하세요.'));
         return;
