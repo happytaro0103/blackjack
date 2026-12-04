@@ -1477,6 +1477,8 @@ footer .footer-links a:not(:first-child) {
   /* 実戦練習で新しく配られたカード（ヒット・ダブルダウン・スプリット・ディーラーが引くカード）が、右上から薄く現れて0.4秒で定位置に止まる
      （ディーラーが引く間隔 0.45秒の中で、なるべくゆっくり。次のカードが来る前に止まる） */
   .card.dealt{ animation:dealIn .4s ease-out both; }
+  /* 設定「カードの動き」をオフにしたとき: 配る・めくる動きを止めて、すぐその場に出す（勝負の進む速さは変えない） */
+  .no-motion .card.dealt, .no-motion .card.turned{ animation:none; }
   @keyframes dealIn{ from{ transform:translate(28px,-18px); opacity:0; } to{ transform:none; opacity:1; } }
 </style>
 </head>
@@ -1721,6 +1723,14 @@ footer .footer-links a:not(:first-child) {
         </div>
       </div>
       <p class="rule-note" id="totNote"></p>
+      <div class="rule-row mot-row">
+        <span class="rule-label" id="motLabel">カードの動き</span>
+        <div class="toggle-group cnt-group">
+          <button type="button" class="cnt-btn mot-btn" data-mot="on">オン</button>
+          <button type="button" class="cnt-btn mot-btn" data-mot="off">オフ</button>
+        </div>
+      </div>
+      <p class="rule-note" id="motNote"></p>
     </div>
 
     <div class="settings-title" data-i18n="cntTitle">実戦練習</div>
@@ -2169,6 +2179,7 @@ function buildStateObject(){
     practiceCounting: practiceCounting,
     practiceInsurance: practiceInsurance,
     showTotals: showTotals,
+    cardMotion: cardMotion,
     tutorial: tutState
   };
 }
@@ -2229,6 +2240,7 @@ function importProgress(file){
       if(typeof data.practiceCounting === 'boolean'){ practiceCounting = data.practiceCounting; cntUpdateUI(); }
       if(typeof data.practiceInsurance === 'boolean'){ practiceInsurance = data.practiceInsurance; insUpdateUI(); }
       if(typeof data.showTotals === 'boolean'){ showTotals = data.showTotals; totUpdateUI(); }
+      if(typeof data.cardMotion === 'boolean'){ cardMotion = data.cardMotion; motUpdateUI(); }
       if(data.tutorial && typeof data.tutorial === 'object'){
         tutState.done = Array.isArray(data.tutorial.done) ? data.tutorial.done.filter(n => Number.isInteger(n) && n >= 0 && n < 5) : [];
         tutState.dismissed = !!data.tutorial.dismissed; tutState.started = !!data.tutorial.started || tutState.done.length > 0; tutState.resumeOff = !!data.tutorial.resumeOff; updateTutMenu();
@@ -2263,6 +2275,9 @@ let practiceInsurance = !!(savedState && savedState.practiceInsurance);   // イ
 // 手札の合計を表示（初心者向け・標準はオフ）
 // 手札の合計の表示: はじめての人に親切なように、最初はオン（オフにした人の設定はそのまま。バカラ版と同じ）
 let showTotals = !(savedState && savedState.showTotals === false);
+// カードの動き（実戦練習で配る・めくる動き）: 最初はオン。端末の「視差効果を減らす」とは別の設定
+let cardMotion = !(savedState && savedState.cardMotion === false);
+document.documentElement.classList.toggle('no-motion', !cardMotion);
 let tutState = { done: [], dismissed: false };
 if(savedState && savedState.tutorial && typeof savedState.tutorial === 'object'){
   tutState.done = Array.isArray(savedState.tutorial.done) ? savedState.tutorial.done.filter(n => Number.isInteger(n) && n >= 0 && n < 5) : [];
@@ -2328,7 +2343,7 @@ function setLang(lang){
   if(cntOverlay.classList.contains('show')) cntRender();
   tsUpdateUI();
   resetTexts();
-  totUpdateUI(); updateTutMenu();
+  totUpdateUI(); motUpdateUI(); updateTutMenu();
   if(currentView === 'tut'){ tutRender(); if(tutModal.classList.contains('show')) tutModalRender(); }
   modeBadge.textContent = isReviewMode ? L('復習', 'Review', 'Repaso', '複習', '복습') : L('判断練習', 'Decision drill', 'Práctica de jugadas', '判斷練習', '판단 연습');
   if(reviewEmpty.classList.contains('show')) showReviewEmpty();
@@ -2993,20 +3008,20 @@ document.getElementById('resetStatsBtn').addEventListener('click', () => {
   if(!confirm(L('学習記録を削除しますか？\n出題数・正答率・苦手なマス・復習リスト・実戦練習の成績・入門の進み具合が消えます。元に戻せません。', 'Delete your learning records?\nStats, weak spots, the review list, full-hand drill results and intro progress will be deleted. This cannot be undone.', '¿Borrar tu registro de aprendizaje?\nSe borrarán las estadísticas, los puntos débiles, la lista de repaso, los resultados de la práctica de partida y el progreso del inicio. No se puede deshacer.', '要刪除學習紀錄嗎？\n成績、弱點、複習清單、實戰練習成績與入門進度都會刪除，無法復原。', '학습 기록을 삭제할까요?\n통계·약점·복습 목록·실전 연습 성적·입문 진행 상황이 삭제됩니다. 되돌릴 수 없습니다.'))) return;
   if(storageOK){ try{
     const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'), t = st.tutorial || {};
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ rules: st.rules, showTotals: st.showTotals, practiceCounting: st.practiceCounting, practiceInsurance: st.practiceInsurance, tutorial: { done: [], dismissed: !!t.dismissed, resumeOff: !!t.resumeOff } }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ rules: st.rules, showTotals: st.showTotals, cardMotion: st.cardMotion, practiceCounting: st.practiceCounting, practiceInsurance: st.practiceInsurance, tutorial: { done: [], dismissed: !!t.dismissed, resumeOff: !!t.resumeOff } }));
   }catch(e){ localStorage.removeItem(STORAGE_KEY); } }
   location.reload();
 });
 // 設定を初期値に戻す: ハウスルール・文字の大きさ・手札の合計・カウンティング練習・入門の案内（学習記録と言語は残す）
 document.getElementById('resetSettingsBtn').addEventListener('click', () => {
-  if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カウンティング練習・インシュランス・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, counting practice, insurance and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la práctica de conteo, el seguro y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、算牌練習、保險與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 카운팅 연습·인슈어런스·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
+  if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カードの動き・カウンティング練習・インシュランス・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, card animations, counting practice, insurance and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la animación de cartas, la práctica de conteo, el seguro y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、卡牌動畫、算牌練習、保險與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 움직임·카드 카운팅 연습·인슈어런스·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
   Object.assign(rules, { soft17:'S17', das:'yes', surrender:'no', doubleRestriction:'any', decks:6 });
-  showTotals = true; practiceCounting = false; practiceInsurance = false;
+  showTotals = true; cardMotion = true; practiceCounting = false; practiceInsurance = false;
   tutState.dismissed = false; tutState.resumeOff = false;
   document.documentElement.style.setProperty('--ts', 1);
   try{ localStorage.setItem('bjTextScale', 1); }catch(e){}
   saveState();
-  refreshToggleUI(); totUpdateUI(); cntUpdateUI(); insUpdateUI(); tsUpdateUI(); updateSurrenderVisibility(); updateRulesChips();
+  refreshToggleUI(); totUpdateUI(); motUpdateUI(); cntUpdateUI(); insUpdateUI(); tsUpdateUI(); updateSurrenderVisibility(); updateRulesChips();
   if(currentView === 'chart') renderChart();
   if(currentView === 'practice' && P){ pRender(); pUpdateButtons(); }
   if(currentView === 'play' && currentItem && currentItem.question) playerTotalEl.textContent = '';
@@ -3430,7 +3445,7 @@ function pRender(){
   // 端末の「視差効果を減らす」でも止めない（カード1枚がその場で0.3秒裏返るだけの小さな動きで、表になったことを伝える役目があるため。バカラ版と同じ）
   const flip = showHole && !P.holeShown;
   if(showHole) P.holeShown = true;
-  if(flip){
+  if(flip && cardMotion){
     pDealerCardsEl.innerHTML = cardHTML(P.dealer[0]) + cardBackHTML();
     const back = pDealerCardsEl.children[1], tok = pToken;
     requestAnimationFrame(() => back.classList.add('turning'));
@@ -4520,6 +4535,20 @@ document.querySelectorAll('.tot-btn').forEach(b => b.addEventListener('click', (
   if(currentView === 'practice' && P) pRender();
 }));
 totUpdateUI();
+// カードの動き（オン・オフ）
+function motUpdateUI(){
+  document.documentElement.classList.toggle('no-motion', !cardMotion);
+  document.querySelectorAll('.mot-btn').forEach(b => b.classList.toggle('active', (b.dataset.mot === 'on') === cardMotion));
+  document.getElementById('motLabel').textContent = L('カードの動き', 'Card animations', 'Animación de cartas', '卡牌動畫', '카드 움직임');
+  document.getElementById('motNote').textContent = L('実戦練習で、配られたカードが右上から出てくる動きと、伏せたカードをめくる動きです。オフにすると、カードはすぐにその場に出ます。',
+    'In the Full-hand drill, dealt cards slide in from the top right and face-down cards flip over. Turn this off to show cards in place right away.',
+    'En la Práctica de partida, las cartas repartidas entran desde arriba a la derecha y las cartas boca abajo se dan la vuelta. Desactívala para que aparezcan en su sitio al instante.',
+    '在實戰練習中，發出的牌會從右上方滑入，背面朝上的牌會翻開。關閉後，牌會直接出現在位置上。',
+    '실전 연습에서 나눠 준 카드가 오른쪽 위에서 들어오고, 엎어 둔 카드가 뒤집히는 움직임입니다. 끄면 카드가 바로 제자리에 나타납니다.');
+  document.querySelectorAll('.mot-btn').forEach(b => { b.textContent = b.dataset.mot === 'on' ? L('オン', 'On', 'Sí', '開', '켜기') : L('オフ', 'Off', 'No', '關', '끄기'); });
+}
+document.querySelectorAll('.mot-btn').forEach(b => b.addEventListener('click', () => { cardMotion = b.dataset.mot === 'on'; motUpdateUI(); saveState(); }));
+motUpdateUI();
 updateTutMenu();
 
 // ヘッダーの下の帯: どこか（画面・戦略表・入門の本文など）が縦にスクロールしたら、その画面に印を付ける
