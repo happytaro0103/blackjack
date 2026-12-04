@@ -1475,9 +1475,11 @@ footer .footer-links a:not(:first-child) {
   .card.turning{ transform:scaleX(0); transition:transform .14s ease-in; }
   .card.turned{ animation:turnOpen .16s ease-out; }
   @keyframes turnOpen{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
-  /* 実戦練習で新しく配られたカード（ヒット・ダブルダウン・スプリット・ディーラーが引くカード）が、右上から薄く現れて0.4秒で定位置に止まる
+  /* 実戦練習で新しく配られたカード（ヒット・ダブルダウン・スプリット・ディーラーが引くカード。配り始めの4枚は下の dealt-fast）が、右上から薄く現れて0.4秒で定位置に止まる
      （ディーラーが引く間隔 0.45秒の中で、なるべくゆっくり。次のカードが来る前に止まる） */
   .card.dealt{ animation:dealIn .4s ease-out both; }
+  /* 配り始めの4枚は、あなた→ディーラー（表）→あなた→ディーラー（伏せ札）の順に 0.22秒おき、1枚 0.2秒で置く（バカラ版と同じ） */
+  .card.dealt.dealt-fast{ animation-duration:.2s; }
   /* 設定「カードの動き」をオフにしたとき: 配る・めくる動きを止めて、すぐその場に出す（勝負の進む速さは変えない） */
   .no-motion .card.dealt, .no-motion .card.turned{ animation:none; }
   @keyframes dealIn{ from{ transform:translate(28px,-18px); opacity:0; } to{ transform:none; opacity:1; } }
@@ -3482,6 +3484,20 @@ function pRender(){
   if(!flip) [...pDealerCardsEl.children].forEach((c, i) => { if(P.dealer[i]) mark(c, P.dealer[i]); });
   P.dealer.slice(0, 2).forEach(c => pSeen.cards.add(c));
   pHandsEl.querySelectorAll('.cards-row').forEach((row, i) => [...row.children].forEach((c, k) => mark(c, P.hands[i].cards[k])));
+  // 配り始めの4枚: 始めた時刻から数えて、まだ置き終わっていないカードだけを動かす（途中で描き直しても続きから動く）。
+  // ずらしは animation-delay なので、答えのボタンは最初から押せる
+  if(P.dealAnim){
+    const now = performance.now(), row = pHandsEl.querySelector('.cards-row');
+    const els = [row && row.children[0], pDealerCardsEl.children[0], row && row.children[1], flip ? null : pDealerCardsEl.children[1]];
+    const cards = [P.hands[0].cards[0], P.dealer[0], P.hands[0].cards[1], P.dealer[1]];
+    els.forEach((el, k) => {
+      const st = P.dealAnim + k * DEAL_GAP;
+      if(!el || cards[k] !== P.initCards[k] || now >= st + DEAL_DUR) return;
+      el.classList.add('dealt', 'dealt-fast');
+      el.style.animationDelay = (st - now) + 'ms';
+    });
+    if(now >= P.dealAnim + 3 * DEAL_GAP + DEAL_DUR) P.dealAnim = 0;
+  }
   pUpdateButtons();
   pLockBottom();
 }
@@ -3556,6 +3572,9 @@ function pNewRound(){
   pModalOverlay.classList.remove('show');
   P = { dealer:[drawCard(), drawCard()], hands:[{ cards:[drawCard(), drawCard()], fromSplit:false, doubled:false, done:false, result:null }],
         active:0, phase:'player', decisions:0, roundCorrect:0, mistakes:[], showMiss:null, note:'', shuffled:shuffled, countAnswered:false };
+  // 配り始めの動き: 始めた時刻と、最初の4枚（配る順）を覚えておく。設定「カードの動き」がオフなら動かさない
+  P.dealAnim = cardMotion ? performance.now() : 0;
+  P.initCards = [P.hands[0].cards[0], P.dealer[0], P.hands[0].cards[1], P.dealer[1]];
   pBusy = false;
   // インシュランスありの設定で、ディーラーの見せ札がAなら、伏せ札を確認する前にインシュランス（自分がブラックジャックならイーブンマネー）を聞く
   if(practiceInsurance && P.dealer[0].rank === 'A'){
@@ -3567,12 +3586,25 @@ function pNewRound(){
   }
   pAfterDeal();
 }
+const DEAL_GAP = 220, DEAL_DUR = 200;   // 配り始めの4枚を置く間隔と、1枚の動きの長さ（ミリ秒。バカラ版と同じ）
+// 配り始めの4枚が置き終わるまでの残り時間
+function pDealWait(){ return P && P.dealAnim ? Math.max(0, P.dealAnim + 3 * DEAL_GAP + DEAL_DUR - performance.now()) : 0; }
 // 配り終えたあと: ディーラーが伏せ札を確認し、ブラックジャックなら勝負を終える
 function pAfterDeal(){
   P.phase = 'player';
   const dealerBJ = isBlackjack(P.dealer);
   const playerBJ = isBlackjack(P.hands[0].cards);
   const peek = P.dealer[0].rank === 'A' || P.dealer[0].value === 10;
+  // 配った時点で勝負が決まるとき（ブラックジャック）は、4枚を置き終わってから結果を出す（飛んでいる途中に結果が出ると分かりにくいため）
+  const wait = ((dealerBJ && peek) || playerBJ) ? pDealWait() : 0;
+  if(wait){
+    pBusy = true; P.pendingDeal = true;
+    pStatusEl.textContent = '';
+    pRender();
+    const tok = pToken;
+    setTimeout(() => { if(tok !== pToken) return; pBusy = false; P.pendingDeal = false; P.dealAnim = 0; pAfterDeal(); }, wait);
+    return;
+  }
   const evenMoney = P.insTaken && P.insEven;
   if(P.insTaken && !P.insEven) P.insResult = dealerBJ ? 'won' : 'lost';
   if(evenMoney) P.insResult = 'even';
@@ -4079,6 +4111,7 @@ function pResume(){
   pToken++;
   pBusy = false;
   if(P.pendingIns){ P.pendingIns = false; pAfterDeal(); return; }
+  if(P.pendingDeal){ P.pendingDeal = false; P.dealAnim = 0; pAfterDeal(); return; }
   if(P.pending){ const a = P.pending; P.pending = null; pApply(a); return; }
   // ディーラーの番を待つ間（手が全部終わったあと）に戻ったときも、ディーラーの番から続ける
   if(P.phase === 'dealer' || (P.phase === 'player' && P.hands.every(h => h.done))){ pDealerPlay(); return; }
