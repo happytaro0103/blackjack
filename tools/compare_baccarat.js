@@ -41,7 +41,7 @@ const PARTS = [
   ['フッター', 'menu', 'footer', 'footer'],
   ['フッターのリンク', 'menu', 'footer a', 'footer a'],
   ['上段の戻るボタン', 'settings', '.view.active .back-btn', '.view.active .back-btn'],
-  ['上段の画面名', 'settings', '.view.active .mode-badge', '.view.active .mode-badge'],
+  ['上段の画面名', 'settings', '#crumbCur', '#crumbCur'],   // 画面名は右の札ではなく、上段の3つめ（BJ PR #127）
   ['設定の見出し', 'settings', '.view.active .settings-title', '.view.active .settings-title'],
   ['設定の枠', 'settings', '.view.active .settings-card', '.view.active .settings-card'],
   ['設定の項目名', 'settings', '.view.active .rule-label', '.view.active .rule-label'],
