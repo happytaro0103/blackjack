@@ -2,7 +2,10 @@
 *{ box-sizing:border-box; }
 /* iPhone で横向き→縦向きに戻したとき、Safari が文字を自動で拡大したままにしないように */
 html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-html,body{ margin:0; height:100%; overflow:hidden; }
+/* html には高さ・スクロールの指定をしない（トレーナーと同じ）。html を高さ100%・スクロールなしにすると、
+   Safari の下のバーの裏が画面の外になり、フッターの下に明るい緑の帯が出るため。画面の固定は body で行う */
+html,body{ margin:0; overscroll-behavior:none; }
+body{ overflow:hidden; }
 body{
   background:var(--bg); color:#fff; line-height:1.85;
   font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
