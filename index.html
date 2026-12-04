@@ -1822,7 +1822,7 @@ footer .footer-links a:not(:first-child) {
 
   <footer>
     <p class="footer-links">
-      <a href="https://happytaro0103.github.io/privacy-policy.html" data-i18n="fPrivacy" data-site-page="privacy-policy.html">プライバシーポリシー</a>
+      <a href="https://happytaro0103.github.io/terms.html" data-i18n="fPrivacy" data-site-page="terms.html">規約・プライバシー</a>
       <a href="https://happytaro0103.github.io/contact.html" data-i18n="fContact" data-site-page="contact.html">お問い合わせ</a>
     </p>
     <label class="lang-picker" title="Language">
@@ -1867,7 +1867,7 @@ function detectLang(){
 let LANG = detectLang();
 // L(日本語, English, Español, 繁體中文, 한국어)。簡体字中国語は繁體中文を変換して使う。訳が無いときは英語を使う
 // 簡体字中国語は、繁体字中国語の文章を対応表で変換して使う（tools/t2s.py と同じ対応表）
-const T2S_PAIRS = '丟丢並并來来個个們们側侧備备傳传僅仅價价優优儲储內内兩两刪删則则動动務务勝胜勢势勵励區区參参啟启單单嗎吗國国圍围圖图報报場场塗涂增增夠够夥伙娛娱學学實实寫写將将對对屆届帳帐帶带幾几廠厂廣广張张強强後后從从復复徵征惱恼態态憑凭憶忆應应戰战戲戏擁拥擇择據据擬拟擴扩換换損损撲扑掛挂敗败數数斷断於于時时書书會会極极樂乐標标樣样機机檔档檢检欄栏權权歐欧歡欢決决沒没況况準准濟济瀏浏為为無无營营狀状獲获現现產产畫画異异當当發发盡尽盤盘確确碼码種种稱称積积竅窍範范簡简籌筹紀纪約约純纯細细終终組组結结絕绝絡络給给統统經经網网緒绪線线編编練练縮缩績绩繫系繼继續续聯联聽听腦脑與与處处號号補补裝装裡里複复見见規规視视親亲覺觉覽览計计訊讯訓训記记訝讶訣诀訪访設设許许詢询話话該该詳详認认語语誤误說说調调請请論论謹谨證证識识議议護护讀读變变讓让負负責责買买費费資资賓宾賠赔賭赌贏赢車车軟软較较載载輪轮輸输這这連连進进遊游運运過过違违適适選选遺遗還还郵邮錄录錢钱錯错鍵键長长門门閉闭開开間间閱阅關关際际隨随險险隱隐雖虽離离難难電电響响頁页項项順顺領领題题類类顧顾顯显風风驚惊體体麼么點点鈕钮莊庄歷历殘残覆覆嚴严屬属醫医齊齐億亿氣气飛飞減减習习針针階阶佈布別别匯汇問问暫暂棄弃煩烦猶犹維维靜静餘余頭头總总傑杰卻却東东滲渗爾尔礎础虧亏蹤踪觀观遠远銷销額额馬马剛刚義义佔占試试課课邁迈鐘钟雙双觸触銜衔紹绍預预';
+const T2S_PAIRS = '丟丢並并來来個个們们側侧備备傳传僅仅價价優优儲储內内兩两刪删則则動动務务勝胜勢势勵励區区參参啟启單单嗎吗國国圍围圖图報报場场塗涂增增夠够夥伙娛娱學学實实寫写將将對对屆届帳帐帶带幾几廠厂廣广張张強强後后從从復复徵征惱恼態态憑凭憶忆應应戰战戲戏擁拥擇择據据擬拟擴扩換换損损撲扑掛挂敗败數数斷断於于時时書书會会極极樂乐標标樣样機机檔档檢检欄栏權权歐欧歡欢決决沒没況况準准濟济瀏浏為为無无營营狀状獲获現现產产畫画異异當当發发盡尽盤盘確确碼码種种稱称積积竅窍範范簡简籌筹紀纪約约純纯細细終终組组結结絕绝絡络給给統统經经網网緒绪線线編编練练縮缩績绩繫系繼继續续聯联聽听腦脑與与處处號号補补裝装裡里複复見见規规視视親亲覺觉覽览計计訊讯訓训記记訝讶訣诀訪访設设許许詢询話话該该詳详認认語语誤误說说調调請请論论謹谨證证識识議议護护讀读變变讓让負负責责買买費费資资賓宾賠赔賭赌贏赢車车軟软較较載载輪轮輸输這这連连進进遊游運运過过違违適适選选遺遗還还郵邮錄录錢钱錯错鍵键長长門门閉闭開开間间閱阅關关際际隨随險险隱隐雖虽離离難难電电響响頁页項项順顺領领題题類类顧顾顯显風风驚惊體体麼么點点鈕钮莊庄歷历殘残覆覆嚴严屬属醫医齊齐億亿氣气飛飞減减習习針针階阶佈布別别匯汇問问暫暂棄弃煩烦猶犹維维靜静餘余頭头總总傑杰卻却東东滲渗爾尔礎础虧亏蹤踪觀观遠远銷销額额馬马剛刚義义佔占試试課课邁迈鐘钟雙双觸触銜衔紹绍預预條条';
 const T2S = {}; for(let i = 0; i < T2S_PAIRS.length; i += 2) T2S[T2S_PAIRS[i]] = T2S_PAIRS[i + 1];
 const T2S_PHRASES = [["隐私权政策", "隐私政策"], ["档案", "文件"], ["资料", "数据"], ["软体", "软件"], ["照著", "照着"], ["看著", "看着"], ["支援", "支持"], ["设定", "设置"], ["连结", "链接"], ["储存", "保存"], ["汇出", "导出"], ["汇入", "导入"], ["讯息", "信息"], ["资讯", "信息"], ["使用者", "用户"], ["藉此", "借此"]];
 function toHans(t){
@@ -1919,7 +1919,7 @@ I18N.en = {
   next: 'Next question',
   close: 'Close',
   reviewNone: 'No questions to review.<br>Questions you miss are added here automatically.',
-  fGuide: 'Strategy guide', fPrivacy: 'Privacy policy', fContact: 'Contact'
+  fGuide: 'Strategy guide', fPrivacy: 'Terms & Privacy', fContact: 'Contact'
 };
 I18N.es = {
   h1: 'Blackjack', siteParent: 'Game Learning Trainer',
@@ -1955,7 +1955,7 @@ I18N.es = {
   next: 'Siguiente pregunta',
   close: 'Cerrar',
   reviewNone: 'No hay preguntas para repasar.<br>Las preguntas que falles se añaden aquí automáticamente.',
-  fGuide: 'Guía de estrategia', fPrivacy: 'Política de privacidad', fContact: 'Contacto'
+  fGuide: 'Guía de estrategia', fPrivacy: 'Términos y privacidad', fContact: 'Contacto'
 };
 I18N['zh-Hant'] = {
   h1: '21點', siteParent: 'Game Learning Trainer',
@@ -1991,7 +1991,7 @@ I18N['zh-Hant'] = {
   next: '下一題',
   close: '關閉',
   reviewNone: '沒有需要複習的題目。<br>答錯的題目會自動加入這裡。',
-  fGuide: '策略指南', fPrivacy: '隱私權政策', fContact: '聯絡我們'
+  fGuide: '策略指南', fPrivacy: '條款與隱私', fContact: '聯絡我們'
 };
 I18N.ko = {
   h1: '블랙잭', siteParent: 'Game Learning Trainer',
@@ -2027,7 +2027,7 @@ I18N.ko = {
   next: '다음 문제',
   close: '닫기',
   reviewNone: '복습할 문제가 없습니다.<br>틀린 문제는 여기에 자동으로 추가됩니다.',
-  fGuide: '공략 가이드', fPrivacy: '개인정보 처리방침', fContact: '문의'
+  fGuide: '공략 가이드', fPrivacy: '약관·개인정보', fContact: '문의'
 };
 I18N['zh-Hans'] = {}; Object.keys(I18N['zh-Hant']).forEach(k => { I18N['zh-Hans'][k] = toHans(I18N['zh-Hant'][k]); });
 const META_JA = { title: document.title, desc: (document.querySelector('meta[name="description"]')||{}).content };
