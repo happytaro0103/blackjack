@@ -1236,11 +1236,12 @@ footer .footer-links a:not(:first-child) {
   }
   /* はじめて開いた人への案内: メニューの下側に重ねる小さめのカード（画面全体は暗くしない） */
   /* ポップアップの外のタップは、画面全体に敷いた受け皿が受け止めて閉じるだけ（下のボタンは反応しない） */
-  .tut-pop{ position:fixed; top:0; left:0; right:0; bottom:0; z-index:60; display:none; align-items:flex-end; justify-content:center; padding:0 12px calc(env(safe-area-inset-bottom) + 12px); background:transparent; -webkit-tap-highlight-color:transparent; }
+  /* 下端はフッターのすぐ上（--foot-h は表示するときに JS で測る）。案内が出ていても「規約・プライバシー」などが見えて押せるように */
+  .tut-pop{ position:fixed; top:0; left:0; right:0; bottom:var(--foot-h,0px); z-index:60; display:none; align-items:flex-end; justify-content:center; padding:0 12px calc(env(safe-area-inset-bottom) + 12px); background:transparent; -webkit-tap-highlight-color:transparent; }
   /* 自分で開いた復習のポップアップは、背景を少し暗くする（自動で出る入門の案内は暗くしない） */
   #revPop.show{ background:rgba(0,0,0,0.45); }
   .tut-pop.show{ display:flex; }
-  .tut-pop-box{ pointer-events:auto; width:100%; max-width:440px; background:#0f4535; border:1px solid rgba(143,214,180,0.55); border-radius:20px; padding:14px 16px; box-shadow:0 0 20px rgba(0,0,0,0.35); animation:sheet-up .22s ease-out; }
+  .tut-pop-box{ pointer-events:auto; width:100%; max-width:440px; max-height:100%; overflow-y:auto; box-sizing:border-box; background:#0f4535; border:1px solid rgba(143,214,180,0.55); border-radius:20px; padding:14px 16px; box-shadow:0 0 20px rgba(0,0,0,0.35); animation:sheet-up .22s ease-out; }
   /* 影はカードの周りに均等に付ける（下にずらすと、フッターのあたりに暗い帯ができるため） */
   .tut-pop-badge{ display:inline-block; font-size:calc(0.7rem * var(--ts-ui)); font-weight:700; background:var(--link); color:#0a3d2e; border-radius:999px; padding:2px 9px; }
   .tut-pop-title{ font-weight:700; font-size:calc(1.05rem * var(--ts-ui)); margin:8px 0 4px; }
@@ -3101,7 +3102,7 @@ document.getElementById('revPopPlay').addEventListener('click', () => { revPop.c
 document.getElementById('btnGoReview').addEventListener('click', () => {
   if(todayCount() === 0){
     document.getElementById('tutPop').classList.remove('show');
-    revPopRender(); revPop.classList.add('show');
+    revPopRender(); setFootH(); revPop.classList.add('show');
     return;
   }
   isReviewMode = true;
@@ -4392,6 +4393,13 @@ function tutDoneCount(){ return tutState.done.length; }
 
 // 入門の案内のポップアップ: はじめての人には「入門を始める」、途中の人には「続きから」
 const tutPop = document.getElementById('tutPop');
+// 案内（入門・復習）を出す前に、画面の下に見えているフッターの高さを測る（案内はその上に出し、フッターを隠さない）
+function setFootH(){
+  const f = document.querySelector('body > footer');
+  const h = f ? Math.max(0, Math.round(window.innerHeight - f.getBoundingClientRect().top)) : 0;
+  document.documentElement.style.setProperty('--foot-h', h + 'px');
+}
+window.addEventListener('resize', () => { if(document.querySelector('.tut-pop.show')) setFootH(); });
 let tutPopMode = null;   // 'first' / 'resume'
 function tutNextLesson(){ for(let i = 0; i < TUT_COUNT; i++) if(!tutState.done.includes(i)) return i; return -1; }
 function updateTutMenu(){
@@ -4426,7 +4434,7 @@ setTimeout(() => {
   if(tutState.started && tutNextLesson() >= 0 && !tutState.resumeOff) tutPopMode = 'resume';
   else if(!tutState.started && !tutState.resumeOff && tutDoneCount() === 0) tutPopMode = 'first';
   else return;
-  updateTutMenu(); tutPop.classList.add('show');
+  updateTutMenu(); setFootH(); tutPop.classList.add('show');
 }, 400);
 
 function tutOpen(){ tutPos = null; showView('tut'); tutRender(); }
