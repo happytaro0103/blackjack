@@ -3532,7 +3532,7 @@ function pUpdateStats(){
 function pNewRound(){
   pToken++;
   cntOverlay.classList.remove('show');
-  const shuffled = shoeNeedsShuffle();
+  const shuffled = SHOE.cards.length > 0 && shoeNeedsShuffle();   // 開いた直後（空の山札）は「混ぜ直しました」を出さない
   if(shuffled) shoeNew();
   SHOE.round = [];
   pModalOverlay.classList.remove('show');
