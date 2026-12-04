@@ -2205,13 +2205,13 @@ function saveState(){
 function exportProgress(){
   try{
     // app：どのアプリのファイルかの印（バカラ版のファイルを取り違えて読み込まないため）
-    const data = JSON.stringify(Object.assign({ app:'blackjack-trainer', v:1 }, buildStateObject()), null, 2);
+    const data = JSON.stringify(Object.assign({ app:'blackjack', v:1 }, buildStateObject()), null, 2);
     const blob = new Blob([data], {type:'application/json'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     const ts = new Date().toISOString().slice(0,10);
     a.href = url;
-    a.download = 'bj-trainer-progress-'+ts+'.json';
+    a.download = 'blackjack-progress-'+ts+'.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -2227,8 +2227,8 @@ function importProgress(file){
     try{
       let data = null;
       try{ data = JSON.parse(e.target.result); }catch(err){}
-      // 別のアプリ（バカラ版など）のファイルや、学習記録でないファイルは断る。印のない古いファイルは、中身で見分けて読み込む
-      const ok = data && typeof data === 'object' && (data.app === 'blackjack-trainer' || (data.app === undefined && (typeof data.statTotal === 'number' || (data.rules && typeof data.rules === 'object'))));
+      // 別のアプリ（バカラ版など）のファイルや、学習記録でないファイルは断る。印は今は 'blackjack'。名前を変える前の 'blackjack-trainer' と、印のない古いファイル（中身で見分ける）も読み込む
+      const ok = data && typeof data === 'object' && (data.app === 'blackjack' || data.app === 'blackjack-trainer' || (data.app === undefined && (typeof data.statTotal === 'number' || (data.rules && typeof data.rules === 'object'))));
       if(!ok){
         alert(L('このファイルは読み込めませんでした。このアプリでエクスポートしたファイルを選んでください。', 'This file could not be imported. Please choose a file exported from this app.', 'No se pudo importar este archivo. Elige un archivo exportado desde esta aplicación.', '無法匯入這個檔案。請選擇從本應用程式匯出的檔案。', '이 파일은 가져올 수 없습니다. 이 앱에서 내보낸 파일을 선택하세요.'));
         return;
