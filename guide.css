@@ -242,3 +242,12 @@ main h1, main h2, main h3, dl.glossary dt, details.series .series-title{ color:#
 header.site .tut-prog{ display:flex; gap:5px; }
 header.site .tut-prog i{ width:18px; height:5px; border-radius:3px; background:rgba(255,255,255,0.18); }
 header.site .tut-prog i.d{ background:var(--link); }
+
+/* ヘッダーのサイト名: 左ぞろえで「ゲーム学習トレーナー / ブラックジャック / 今の画面」を1行に並べる（トレーナーと同じ）。
+   幅が足りないときは、先頭の「ゲーム学習トレーナー」だけを「…」で縮める。今の画面の名前は上の行の右には出さない */
+header.site .site-title{ align-self:stretch; display:flex; white-space:nowrap; min-width:0; text-align:left; }
+header.site .site-title > *{ flex-shrink:0; }
+header.site .site-title > .site-parent{ flex-shrink:1; min-width:3em; overflow:hidden; text-overflow:ellipsis; }
+header.site .site-title .sep{ white-space:pre; }
+header.site .site-title .crumb-app{ color:var(--link); font-weight:400; text-decoration:none; }
+header.site .play-header > .mode-badge{ display:none; }

@@ -12,7 +12,7 @@ import es_content, zh_content, ko_content, chart_page, extra_content
 from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack-trainer/"
-CSS_VER = "43"
+CSS_VER = "44"
 # アイコンの画像の版（ロゴを差し替えたら上げる。同じ名前の画像を Safari が覚えたまま使うのを防ぐ）
 ICON_VER = "2"
 # トレーナーの歯車アイコン（index.html の .gear-ico と同じ形）
@@ -292,7 +292,7 @@ def page(lang, fn):
 </head>
 <body>
 <header class="site">
-  <div class="site-title"><a class="site-parent" href="{SITE}{LANG[lang]["dir"]}">{PARENT[lang]}</a> / {APP[lang]}</div>
+  <div class="site-title"><a class="site-parent" href="{SITE}{LANG[lang]["dir"]}">{PARENT[lang]}</a><span class="sep"> / </span><a class="crumb-app" href="{trainer_rel(lang)}">{APP[lang]}</a><span class="sep"> / </span><span class="crumb-cur">{badge}</span></div>
   <div class="play-header"><a class="back-btn" href="{back_href}">{back_label}</a>{prog}<span class="mode-badge">{badge}</span></div>
 </header>
 <div class="page-content">
