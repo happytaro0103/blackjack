@@ -1,5 +1,5 @@
 {
-  "name": "ブラックジャック基本戦略トレーナー",
+  "name": "ブラックジャック",
   "short_name": "Blackjack",
   "start_url": "./index.html",
   "display": "standalone",
