@@ -1470,7 +1470,7 @@ footer .footer-links a:not(:first-child) {
 </head>
 <body>
 
-<h1><a class="site-parent" href="https://happytaro0103.github.io/" data-i18n="siteParent">ゲーム学習トレーナー</a> / <span data-i18n="h1">ブラックジャック</span></h1>
+<h1><a class="site-parent" href="https://happytaro0103.github.io/" data-site-page="" data-i18n="siteParent">ゲーム学習トレーナー</a> / <span data-i18n="h1">ブラックジャック</span></h1>
 
 <div class="storage-warning" id="storageWarning" data-i18n="storageWarning">この端末ではデータ保存が無効になっています（プライベートブラウズ中など）。進捗は記録されません。</div>
 
@@ -2063,7 +2063,8 @@ function applyStaticI18n(){
   document.querySelectorAll('[data-page]').forEach(el => {
     el.setAttribute('href', LANG_DIR[LANG] + el.dataset.page);
   });
-  // プライバシーポリシー・お問い合わせは、親ページ（ゲーム学習トレーナー）の全アプリ共通のページ
+  // プライバシーポリシー・お問い合わせは、親ページ（ゲーム学習トレーナー）の全アプリ共通のページ。
+  // 一番上のサイト名のリンク（data-site-page=""）は、今の言語の親ページ（英語なら …/en/）へ
   document.querySelectorAll('[data-site-page]').forEach(el => {
     el.setAttribute('href', 'https://happytaro0103.github.io/' + LANG_DIR[LANG].replace('./', '') + el.dataset.sitePage);
   });
