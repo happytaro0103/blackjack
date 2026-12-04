@@ -199,6 +199,8 @@
   .rules-chip{ flex:0 1 auto; min-width:0; margin:0 6px; display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.3); background:rgba(0,0,0,0.25); color:#fff; font-size:calc(clamp(0.62rem,1.7vw,0.74rem) * var(--ts-head)); font-weight:bold; cursor:pointer; font-family:inherit; }
   .rules-chip .gear{ font-size:1.15em; line-height:1; }
   .play-header .mode-badge{ white-space:nowrap; }
+  /* 右端の「⚙ 設定」は右の余白をなくし、右端からの間を左の「メニュー」と同じ 10px にする（バカラ版と同じ） */
+  .play-header > .rules-chip{ margin-right:0; }
   .rules-chip .rules-chip-text{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .rules-modal-box{ max-height:90%; overflow-y:auto; }
   #rulesSheetBody #rulesBlock{ display:flex; flex-direction:column; gap:10px; margin:6px 0 12px; text-align:left; }
