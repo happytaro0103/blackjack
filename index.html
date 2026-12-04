@@ -2310,7 +2310,7 @@ function setLang(lang){
   // 開いている結果の小窓・実戦練習の表示も、今の言語で作り直す
   if(modalOverlay.classList.contains('show') && lastResultRender) lastResultRender();
   if(currentView === 'practice' && P){ pRender(); pRenderStatus(); pUpdateStats(); }
-  if(pModalOverlay.classList.contains('show') && pModalShown){ if(pModalShown.all) pShowAllMisses(); else pShowMiss(pModalShown.one); }
+  if(pModalOverlay.classList.contains('show') && pModalShown){ if(pModalShown.all) pShowAllMisses(); }
   if(rulesModalOverlay.classList.contains('show')){ updateRulesChips(); sheetTexts(); }
   if(cntOverlay.classList.contains('show')) cntRender();
   tsUpdateUI();
@@ -3449,7 +3449,7 @@ function pLockBottom(){
   const gap = parseFloat(getComputedStyle(st.parentElement).rowGap) || 0;
   if(P.phase === 'player' && !pBottomBase.h){
     const saved = st.innerHTML;
-    st.innerHTML = '<span class="p-miss-banner">✕ ' + actionLabel('double') + '<button type="button" class="p-why" tabindex="-1">' + L('理由', 'Why', 'Por qué', '理由', '이유') + '</button></span>';
+    st.innerHTML = '<span class="p-miss-banner">✕ ' + L('正解は ', 'Right play: ', 'Lo correcto: ', '正確是', '정답: ') + actionLabel('double') + '</span>';
     const probe = st.scrollHeight;
     st.innerHTML = saved;
     pBottomBase.h = Math.max(probe, st.scrollHeight) + gap + ch.getBoundingClientRect().height;
@@ -3738,20 +3738,8 @@ function pDecisionLine(m){
 }
 function pMissBanner(i){
   const m = P.mistakes[i];
-  return '<span class="p-miss-banner">✕ ' + L('正解は ' + mLabel(m, m.correct), 'Right play: ' + mLabel(m, m.correct), 'Lo correcto: ' + mLabel(m, m.correct), '正確是' + mLabel(m, m.correct), '정답: ' + mLabel(m, m.correct))
-    + '<button type="button" class="p-why" data-miss="' + i + '">' + L('理由', 'Why', 'Por qué', '理由', '이유') + '</button></span>';
-}
-function pShowMiss(i){
-  const m = P && P.mistakes[i];
-  if(!m) return;
-  const r = document.getElementById('pModalResult');
-  r.className = 'modal-result ' + (m.ok ? 'correct' : 'wrong');
-  r.textContent = pDecisionTitle(m);
-  document.getElementById('pModalHand').textContent = pMissHand(m);
-  document.getElementById('pModalExplain').innerHTML = pMissExplain(m, false);
-  document.getElementById('pModalGuide').innerHTML = m.ins ? '' : guideReadLink(pCorrectCore({ cards: m.hc, fromSplit: m.fromSplit }, dealerCode(m.dealerCard), m.can).kind);
-  pModalShown = { one: i };
-  pModalOverlay.classList.add('show');
+  // 勝負の途中は正解だけを出す（理由は勝負のあとに「振り返る」でまとめて見る。途中の［理由］ボタンは、手が終わるとすぐ消えて押せないことがあったため置かない）
+  return '<span class="p-miss-banner">✕ ' + L('正解は ' + mLabel(m, m.correct), 'Right play: ' + mLabel(m, m.correct), 'Lo correcto: ' + mLabel(m, m.correct), '正確是' + mLabel(m, m.correct), '정답: ' + mLabel(m, m.correct)) + '</span>';
 }
 
 // drew: 今の操作でカードを引いた（ヒット・ダブルダウン・スプリット）
@@ -3960,7 +3948,7 @@ document.getElementById('pContinueBtn').addEventListener('click', () => { pModal
 pModalOverlay.addEventListener('click', (e) => { if(e.target === pModalOverlay){ pModalOverlay.classList.remove('show'); pModalShown = null; } });
 pStatusEl.addEventListener('click', (e) => {
   const b = e.target.closest('.p-why');
-  if(b) (b.dataset.miss === 'all' ? pShowAllMisses() : pShowMiss(Number(b.dataset.miss)));
+  if(b) pShowAllMisses();
 });
 document.getElementById('btnGoPractice').addEventListener('click', () => {
   showView('practice');
