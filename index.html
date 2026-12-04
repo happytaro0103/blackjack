@@ -1191,7 +1191,6 @@ footer .footer-links a:not(:first-child) {
   .tut-fb.ok b{ color:var(--correct); }
   .tut-fb.ng b{ color:#f08a86; }
   .tut-fb p{ margin:6px 0 0; line-height:1.7; font-size:calc(0.9rem * var(--ts)); }
-  .tut-sub{ font-family:inherit; font-size:calc(0.85rem * var(--ts-ui)); padding:8px; border:none; background:transparent; color:var(--muted); cursor:pointer; }
   /* 手札の合計（設定でオンにしたとき） */
   #playerTotal:not(:empty){ display:block; width:fit-content; margin:6px auto 0; padding:2px 12px; border-radius:999px; background:rgba(0,0,0,0.28); color:#fff; }
   .p-sum{ font-weight:600; opacity:0.92; }
@@ -1326,7 +1325,6 @@ footer .footer-links a:not(:first-child) {
      「›」＝先へ進む／「‹」＝戻る／下線＝文章の途中のリンク／画面の一番下の案内は灰色・矢印なし（例外） */
   #menuView > .info-link{ color:var(--link); font-weight:600; }
   .chart-guide-link{ color:var(--link); opacity:1; }
-  .tut-back{ color:var(--link); font-weight:600; }
   .tut-pop-never{ text-decoration:none; }
   .menu-reset{ text-decoration:none; color:var(--muted); opacity:1; }
   /* 横画面のメニューでも「使い方 ›」「入門 ›」は縦画面と同じ文字のリンク（枠付きの丸いボタンにしない） */
@@ -1336,7 +1334,7 @@ footer .footer-links a:not(:first-child) {
   }
   /* ===== 押せる文字は緑・普通の太さ（太字にしない）。先へ進むものは後ろに ›、戻るものは前に ‹ ===== */
   #menuView > .info-link{ font-weight:400 !important; font-size:calc(0.82rem * var(--ts-menu)); }
-  .chart-guide-link, .guide-read, .tut-back, .tut-guide{ font-weight:400 !important; }
+  .chart-guide-link, .guide-read, .tut-guide{ font-weight:400 !important; }
   .tut-pop-never, .menu-reset{ color:var(--link) !important; }
   /* 入門のレッスン一覧: 1つの枠＋区切り線の行（攻略ガイドの目次と同じ行の形）。終えたレッスンは ✓ */
   .tut-list{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:0 14px; }
@@ -1395,7 +1393,7 @@ footer .footer-links a:not(:first-child) {
   .tut-lead{ color:#fff; }
   .menu-btn-sub{ color:var(--muted) !important; opacity:1 !important; }
   /* D: 文字のリンクは同じ大きさ、入門の見出しは記事の見出しと同じ大きさ */
-  #menuView > .info-link, .guide-read, .chart-guide-link, .tut-guide, .tut-back{ font-size:calc(0.85rem * var(--ts)) !important; }
+  #menuView > .info-link, .guide-read, .chart-guide-link, .tut-guide{ font-size:calc(0.85rem * var(--ts)) !important; }
   .tut-h{ font-size:1rem !important; }
   /* 設定の行: 項目名とスイッチが1行に入らず2行になっても、スイッチは右端にそろえる */
   .rule-row > .toggle-group, .rule-row > .ts-control, .rule-row > .deck-select{ margin-left:auto; }
@@ -4484,8 +4482,7 @@ function tutRender(){
         + L(ls.quiz.length + '問中 ' + tutPos.correct + '問 正解しました。', 'You got ' + tutPos.correct + ' of ' + ls.quiz.length + ' right.', 'Acertaste ' + tutPos.correct + ' de ' + ls.quiz.length + '.', ls.quiz.length + '題中答對' + tutPos.correct + '題。', ls.quiz.length + '문제 중 ' + tutPos.correct + '문제 정답입니다.') + '</p></div>'
         + (lastLesson ? '<p class="tut-lead">' + L('入門はこれで終わりです。次は「判断練習」で、いろいろな場面の基本戦略を練習しましょう。手札の合計が見えた方が安心なら、設定の「手札の合計を表示」をオンにできます。', 'That is the end of the basics. Next, practice basic strategy in many situations with the Decision drill. If seeing your hand total helps, turn on "Show hand totals" in Settings.', 'Aquí termina lo básico. Ahora practica la estrategia básica en muchas situaciones con la Práctica de jugadas. Si ver el total de tu mano te ayuda, activa «Mostrar el total de la mano» en Ajustes.', '入門到這裡結束。接下來用「判斷練習」練習各種情況的基本策略。如果想看到手牌點數，可以在設定開啟「顯示手牌點數」。', '입문은 여기까지입니다. 다음은 「판단 연습」으로 여러 상황의 기본 전략을 연습해 봅시다. 손패 합계가 보이는 편이 편하다면 설정에서 「손패 합계 표시」를 켤 수 있습니다.') + '</p>' : '')
         + '<a class="tut-guide" href="' + LANG_DIR[LANG] + g.page + '">' + L('もっと詳しく：', 'Learn more: ', 'Más información: ', '深入了解：', '더 알아보기: ') + g.name() + L('（攻略ガイド）', ' (Strategy Guide)', ' (Guía de estrategia)', '（策略指南）', ' (공략 가이드)') + '</a>'
-        + (lastLesson ? hubLink : '')
-        + '<button type="button" class="tut-sub tut-back" data-go="list">‹ ' + L('レッスン一覧', 'Lessons', 'Lecciones', '課程列表', '레슨 목록') + '</button>';
+        + (lastLesson ? hubLink : '');
       foot = lastLesson ? btn('play', playLabel) : btn('nextLesson', L('次のレッスンへ', 'Next lesson', 'Siguiente lección', '下一課', '다음 레슨'));
     } else {
       const q = ls.quiz[tutPos.qi];
