@@ -4,7 +4,7 @@
 「さらに学ぶ」の記事（カウンティング入門・用語集・よくある間違い）は extra_content.py に6言語分まとめてある。
 簡体字中国語（zh-Hans）は、繁体字中国語の文章を t2s.py で変換して作る。
 """
-import sys, os, json, html, datetime
+import sys, os, json, html, datetime, re
 NS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(NS)
 sys.path.insert(0, NS)
@@ -12,7 +12,7 @@ import es_content, zh_content, ko_content, chart_page, extra_content
 from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack/"
-CSS_VER = "47"
+CSS_VER = "48"
 # アイコンの画像の版（ロゴを差し替えたら上げる。同じ名前の画像を Safari が覚えたまま使うのを防ぐ）
 ICON_VER = "5"
 # トレーナーの歯車アイコン（index.html の .gear-ico と同じ形）
@@ -23,8 +23,9 @@ HOWTO = "how-to-use.html"   # トレーナーの使い方（メニューの「�
 TODAY = datetime.date.today().isoformat()   # サイトマップ・構造化データの更新日は生成した日
 CHART = "strategy-chart.html"   # 基本戦略表（ハード・ソフト・ペアの表を1ページに）
 # 6記事の続きとして読む「さらに学ぶ」の記事（攻略ガイドの目次ページの下側に並べる）。公開日は記事ごとに持つ
-EXTRA = ["card-counting.html", "glossary.html", "myths.html"]
+EXTRA = ["card-counting.html", "glossary.html", "myths.html", "betting-systems.html"]
 PUBLISHED = {f: "2026-12-01" for f in EXTRA}
+PUBLISHED["betting-systems.html"] = "2026-12-05"
 # 攻略ガイドの記事の左上のボタンの文字（目次へ戻る）
 # ヘッダーの「ゲーム学習トレーナー / ブラックジャック」（親ページの名前と、このアプリの短い名前）
 PARENT = {l: ("ゲーム学習トレーナー" if l == "ja" else "Game Learning Trainer") for l in ("ja", "en", "es", "zh-Hant", "zh-Hans", "ko")}
@@ -66,6 +67,39 @@ content["ko"] = {k: list(v) for k, v in ko_content.C.items()}
 for _l, _pages in extra_content.E.items():
     for _f, _v in _pages.items():
         content[_l][_f] = list(_v)
+
+# ---- 記事「賭ける額の決め方を比べる」の数字・グラフ・表（tools/betting_sim.json から差し込む。計算は betting_sim.py） ----
+import betting_sim  # noqa: E402
+SIM = json.load(open(os.path.join(NS, "betting_sim.json"), encoding="utf-8"))
+
+
+def fill_sim(text, lang):
+    """{{sim.chart.x}}（持ち点の線）、{{sim.table}}（6つのまとめ）、{{sim.table2}}（打ち方の比べ）、
+    {{sim.loss.x}}（減り）、{{sim.edge.basic|dealer}}（ハウスエッジ）、{{sim.lossmin}}・{{sim.lossmax}}（6つの減りの幅）を差し込む"""
+    if "{{sim." not in text:
+        return text
+    T = extra_content.SIM[lang]
+    six = ["flat", "martingale", "parlay", "dalembert", "cocomo", "1326"]
+    top = int(max(100, -(-max(max(max(p) for p in SIM[k]["paths"]) for k in six + ["flat_dealer"]) // 100) * 100))
+    text = re.sub(r"\{\{sim\.chart\.([a-z0-9_]+)\}\}", lambda m: betting_sim.chart_svg(SIM[m.group(1)]["paths"], top, T["names"][m.group(1)]), text)
+    sg = lambda v: ("+" if v > 0 else "−" if v < 0 else "±") + f"{abs(v):.1f}"
+    pc = lambda v: f"{v * 100:.1f}"
+    head = "".join(f"<th>{h}</th>" for h in T["head"])
+    table = lambda keys: (f'<div class="table-wrap"><table class="sim-table"><tr>{head}</tr>' + "".join(
+        f'<tr><td>{T["names"][k]}</td><td>{sg(SIM[k]["avg"])}</td><td>{SIM[k]["up"]:.0%}</td><td>{SIM[k]["broke"]:.0%}</td><td>{SIM[k]["wager"]:.0f}</td><td>{SIM[k]["loss_rate"]:.1%}</td></tr>'
+        for k in keys) + "</table></div>")
+    text = text.replace("{{sim.table}}", table(six)).replace("{{sim.table2}}", table(["flat", "flat_dealer"]))
+    loss = [SIM[k]["loss_rate"] for k in six]
+    text = text.replace("{{sim.lossmin}}", pc(min(loss))).replace("{{sim.lossmax}}", pc(max(loss)))
+    text = re.sub(r"\{\{sim\.loss\.([a-z0-9_]+)\}\}", lambda m: pc(SIM[m.group(1)]["loss_rate"]), text)
+    text = re.sub(r"\{\{sim\.edge\.([a-z]+)\}\}", lambda m: f'{SIM["_edge"][m.group(1)] * 100:.{1 if m.group(1) == "dealer" else 2}f}', text)
+    assert "{{sim." not in text, text[text.index("{{sim."):][:40]
+    return text
+
+
+for _l in content:
+    if "betting-systems.html" in content[_l]:
+        content[_l]["betting-systems.html"][2] = fill_sim(content[_l]["betting-systems.html"][2], _l)
 # ---- 攻略ガイドの目次ページ（本文はここで組み立てる） ----
 HUB_TEXT = {
   "ja": dict(title="攻略ガイド",
