@@ -12,7 +12,7 @@ import es_content, zh_content, ko_content, chart_page, extra_content
 from t2s import to_hans
 
 BASE = "https://happytaro0103.github.io/blackjack/"
-CSS_VER = "46"
+CSS_VER = "47"
 # アイコンの画像の版（ロゴを差し替えたら上げる。同じ名前の画像を Safari が覚えたまま使うのを防ぐ）
 ICON_VER = "5"
 # トレーナーの歯車アイコン（index.html の .gear-ico と同じ形）
