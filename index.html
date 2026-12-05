@@ -1283,7 +1283,11 @@ footer .footer-links a:not(:first-child) {
   /* 下端はフッターのすぐ上（--foot-h は表示するときに JS で測る）。案内が出ていても「規約・プライバシー」などが見えて押せるように */
   .tut-pop{ position:fixed; top:0; left:0; right:0; bottom:var(--foot-h,0px); z-index:60; display:none; align-items:flex-end; justify-content:center; padding:0 12px calc(env(safe-area-inset-bottom) + 12px); background:transparent; -webkit-tap-highlight-color:transparent; }
   /* 自分で開いた復習のポップアップは、背景を少し暗くする（自動で出る入門の案内は暗くしない） */
-  #revPop.show{ background:rgba(0,0,0,0.45); }
+  #revPop.show, #betPop.show{ background:rgba(0,0,0,0.45); }
+  #betPopText{ white-space:pre-line; }
+  /* 賭ける前の案内と収支の行は縮めない（横画面で、チップの下に隠れないように） */
+  .p-status.bet-st{ flex-shrink:0; }
+  @media (orientation:landscape) and (max-height:520px){ .p-status.bet-st .bk-total{ display:none; } }   /* 横画面は右の列が狭いので、賭けた合計は省いて1行にする（今回の結果の小窓には出る） */
   .tut-pop.show{ display:flex; }
   .tut-pop-box{ pointer-events:auto; width:100%; max-width:440px; max-height:100%; overflow-y:auto; box-sizing:border-box; background:#0f4535; border:1px solid rgba(143,214,180,0.55); border-radius:20px; padding:14px 16px; box-shadow:0 0 20px rgba(0,0,0,0.35); animation:sheet-up .22s ease-out; }
   /* 影はカードの周りに均等に付ける（下にずらすと、フッターのあたりに暗い帯ができるため） */
@@ -1874,6 +1878,14 @@ footer .footer-links a:not(:first-child) {
 </div>
 
 <!-- 今日の復習がないときに［復習］を押したら、画面を移動せずに出す案内 -->
+<!-- 賭けで持ち点がなくなって［やめる］を押したら出す小窓（今回の結果）。復習の小窓と同じ形（バカラ版と同じ） -->
+<div class="tut-pop" id="betPop" role="dialog" aria-modal="false" aria-labelledby="betPopTitle">
+  <div class="tut-pop-box">
+    <div class="tut-pop-title" id="betPopTitle"></div>
+    <p class="tut-pop-text" id="betPopText"></p>
+    <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="betPopRefill"></button><button type="button" class="next-btn tut-pop-start" id="betPopMenu"></button></div>
+  </div>
+</div>
 <div class="tut-pop" id="revPop" role="dialog" aria-modal="false" aria-labelledby="revPopTitle">
   <div class="tut-pop-box">
     <div class="tut-pop-title" id="revPopTitle"></div>
@@ -2318,8 +2330,7 @@ function importProgress(file){
       if(typeof data.practiceCounting === 'boolean'){ practiceCounting = data.practiceCounting; cntUpdateUI(); }
       if(typeof data.practiceInsurance === 'boolean'){ practiceInsurance = data.practiceInsurance; insUpdateUI(); }
       if(typeof data.practiceBet === 'boolean'){ practiceBet = data.practiceBet; betUpdateUI(); }
-      if(data.bank && typeof data.bank === 'object'){ const bk = data.bank, rn = bk.run || {}, ok = v => typeof v === 'number' && isFinite(v);
-        bank = { pts: ok(bk.pts) && bk.pts >= 0 ? bk.pts : BANK_START, wager: ok(bk.wager) && bk.wager >= 0 ? bk.wager : 0, net: ok(bk.net) ? bk.net : 0, run: { rounds: ok(rn.rounds) ? rn.rounds : 0, wager: ok(rn.wager) ? rn.wager : 0 } }; }
+      if(data.bank && typeof data.bank === 'object') bank = readBank(data.bank);
       if(typeof data.showTotals === 'boolean'){ showTotals = data.showTotals; totUpdateUI(); }
       if(typeof data.cardMotion === 'boolean'){ cardMotion = data.cardMotion; motUpdateUI(); }
       if(data.tutorial && typeof data.tutorial === 'object'){
@@ -2356,12 +2367,22 @@ let practiceInsurance = !!(savedState && savedState.practiceInsurance);   // イ
 // 賭け（実戦練習。単位で扱い、お金ではない。最初はしない。バカラ版と同じ考え方）
 const BANK_START = 100;
 let practiceBet = !!(savedState && savedState.practiceBet === true);
-const newRun = () => ({ rounds: 0, wager: 0 });
-// 持ち点・賭けた合計（最初に賭けた額の合計）・収支。run は「今回」（100から始めてから）の分。「100に戻す」は持ち点と今回だけ戻す
-let bank = (() => {
-  const bk = (savedState && savedState.bank) || {}, num = v => (typeof v === 'number' && isFinite(v) && v >= 0 ? v : 0), fin = v => (typeof v === 'number' && isFinite(v) ? v : 0), rn = bk.run || {};
-  return { pts: typeof bk.pts === 'number' && isFinite(bk.pts) && bk.pts >= 0 ? bk.pts : BANK_START, wager: num(bk.wager), net: fin(bk.net), run: { rounds: num(rn.rounds), wager: num(rn.wager) } };
-})();
+const newRun = () => ({ rounds: 0, wager: 0, theo: 0 });
+// 持ち点・賭けた合計（最初に賭けた額の合計）・収支・理論の収支。run は「今回」（100から始めてから）の分。「100に戻す」は持ち点と今回だけ戻す
+function readBank(bk){
+  bk = bk || {};
+  const num = v => (typeof v === 'number' && isFinite(v) && v >= 0 ? v : 0), fin = v => (typeof v === 'number' && isFinite(v) ? v : 0), rn = bk.run || {};
+  return { pts: typeof bk.pts === 'number' && isFinite(bk.pts) && bk.pts >= 0 ? bk.pts : BANK_START, wager: num(bk.wager), net: fin(bk.net), theo: fin(bk.theo),
+    run: { rounds: num(rn.rounds), wager: num(rn.wager), theo: fin(rn.theo) } };
+}
+let bank = readBank(savedState && savedState.bank);
+// 基本戦略どおりに打ったときの控除率（最初に賭けた額1あたりの平均の減り方）。ルールごとに tools/house_edge.js で計算した値
+// 並び：[デッキ数, S17/H17, DAS/NDAS, LS/NS, DA2/D911]
+const HOUSE_EDGE = {"4_S17_DAS_LS_DA2":0.00399,"4_S17_DAS_LS_D911":0.00486,"4_S17_DAS_NS_DA2":0.00441,"4_S17_DAS_NS_D911":0.00529,"4_S17_NDAS_LS_DA2":0.00517,"4_S17_NDAS_LS_D911":0.006,"4_S17_NDAS_NS_DA2":0.00565,"4_S17_NDAS_NS_D911":0.00649,"4_H17_DAS_LS_DA2":0.00603,"4_H17_DAS_LS_D911":0.00686,"4_H17_DAS_NS_DA2":0.00656,"4_H17_DAS_NS_D911":0.00754,"4_H17_NDAS_LS_DA2":0.00722,"4_H17_NDAS_LS_D911":0.00801,"4_H17_NDAS_NS_DA2":0.00786,"4_H17_NDAS_NS_D911":0.00876,"6_S17_DAS_LS_DA2":0.00436,"6_S17_DAS_LS_D911":0.00521,"6_S17_DAS_NS_DA2":0.00509,"6_S17_DAS_NS_D911":0.0059,"6_S17_NDAS_LS_DA2":0.00556,"6_S17_NDAS_LS_D911":0.00637,"6_S17_NDAS_NS_DA2":0.00624,"6_S17_NDAS_NS_D911":0.00698,"6_H17_DAS_LS_DA2":0.0063,"6_H17_DAS_LS_D911":0.00734,"6_H17_DAS_NS_DA2":0.00719,"6_H17_DAS_NS_D911":0.00818,"6_H17_NDAS_LS_DA2":0.00755,"6_H17_NDAS_LS_D911":0.00854,"6_H17_NDAS_NS_DA2":0.00836,"6_H17_NDAS_NS_D911":0.0093,"8_S17_DAS_LS_DA2":0.00484,"8_S17_DAS_LS_D911":0.00568,"8_S17_DAS_NS_DA2":0.00562,"8_S17_DAS_NS_D911":0.0064,"8_S17_NDAS_LS_DA2":0.00606,"8_S17_NDAS_LS_D911":0.00687,"8_S17_NDAS_NS_DA2":0.00671,"8_S17_NDAS_NS_D911":0.0075,"8_H17_DAS_LS_DA2":0.00694,"8_H17_DAS_LS_D911":0.00784,"8_H17_DAS_NS_DA2":0.00775,"8_H17_DAS_NS_D911":0.00857,"8_H17_NDAS_LS_DA2":0.00813,"8_H17_NDAS_LS_D911":0.00899,"8_H17_NDAS_NS_DA2":0.00888,"8_H17_NDAS_NS_D911":0.00968};
+function houseEdge(){
+  const k = [rules.decks, rules.soft17, rules.das === 'yes' ? 'DAS' : 'NDAS', rules.surrender === 'yes' ? 'LS' : 'NS', rules.doubleRestriction === '9-11' ? 'D911' : 'DA2'].join('_');
+  return HOUSE_EDGE[k] || 0;
+}
 let lastStake = 0;   // 前回賭けた額（［前回と同じ］）
 // 手札の合計を表示（初心者向け・標準はオフ）
 // 手札の合計の表示: はじめての人に親切なように、最初はオン（オフにした人の設定はそのまま。バカラ版と同じ）
@@ -3170,6 +3191,7 @@ function showView(view){
   const nv = document.getElementById(view + 'View'); if(nv) nv.classList.toggle('is-scrolled', nv.scrollTop > 0);
   const tp = document.getElementById('tutPop'); if(tp && view !== 'menu') tp.classList.remove('show');
   const rp = document.getElementById('revPop'); if(rp && view !== 'menu') rp.classList.remove('show');
+  const bp = document.getElementById('betPop'); if(bp) bp.classList.remove('show');
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(view+'View').classList.add('active');
   currentView = view;
@@ -3670,7 +3692,13 @@ function pLockBottom(){
   const st = pStatusEl, ch = document.getElementById('pChoices');
   st.style.minHeight = '';
   if(!P || FIT_LAND.matches || !st.offsetParent) return;
-  if(P.phase === 'bet'){ st.style.minHeight = st.scrollHeight + 'px'; return; }   // 賭ける前: 案内の文をチップの下に隠さない（高さが足りないときはカードの枠を小さくする）
+  if(P.phase === 'bet'){
+    st.style.minHeight = st.scrollHeight + 'px';
+    // 収支の行のぶん高さが足りず、カードを最小にしても枠からはみ出すときは、ボタンの欄を勝負中と同じ高さにそろえるのをやめる（320幅・長い言語）
+    const ta = st.closest('.table-area');
+    if(ta && ta.scrollHeight > ta.clientHeight + 1) document.getElementById('pBet').style.minHeight = '';
+    return;
+  }   // 賭ける前: 案内の文をチップの下に隠さない（高さが足りないときはカードの枠を小さくする）
   const key = window.innerWidth + 'x' + window.innerHeight + '|' + getComputedStyle(document.documentElement).getPropertyValue('--ts') + '|' + hasSurrender() + '|' + LANG;
   if(pBottomBase.key !== key) pBottomBase = { key: key, h: 0 };
   const gap = parseFloat(getComputedStyle(st.parentElement).rowGap) || 0;
@@ -4107,11 +4135,13 @@ function pNoteText(k){
 // 今の状態を、今の言語で表示する（言語を変えたときにも呼ぶ）
 function pRenderStatus(){
   if(!P) return;
+  pStatusEl.classList.toggle('bet-st', P.phase === 'bet');
   if(P.phase === 'bet'){
     const broke = bank.pts < 0.01 && P.stake <= 0;
     pStatusEl.innerHTML = '<span>' + (broke ? L('持ち点がなくなりました', 'You are out of chips', 'Te quedaste sin fichas', '籌碼用完了', '칩이 다 떨어졌습니다')
       : L('チップを押して賭けてください', 'Tap chips to place your bet', 'Toca las fichas para apostar', '點選籌碼下注', '칩을 눌러 베팅하세요')) + '</span>'
-      + (P.shuffled && !broke ? '<span class="p-sub">' + pShuffleText() + '</span>' : '');
+      + (P.shuffled && !broke ? '<span class="p-sub">' + pShuffleText() + '</span>' : '')
+      + (bank.wager > 0 ? '<span class="p-sub p-chg">' + bankLine() + '</span>' : '');
     return;
   }
   if(P.phase === 'ins'){
@@ -4166,6 +4196,9 @@ function pFinish(){
     P.change = round2(paid - out);
     bank.pts = round2(bank.pts + paid);
     bank.net = round2(bank.net + P.change);
+    // 理論の収支：最初に賭けた額 × 控除率（判断の間違い・インシュランスは入れない。基本戦略どおりに打ったときの平均）
+    const th = -houseEdge() * P.stake;
+    bank.theo += th; bank.run.theo += th;
   }
   P.hands.forEach(h => {
     practiceStats.hands++;
@@ -4267,10 +4300,38 @@ function pRenderBet(){
   bar.classList.toggle('broke', broke);
   document.getElementById('pChoices').classList.toggle('broke', broke);
 }
+// これまでの収支（かっこの中は理論）と賭けた合計：「収支（理論） −6.1 (−0.5)　賭けた合計 45」
+function bankLine(){
+  return L('収支（理論）', 'Net (theory)', 'Neto (teoría)', '收支（理論）', '수지(이론)') + '&nbsp;<span class="' + (bank.net > 0.004 ? 'up' : bank.net < -0.004 ? 'dn' : '') + '">' + fmtSigned(bank.net) + '</span>&nbsp;(' + fmtSigned(round2(bank.theo)) + ')'
+    + '<span class="bk-total">\u3000' + L('賭けた合計', 'Total bet', 'Total apostado', '下注總額', '건 금액 합계') + '&nbsp;' + fmtU(bank.wager) + '</span>';
+}
+// ［やめる］：今回（100から始めてから）の結果を小窓で見せる（バカラ版と同じ）
+function betPopShow(){
+  const r = bank.run;
+  document.getElementById('betPopTitle').textContent = L('今回の結果', 'This session', 'Esta sesión', '本次結果', '이번 결과');
+  document.getElementById('betPopText').textContent = [
+    L('持ち点 {a} → {b}（{n}勝負）', 'Chips {a} → {b} (rounds: {n})', 'Fichas {a} → {b} (manos: {n})', '籌碼 {a} → {b}（{n}局）', '칩 {a} → {b} ({n}판)').replace('{a}', BANK_START).replace('{b}', fmtU(bank.pts)).replace('{n}', r.rounds),
+    L('賭けた合計', 'Total bet', 'Total apostado', '下注總額', '건 금액 합계') + ' ' + fmtU(r.wager),
+    L('収支 {a}（理論 {b}）', 'Net {a} (theory {b})', 'Neto {a} (teoría {b})', '收支 {a}（理論 {b}）', '수지 {a}(이론 {b})').replace('{a}', fmtSigned(round2(bank.pts - BANK_START))).replace('{b}', fmtSigned(round2(r.theo))),
+    '',
+    L('理論の数字は、基本戦略どおりに打ったときの、控除率から出した平均の減り方です。賭け方を変えても、平均の減り方は変わりません。',
+      'The theory figure is the average loss from the house edge when you follow basic strategy. Changing how you bet does not change the average loss.',
+      'La cifra teórica es la pérdida media por la ventaja de la casa si sigues la estrategia básica. Cambiar la forma de apostar no cambia la pérdida media.',
+      '理論數字是依基本策略打法、由莊家優勢算出的平均減少量。改變下注方式，平均減少量也不會改變。',
+      '이론 수치는 기본 전략대로 플레이할 때 하우스 엣지로 계산한 평균 감소량입니다. 베팅 방법을 바꿔도 평균 감소량은 변하지 않습니다.')
+  ].join('\n');
+  document.getElementById('betPopRefill').textContent = L('持ち点を100に戻す', 'Reset chips to 100', 'Volver a 100 fichas', '籌碼恢復為100', '칩을 100으로 되돌리기');
+  document.getElementById('betPopMenu').textContent = L('メニュー', 'Menu', 'Menú', '選單', '메뉴');
+  setFootH(); betPop.classList.add('show');
+}
+const betPop = document.getElementById('betPop');
+betPop.addEventListener('click', e => { if(!e.target.closest('.tut-pop-box')) betPop.classList.remove('show'); });   // 外を押したら閉じるだけ
+document.getElementById('betPopRefill').addEventListener('click', () => { betPop.classList.remove('show'); pBetAction('refill'); });
+document.getElementById('betPopMenu').addEventListener('click', () => { betPop.classList.remove('show'); document.getElementById('backFromPractice').click(); });
 function pBetAction(a){
   if(!P || P.phase !== 'bet') return;
   if(a === 'refill'){ bank.pts = BANK_START; bank.run = newRun(); saveState(); }
-  else if(a === 'quit'){ document.getElementById('backFromPractice').click(); return; }
+  else if(a === 'quit'){ betPopShow(); return; }
   else if(a === 'clear') P.stake = 0;
   else if(a === 'repeat'){ if(lastStake && lastStake <= bank.pts + 1e-9) P.stake = lastStake; }
   else if(a === 'deal'){ if(P.stake > 0) pDeal(); return; }
