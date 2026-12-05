@@ -48,7 +48,7 @@ E["ja"]["card-counting.html"] = ("カードカウンティング入門（ハイ�
 <h2>カジノでの注意点</h2>
 <ul>
 <li>カードカウンティングは違法ではありませんが、多くのカジノでは歓迎されません。気づかれると、プレイを断られたり退店を求められたりすることがあります。</li>
-<li>毎回カードを混ぜる機械（連続シャッフル機）や、毎回混ぜ直すオンラインのブラックジャックでは、カウンティングは役に立ちません。</li>
+<li>毎回カードを混ぜる機械（連続シャッフル機）では、カウンティングは役に立ちません。</li>
 <li>カウンティングで得られる有利さはわずかで、短期的な勝ち負けの波はとても大きくなります。必ず勝てる方法ではありません。</li>
 </ul>
 
@@ -181,7 +181,7 @@ E["en"]["card-counting.html"] = ("Card Counting for Beginners (Hi-Lo)", "The bas
 <h2>What to know about casinos</h2>
 <ul>
 <li>Card counting is not illegal, but many casinos do not welcome it. If they notice, they may refuse to let you play or ask you to leave.</li>
-<li>Counting does not help with continuous shuffling machines or online blackjack that reshuffles every hand.</li>
+<li>Counting does not help with continuous shuffling machines.</li>
 <li>The edge from counting is small and short-term swings are very large. It is not a sure way to win.</li>
 </ul>
 
@@ -314,7 +314,7 @@ E["es"]["card-counting.html"] = ("Introducción al conteo de cartas (Hi-Lo)", "L
 <h2>Qué saber sobre los casinos</h2>
 <ul>
 <li>Contar cartas no es ilegal, pero muchos casinos no lo aceptan. Si lo notan, pueden negarte el juego o pedirte que te vayas.</li>
-<li>El conteo no sirve con barajadoras continuas ni en el blackjack en línea que baraja en cada mano.</li>
+<li>El conteo no sirve con barajadoras continuas.</li>
 <li>La ventaja que da el conteo es pequeña y las rachas a corto plazo son muy grandes. No es una forma segura de ganar.</li>
 </ul>
 
@@ -447,7 +447,7 @@ E["zh-Hant"]["card-counting.html"] = ("算牌入門（Hi-Lo法）", "21點算牌
 <h2>在賭場要注意的事</h2>
 <ul>
 <li>算牌並不違法，但許多賭場並不歡迎。被發現時，可能會被拒絕遊玩或被要求離開。</li>
-<li>使用連續洗牌機，或每局都重新洗牌的線上21點，算牌沒有效果。</li>
+<li>使用連續洗牌機時，算牌沒有效果。</li>
 <li>算牌帶來的優勢很小，短期的輸贏波動非常大。這不是必勝的方法。</li>
 </ul>
 
@@ -580,7 +580,7 @@ E["ko"]["card-counting.html"] = ("카드 카운팅 입문(하이로우 방식)",
 <h2>카지노에서 주의할 점</h2>
 <ul>
 <li>카드 카운팅은 불법이 아니지만, 많은 카지노에서 환영받지 못합니다. 들키면 플레이를 거절당하거나 퇴장을 요구받을 수 있습니다.</li>
-<li>연속 셔플 기계나 매 판 다시 섞는 온라인 블랙잭에서는 카운팅이 소용없습니다.</li>
+<li>연속 셔플 기계에서는 카운팅이 소용없습니다.</li>
 <li>카운팅으로 얻는 우위는 작고, 단기적인 승패의 기복은 매우 큽니다. 반드시 이기는 방법이 아닙니다.</li>
 </ul>
 
