@@ -3692,24 +3692,33 @@ function pLockBottom(){
   const st = pStatusEl, ch = document.getElementById('pChoices');
   st.style.minHeight = '';
   if(!P || FIT_LAND.matches || !st.offsetParent) return;
-  if(P.phase === 'bet'){
-    st.style.minHeight = st.scrollHeight + 'px';
-    // 収支の行のぶん高さが足りず、カードを最小にしても枠からはみ出すときは、ボタンの欄を勝負中と同じ高さにそろえるのをやめる（320幅・長い言語）
-    const ta = st.closest('.table-area');
-    if(ta && ta.scrollHeight > ta.clientHeight + 1) document.getElementById('pBet').style.minHeight = '';
-    return;
-  }   // 賭ける前: 案内の文をチップの下に隠さない（高さが足りないときはカードの枠を小さくする）
   const key = window.innerWidth + 'x' + window.innerHeight + '|' + getComputedStyle(document.documentElement).getPropertyValue('--ts') + '|' + hasSurrender() + '|' + LANG;
   if(pBottomBase.key !== key) pBottomBase = { key: key, h: 0 };
   const gap = parseFloat(getComputedStyle(st.parentElement).rowGap) || 0;
-  if(P.phase === 'player' && !pBottomBase.h){
+  if((P.phase === 'player' || P.phase === 'bet') && !pBottomBase.h){
     const saved = st.innerHTML;
     st.innerHTML = '<span class="p-miss-banner">✕ ' + L('正解は ', 'Right play: ', 'Lo correcto: ', '正確是', '정답: ') + actionLabel('double') + '</span>';
     const probe = st.scrollHeight;
     st.innerHTML = saved;
-    pBottomBase.h = Math.max(probe, st.scrollHeight) + gap + ch.getBoundingClientRect().height;
+    // ボタンの欄は、勝負中のボタン（ヒット〜サレンダー）だけを出したときの高さで測る（賭ける前でも同じ値になるように）
+    const kids = [...ch.children], prev = kids.map(k => [k.style.display, k.style.visibility]);
+    kids.forEach(k => {
+      const play = k.matches('button.choice[data-paction]') && (k.id !== 'pSurrenderBtn' || hasSurrender());
+      k.style.display = play ? 'block' : 'none';
+      if(play) k.style.visibility = 'hidden';
+    });
+    const chH = ch.getBoundingClientRect().height;
+    kids.forEach((k, i) => { k.style.display = prev[i][0]; k.style.visibility = prev[i][1]; });
+    pBottomBase.h = probe + gap + chH;
   }
   if(!pBottomBase.h) return;
+  // 賭ける前：下の欄（案内・収支の行＋チップとボタン）を勝負中と同じ高さにする（配ってもカードの位置が変わらないように）。
+  // 案内の文は縮めない。チップとボタンのほうが高いときは、カードの枠を小さくして収める
+  if(P.phase === 'bet'){
+    const need = pBottomBase.h - gap - ch.getBoundingClientRect().height;
+    st.style.minHeight = Math.max(st.scrollHeight, need) + 'px';
+    return;
+  }
   const need = pBottomBase.h - (st.scrollHeight + gap + ch.getBoundingClientRect().height);
   // 勝負の途中は、文字の欄を中身より低くしない（低くなると、間違えたときの表示がボタンに隠れる）。高さが足りないときはカードのほうを小さくする（fitCards）。
   // 勝負のあとの結果の欄は、長いときは欄の中でスクロールさせる（今までどおり）
@@ -3724,16 +3733,7 @@ function pUpdateButtons(){
   document.getElementById('pChoices').classList.toggle('betting', betting);
   if(betting){
     pRenderBet();
-    // 賭ける前の欄の高さを、勝負中のボタンの欄と同じにする（配ったときにカードの位置と大きさが変わらないように）
-    const ch = document.getElementById('pChoices'), bet = document.getElementById('pBet');
-    if(ch.offsetParent){
-      const shown = [...pChoiceButtons].filter(b => b.id !== 'pSurrenderBtn' || hasSurrender());
-      shown.forEach(b => { b.style.display = ''; b.style.visibility = 'hidden'; });
-      bet.style.display = 'none'; bet.style.minHeight = '';
-      const h = ch.getBoundingClientRect().height;
-      bet.style.display = '';
-      bet.style.minHeight = h + 'px';
-    }
+    // 下の欄の高さは pLockBottom で勝負中とそろえる
   }
   surBtn.style.display = hasSurrender() ? 'block' : 'none';
   const asking = !!(P && P.phase === 'ins');
