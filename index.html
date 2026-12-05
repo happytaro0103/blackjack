@@ -948,6 +948,42 @@ footer .footer-links a:not(:first-child) {
   .p-status .p-miss{ color:#ff9a94; }
   #pChoices .p-next{ grid-column:1 / -1; }
   #pChoices button.choice:disabled{ opacity:0.35; }
+  /* 賭け（設定でオン）：持ち点・チップ・下の行のボタン。見た目はバカラ版の実戦練習と同じ */
+  #practiceView:not(.bet-on) .bet-only{ display:none; }
+  #practiceView.bet-on .nobet-only{ display:none; }
+  #pChoices .p-bet{ grid-column:1 / -1; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+  .p-chips{ display:flex; justify-content:center; gap:7px; }
+  .p-chips button{ width:38px; height:38px; border-radius:50%; border:2px dashed rgba(143,214,180,0.6); background:transparent; color:var(--link); font-size:0.9rem; font-weight:bold; font-family:inherit; padding:0; cursor:pointer; }
+  .p-chips button[data-chip="all"]{ width:auto; padding:0 12px; border-radius:19px; font-size:0.8rem; }
+  .p-chips button:disabled{ opacity:0.35; cursor:default; }
+  .p-bet-bar > button{ flex:1 1 auto; min-width:0; white-space:nowrap; padding-left:8px; padding-right:8px; }
+  .p-bet-bar .next-btn{ flex-grow:2; }
+  @media (max-width:360px){ .p-bet-bar > button{ padding-left:5px; padding-right:5px; } }   /* 320幅で「配る（15）」「前回と同じ」が欠けないように */
+  .p-bet-bar button:disabled{ opacity:0.4; }
+  .p-bet-bar .refill, .p-bet-bar .quit{ display:none; }
+  .p-bet-bar.broke > *{ display:none; }
+  .p-bet-bar.broke .quit{ display:block; flex:1 1 auto; }
+  .p-bet-bar.broke .refill{ display:block; flex:2 1 auto; }
+  #pChoices.betting .p-chips{ visibility:visible; }
+  #pChoices.broke .p-chips{ visibility:hidden; }
+  /* 配る前のカードの場所（点線の枠。カードと同じ大きさ） */
+  /* 配る前: 2枚分（重なりを含む）の大きさの点線の枠1つ。中のカードは大きさを決めるだけで見せない */
+  .slot-pair{ position:relative; display:flex; flex-wrap:nowrap; }
+  .slot-pair::after{ content:""; position:absolute; inset:0; border:2px dashed rgba(244,241,232,0.22); border-radius:12px; pointer-events:none; }
+  .card.card-slot{ visibility:hidden; }
+  /* 横向き: 右の列が狭いので、チップを小さくし、「配る」を2段目に1つで置く */
+  @media (orientation:landscape) and (max-height:520px){
+    .p-chips{ gap:5px; }
+    .p-chips button{ width:34px; height:34px; font-size:0.82rem; }
+    .p-chips button[data-chip="all"]{ white-space:nowrap; padding:0 9px; border-radius:17px; }
+    .p-bet-bar{ flex-wrap:wrap; }
+    .p-bet-bar > button{ flex:1 1 40%; min-height:40px; }
+    .p-bet-bar .next-btn{ flex:1 1 100%; }
+  }
+  /* 手札の名前の横の賭けた額（バカラ版の場に置いた額と同じ丸い札） */
+  .p-stake{ display:inline-block; min-width:1.9em; padding:1px 8px; border-radius:999px; background:var(--link); color:var(--bg); font-size:calc(0.72rem * var(--ts-ui)); font-weight:700; line-height:1.4; text-align:center; vertical-align:1px; }
+  .p-status .p-chg .up{ color:var(--correct); }
+  .p-status .p-chg .dn{ color:#ff9a94; }
   @media (orientation:landscape) and (max-height:520px){
     :is(#practiceView,#playView,#tutView) .hand-player{ overflow:hidden; }
     .phands{ gap:8px; }
@@ -1608,7 +1644,8 @@ footer .footer-links a:not(:first-child) {
 
   <div class="stats">
     <span><span data-i18n="pHands">勝負</span>: <b id="pStatHands">0</b></span>
-    <span><span data-i18n="pRecord">勝・負・分</span>: <b id="pStatRecord">0・0・0</b></span>
+    <span class="nobet-only"><span data-i18n="pRecord">勝・負・分</span>: <b id="pStatRecord">0・0・0</b></span>
+    <span class="bet-only"><span data-i18n="pPts">持ち点</span>: <b id="pStatPts">100</b></span>
     <span><span data-i18n="pAcc">判断の正解率</span>: <b id="pStatAcc">-</b></span>
     <span><span data-i18n="pShoe">山札</span>: <b id="pStatShoe">-</b></span>
   </div>
@@ -1632,6 +1669,16 @@ footer .footer-links a:not(:first-child) {
       <button class="choice" data-paction="surrender" id="pSurrenderBtn" style="display:none;" data-i18n="a_surrender">サレンダー</button>
       <button class="choice ins-choice" data-ins="yes" style="display:none;" data-i18n="insYes">する</button>
       <button class="choice ins-choice" data-ins="no" style="display:none;" data-i18n="insNo">しない</button>
+      <div class="p-bet" id="pBet" style="display:none;">
+        <div class="p-chips" id="pChips"><button type="button" data-chip="1">1</button><button type="button" data-chip="5">5</button><button type="button" data-chip="10">10</button><button type="button" data-chip="25">25</button><button type="button" data-chip="all" data-i18n="betAll">全部</button></div>
+        <div class="btn-row p-bet-bar" id="pBetBar">
+          <button type="button" class="btn-menu" data-bet="clear" data-i18n="betClear">取り消し</button>
+          <button type="button" class="btn-menu" data-bet="repeat" data-i18n="betRepeat">前回と同じ</button>
+          <button type="button" class="next-btn" data-bet="deal" id="pDealBtn">配る</button>
+          <button type="button" class="btn-menu quit" data-bet="quit" data-i18n="betQuit">やめる</button>
+          <button type="button" class="next-btn refill" data-bet="refill" data-i18n="betRefill">持ち点を100に戻す</button>
+        </div>
+      </div>
       <div class="btn-row p-next-row" id="pNextRow" style="display:none;"><button type="button" class="btn-menu" data-menu="practice" data-i18n="menu">メニュー</button><button class="next-btn p-next" id="pNextBtn" data-i18n="pNext">次の勝負</button></div>
     </div>
   </div>
@@ -1751,6 +1798,14 @@ footer .footer-links a:not(:first-child) {
     <div class="settings-title" data-i18n="cntTitle">実戦練習</div>
     <div id="cntHome"></div>
     <div class="settings-card" id="cntCard">
+      <div class="rule-row bet-row">
+        <span class="rule-label" data-i18n="betLabel">賭け（単位）</span>
+        <div class="toggle-group cnt-group">
+          <button type="button" class="cnt-btn" data-betset="off" data-i18n="betOff">しない</button>
+          <button type="button" class="cnt-btn" data-betset="on" data-i18n="betOn">する</button>
+        </div>
+      </div>
+      <p class="rule-note" data-i18n="betNote">「する」にすると、実戦練習で持ち点（最初は100単位）を賭けられます。単位はお金ではありません。ダブルダウン・スプリットでは同じ額を、インシュランスでは半分を足します。持ち点が足りないときは、その行動はできません（判断の正解も、できる行動の中で決めます）。</p>
       <div class="rule-row ins-row">
         <span class="rule-label" data-i18n="insLabel">インシュランス</span>
         <div class="toggle-group cnt-group">
@@ -1923,6 +1978,7 @@ function L(ja, en, es, zh, ko){
 }
 const I18N = {};
 I18N.en = {
+  pPts: 'Chips', betLabel: 'Betting (units)', betOff: 'Off', betOn: 'On', betAll: 'All', betClear: 'Clear', betRepeat: 'Same again', betQuit: 'Stop', betRefill: 'Reset to 100', betNote: 'With "On", you can bet chips in the Full-hand drill (you start with 100 units). Units are not money. Doubling down or splitting adds the same amount again, and insurance adds half. When you do not have enough chips, that move is not available (the right play is then chosen from the moves you can make).',
   h1: 'Blackjack', siteParent: 'Game Learning Trainer',
   storageWarning: 'Saving is disabled on this device (private browsing, etc.). Your progress will not be recorded.',
   iconAlt: 'App icon',
@@ -1959,6 +2015,7 @@ I18N.en = {
   fGuide: 'Strategy guide', fPrivacy: 'Terms & Privacy', fContact: 'Contact'
 };
 I18N.es = {
+  pPts: 'Fichas', betLabel: 'Apuestas (unidades)', betOff: 'No', betOn: 'Sí', betAll: 'Todo', betClear: 'Borrar', betRepeat: 'Repetir', betQuit: 'Terminar', betRefill: 'Volver a 100', betNote: 'Con «Sí», puedes apostar fichas en la Práctica de partida (empiezas con 100 unidades). Las unidades no son dinero. Al doblar o separar se añade la misma cantidad, y el seguro añade la mitad. Si no tienes fichas suficientes, esa jugada no está disponible (la jugada correcta se elige entonces entre las que puedes hacer).',
   h1: 'Blackjack', siteParent: 'Game Learning Trainer',
   storageWarning: 'El guardado está desactivado en este dispositivo (navegación privada, etc.). Tu progreso no se registrará.',
   iconAlt: 'Icono de la app',
@@ -1995,6 +2052,7 @@ I18N.es = {
   fGuide: 'Guía de estrategia', fPrivacy: 'Términos y privacidad', fContact: 'Contacto'
 };
 I18N['zh-Hant'] = {
+  pPts: '籌碼', betLabel: '下注（單位）', betOff: '關', betOn: '開', betAll: '全部', betClear: '取消', betRepeat: '同上次', betQuit: '結束', betRefill: '重設為100', betNote: '開啟後，可以在實戰練習中用籌碼下注（一開始有100單位）。單位不是錢。加倍或分牌時再加上相同金額，保險則加上一半。籌碼不夠時就不能做那個動作（正確答案也從能做的動作中決定）。',
   h1: '21點', siteParent: 'Game Learning Trainer',
   storageWarning: '此裝置無法儲存資料（例如正在使用私密瀏覽）。你的進度不會被記錄。',
   iconAlt: '應用程式圖示',
@@ -2031,6 +2089,7 @@ I18N['zh-Hant'] = {
   fGuide: '策略指南', fPrivacy: '條款與隱私', fContact: '聯絡我們'
 };
 I18N.ko = {
+  pPts: '칩', betLabel: '베팅(단위)', betOff: '끄기', betOn: '켜기', betAll: '전부', betClear: '취소', betRepeat: '이전과 같이', betQuit: '그만두기', betRefill: '100으로 되돌리기', betNote: '켜면 실전 연습에서 칩을 걸 수 있습니다(처음에는 100단위). 단위는 돈이 아닙니다. 더블다운·스플릿을 하면 같은 금액을, 인슈어런스는 절반을 더 겁니다. 칩이 모자라면 그 행동은 할 수 없습니다(판단의 정답도 할 수 있는 행동 중에서 정합니다).',
   h1: '블랙잭', siteParent: 'Game Learning Trainer',
   storageWarning: '이 기기에서는 저장이 꺼져 있습니다(시크릿 모드 등). 진행 상황이 기록되지 않습니다.',
   iconAlt: '앱 아이콘',
@@ -2194,6 +2253,8 @@ function buildStateObject(){
     practiceStats: practiceStats,
     practiceCounting: practiceCounting,
     practiceInsurance: practiceInsurance,
+    practiceBet: practiceBet,
+    bank: bank,
     showTotals: showTotals,
     cardMotion: cardMotion,
     tutorial: tutState
@@ -2256,6 +2317,9 @@ function importProgress(file){
       mergePracticeStats(data.practiceStats);
       if(typeof data.practiceCounting === 'boolean'){ practiceCounting = data.practiceCounting; cntUpdateUI(); }
       if(typeof data.practiceInsurance === 'boolean'){ practiceInsurance = data.practiceInsurance; insUpdateUI(); }
+      if(typeof data.practiceBet === 'boolean'){ practiceBet = data.practiceBet; betUpdateUI(); }
+      if(data.bank && typeof data.bank === 'object'){ const bk = data.bank, rn = bk.run || {}, ok = v => typeof v === 'number' && isFinite(v);
+        bank = { pts: ok(bk.pts) && bk.pts >= 0 ? bk.pts : BANK_START, wager: ok(bk.wager) && bk.wager >= 0 ? bk.wager : 0, net: ok(bk.net) ? bk.net : 0, run: { rounds: ok(rn.rounds) ? rn.rounds : 0, wager: ok(rn.wager) ? rn.wager : 0 } }; }
       if(typeof data.showTotals === 'boolean'){ showTotals = data.showTotals; totUpdateUI(); }
       if(typeof data.cardMotion === 'boolean'){ cardMotion = data.cardMotion; motUpdateUI(); }
       if(data.tutorial && typeof data.tutorial === 'object'){
@@ -2289,6 +2353,16 @@ const savedState = loadState();
 let practiceStats = { hands:0, wins:0, losses:0, pushes:0, decisions:0, correct:0, countAsked:0, countCorrect:0 };
 let practiceCounting = !!(savedState && savedState.practiceCounting);   // カウンティング練習（実戦練習）
 let practiceInsurance = !!(savedState && savedState.practiceInsurance);   // インシュランス（実戦練習。イーブンマネーも含む）
+// 賭け（実戦練習。単位で扱い、お金ではない。最初はしない。バカラ版と同じ考え方）
+const BANK_START = 100;
+let practiceBet = !!(savedState && savedState.practiceBet === true);
+const newRun = () => ({ rounds: 0, wager: 0 });
+// 持ち点・賭けた合計（最初に賭けた額の合計）・収支。run は「今回」（100から始めてから）の分。「100に戻す」は持ち点と今回だけ戻す
+let bank = (() => {
+  const bk = (savedState && savedState.bank) || {}, num = v => (typeof v === 'number' && isFinite(v) && v >= 0 ? v : 0), fin = v => (typeof v === 'number' && isFinite(v) ? v : 0), rn = bk.run || {};
+  return { pts: typeof bk.pts === 'number' && isFinite(bk.pts) && bk.pts >= 0 ? bk.pts : BANK_START, wager: num(bk.wager), net: fin(bk.net), run: { rounds: num(rn.rounds), wager: num(rn.wager) } };
+})();
+let lastStake = 0;   // 前回賭けた額（［前回と同じ］）
 // 手札の合計を表示（初心者向け・標準はオフ）
 // 手札の合計の表示: はじめての人に親切なように、最初はオン（オフにした人の設定はそのまま。バカラ版と同じ）
 let showTotals = !(savedState && savedState.showTotals === false);
@@ -3059,23 +3133,23 @@ document.addEventListener('keydown', (e) => {
 
 // 学習記録を削除: 成績・復習・苦手なマス・実戦練習の成績・入門の進み具合を消す（設定は残す）
 document.getElementById('resetStatsBtn').addEventListener('click', () => {
-  if(!confirm(L('学習記録を削除しますか？\n出題数・正答率・苦手なマス・復習リスト・実戦練習の成績・入門の進み具合が消えます。元に戻せません。', 'Delete your learning records?\nStats, weak spots, the review list, full-hand drill results and intro progress will be deleted. This cannot be undone.', '¿Borrar tu registro de aprendizaje?\nSe borrarán las estadísticas, los puntos débiles, la lista de repaso, los resultados de la práctica de partida y el progreso del inicio. No se puede deshacer.', '要刪除學習紀錄嗎？\n成績、弱點、複習清單、實戰練習成績與入門進度都會刪除，無法復原。', '학습 기록을 삭제할까요?\n통계·약점·복습 목록·실전 연습 성적·입문 진행 상황이 삭제됩니다. 되돌릴 수 없습니다.'))) return;
+  if(!confirm(L('学習記録を削除しますか？\n出題数・正答率・苦手なマス・復習リスト・実戦練習の成績（持ち点を含む）・入門の進み具合が消えます。元に戻せません。', 'Delete your learning records?\nStats, weak spots, the review list, full-hand drill results (including chips) and intro progress will be deleted. This cannot be undone.', '¿Borrar tu registro de aprendizaje?\nSe borrarán las estadísticas, los puntos débiles, la lista de repaso, los resultados de la práctica de partida (incluidas las fichas) y el progreso del inicio. No se puede deshacer.', '要刪除學習紀錄嗎？\n成績、弱點、複習清單、實戰練習成績（含籌碼）與入門進度都會刪除，無法復原。', '학습 기록을 삭제할까요?\n통계·약점·복습 목록·실전 연습 성적(칩 포함)·입문 진행 상황이 삭제됩니다. 되돌릴 수 없습니다.'))) return;
   if(storageOK){ try{
     const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'), t = st.tutorial || {};
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ rules: st.rules, showTotals: st.showTotals, cardMotion: st.cardMotion, practiceCounting: st.practiceCounting, practiceInsurance: st.practiceInsurance, tutorial: { done: [], dismissed: !!t.dismissed, resumeOff: !!t.resumeOff } }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ rules: st.rules, showTotals: st.showTotals, cardMotion: st.cardMotion, practiceCounting: st.practiceCounting, practiceInsurance: st.practiceInsurance, practiceBet: st.practiceBet, tutorial: { done: [], dismissed: !!t.dismissed, resumeOff: !!t.resumeOff } }));
   }catch(e){ localStorage.removeItem(STORAGE_KEY); } }
   location.reload();
 });
 // 設定を初期値に戻す: ハウスルール・文字の大きさ・手札の合計・カウンティング練習・入門の案内（学習記録と言語は残す）
 document.getElementById('resetSettingsBtn').addEventListener('click', () => {
-  if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カードの動き・カウンティング練習・インシュランス・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, card animations, counting practice, insurance and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la animación de cartas, la práctica de conteo, el seguro y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、卡牌動畫、算牌練習、保險與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 움직임·카드 카운팅 연습·인슈어런스·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
+  if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カードの動き・賭け・カウンティング練習・インシュランス・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, card animations, betting, counting practice, insurance and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la animación de cartas, las apuestas, la práctica de conteo, el seguro y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、卡牌動畫、下注、算牌練習、保險與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 움직임·베팅·카드 카운팅 연습·인슈어런스·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
   Object.assign(rules, { soft17:'S17', das:'yes', surrender:'no', doubleRestriction:'any', decks:6 });
-  showTotals = true; cardMotion = true; practiceCounting = false; practiceInsurance = false;
+  showTotals = true; cardMotion = true; practiceCounting = false; practiceInsurance = false; practiceBet = false;
   tutState.dismissed = false; tutState.resumeOff = false;
   document.documentElement.style.setProperty('--ts', 1);
   try{ localStorage.setItem('bjTextScale', 1); }catch(e){}
   saveState();
-  refreshToggleUI(); totUpdateUI(); motUpdateUI(); cntUpdateUI(); insUpdateUI(); tsUpdateUI(); updateSurrenderVisibility(); updateRulesChips();
+  refreshToggleUI(); totUpdateUI(); motUpdateUI(); cntUpdateUI(); insUpdateUI(); betUpdateUI(); tsUpdateUI(); updateSurrenderVisibility(); updateRulesChips();
   if(currentView === 'chart') renderChart();
   if(currentView === 'practice' && P){ pRender(); pUpdateButtons(); }
   if(currentView === 'play' && currentItem && currentItem.question) playerTotalEl.textContent = '';
@@ -3431,11 +3505,17 @@ function pDealerV(){ return dealerCode(P.dealer[0]); }
 function pAllowed(hand){
   const two = hand.cards.length === 2;
   const t = handValue(hand.cards);
+  const ruleDouble = two && (!hand.fromSplit || hasDAS()) && isDoubleAllowed(t.total);
+  const ruleSplit = two && P.hands.length === 1 && hand.cards[0].value === hand.cards[1].value;
+  // 賭けているときは、同じ額を足す持ち点がないとダブルダウン・スプリットはできない（正解は、できる行動の中で決める）
+  const short = P.betting && bank.pts < hand.bet - 1e-9;
   return {
     hit: true,
     stand: true,
-    double: two && (!hand.fromSplit || hasDAS()) && isDoubleAllowed(t.total),
-    split: two && P.hands.length === 1 && hand.cards[0].value === hand.cards[1].value,
+    double: ruleDouble && !short,
+    split: ruleSplit && !short,
+    poorDouble: ruleDouble && short,
+    poorSplit: ruleSplit && short,
     // サレンダーは最初の判断のときだけ（インシュランスの答えは数えない。レイトサレンダーは伏せ札の確認のあとに降りるため）
     surrender: hasSurrender() && two && P.hands.length === 1 && P.decisions === P.mistakes.filter(m => m.ins).length
   };
@@ -3460,10 +3540,16 @@ function pCorrectCore(hand, dv, can){
     kind = 'hard';
   }
   let action = meta.action, rule = meta.rule;
+  // 持ち点が足りずスプリットできないペアは、合計の手として打つ
+  if(can.poorSplit && correctActionForPair(pairKey(hand.cards[0]), dv).action === 'split'){
+    rule = '<span class="rule-context">' + L('持ち点が足りずスプリットできないため、合計の手として打ちます。', 'You do not have enough chips to split, so play it as a total. ', 'No tienes fichas suficientes para separar, así que juégala como un total. ', '籌碼不夠不能分牌，所以當成點數合計來打。', '칩이 모자라 스플릿할 수 없으므로 합계 손패로 플레이합니다. ') + '</span>' + rule;
+  }
   if(action === 'double' && !can.double){
     const standInstead = kind === 'soft' && t.total >= 18;
     action = standInstead ? 'stand' : 'hit';
-    rule += '<span class="rule-context">' + (hand.fromSplit && hand.cards.length === 2 && !hasDAS()
+    rule += '<span class="rule-context">' + (can.poorDouble
+      ? L('持ち点が足りずダブルダウンできないため、', 'You do not have enough chips to double, so ', 'No tienes fichas suficientes para doblar, así que ', '籌碼不夠不能加倍，所以', '칩이 모자라 더블다운할 수 없으므로 ')
+      : hand.fromSplit && hand.cards.length === 2 && !hasDAS()
       ? L('このルールではスプリット後にダブルダウンできないため、', 'Doubling after a split is not allowed under these rules, so ', 'Con estas reglas no se puede doblar después de separar, así que ', '這個規則下分牌後不能加倍，所以', '이 규칙에서는 스플릿 후 더블다운할 수 없으므로 ')
       : L('ダブルダウンは最初の2枚のときだけできるため、', 'You can only double on your first two cards, so ', 'Solo puedes doblar con tus dos primeras cartas, así que ', '只有前兩張牌時才能加倍，所以', '더블다운은 처음 두 장일 때만 할 수 있으므로 '))
       + (standInstead ? L('代わりにスタンドします。', 'stand instead.', 'plántate.', '改為停牌。', '대신 스탠드합니다.') : L('代わりにヒットします。', 'hit instead.', 'pide.', '改為要牌。', '대신 히트합니다.')) + '</span>';
@@ -3500,6 +3586,20 @@ const OUTCOME_TEXT = {
 let pSeen = { P: null, cards: new Set() };
 function pRender(){
   pUpdateStats();   // 山札の残りも更新
+  document.getElementById('practiceView').classList.toggle('bet-on', practiceBet || !!(P && P.betting));
+  if(P && P.phase === 'bet'){
+    const slots = '<div class="slot-pair" aria-hidden="true"><div class="card card-slot"></div><div class="card card-slot"></div></div>';
+    pDealerCardsEl.innerHTML = slots;
+    pDealerCardsEl.classList.remove('tight', 'c3');
+    pDealerTotalEl.textContent = '';
+    pHandsEl.classList.remove('split');
+    pHandsEl.innerHTML = '<div class="phand"><div class="row-label">' + L('あなた', 'You', 'Tú', '你', '나')
+      + (P.stake > 0 ? ' <span class="p-stake">' + fmtU(P.stake) + '</span>' : '') + '</div><div class="cards-row">' + slots + '</div>'
+      + '<div class="p-outcome p-outcome-ph" aria-hidden="true">&nbsp;</div></div>';
+    pUpdateButtons();
+    pLockBottom();
+    return;
+  }
   const showHole = P.phase !== 'player' && P.phase !== 'ins';
   // 伏せ札を初めて表にするときは、裏のカードを横に縮めてから表の絵で広げる（くるっと裏返る見え方。バカラ版と同じ動き）
   // 端末の「視差効果を減らす」でも止めない（カード1枚がその場で0.3秒裏返るだけの小さな動きで、表になったことを伝える役目があるため。バカラ版と同じ）
@@ -3527,7 +3627,8 @@ function pRender(){
     if(h.result) cls.push('res-' + h.result);
     const label = (multi ? L('手' + (i + 1), 'Hand ' + (i + 1), 'Mano ' + (i + 1), '第' + (i + 1) + '手', '핸드 ' + (i + 1)) : L('あなた', 'You', 'Tú', '你', '나'))
       + (showTotals ? ' <b class="p-total p-sum">' + handTotalLabel(h.cards) + '</b>' : '')
-      + (h.doubled ? ' <b class="p-total">' + L('ダブルダウン', 'doubled', 'doblada', '加倍', '더블다운') + '</b>' : '');
+      + (h.doubled ? ' <b class="p-total">' + L('ダブルダウン', 'doubled', 'doblada', '加倍', '더블다운') + '</b>' : '')
+      + (P.betting ? ' <span class="p-stake">' + fmtU(h.bet) + '</span>' : '');
     // 横向きでは、結果が出る前から結果の欄の場所を空けておく（結果が出たときにカードが上にずれないように）
     const res = (h.result && multi) ? '<div class="p-outcome">' + OUTCOME_TEXT[h.result]() + '</div>' : '<div class="p-outcome p-outcome-ph" aria-hidden="true">&nbsp;</div>';
     return '<div class="' + cls.join(' ') + '"><div class="row-label">' + label + '</div>'
@@ -3569,6 +3670,7 @@ function pLockBottom(){
   const st = pStatusEl, ch = document.getElementById('pChoices');
   st.style.minHeight = '';
   if(!P || FIT_LAND.matches || !st.offsetParent) return;
+  if(P.phase === 'bet'){ st.style.minHeight = st.scrollHeight + 'px'; return; }   // 賭ける前: 案内の文をチップの下に隠さない（高さが足りないときはカードの枠を小さくする）
   const key = window.innerWidth + 'x' + window.innerHeight + '|' + getComputedStyle(document.documentElement).getPropertyValue('--ts') + '|' + hasSurrender() + '|' + LANG;
   if(pBottomBase.key !== key) pBottomBase = { key: key, h: 0 };
   const gap = parseFloat(getComputedStyle(st.parentElement).rowGap) || 0;
@@ -3589,6 +3691,22 @@ function pLockBottom(){
 
 function pUpdateButtons(){
   const surBtn = document.getElementById('pSurrenderBtn');
+  const betting = !!(P && P.phase === 'bet');
+  document.getElementById('pBet').style.display = betting ? '' : 'none';
+  document.getElementById('pChoices').classList.toggle('betting', betting);
+  if(betting){
+    pRenderBet();
+    // 賭ける前の欄の高さを、勝負中のボタンの欄と同じにする（配ったときにカードの位置と大きさが変わらないように）
+    const ch = document.getElementById('pChoices'), bet = document.getElementById('pBet');
+    if(ch.offsetParent){
+      const shown = [...pChoiceButtons].filter(b => b.id !== 'pSurrenderBtn' || hasSurrender());
+      shown.forEach(b => { b.style.display = ''; b.style.visibility = 'hidden'; });
+      bet.style.display = 'none'; bet.style.minHeight = '';
+      const h = ch.getBoundingClientRect().height;
+      bet.style.display = '';
+      bet.style.minHeight = h + 'px';
+    }
+  }
   surBtn.style.display = hasSurrender() ? 'block' : 'none';
   const asking = !!(P && P.phase === 'ins');
   document.getElementById('pChoices').classList.toggle('five', hasSurrender() && !(P && P.phase === 'done') && !asking);
@@ -3603,11 +3721,12 @@ function pUpdateButtons(){
   pNextBtn.innerHTML = (P && P.phase === 'done' && practiceCounting && !P.countAnswered)
     ? L('カウントを答える', 'Answer the count', 'Responder el conteo', '回答流水數', '카운트 답하기')
     : L('次の勝負', 'Next hand', 'Siguiente mano', '下一局', '다음 판');
-  pChoiceButtons.forEach(b => { if((P && P.phase === 'done') || asking) b.style.display = 'none'; else if(b.id !== 'pSurrenderBtn') b.style.display = ''; });
+  pChoiceButtons.forEach(b => { if((P && P.phase === 'done') || asking || betting) b.style.display = 'none'; else if(b.id !== 'pSurrenderBtn') b.style.display = ''; });
+  if(betting) surBtn.style.display = 'none';
   if(asking && hasSurrender()) surBtn.style.display = 'none';
   pInsButtons.forEach(b => {
     b.style.display = asking ? '' : 'none';
-    b.disabled = !asking || pBusy;
+    b.disabled = !asking || pBusy || (b.dataset.ins === 'yes' && P.betting && !P.insEven && bank.pts < P.hands[0].bet / 2 - 1e-9);
     b.classList.remove('flash-correct', 'flash-wrong', 'flash-answer');
   });
 }
@@ -3617,6 +3736,7 @@ function pUpdateStats(){
   setText('pStatHands', s.hands);
   setText('pStatRecord', s.wins + L('・', '-', '-', '・', '-') + s.losses + L('・', '-', '-', '・', '-') + s.pushes);
   setText('pStatAcc', s.decisions === 0 ? '-' : Math.round(s.correct / s.decisions * 100) + '%');
+  setText('pStatPts', fmtU(round2(bank.pts - (P && P.phase === 'bet' ? P.stake : 0))));
   setText('pStatShoe', SHOE.total ? shoeDecksLeft().toFixed(1) + L('デッキ', ' decks', ' barajas', '副', '덱') : '-');
 }
 
@@ -3627,12 +3747,35 @@ function pNewRound(){
   if(shuffled) shoeNew();
   SHOE.round = [];
   pModalOverlay.classList.remove('show');
-  P = { dealer:[drawCard(), drawCard()], hands:[{ cards:[drawCard(), drawCard()], fromSplit:false, doubled:false, done:false, result:null }],
-        active:0, phase:'player', decisions:0, roundCorrect:0, mistakes:[], showMiss:null, note:'', shuffled:shuffled, countAnswered:false };
+  P = { dealer:[], hands:[{ cards:[], fromSplit:false, doubled:false, done:false, result:null, bet:0 }],
+        active:0, phase:'player', decisions:0, roundCorrect:0, mistakes:[], showMiss:null, note:'', shuffled:shuffled, countAnswered:false, betting:false, stake:0 };
+  pBusy = false;
+  // 賭けるときは、まず賭ける（配る前。チップを押して額を決め、［配る］で配る）
+  if(practiceBet){
+    P.phase = 'bet';
+    pRenderStatus();
+    pRender();
+    return;
+  }
+  pDeal();
+}
+// カードを配る（賭けるときは、賭けた額を持ち点から場に出してから）
+function pDeal(){
+  if(P.phase === 'bet'){
+    P.betting = true;
+    P.hands[0].bet = P.stake;
+    lastStake = P.stake;
+    bank.pts = round2(bank.pts - P.stake);
+    bank.wager = round2(bank.wager + P.stake);
+    bank.run.rounds++; bank.run.wager = round2(bank.run.wager + P.stake);
+    P.phase = 'player';
+    saveState();
+  }
+  P.dealer = [drawCard(), drawCard()];
+  P.hands[0].cards = [drawCard(), drawCard()];
   // 配り始めの動き: 始めた時刻と、最初の4枚（配る順）を覚えておく。設定「カードの動き」がオフなら動かさない
   P.dealAnim = cardMotion ? performance.now() : 0;
   P.initCards = [P.hands[0].cards[0], P.dealer[0], P.hands[0].cards[1], P.dealer[1]];
-  pBusy = false;
   // インシュランスありの設定で、ディーラーの見せ札がAなら、伏せ札を確認する前にインシュランス（自分がブラックジャックならイーブンマネー）を聞く
   if(practiceInsurance && P.dealer[0].rank === 'A'){
     P.phase = 'ins';
@@ -3691,6 +3834,7 @@ function pInsAct(choice){
   P.decisions++;
   P.mistakes.push({ ins: true, even: !!P.insEven, ok: ok, chosen: choice, correct: 'no', hc: P.hands[0].cards.slice(), dealerCard: P.dealer[0] });
   P.insTaken = choice === 'yes';
+  if(P.betting && P.insTaken && !P.insEven){ P.insBet = round2(P.hands[0].bet / 2); bank.pts = round2(bank.pts - P.insBet); }
   if(!ok) P.showMiss = P.mistakes.length - 1;
   pBusy = true;
   pInsButtons.forEach(b => b.disabled = true);
@@ -3772,14 +3916,16 @@ function pApply(action){
   } else if(action === 'stand'){
     hand.done = true;
   } else if(action === 'double'){
+    if(P.betting){ bank.pts = round2(bank.pts - hand.bet); hand.bet = round2(hand.bet * 2); }
     hand.cards.push(drawCard());
     hand.doubled = true;
     hand.done = true;
     if(handValue(hand.cards).total > 21) hand.result = 'bust';
   } else if(action === 'split'){
     const aces = hand.cards[0].rank === 'A';
-    const h1 = { cards:[hand.cards[0], drawCard()], fromSplit:true, doubled:false, done:aces, result:null };
-    const h2 = { cards:[hand.cards[1], drawCard()], fromSplit:true, doubled:false, done:aces, result:null };
+    if(P.betting) bank.pts = round2(bank.pts - hand.bet);
+    const h1 = { cards:[hand.cards[0], drawCard()], fromSplit:true, doubled:false, done:aces, result:null, bet:hand.bet };
+    const h2 = { cards:[hand.cards[1], drawCard()], fromSplit:true, doubled:false, done:aces, result:null, bet:hand.bet };
     P.hands = [h1, h2];
     P.active = 0;
     if(aces) P.note = 'splitAces';
@@ -3961,6 +4107,13 @@ function pNoteText(k){
 // 今の状態を、今の言語で表示する（言語を変えたときにも呼ぶ）
 function pRenderStatus(){
   if(!P) return;
+  if(P.phase === 'bet'){
+    const broke = bank.pts < 0.01 && P.stake <= 0;
+    pStatusEl.innerHTML = '<span>' + (broke ? L('持ち点がなくなりました', 'You are out of chips', 'Te quedaste sin fichas', '籌碼用完了', '칩이 다 떨어졌습니다')
+      : L('チップを押して賭けてください', 'Tap chips to place your bet', 'Toca las fichas para apostar', '點選籌碼下注', '칩을 눌러 베팅하세요')) + '</span>'
+      + (P.shuffled && !broke ? '<span class="p-sub">' + pShuffleText() + '</span>' : '');
+    return;
+  }
   if(P.phase === 'ins'){
     pStatusEl.innerHTML = '<span>' + insQuestion() + '</span>';
     return;
@@ -3999,10 +4152,21 @@ function pRenderStatus(){
   pStatusEl.innerHTML = '<span class="p-head' + (good ? ' good' : '') + '">' + head + '</span>'
     + (P.note ? '<span class="p-sub">' + pNoteText(P.note) + '</span>' : '')
     + (P.insResult ? '<span class="p-sub">' + insResultText(P.insResult) + '</span>' : '')
+    + (P.betting && typeof P.change === 'number' ? '<span class="p-sub p-chg">' + L('収支 ', 'Net ', 'Neto ', '收支 ', '수지 ') + '<span class="' + (P.change > 0 ? 'up' : P.change < 0 ? 'dn' : '') + '">' + fmtSigned(P.change) + '</span></span>' : '')
     + (judge ? '<span class="p-sub">' + judge + review + '</span>' : '');
 }
 function pFinish(){
   P.phase = 'done';
+  // 賭けていたら払い戻す（勝ち 2倍・ブラックジャック 2.5倍・引き分け 1倍・サレンダー 0.5倍。インシュランスの当たりは 3倍）
+  if(P.betting){
+    const back = { win: 2, bj: 2.5, push: 1, surrender: 0.5 };
+    let paid = P.hands.reduce((a, h) => a + h.bet * (back[h.result] || 0), 0);
+    if(P.insResult === 'won') paid += P.insBet * 3;
+    const out = P.hands.reduce((a, h) => a + h.bet, 0) + (P.insBet || 0);
+    P.change = round2(paid - out);
+    bank.pts = round2(bank.pts + paid);
+    bank.net = round2(bank.net + P.change);
+  }
   P.hands.forEach(h => {
     practiceStats.hands++;
     if(h.result === 'win' || h.result === 'bj') practiceStats.wins++;
@@ -4085,11 +4249,52 @@ cntOverlay.addEventListener('click', (e) => { if(e.target === cntOverlay) cntOve
 
 // 設定画面のオン・オフ
 // カウンティング練習のボタンだけを扱う（見た目をそろえるため「手札の合計」のボタンも cnt-btn を使っているので、data-cnt で区別する）
+// ---------- 賭け（実戦練習） ----------
+const round2 = x => Math.round(x * 100) / 100;
+const fmtU = x => String(round2(Math.abs(x)));
+const fmtSigned = x => { const r = round2(x); return r > 0 ? '+' + r : r < 0 ? '−' + Math.abs(r) : '±0'; };
+// 賭ける前の表示：チップ（足りないものは押せない）・下の行のボタン・持ち点がなくなったとき
+function pRenderBet(){
+  const free = round2(bank.pts - P.stake);
+  document.querySelectorAll('#pChips [data-chip]').forEach(b => { b.disabled = free <= 0 || (b.dataset.chip !== 'all' && +b.dataset.chip > free + 1e-9); });
+  const deal = document.getElementById('pDealBtn');
+  deal.textContent = P.stake > 0 ? L('配る（' + fmtU(P.stake) + '）', 'Deal (' + fmtU(P.stake) + ')', 'Repartir (' + fmtU(P.stake) + ')', '發牌（' + fmtU(P.stake) + '）', '딜 (' + fmtU(P.stake) + ')') : L('配る', 'Deal', 'Repartir', '發牌', '딜');
+  deal.disabled = P.stake <= 0;
+  const bar = document.getElementById('pBetBar');
+  bar.querySelector('[data-bet="clear"]').disabled = P.stake <= 0;
+  bar.querySelector('[data-bet="repeat"]').disabled = !lastStake || lastStake > bank.pts + 1e-9 || P.stake === lastStake;
+  const broke = P.stake <= 0 && bank.pts < 0.01;
+  bar.classList.toggle('broke', broke);
+  document.getElementById('pChoices').classList.toggle('broke', broke);
+}
+function pBetAction(a){
+  if(!P || P.phase !== 'bet') return;
+  if(a === 'refill'){ bank.pts = BANK_START; bank.run = newRun(); saveState(); }
+  else if(a === 'quit'){ document.getElementById('backFromPractice').click(); return; }
+  else if(a === 'clear') P.stake = 0;
+  else if(a === 'repeat'){ if(lastStake && lastStake <= bank.pts + 1e-9) P.stake = lastStake; }
+  else if(a === 'deal'){ if(P.stake > 0) pDeal(); return; }
+  pRenderStatus();
+  pRender();
+}
+function pAddChip(c){
+  if(!P || P.phase !== 'bet') return;
+  const free = round2(bank.pts - P.stake);
+  const amt = c === 'all' ? free : Math.min(+c, free);
+  if(amt <= 0) return;
+  P.stake = round2(P.stake + amt);
+  pRenderStatus();
+  pRender();
+}
+document.querySelectorAll('#pChips [data-chip]').forEach(b => b.addEventListener('click', () => pAddChip(b.dataset.chip)));
+document.querySelectorAll('#pBetBar [data-bet]').forEach(b => b.addEventListener('click', () => pBetAction(b.dataset.bet)));
+function betUpdateUI(){ document.querySelectorAll('.cnt-btn[data-betset]').forEach(b => b.classList.toggle('active', (b.dataset.betset === 'on') === practiceBet)); }
+document.querySelectorAll('.cnt-btn[data-betset]').forEach(b => b.addEventListener('click', () => { practiceBet = b.dataset.betset === 'on'; betUpdateUI(); saveState(); }));
 function insUpdateUI(){ document.querySelectorAll('.cnt-btn[data-insset]').forEach(b => b.classList.toggle('active', (b.dataset.insset === 'on') === practiceInsurance)); }
 document.querySelectorAll('.cnt-btn[data-insset]').forEach(b => b.addEventListener('click', () => { practiceInsurance = b.dataset.insset === 'on'; insUpdateUI(); saveState(); }));
 function cntUpdateUI(){ document.querySelectorAll('.cnt-btn[data-cnt]').forEach(b => b.classList.toggle('active', (b.dataset.cnt === 'on') === practiceCounting)); }
 document.querySelectorAll('.cnt-btn[data-cnt]').forEach(b => b.addEventListener('click', () => { practiceCounting = b.dataset.cnt === 'on'; cntUpdateUI(); saveState(); }));
-cntUpdateUI(); insUpdateUI();
+cntUpdateUI(); insUpdateUI(); betUpdateUI();
 document.getElementById('pContinueBtn').addEventListener('click', () => { pModalOverlay.classList.remove('show'); pModalShown = null; });
 pModalOverlay.addEventListener('click', (e) => { if(e.target === pModalOverlay){ pModalOverlay.classList.remove('show'); pModalShown = null; } });
 // 下から出る小窓（縦長のスマホ）を、つまみ、または中身が一番上のときに下へ引いて閉じる。
@@ -4161,13 +4366,14 @@ document.getElementById('btnGoPractice').addEventListener('click', () => {
   // 勝負の途中でメニューに戻っていたら、新しく配らずに、その勝負の続きから始める
   // （配ったカードを無駄に減らさない・見ていない伏せ札をカウントに入れない・配り直して手を選べないようにする）。
   // デッキ数を変えて山札を作り直すときだけ、新しい勝負にする
-  if(P && P.phase !== 'done' && !shoeNeedsShuffle()) pResume();
+  if(P && (P.phase === 'bet' ? practiceBet : P.phase !== 'done') && !shoeNeedsShuffle()) pResume();
   else pNewRound();
 });
 // 途中の勝負を再開する。戻ったときに止まった待ち時間（答えの反映・ディーラーの引き）もここで続ける
 function pResume(){
   pToken++;
   pBusy = false;
+  if(P.phase === 'bet' && !practiceBet){ pNewRound(); return; }
   if(P.pendingIns){ P.pendingIns = false; pAfterDeal(); return; }
   if(P.pendingDeal){ P.pendingDeal = false; P.dealAnim = 0; pAfterDeal(); return; }
   if(P.pending){ const a = P.pending; P.pending = null; pApply(a); return; }
@@ -4198,6 +4404,10 @@ document.addEventListener('keydown', (e) => {
   }
   if(P && P.phase === 'done'){
     if(enter){ e.preventDefault(); pNextBtn.click(); }
+    return;
+  }
+  if(P && P.phase === 'bet'){
+    if(enter){ e.preventDefault(); document.getElementById('pDealBtn').click(); }
     return;
   }
   const action = keyActionMap[e.key.toLowerCase()];
