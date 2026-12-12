@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="ko" href="https://happytaro0103.github.io/blackjack/?lang=ko">
 <link rel="alternate" hreflang="x-default" href="https://happytaro0103.github.io/blackjack/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ゲーム学習トレーナー">
+<meta property="og:site_name" content="Games">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="ブラックジャック 基本戦略を無料で練習｜戦略表・カウンティング">
 <meta property="og:description" content="ブラックジャックの基本戦略（ベーシックストラテジー）を無料で練習できるトレーナー。1手ずつの判断練習、勝負を最後までプレイする実戦練習、忘却曲線に基づく復習、基本戦略表、カードカウンティングの練習に対応。S17/H17・DAS・サレンダーなどのハウスルールにも対応しています。">
@@ -1573,10 +1573,10 @@ footer .footer-links a:not(:first-child) {
   footer .footer-links a:not(:first-child){ margin-left:8px !important; padding-left:8px !important; }
   /* とても低い縦画面（高さ500px以下）では、一番上のサイト名を出さない（バカラ版と同じ） */
   @media (orientation:portrait) and (max-height:500px){ body > h1{ display:none; } }
-  /* ヘッダー「ゲーム学習トレーナー / ブラックジャック」: 親ページ（全アプリ共通の入口）へのリンクは、ほかの文字のリンクと同じ普通の太さの緑・下線なし */
+  /* ヘッダー「Games / ブラックジャック」: 親ページ（全アプリ共通の入口）へのリンクは、ほかの文字のリンクと同じ普通の太さの緑・下線なし */
   body > h1 .site-parent{ color:var(--link); font-weight:400; text-decoration:none; }
-  /* ヘッダーのサイト名: 左ぞろえで「ゲーム学習トレーナー / ブラックジャック / 今の画面」を1行に並べる（記事ページと同じ）。
-     どの画面でも「ゲーム学習トレーナー」が同じ場所に止まる。幅が足りないときは、先頭だけを「…」で縮める。
+  /* ヘッダーのサイト名: 左ぞろえで「Games / ブラックジャック / 今の画面」を1行に並べる（記事ページと同じ）。
+     どの画面でも「Games」が同じ場所に止まる。幅が足りないときは、先頭だけを「…」で縮める。
      メニュー以外では「ブラックジャック」がメニューへ戻るリンク（緑）。今の画面の名前は上の行の右には出さない */
   body > h1{ align-self:stretch; display:flex; white-space:nowrap; min-width:0; text-align:left; }
   body > h1 > *{ flex-shrink:0; }
@@ -1601,7 +1601,7 @@ footer .footer-links a:not(:first-child) {
 </head>
 <body>
 
-<h1><a class="site-parent" href="https://happytaro0103.github.io/" data-site-page="" data-i18n="siteParent">ゲーム学習トレーナー</a><span class="sep"> / </span><a class="crumb-app" id="crumbApp" href="./" aria-current="page"><span data-i18n="h1">ブラックジャック</span></a><span class="crumb-tail" id="crumbTail" hidden><span class="sep"> / </span><span id="crumbCur"></span></span></h1>
+<h1><a class="site-parent" href="https://happytaro0103.github.io/" data-site-page="" data-i18n="siteParent">Games</a><span class="sep"> / </span><a class="crumb-app" id="crumbApp" href="./" aria-current="page"><span data-i18n="h1">ブラックジャック</span></a><span class="crumb-tail" id="crumbTail" hidden><span class="sep"> / </span><span id="crumbCur"></span></span></h1>
 
 <div class="storage-warning" id="storageWarning" data-i18n="storageWarning">この端末ではデータ保存が無効になっています（プライベートブラウズ中など）。進捗は記録されません。</div>
 
@@ -2107,7 +2107,7 @@ function L(ja, en, es, zh, ko){
 const I18N = {};
 I18N.en = {
   pPts: 'Chips', betLabel: 'Betting (units)', betOff: 'Off', betOn: 'On', betAll: 'All', betClear: 'Clear', betRepeat: 'Same again', betQuit: 'Stop', histOpen: 'See past sessions ›', betRefill: 'Reset to 100', betNote: 'With "On", you can bet chips in the Full-hand drill (you start with 100 units). Units are not money. Doubling down or splitting adds the same amount again, and insurance adds half. When you do not have enough chips, that move is not available (the right play is then chosen from the moves you can make).',
-  h1: 'Blackjack', siteParent: 'Game Learning Trainer',
+  h1: 'Blackjack', siteParent: 'Games',
   storageWarning: 'Saving is disabled on this device (private browsing, etc.). Your progress will not be recorded.',
   iconAlt: 'App icon',
   sTotal: 'Played', sRate: 'Accuracy', sBest: 'Best streak', sStreak: 'Streak', sToday: 'Due today',
@@ -2144,7 +2144,7 @@ I18N.en = {
 };
 I18N.es = {
   pPts: 'Fichas', betLabel: 'Apuestas (unidades)', betOff: 'No', betOn: 'Sí', betAll: 'Todo', betClear: 'Borrar', betRepeat: 'Repetir', betQuit: 'Terminar', histOpen: 'Ver sesiones anteriores ›', betRefill: 'Volver a 100', betNote: 'Con «Sí», puedes apostar fichas en la Práctica de partida (empiezas con 100 unidades). Las unidades no son dinero. Al doblar o separar se añade la misma cantidad, y el seguro añade la mitad. Si no tienes fichas suficientes, esa jugada no está disponible (la jugada correcta se elige entonces entre las que puedes hacer).',
-  h1: 'Blackjack', siteParent: 'Game Learning Trainer',
+  h1: 'Blackjack', siteParent: 'Games',
   storageWarning: 'El guardado está desactivado en este dispositivo (navegación privada, etc.). Tu progreso no se registrará.',
   iconAlt: 'Icono de la app',
   sTotal: 'Jugadas', sRate: 'Aciertos', sBest: 'Mejor racha', sStreak: 'Racha', sToday: 'Para hoy',
@@ -2181,7 +2181,7 @@ I18N.es = {
 };
 I18N['zh-Hant'] = {
   pPts: '籌碼', betLabel: '下注（單位）', betOff: '關', betOn: '開', betAll: '全部', betClear: '取消', betRepeat: '同上次', betQuit: '結束', histOpen: '查看過去的結果 ›', betRefill: '重設為100', betNote: '開啟後，可以在實戰練習中用籌碼下注（一開始有100單位）。單位不是錢。加倍或分牌時再加上相同金額，保險則加上一半。籌碼不夠時就不能做那個動作（正確答案也從能做的動作中決定）。',
-  h1: '21點', siteParent: 'Game Learning Trainer',
+  h1: '21點', siteParent: 'Games',
   storageWarning: '此裝置無法儲存資料（例如正在使用私密瀏覽）。你的進度不會被記錄。',
   iconAlt: '應用程式圖示',
   sTotal: '題數', sRate: '正確率', sBest: '最高連勝', sStreak: '連續答對', sToday: '今日複習',
@@ -2218,7 +2218,7 @@ I18N['zh-Hant'] = {
 };
 I18N.ko = {
   pPts: '칩', betLabel: '베팅(단위)', betOff: '끄기', betOn: '켜기', betAll: '전부', betClear: '취소', betRepeat: '이전과 같이', betQuit: '그만두기', histOpen: '지난 결과 보기 ›', betRefill: '100으로 되돌리기', betNote: '켜면 실전 연습에서 칩을 걸 수 있습니다(처음에는 100단위). 단위는 돈이 아닙니다. 더블다운·스플릿을 하면 같은 금액을, 인슈어런스는 절반을 더 겁니다. 칩이 모자라면 그 행동은 할 수 없습니다(판단의 정답도 할 수 있는 행동 중에서 정합니다).',
-  h1: '블랙잭', siteParent: 'Game Learning Trainer',
+  h1: '블랙잭', siteParent: 'Games',
   storageWarning: '이 기기에서는 저장이 꺼져 있습니다(시크릿 모드 등). 진행 상황이 기록되지 않습니다.',
   iconAlt: '앱 아이콘',
   sTotal: '출제 수', sRate: '정답률', sBest: '최고 연속', sStreak: '연속 정답', sToday: '오늘 복습',
@@ -2287,7 +2287,7 @@ function applyStaticI18n(){
   document.querySelectorAll('[data-page]').forEach(el => {
     el.setAttribute('href', LANG_DIR[LANG] + el.dataset.page);
   });
-  // プライバシーポリシー・お問い合わせは、親ページ（ゲーム学習トレーナー）の全アプリ共通のページ。
+  // プライバシーポリシー・お問い合わせは、親ページ（Games）の全アプリ共通のページ。
   // 一番上のサイト名のリンク（data-site-page=""）は、今の言語の親ページ（英語なら …/en/）へ
   document.querySelectorAll('[data-site-page]').forEach(el => {
     el.setAttribute('href', 'https://happytaro0103.github.io/' + LANG_DIR[LANG].replace('./', '') + el.dataset.sitePage);
