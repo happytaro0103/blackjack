@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a3d2e">
+<script>/* 保存された文字の大きさを、表示前に反映する */try{var t=parseFloat(localStorage.getItem('bjTextScale'));if(t>=0.85&&t<=1.8)document.documentElement.style.setProperty('--ts',t);}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-8958269603705149">
+<title>How House Rules Change Basic Strategy | Blackjack</title>
+<meta name="description" content="How blackjack house rules (S17/H17, DAS, double down restrictions, surrender) change basic strategy, with concrete hand examples.">
+<link rel="canonical" href="https://happytaro0103.github.io/blackjack/en/house-rules.html">
+<link rel="alternate" hreflang="ja" href="https://happytaro0103.github.io/blackjack/house-rules.html">
+<link rel="alternate" hreflang="en" href="https://happytaro0103.github.io/blackjack/en/house-rules.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://happytaro0103.github.io/blackjack/zh-hans/house-rules.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://happytaro0103.github.io/blackjack/zh-hant/house-rules.html">
+<link rel="alternate" hreflang="ko" href="https://happytaro0103.github.io/blackjack/ko/house-rules.html">
+<link rel="alternate" hreflang="es" href="https://happytaro0103.github.io/blackjack/es/house-rules.html">
+<link rel="alternate" hreflang="x-default" href="https://happytaro0103.github.io/blackjack/house-rules.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Game Learning Trainer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How House Rules Change Basic Strategy | Blackjack">
+<meta property="og:description" content="How blackjack house rules (S17/H17, DAS, double down restrictions, surrender) change basic strategy, with concrete hand examples.">
+<meta property="og:url" content="https://happytaro0103.github.io/blackjack/en/house-rules.html">
+<meta property="og:image" content="https://happytaro0103.github.io/blackjack/icon-512.png?v=5">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon-192.png?v=5">
+<link rel="stylesheet" href="../guide.css?v=48">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trainer", "item": "https://happytaro0103.github.io/blackjack/?lang=en"}, {"@type": "ListItem", "position": 2, "name": "Strategy guide", "item": "https://happytaro0103.github.io/blackjack/en/strategy-guide.html"}, {"@type": "ListItem", "position": 3, "name": "How House Rules Change Basic Strategy", "item": "https://happytaro0103.github.io/blackjack/en/house-rules.html"}]}, {"@type": "Article", "headline": "How House Rules Change Basic Strategy", "description": "How blackjack house rules (S17/H17, DAS, double down restrictions, surrender) change basic strategy, with concrete hand examples.", "inLanguage": "en", "url": "https://happytaro0103.github.io/blackjack/en/house-rules.html", "mainEntityOfPage": "https://happytaro0103.github.io/blackjack/en/house-rules.html", "image": "https://happytaro0103.github.io/blackjack/icon-512.png?v=5", "datePublished": "2026-07-11", "dateModified": "2026-12-11", "author": {"@type": "Person", "name": "happytaro0103", "url": "https://github.com/happytaro0103"}, "publisher": {"@type": "Person", "name": "happytaro0103", "url": "https://github.com/happytaro0103"}}]}</script>
+<script>(function(){try{var M={"ja": "../house-rules.html", "en": "../en/house-rules.html", "zh-Hans": "../zh-hans/house-rules.html", "zh-Hant": "../zh-hant/house-rules.html", "ko": "../ko/house-rules.html", "es": "../es/house-rules.html"},P='en';var w=localStorage.getItem('bjLang');if(!M[w]){if(/bot|crawl|spider|slurp|mediapartners|google-inspectiontool|lighthouse/i.test(navigator.userAgent))return;var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();w=n.indexOf('ja')===0?'ja':n.indexOf('es')===0?'es':n.indexOf('ko')===0?'ko':n.indexOf('zh')===0?(/hant|tw|hk|mo/.test(n)?'zh-Hant':'zh-Hans'):'en';}if(w!==P)location.replace(M[w]);}catch(e){}})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8958269603705149" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+  <div class="site-title"><a class="site-parent" href="https://happytaro0103.github.io/en/">Game Learning Trainer</a><span class="sep"> / </span><a class="crumb-app" href="../?lang=en">Blackjack</a><span class="sep"> / </span><span class="crumb-cur">Strategy guide</span></div>
+  <div class="play-header"><a class="back-btn" href="./strategy-guide.html">Contents</a><div class="tut-prog" role="img" aria-label="6/6"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></div><span class="mode-badge">Strategy guide</span></div>
+</header>
+<div class="page-content">
+<main>
+<article>
+<h1>How House Rules Change Basic Strategy</h1>
+<p class="lead">Blackjack rules vary slightly by casino and table, and basic strategy changes some of its plays to match. The trainer lets you switch these rules and practice.</p>
+
+<h2>S17 and H17 (dealer soft 17)</h2>
+<p>When the dealer has soft 17 (A+6 and so on), the rule where the dealer stands is called <strong>S17</strong>, and the rule where the dealer draws again is <strong>H17</strong>. H17 helps the dealer make stronger hands, so it is slightly worse for the player.</p>
+<p>The main plays that change under H17:</p>
+<div class="table-wrap"><table>
+<tr><th>Hand</th><th>S17</th><th>H17</th></tr>
+<tr><td>Hard 11 vs A</td><td>Hit</td><td>Double down</td></tr>
+<tr><td>Soft 18 (A+7) vs 2</td><td>Stand</td><td>Double down</td></tr>
+<tr><td>Soft 19 (A+8) vs 6</td><td>Stand</td><td>Double down</td></tr>
+<tr><td>Hard 15 vs A (with surrender)</td><td>Hit</td><td>Surrender</td></tr>
+<tr><td>Hard 17 vs A (with surrender)</td><td>Stand</td><td>Surrender</td></tr>
+<tr><td>8-8 vs A (with surrender)</td><td>Split</td><td>Surrender</td></tr>
+</table></div>
+
+<h2>DAS (double after split)</h2>
+<p>This rule lets you double down on a hand after splitting. With DAS, splitting small pairs is worth more.</p>
+<ul>
+<li>2-2, 3-3: split vs 2–7 with DAS, vs 4–7 without</li>
+<li>4-4: split vs 5 and 6 with DAS, hit without</li>
+<li>6-6: split vs 2–6 with DAS, vs 3–6 without</li>
+</ul>
+<p>See <a href="./pairs.html">basic strategy for pairs</a> for details.</p>
+
+<h2>Double down restrictions</h2>
+<p>Most casinos let you double on any first two cards, but some only allow it on 9, 10 and 11. Then soft doubles are not possible, so you choose a replacement play:</p>
+<ul>
+<li>Soft 13–17 double spots → hit</li>
+<li>Soft 18–19 double spots → stand</li>
+</ul>
+
+<h2>Surrender</h2>
+<p>This rule lets you give up after seeing your first two cards and get half your bet back. Using it on hands with very low chances of winning reduces long-term losses.</p>
+<ul>
+<li>Hard 16 vs 9, 10, A</li>
+<li>Hard 15 vs 10</li>
+<li>H17 only: hard 15 vs A, hard 17 vs A, 8-8 vs A</li>
+</ul>
+<p>The point of surrender is not "give up because I might lose" but "give up only when giving up has the better expected value". Using it in other spots actually increases your losses.</p>
+
+<h2>Check the rules before you practice</h2>
+<p>If you know the rules of the table you will play, set the <a href="../?lang=en">trainer</a>'s house rules to match for the most effective practice. If you don't know, start with S17, DAS allowed, no double restriction, no surrender.</p>
+</article>
+<p class="chart-link"><a href="../?lang=en#chart">See the chart for your house rules in the trainer</a></p>
+<a class="next-card" href="../?lang=en"><span class="next-title">You've finished all 6 articles. Practice with the trainer</span></a>
+<p class="back-link"><a class="series-back" href="./strategy-guide.html">Guide contents</a></p>
+</main>
+<p class="disclaimer">This site is for learning and entertainment only. It does not encourage gambling with real money. Basic strategy does not guarantee winning, and we accept no responsibility for any results of using the information on this site.</p>
+</div>
+<footer>
+  <p class="footer-links"><a href="https://happytaro0103.github.io/en/terms.html">Terms & Privacy</a><a href="https://happytaro0103.github.io/en/contact.html">Contact</a></p>
+  <label class="lang-picker" title="Language"><svg class="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2c2.8 2.9 4.2 6.2 4.2 10S14.8 19.1 12 22M12 2C9.2 4.9 7.8 8.2 7.8 12s1.4 7.1 4.2 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select aria-label="Language / 言語" onchange="try{localStorage.setItem('bjLang',this.value)}catch(e){}location.href=this.options[this.selectedIndex].dataset.href"><option value="ja" lang="ja" data-href="../house-rules.html">日本語</option><option value="en" lang="en" data-href="../en/house-rules.html" selected>English</option><option value="zh-Hans" lang="zh-Hans" data-href="../zh-hans/house-rules.html">简体中文</option><option value="zh-Hant" lang="zh-Hant" data-href="../zh-hant/house-rules.html">繁體中文</option><option value="ko" lang="ko" data-href="../ko/house-rules.html">한국어</option><option value="es" lang="es" data-href="../es/house-rules.html">Español</option></select></label>
+</footer>
+<script>
+/* 2本指・ダブルタップでの拡大の無効化（文字の大きさはトレーナーの設定画面で変え、ここでは保存された大きさを使う） */
+(function(){
+['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault();},{passive:false});
+/* ダブルタップでの拡大の念のための対策: 素早い2回目のタップは普通のタップとして扱う */
+var lt=0,st=null;document.addEventListener('touchstart',function(e){st=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+document.addEventListener('touchend',function(e){var c=e.changedTouches[0];if(!st||!c||Math.abs(c.clientX-st.x)>=10||Math.abs(c.clientY-st.y)>=10)return;var n=Date.now();if(n-lt<350&&!e.target.closest('select,input,textarea')){e.preventDefault();var t=e.target.closest('button,a,summary,label');if(t)t.click();}lt=n;},{passive:false});})();
+</script>
+<script>
+/* 記事の進み具合のバー：今の記事の線は、記事のどこまで見たか（画面の下端の位置）まで塗る（入門のレッスン中と同じ見せ方） */
+(function(){var c=document.querySelector('.tut-prog i.c'),s=document.querySelector('.page-content');if(!c||!s)return;
+function u(){var h=s.scrollHeight,p=h>0?Math.min(1,(s.scrollTop+s.clientHeight)/h):1;c.style.setProperty('--p',Math.round(p*100)+'%');}
+s.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();})();
+</script>
+</body>
+</html>
