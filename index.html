@@ -1337,12 +1337,17 @@ footer .footer-links a:not(:first-child) {
   .hv-list .hist-item:last-child{ border-bottom:none; }
   .hist-link{ display:block; background:none; border:none; padding:6px 0; margin:0 0 6px; color:var(--link); font:inherit; font-size:calc(0.85rem * var(--ts-ui)); cursor:pointer; text-align:left; }
   .hist-sum{ font-size:calc(0.85rem * var(--ts)); color:var(--muted); margin:2px 0 8px; line-height:1.6; }
+  /* スクロールする欄のにじみ（全アプリ共通の決まり）: スクロールできる向きの端だけ、14px で中身がだんだん消える。
+     上は少しでもスクロールしたとき、下はまだ下に続きがあるときだけ（SFADE_JS が .ft・.fb を付ける）。余白を足さないので、中身の位置は変わらない */
+  .sfade{ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%); mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%); }
+  .sfade.ft{ --ft:14px; } .sfade.fb{ --fb:14px; }
   .hist-sum b{ color:var(--text); font-weight:600; }
   .hist-sum .nw{ white-space:nowrap; margin-right:0.6em; }
   .hist-list{ max-height:min(48vh, 360px); overflow-y:auto; border-top:1px solid var(--border); margin-bottom:12px; }
   /* スクロールバーを文字に重ねない: 右に 10px の余白を足し、同じだけ外へずらす（中身の位置は変えず、スクロールバーだけを枠の余白に出す）。
-     上の線は、ずらしたぶんだけ右へはみ出さないよう、線ではなく背景で引く（スクロールしても動かない） */
-  #histList{ padding:1px 10px 0 0; margin-right:-10px; border-top:none; background:linear-gradient(var(--border),var(--border)) no-repeat 0 0 / calc(100% - 10px) 1px; }
+     上の線は、一覧のにじみで消えないよう、上の合計の欄の下線として引く */
+  #histList{ padding:1px 10px 0 0; margin-right:-10px; border-top:none; }
+  #histSum{ margin-bottom:0; padding-bottom:8px; border-bottom:1px solid var(--border); }
   .hist-item{ padding:8px 2px; border-bottom:1px solid var(--border); font-size:calc(0.85rem * var(--ts)); line-height:1.55; }
   .hist-item .h1{ display:flex; justify-content:space-between; gap:8px; }
   .hist-item .h2{ color:var(--muted); font-size:0.92em; display:flex; flex-wrap:wrap; column-gap:0.8em; }
@@ -1732,7 +1737,7 @@ footer .footer-links a:not(:first-child) {
       <div class="phands" id="pHands"></div>
     </div>
     <div class="p-call" id="pCall" aria-live="polite"></div>
-    <div class="question-text p-status" id="pStatus" aria-live="polite"></div>
+    <div class="question-text p-status sfade" id="pStatus" aria-live="polite"></div>
     <div class="choices" id="pChoices">
       <button class="choice" data-paction="hit" data-i18n="a_hit">ヒット</button>
       <button class="choice" data-paction="stand" data-i18n="a_stand">スタンド</button>
@@ -1801,7 +1806,7 @@ footer .footer-links a:not(:first-child) {
     <div class="tut-prog" id="tutProg" aria-hidden="true"></div>
     <span class="mode-badge" id="tutMode">入門</span>
   </div>
-  <div class="tut-body" id="tutBody"></div>
+  <div class="tut-body sfade" id="tutBody"></div>
   <div class="tut-foot" id="tutFoot"></div>
 </div>
 
@@ -1993,7 +1998,7 @@ footer .footer-links a:not(:first-child) {
   <div class="tut-pop-box">
     <div class="tut-pop-title" id="histTitle"></div>
     <div class="hist-sum" id="histSum"></div>
-    <div class="hist-list" id="histList"></div>
+    <div class="hist-list sfade" id="histList"></div>
     <div class="tut-pop-btns"><button type="button" class="next-btn tut-pop-start" id="histClose"></button></div>
   </div>
 </div>
@@ -2036,7 +2041,7 @@ footer .footer-links a:not(:first-child) {
 <div class="modal-overlay swipe-close" id="rulesModalOverlay">
   <div class="modal-box rules-modal-box">
     <div class="modal-title" id="sheetTitle">設定</div>
-    <div id="rulesSheetBody">
+    <div id="rulesSheetBody" class="sfade">
       <div class="sheet-sec" id="sheetSecRules"></div><div id="sheetRules"></div>
       <div class="sheet-sec" id="sheetSecDisp"></div><div id="sheetDisp"></div>
       <div class="sheet-sec" id="sheetSecCnt"></div><div id="sheetCnt"></div>
@@ -5731,6 +5736,12 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+</script>
+<script>
+/* スクロールする欄のにじみ（.sfade）: 上・下に続きがあるときだけ、その端に .ft・.fb を付ける。中身の入れ替え・大きさの変化・スクロールのたびに確かめる */
+(function(){function u(e){e.classList.toggle('ft',e.scrollTop>1);e.classList.toggle('fb',e.scrollTop+e.clientHeight<e.scrollHeight-1);}
+document.querySelectorAll('.sfade').forEach(function(e){e.addEventListener('scroll',function(){u(e);},{passive:true});
+if(window.ResizeObserver)new ResizeObserver(function(){u(e);}).observe(e);new MutationObserver(function(){u(e);}).observe(e,{childList:true,subtree:true,characterData:true});u(e);});})();
 </script>
 </body>
 </html>
