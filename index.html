@@ -221,7 +221,9 @@
   .chart-top{ position:sticky; top:0; z-index:6; width:100%; background:#0a3d2e; padding-bottom:6px; }
   .chart-top .play-header{ position:static; padding-bottom:0; }
   .chart-top .chart-legend{ margin-bottom:6px; }
-  .chart-result{ background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:6px 10px; font-size:calc(clamp(0.66rem,1.8vw,0.78rem) * var(--ts-ui)); line-height:1.45; max-height:6.8em; overflow-y:auto; }
+  .chart-result{ background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:0; font-size:calc(clamp(0.66rem,1.8vw,0.78rem) * var(--ts-ui)); line-height:1.45; max-height:6.8em; display:flex; flex-direction:column; overflow:hidden; }
+  /* 枠と背景は外側に残し、中身は内側の .cr-in でスクロールする（にじみが枠の線を薄くしないように） */
+  .cr-in{ padding:6px 10px; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
   .chart-result.full{ border-color:var(--accent); }
   .chart-result .cr-title{ font-weight:bold; color:var(--accent); margin-bottom:2px; }
   .chart-result .cr-hint{ opacity:0.8; }
@@ -247,7 +249,7 @@
     #chartView .chart-top{ display:contents; }
     #chartView .play-header{ grid-area:head; }
     #chartView .chart-legend{ grid-area:legend; margin:0 0 6px; gap:4px 8px; justify-content:flex-start; align-self:start; }
-    #chartView .chart-result{ grid-area:result; max-height:none; overflow-y:auto; align-self:stretch; margin-bottom:4px; }
+    #chartView .chart-result{ grid-area:result; max-height:none; align-self:stretch; margin-bottom:4px; }
     #chartContent{ grid-area:content; overflow-y:auto; min-height:0; }
   }
   .modal-explain .guide-link{ display:inline-block; margin-top:8px; color:var(--link); }
@@ -508,9 +510,12 @@
     line-height:1.6;
     background:rgba(0,0,0,0.25);
     border-radius:10px;
-    padding:10px 12px;
+    padding:0;
     margin-bottom:10px;
+    display:flex; flex-direction:column; overflow:hidden;
   }
+  /* 枠と背景は外側の .modal-explain に残し、中身は内側の .me-in でスクロールする（上下のにじみが枠の線や背景を薄くしないように） */
+  .me-in{ padding:10px 12px; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
   .modal-explain .rule-context{
     display:block;
     margin-top:8px;
@@ -1124,7 +1129,8 @@ footer .footer-links a:not(:first-child) {
   .modal-box > *{ flex-shrink:0; }
   /* #rulesSheetBody: スクロールバーを文字に重ねない: 右に 10px の余白を足し、同じだけ外へずらす（中身の位置は変えず、スクロールバーだけを枠の余白に出す） */
   .modal-box > #rulesSheetBody{ padding-right:10px; margin-right:-10px; }
-  .modal-box > .modal-explain, .modal-box > #rulesSheetBody{ flex:0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  .modal-box > .modal-explain{ flex:0 1 auto; min-height:0; }
+  .modal-box > #rulesSheetBody{ flex:0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
   .modal-box .next-btn, .modal-box .modal-close-btn{ position:static; box-shadow:none; margin-top:2px; }
 
   /* 文字の大きさ: 文章の部分だけに --ts を掛ける（ボタン・カード・戦略表のマスは変えない）。
@@ -1358,7 +1364,9 @@ footer .footer-links a:not(:first-child) {
   /* 賭ける前の案内と収支の行は縮めない（横画面で、チップの下に隠れないように） */
   .p-status.bet-st{ flex-shrink:0; }
   .tut-pop.show{ display:flex; }
-  .tut-pop-box{ pointer-events:auto; width:100%; max-width:440px; max-height:100%; overflow-y:auto; box-sizing:border-box; background:#0f4535; border:1px solid rgba(143,214,180,0.55); border-radius:20px; padding:14px 16px; box-shadow:0 0 20px rgba(0,0,0,0.35); animation:sheet-up .22s ease-out; }
+  .tut-pop-box{ pointer-events:auto; width:100%; max-width:440px; max-height:100%; display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box; background:#0f4535; border:1px solid rgba(143,214,180,0.55); border-radius:20px; padding:0; box-shadow:0 0 20px rgba(0,0,0,0.35); animation:sheet-up .22s ease-out; }
+  /* 枠と背景は外側の .tut-pop-box に残し、中身は内側の .tp-in でスクロールする（にじみが枠の線や背景を薄くしないように） */
+  .tp-in{ padding:14px 16px; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
   /* 影はカードの周りに均等に付ける（下にずらすと、フッターのあたりに暗い帯ができるため） */
   .tut-pop-badge{ display:inline-block; font-size:calc(0.7rem * var(--ts-ui)); font-weight:700; background:var(--link); color:#0a3d2e; border-radius:999px; padding:2px 9px; }
   .tut-pop-title{ font-weight:700; font-size:calc(1.05rem * var(--ts-ui)); margin:8px 0 4px; }
@@ -1368,7 +1376,8 @@ footer .footer-links a:not(:first-child) {
   .tut-pop-start{ flex:1; margin:0; }
   @media (orientation:landscape) and (max-height:520px){
     .tut-pop{ justify-content:flex-end; padding:0 16px calc(env(safe-area-inset-bottom) + 10px); }
-    .tut-pop-box{ max-width:360px; padding:10px 14px; }
+    .tut-pop-box{ max-width:360px; }
+    .tp-in{ padding:10px 14px; }
     .tut-pop-text{ margin-bottom:8px; }
     .tut-pop-close, .tut-pop-start{ min-height:40px; }
   }
@@ -1776,7 +1785,7 @@ footer .footer-links a:not(:first-child) {
     <span><i class="swatch" style="background:var(--act-split)">P</i><span data-i18n="a_split">スプリット</span></span>
     <span><i class="swatch" style="background:var(--act-surrender)">R</i><span data-i18n="a_surrender">サレンダー</span></span>
   </div>
-  <div class="chart-result" id="chartResult" aria-live="polite"></div>
+  <div class="chart-result" id="chartResult"><div class="cr-in sfade" id="chartResultIn" aria-live="polite"></div></div>
   </div>
   <div id="chartContent"></div>
 </div>
@@ -1957,7 +1966,7 @@ footer .footer-links a:not(:first-child) {
     <div class="modal-result" id="modalResult"></div>
     <div class="modal-call" id="modalCall"></div>
     <div class="modal-hand" id="modalHand"></div>
-    <div class="modal-explain" id="modalExplain"></div>
+    <div class="modal-explain"><div class="me-in sfade" id="modalExplain"></div></div>
     <div class="modal-guide" id="modalGuide"></div>
     <div class="btn-row"><button type="button" class="btn-menu" data-menu="play" data-i18n="menu">メニュー</button><button class="next-btn" id="nextBtn" data-i18n="next">次の問題</button></div>
   </div>
@@ -1967,63 +1976,63 @@ footer .footer-links a:not(:first-child) {
   <div class="modal-box">
     <div class="modal-result" id="tutModalResult"></div>
     <div class="modal-hand" id="tutModalHand"></div>
-    <div class="modal-explain" id="tutModalExplain"></div>
+    <div class="modal-explain"><div class="me-in sfade" id="tutModalExplain"></div></div>
     <div class="btn-row"><button type="button" class="btn-menu" data-menu="tut" data-i18n="menu">メニュー</button><button class="next-btn" id="tutModalNext"></button></div>
   </div>
 </div>
 
 <!-- はじめて開いた人への入門の案内（最初の1回だけ。メニューを覆い隠さない小さめのカード） -->
 <div class="tut-pop" id="tutPop" role="dialog" aria-modal="false" aria-labelledby="tutPopTitle">
-  <div class="tut-pop-box">
+  <div class="tut-pop-box"><div class="tp-in sfade">
     <div class="tut-pop-badge" id="tutPopBadge"></div>
     <div class="tut-pop-title" id="tutPopTitle"></div>
     <p class="tut-pop-text" id="tutPopText"></p>
     <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="tutPopClose"></button><button type="button" class="next-btn tut-pop-start" id="tutPopStart"></button></div>
-    <button type="button" class="tut-pop-never" id="tutPopNever"></button>
+    <button type="button" class="tut-pop-never" id="tutPopNever"></button></div>
   </div>
 </div>
 
 <!-- 今日の復習がないときに［復習］を押したら、画面を移動せずに出す案内 -->
 <!-- 賭けで持ち点がなくなって［やめる］を押したら出す小窓（今回の結果）。復習の小窓と同じ形（バカラ版と同じ） -->
 <div class="tut-pop" id="betPop" role="dialog" aria-modal="false" aria-labelledby="betPopTitle">
-  <div class="tut-pop-box">
+  <div class="tut-pop-box"><div class="tp-in sfade">
     <div class="tut-pop-title" id="betPopTitle"></div>
     <p class="tut-pop-text" id="betPopText"></p>
     <button type="button" class="hist-link" id="histOpenPop" data-i18n="histOpen">これまでの結果を見る ›</button>
-    <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="betPopMenu"></button><button type="button" class="next-btn tut-pop-start" id="betPopGo"></button></div>
+    <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="betPopMenu"></button><button type="button" class="next-btn tut-pop-start" id="betPopGo"></button></div></div>
   </div>
 </div>
 <!-- これまでの結果（［やめる］などで区切った1回ごとの結果。新しい順） -->
 <div class="tut-pop" id="histPop" role="dialog" aria-modal="false" aria-labelledby="histTitle">
-  <div class="tut-pop-box">
+  <div class="tut-pop-box"><div class="tp-in sfade">
     <div class="tut-pop-title" id="histTitle"></div>
     <div class="hist-sum" id="histSum"></div>
     <div class="hist-list sfade" id="histList"></div>
-    <div class="tut-pop-btns"><button type="button" class="next-btn tut-pop-start" id="histClose"></button></div>
+    <div class="tut-pop-btns"><button type="button" class="next-btn tut-pop-start" id="histClose"></button></div></div>
   </div>
 </div>
 <!-- インポートの確認：選んだファイルと今の記録を並べる（バカラ版と同じ） -->
 <div class="tut-pop" id="impPop" role="dialog" aria-modal="true" aria-labelledby="impTitle">
-  <div class="tut-pop-box">
+  <div class="tut-pop-box"><div class="tp-in sfade">
     <div class="tut-pop-title" id="impTitle"></div>
     <table class="imp-table" id="impTable"></table>
     <p class="imp-warn" id="impWarn"></p>
     <p class="imp-note" id="impNote"></p>
-    <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="impCancel"></button><button type="button" class="next-btn tut-pop-start" id="impGo"></button></div>
+    <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="impCancel"></button><button type="button" class="next-btn tut-pop-start" id="impGo"></button></div></div>
   </div>
 </div>
 <div class="tut-pop" id="revPop" role="dialog" aria-modal="false" aria-labelledby="revPopTitle">
-  <div class="tut-pop-box">
+  <div class="tut-pop-box"><div class="tp-in sfade">
     <div class="tut-pop-title" id="revPopTitle"></div>
     <p class="tut-pop-text" id="revPopText"></p>
-    <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="revPopClose"></button><button type="button" class="next-btn tut-pop-start" id="revPopPlay"></button></div>
+    <div class="tut-pop-btns"><button type="button" class="tut-pop-close" id="revPopClose"></button><button type="button" class="next-btn tut-pop-start" id="revPopPlay"></button></div></div>
   </div>
 </div>
 
 <div class="modal-overlay swipe-close" id="cntOverlay">
   <div class="modal-box cnt-box">
     <div class="modal-title" id="cntTitle"></div>
-    <div class="modal-explain" id="cntBody"></div>
+    <div class="modal-explain"><div class="me-in sfade" id="cntBody"></div></div>
     <div class="btn-row"><button type="button" class="btn-menu" data-menu="practice" data-i18n="menu">メニュー</button><button class="next-btn" id="cntBtn"></button></div>
   </div>
 </div>
@@ -2032,7 +2041,7 @@ footer .footer-links a:not(:first-child) {
   <div class="modal-box">
     <div class="modal-result wrong" id="pModalResult"></div>
     <div class="modal-hand" id="pModalHand"></div>
-    <div class="modal-explain" id="pModalExplain"></div>
+    <div class="modal-explain"><div class="me-in sfade" id="pModalExplain"></div></div>
     <div class="modal-guide" id="pModalGuide"></div>
     <button class="modal-close-btn" id="pContinueBtn" data-i18n="close">閉じる</button>
   </div>
@@ -3620,7 +3629,7 @@ function applyChartSelection(){
     if(td) td.classList.add('cross');
   }
   // 選択中の結果
-  const box = document.getElementById('chartResult');
+  const box = document.getElementById('chartResultIn');
   box.innerHTML = '';
   const hand = hasRow ? chartHandName(chartSel.cat, chartSel.label) : '';
   if(hasRow && hasCol){
@@ -3638,9 +3647,9 @@ function applyChartSelection(){
     a.textContent = L('解説を読む ›','Read the guide ›','Leer la guía ›','閱讀說明 ›', '해설 읽기 ›');
     rule.appendChild(a);
     box.append(title, rule);
-    box.classList.add('full');
+    box.parentNode.classList.add('full');
   } else {
-    box.classList.remove('full');
+    box.parentNode.classList.remove('full');
     const hint = document.createElement('div');
     hint.className = 'cr-hint';
     hint.textContent = hasCol
