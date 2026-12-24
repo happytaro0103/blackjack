@@ -1121,7 +1121,7 @@ footer .footer-links a:not(:first-child) {
   .view{ -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent); mask-image:linear-gradient(180deg,#000 calc(100% - 14px),transparent); padding-bottom:14px; }
   @media (orientation:landscape) and (max-height:520px){
     #chartView .play-header::after, #chartView .chart-top::after{ display:none; }
-    #menuView{ padding-bottom:0; -webkit-mask-image:none; mask-image:none; }   /* 横向きのメニューはスクロールしないので、下の余白と消える効果は付けない */
+    #menuView{ padding-bottom:0; }   /* 横向きのメニューは1画面に収めるので、下の余白は付けない（収まらないときのにじみは .sfade） */
   }
 
   /* メニューのアイコンは背景を透明にした画像（icon-menu.png）を使い、画面の背景にそのままなじませる */
@@ -1165,7 +1165,7 @@ footer .footer-links a:not(:first-child) {
   .ts-value{ min-width:3.2em; text-align:center; font-size:calc(0.78rem * var(--ts-ui)); font-weight:600; font-variant-numeric:tabular-nums; }
 
   /* 小さい画面（iPhone SE など）のメニューは、下の余白と消える効果を付けず、1画面に収める */
-  @media (orientation:portrait) and (max-height:640px){ #menuView{ padding-bottom:0; -webkit-mask-image:none; mask-image:none; } }
+  @media (orientation:portrait) and (max-height:640px){ #menuView{ padding-bottom:0; } }
 
   /* 横向きの回答ボタンは幅が狭く、文字を大きくすると2行に折り返して収まらなくなるため、大きさを変えない */
   @media (orientation:landscape) and (max-height:520px){ .table-area > .choices > button.choice{ font-size:0.78rem; } }
@@ -1351,6 +1351,7 @@ footer .footer-links a:not(:first-child) {
      上は少しでもスクロールしたとき、下はまだ下に続きがあるときだけ（SFADE_JS が .ft・.fb を付ける）。余白を足さないので、中身の位置は変わらない */
   .sfade{ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%); mask-image:linear-gradient(180deg,transparent 0,#000 var(--ft,0px),#000 calc(100% - var(--fb,0px)),transparent 100%); }
   .sfade.ft{ --ft:14px; } .sfade.fb{ --fb:14px; }
+  @media not all and (orientation:landscape) and (max-height:520px){ #chartContent{ -webkit-mask-image:none; mask-image:none; } }   /* 表の欄だけがスクロールするのは横画面のとき。縦画面では画面全体（.view）のにじみに任せる */
   .hist-sum b{ color:var(--text); font-weight:600; }
   .hist-sum .nw{ white-space:nowrap; margin-right:0.6em; }
   .hist-list{ max-height:min(48vh, 360px); overflow-y:auto; border-top:1px solid var(--border); margin-bottom:12px; }
@@ -1628,7 +1629,7 @@ footer .footer-links a:not(:first-child) {
 
 <div class="storage-warning" id="storageWarning" data-i18n="storageWarning">この端末ではデータ保存が無効になっています（プライベートブラウズ中など）。進捗は記録されません。</div>
 
-<div class="view active" id="menuView">
+<div class="view active sfade" id="menuView">
   <button class="menu-gear" id="btnGoRules" type="button" data-i18n-label="mRules" aria-label="設定" title="設定"><svg class="gear-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="gear-label" aria-hidden="true" data-i18n="mRules">設定</span></button>
   <img class="menu-icon" src="./icon-menu.png?v=5" alt="アプリアイコン" data-i18n-alt="iconAlt">
 
@@ -1792,7 +1793,7 @@ footer .footer-links a:not(:first-child) {
   </div>
   <div class="chart-result" id="chartResult"><div class="cr-in sfade" id="chartResultIn" aria-live="polite"></div></div>
   </div>
-  <div id="chartContent"></div>
+  <div id="chartContent" class="sfade"></div>
 </div>
 
 <!-- これまでの結果（詳しく）：期間で絞り込み、通算・収支の移り変わり・1回ずつの一覧 -->
@@ -5829,10 +5830,10 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
-/* スクロールする欄のにじみ（.sfade）: 上・下に続きがあるときだけ、その端に .ft・.fb を付ける。中身の入れ替え・大きさの変化・スクロールのたびに確かめる */
+/* スクロールする欄のにじみ（.sfade）: 上・下に続きがあるときだけ、その端に .ft・.fb を付ける。中身の入れ替え・大きさの変化（画像が遅れて届いたときも）・スクロールのたびに確かめる */
 (function(){function u(e){e.classList.toggle('ft',e.scrollTop>1);e.classList.toggle('fb',e.scrollTop+e.clientHeight<e.scrollHeight-1);}
 document.querySelectorAll('.sfade').forEach(function(e){e.addEventListener('scroll',function(){u(e);},{passive:true});
-if(window.ResizeObserver)new ResizeObserver(function(){u(e);}).observe(e);new MutationObserver(function(){u(e);}).observe(e,{childList:true,subtree:true,characterData:true});u(e);});})();
+if(window.ResizeObserver)(function(o){o.observe(e);Array.prototype.forEach.call(e.children,function(c){o.observe(c);});})(new ResizeObserver(function(){u(e);}));new MutationObserver(function(){u(e);}).observe(e,{childList:true,subtree:true,characterData:true});u(e);});})();
 </script>
 </body>
 </html>
