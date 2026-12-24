@@ -957,6 +957,10 @@ footer .footer-links a:not(:first-child) {
   @media (max-height:600px){ .p-call{ display:none; } }   /* 低い画面では出さない（カードが小さくなりすぎ、320幅では重なったため。バカラ版と同じ） */   /* 高さは、いちばん長い掛け声で先に確保する（掛け声が変わっても、空になっても、カードの位置がずれないように） */
   .p-call b{ color:var(--text); font-weight:600; margin-right:0.5em; }
   .p-call b::before{ content:''; display:inline-block; width:0.5em; height:0.5em; border-radius:50%; background:var(--link); margin-right:0.45em; vertical-align:0.12em; }
+  /* 制限時間の線（設定で 5秒・3秒にしたときだけ出す）。自分の判断の番だけ右から短くなる。色は押せるものの緑（赤は削除だけの決まり） */
+  .p-timer{ display:none; height:4px; border-radius:2px; background:rgba(244,241,232,0.15); margin:0 2px 8px; overflow:hidden; flex-shrink:0; }
+  #practiceView.time-on .p-timer{ display:block; }
+  .p-timer i{ display:block; height:100%; background:var(--link); border-radius:2px; transform-origin:left center; }
   .p-status{ min-height:2.6em; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
   .p-status .p-head{ font-size:calc(1.05rem * var(--ts-ui)); font-weight:700; color:var(--text); }
   .p-status .p-head.good{ color:var(--correct); }
@@ -1747,6 +1751,7 @@ footer .footer-links a:not(:first-child) {
     </div>
     <div class="p-call" id="pCall" aria-live="polite"></div>
     <div class="question-text p-status sfade" id="pStatus" aria-live="polite"></div>
+    <div class="p-timer" id="pTimer" aria-hidden="true"><i></i></div>
     <div class="choices" id="pChoices">
       <button class="choice" data-paction="hit" data-i18n="a_hit">ヒット</button>
       <button class="choice" data-paction="stand" data-i18n="a_stand">スタンド</button>
@@ -1930,6 +1935,15 @@ footer .footer-links a:not(:first-child) {
         </div>
       </div>
       <p class="rule-note" data-i18n="insNote">ありにすると、ディーラーの見せ札がAのとき、最初にインシュランス（自分がブラックジャックのときはイーブンマネー）をするかどうかを答えます。基本戦略では常に「しない」が正解です。</p>
+      <div class="rule-row time-row">
+        <span class="rule-label" data-i18n="timeLabel">制限時間</span>
+        <div class="toggle-group cnt-group">
+          <button type="button" class="cnt-btn" data-timeset="0" data-i18n="timeOff">なし</button>
+          <button type="button" class="cnt-btn" data-timeset="5" data-i18n="time5">5秒</button>
+          <button type="button" class="cnt-btn" data-timeset="3" data-i18n="time3">3秒</button>
+        </div>
+      </div>
+      <p class="rule-note" data-i18n="timeNote">実戦練習で、自分の判断の番に制限時間を付けます。ボタンの上の線が短くなり、時間切れは判断の不正解として数えます（正しい行動を出し、復習リストに入れます）。考えなくても正しい行動を選べるようにする練習です。</p>
       <div class="rule-row cnt-row">
         <span class="rule-label" data-i18n="cntLabel">カウンティング練習</span>
         <div class="toggle-group cnt-group">
@@ -2139,6 +2153,7 @@ I18N.en = {
   mChart: 'Strategy chart', mChartSub: 'Full chart', mGuide: 'Strategy guide', mGuideSub: 'Why each play is right',
   mRules: 'Settings', mRulesSub: 'House rules, backup and reset',
   rulesTitle: 'House rules', dataTitle: 'Learning records',
+  timeLabel: 'Time limit', timeOff: 'Off', time5: '5 sec', time3: '3 sec', timeNote: 'Adds a time limit to your decisions in Live practice. The bar above the buttons shrinks, and running out of time counts as a wrong decision (the right play is shown and the hand goes on your review list). It trains you to pick the right play without stopping to think.',
   insLabel: 'Insurance', insOn: 'On', insOff: 'Off', insYes: 'Yes', insNo: 'No', insNote: 'When on, if the dealer shows an ace you first decide whether to take insurance (even money when you have blackjack). Basic strategy always says no.',
   cntTitle: 'Full-hand drill', cntLabel: 'Card counting practice', cntOn: 'On', cntOff: 'Off', pShoe: 'Shoe', cntNote: 'In the full-hand drill, cards are dealt from a shoe with the number of decks you set, and it is reshuffled when about a quarter is left. Turn this on to practice the Hi-Lo running count at the end of each hand (2–6 count +1, 7–9 count 0, 10s, face cards and Aces count −1, added up over every card since the shuffle). The correct plays are still basic strategy.',
   dispTitle: 'Display', tsLabel: 'Text size', tsSmall: 'Smaller text', tsLarge: 'Larger text', tsNote: 'Explanations, descriptions and questions use the size you choose (buttons and headings stay the same). The guide pages use the same size.',
@@ -2176,6 +2191,7 @@ I18N.es = {
   mChart: 'Tabla de estrategia', mChartSub: 'Tabla completa', mGuide: 'Guía de estrategia', mGuideSub: 'Por qué es la jugada correcta',
   mRules: 'Ajustes', mRulesSub: 'Reglas de la casa, copia y restablecer',
   rulesTitle: 'Reglas de la casa', dataTitle: 'Registro de aprendizaje',
+  timeLabel: 'Tiempo límite', timeOff: 'No', time5: '5 s', time3: '3 s', timeNote: 'Añade un tiempo límite a tus decisiones en la práctica real. La barra sobre los botones se acorta y, si se acaba el tiempo, cuenta como decisión incorrecta (se muestra la jugada correcta y la mano pasa a tu lista de repaso). Sirve para elegir la jugada correcta sin detenerte a pensar.',
   insLabel: 'Seguro', insOn: 'Sí', insOff: 'No', insYes: 'Sí', insNo: 'No', insNote: 'Si está activado, cuando el crupier muestra un as, primero decides si tomas el seguro (o el pago 1 a 1, even money, si tienes blackjack). La estrategia básica siempre dice que no.',
   cntTitle: 'Práctica de partida', cntLabel: 'Práctica de conteo de cartas', cntOn: 'Sí', cntOff: 'No', pShoe: 'Sabot', cntNote: 'En la práctica de partida, las cartas salen de un sabot con el número de barajas elegido, y se baraja de nuevo cuando queda alrededor de una cuarta parte. Actívalo para practicar el conteo corrido Hi-Lo al final de cada mano (2–6 suman +1, 7–9 suman 0, los 10, figuras y Ases suman −1, contando todas las cartas desde que se barajó). Las jugadas correctas siguen siendo la estrategia básica.',
   dispTitle: 'Pantalla', tsLabel: 'Tamaño del texto', tsSmall: 'Texto más pequeño', tsLarge: 'Texto más grande', tsNote: 'Las explicaciones, descripciones y preguntas usan el tamaño que elijas (los botones y títulos no cambian). Las páginas de la guía usan el mismo tamaño.',
@@ -2213,6 +2229,7 @@ I18N['zh-Hant'] = {
   mChart: '基本策略表', mChartSub: '完整策略表', mGuide: '策略指南', mGuideSub: '解說判斷的理由',
   mRules: '設定', mRulesSub: '賭場規則、進度備份與重設',
   rulesTitle: '賭場規則', dataTitle: '學習紀錄',
+  timeLabel: '時間限制', timeOff: '無', time5: '5秒', time3: '3秒', timeNote: '在實戰練習中，為你的判斷加上時間限制。按鈕上方的線會變短，時間到了就算判斷錯誤（會顯示正確做法，並加入複習清單）。這是不用思考也能選出正確做法的練習。',
   insLabel: '保險', insOn: '有', insOff: '無', insYes: '要', insNo: '不要', insNote: '開啟後，莊家明牌是A時，會先回答要不要買保險（自己是21點時為等額賠付）。基本策略中一律「不要」。',
   cntTitle: '實戰練習', cntLabel: '算牌練習', cntOn: '開', cntOff: '關', pShoe: '牌靴', cntNote: '實戰練習會從設定副數的牌靴發牌，剩下約四分之一時重新洗牌。開啟後，每局結束時可以練習回答Hi-Lo法的流水數（2–6為+1、7–9為0、10、人頭牌與A為−1，把洗牌後出現的所有牌加總）。判斷的正確答案仍是基本策略。',
   dispTitle: '顯示', tsLabel: '文字大小', tsSmall: '縮小文字', tsLarge: '放大文字', tsNote: '說明、解說與題目等文字會使用所選大小（按鈕與標題大小不變）。策略指南等頁面也會使用相同大小。',
@@ -2250,6 +2267,7 @@ I18N.ko = {
   mChart: '기본 전략표', mChartSub: '전체 패턴', mGuide: '공략 가이드', mGuideSub: '판단의 이유를 해설',
   mRules: '설정', mRulesSub: '하우스 룰·백업·초기화',
   rulesTitle: '하우스 룰', dataTitle: '학습 기록',
+  timeLabel: '제한 시간', timeOff: '없음', time5: '5초', time3: '3초', timeNote: '실전 연습에서 내 판단 차례에 제한 시간을 둡니다. 버튼 위의 선이 짧아지고, 시간이 다 되면 판단 오답으로 셉니다(올바른 행동을 보여 주고 복습 목록에 넣습니다). 생각하지 않아도 올바른 행동을 고를 수 있게 하는 연습입니다.',
   insLabel: '인슈어런스', insOn: '있음', insOff: '없음', insYes: '예', insNo: '아니요', insNote: '켜면 딜러의 오픈 카드가 A일 때, 먼저 인슈어런스(내가 블랙잭이면 이븐 머니)를 할지 답합니다. 기본 전략에서는 항상 「하지 않음」이 정답입니다.',
   cntTitle: '실전 연습', cntLabel: '카드 카운팅 연습', cntOn: '켜기', cntOff: '끄기', pShoe: '슈', cntNote: '실전 연습에서는 설정한 덱 수의 카드 슈에서 카드를 나누어 주고, 남은 카드가 약 4분의 1이 되면 다시 섞습니다. 켜면 판이 끝날 때 하이로우(Hi-Lo) 방식의 러닝 카운트(2~6은 +1, 7~9는 0, 10·그림 카드·A는 −1을, 섞은 뒤 나온 모든 카드에 대해 더한 값)를 답하는 연습을 할 수 있습니다. 판단의 정답은 기본 전략 그대로입니다.',
   dispTitle: '표시', tsLabel: '글자 크기', tsSmall: '글자 작게', tsLarge: '글자 크게', tsNote: '해설·설명·문제 등의 문장이 선택한 크기로 표시됩니다(버튼과 제목의 크기는 바뀌지 않습니다). 공략 가이드 등의 해설 페이지에도 같은 크기가 적용됩니다.',
@@ -2401,6 +2419,7 @@ function buildStateObject(){
     practiceCounting: practiceCounting,
     practiceInsurance: practiceInsurance,
     practiceBet: practiceBet,
+    practiceTime: practiceTime,
     callMode: callMode,
     bank: bank,
     betHistory: betHistory,
@@ -2570,6 +2589,7 @@ function applyImport(data){
       if(typeof data.practiceCounting === 'boolean'){ practiceCounting = data.practiceCounting; cntUpdateUI(); }
       if(typeof data.practiceInsurance === 'boolean'){ practiceInsurance = data.practiceInsurance; insUpdateUI(); }
       if(typeof data.practiceBet === 'boolean'){ practiceBet = data.practiceBet; betUpdateUI(); }
+      if([0, 3, 5].includes(data.practiceTime)){ practiceTime = data.practiceTime; timeUpdateUI(); }
       if(['both', 'en', 'native'].includes(data.callMode)){ callMode = data.callMode; callUpdateUI(); }
       if(data.bank && typeof data.bank === 'object') bank = readBank(data.bank);
       if(Array.isArray(data.betHistory)) betHistory = readHistory(data.betHistory);
@@ -2604,6 +2624,7 @@ const savedState = loadState();
 // 実戦練習の成績（勝負の数・勝ち負け・判断の正解数）
 let practiceStats = { hands:0, wins:0, losses:0, pushes:0, decisions:0, correct:0, countAsked:0, countCorrect:0 };
 let practiceCounting = !!(savedState && savedState.practiceCounting);   // カウンティング練習（実戦練習）
+let practiceTime = savedState && [3, 5].includes(savedState.practiceTime) ? savedState.practiceTime : 0;   // 実戦練習の制限時間（秒。0 はなし）
 let practiceInsurance = !!(savedState && savedState.practiceInsurance);   // インシュランス（実戦練習。イーブンマネーも含む）
 // 賭け（実戦練習。単位で扱い、お金ではない。最初はしない。バカラ版と同じ考え方）
 const BANK_START = 100;
@@ -3428,20 +3449,20 @@ document.getElementById('resetStatsBtn').addEventListener('click', () => {
   saveUndo('delete');
   if(storageOK){ try{
     const st = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'), t = st.tutorial || {};
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ rules: st.rules, showTotals: st.showTotals, cardMotion: st.cardMotion, practiceCounting: st.practiceCounting, practiceInsurance: st.practiceInsurance, practiceBet: st.practiceBet, tutorial: { done: [], dismissed: !!t.dismissed, resumeOff: !!t.resumeOff } }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ rules: st.rules, showTotals: st.showTotals, cardMotion: st.cardMotion, practiceCounting: st.practiceCounting, practiceInsurance: st.practiceInsurance, practiceBet: st.practiceBet, practiceTime: st.practiceTime, tutorial: { done: [], dismissed: !!t.dismissed, resumeOff: !!t.resumeOff } }));
   }catch(e){ localStorage.removeItem(STORAGE_KEY); } }
   location.reload();
 });
 // 設定を初期値に戻す: ハウスルール・文字の大きさ・手札の合計・カウンティング練習・入門の案内（学習記録と言語は残す）
 document.getElementById('resetSettingsBtn').addEventListener('click', () => {
-  if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カードの動き・賭け・カウンティング練習・インシュランス・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, card animations, betting, counting practice, insurance and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la animación de cartas, las apuestas, la práctica de conteo, el seguro y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、卡牌動畫、下注、算牌練習、保險與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 움직임·베팅·카드 카운팅 연습·인슈어런스·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
+  if(!confirm(L('設定を初期値に戻しますか？\nハウスルール・文字の大きさ・手札の合計の表示・カードの動き・賭け・カウンティング練習・インシュランス・制限時間・入門の案内が最初の状態に戻ります。学習記録と言語はそのままです。', 'Restore default settings?\nHouse rules, text size, hand totals, card animations, betting, counting practice, insurance, time limit and the intro popup go back to their defaults. Learning records and language stay.', '¿Restablecer los ajustes?\nLas reglas de la casa, el tamaño del texto, el total de la mano, la animación de cartas, las apuestas, la práctica de conteo, el seguro, el tiempo límite y el aviso del inicio vuelven a sus valores iniciales. El registro de aprendizaje y el idioma se mantienen.', '要將設定恢復預設值嗎？\n賭場規則、文字大小、手牌點數顯示、卡牌動畫、下注、算牌練習、保險、時間限制與入門提示會恢復初始狀態。學習紀錄與語言不變。', '설정을 초기값으로 되돌릴까요?\n하우스 룰·글자 크기·손패 합계 표시·카드 움직임·베팅·카드 카운팅 연습·인슈어런스·제한 시간·입문 안내가 처음 상태로 돌아갑니다. 학습 기록과 언어는 그대로입니다.'))) return;
   Object.assign(rules, { soft17:'S17', das:'yes', surrender:'no', doubleRestriction:'any', decks:6 });
-  showTotals = true; cardMotion = true; practiceCounting = false; practiceInsurance = false; practiceBet = false; callMode = 'both';
+  showTotals = true; cardMotion = true; practiceCounting = false; practiceInsurance = false; practiceBet = false; practiceTime = 0; callMode = 'both';
   tutState.dismissed = false; tutState.resumeOff = false;
   document.documentElement.style.setProperty('--ts', 1);
   try{ localStorage.setItem('bjTextScale', 1); }catch(e){}
   saveState();
-  refreshToggleUI(); totUpdateUI(); motUpdateUI(); cntUpdateUI(); insUpdateUI(); betUpdateUI(); callUpdateUI(); tsUpdateUI(); updateSurrenderVisibility(); updateRulesChips();
+  refreshToggleUI(); totUpdateUI(); motUpdateUI(); cntUpdateUI(); insUpdateUI(); betUpdateUI(); timeUpdateUI(); callUpdateUI(); tsUpdateUI(); updateSurrenderVisibility(); updateRulesChips();
   if(currentView === 'chart') renderChart();
   if(currentView === 'hist') histRender();
   if(currentView === 'practice' && P){ pRender(); pUpdateButtons(); }
@@ -4037,7 +4058,49 @@ function pUpdateButtons(){
     b.disabled = !asking || pBusy || (b.dataset.ins === 'yes' && P.betting && !P.insEven && bank.pts < P.hands[0].bet / 2 - 1e-9);
     b.classList.remove('flash-correct', 'flash-wrong', 'flash-answer');
   });
+  pTimerSync();
 }
+
+// 制限時間：自分の判断の番（ボタンを押せるとき）だけ線を右から短くし、なくなったら時間切れ。
+// 同じ判断の間は測り直さない（手・枚数・勝負が変わったら新しい判断）。カードが動いている間は待ってから測り始める
+let pTimerKey = '', pTimerTO = 0;
+function pTimerSync(){
+  const fill = document.querySelector('#pTimer i');
+  const run = practiceTime > 0 && P && P.phase === 'player' && !pBusy && !P.timedOut && !document.hidden && currentView === 'practice';
+  const hand = run ? pActive() : null;
+  const key = run && hand ? pToken + '|' + P.active + '|' + P.hands.length + '|' + hand.cards.length : '';
+  if(key === pTimerKey) return;
+  pTimerKey = key;
+  clearTimeout(pTimerTO);
+  fill.style.transition = 'none'; fill.style.transform = 'none';
+  if(!key) return;
+  const wait = Math.max(pDealWait(), hand.cards.length > 2 || P.hands.length > 1 ? 450 : 0);   // 配ったカードが置き終わるまで
+  void fill.offsetWidth;
+  fill.style.transition = 'transform ' + practiceTime + 's linear ' + wait + 'ms';
+  fill.style.transform = 'scaleX(0)';
+  const tok = pToken;
+  pTimerTO = setTimeout(() => { if(tok === pToken && pTimerKey === key) pTimeout(); }, wait + practiceTime * 1000);
+}
+// 時間切れ：判断の不正解として数え、正しい行動を光らせて出し、復習リストに入れる。手は止まり、押した行動で続ける
+function pTimeout(){
+  if(currentView !== 'practice' || document.hidden){ pTimerKey = ''; return; }   // 実戦練習を離れている間は数えない（戻ったら測り直す）
+  if(!P || P.phase !== 'player' || pBusy || P.timedOut) return;
+  const hand = pActive(), correct = pCorrect(hand);
+  practiceStats.decisions++;
+  P.decisions++;
+  pCountInOverall(hand, correct, false);
+  const note = pAddToReview(hand, correct);
+  pLogDecision(hand, 'timeout', correct, false, note);
+  P.showMiss = P.mistakes.length - 1;
+  P.timedOut = true;
+  pTimerKey = '';
+  const ans = document.querySelector('#pChoices button.choice[data-paction="' + correct.action + '"]');
+  pRenderStatus();
+  if(ans) ans.classList.add('flash-answer');
+  saveState();
+  pUpdateStats();
+}
+document.addEventListener('visibilitychange', () => { pTimerKey = '-'; pTimerSync(); });   // 別の画面に移ったら止め、戻ったら測り直す
 
 function pUpdateStats(){
   const s = practiceStats;
@@ -4186,6 +4249,8 @@ function pAct(action){
   pLastAct = performance.now();
   const hand = pActive();
   if(!pAllowed(hand)[action]) return;
+  // 時間切れのあと：その判断はもう不正解として数えたので、押した行動をそのまま進める
+  if(P.timedOut){ P.timedOut = false; P.showMiss = null; pApply(action); saveState(); return; }
   P.showMiss = null;
   const correct = pCorrect(hand);
   const isCorrect = action === correct.action;
@@ -4301,7 +4366,8 @@ function pMissCards(m){ return m.ins ? insName(m) : m.hc.map(c => c.rank).join(L
 // インシュランスの記録用の言葉
 function insName(m){ return m.even ? L('イーブンマネー', 'Even money', 'Pago 1 a 1', '等額賠付', '이븐 머니') : L('インシュランス', 'Insurance', 'Seguro', '保險', '인슈어런스'); }
 function insChoiceLabel(c){ return c === 'yes' ? L('する', 'Yes', 'Sí', '要', '예') : L('しない', 'No', 'No', '不要', '아니요'); }
-function mLabel(m, c){ return m.ins ? insChoiceLabel(c) : actionLabel(c); }
+function timeoutLabel(){ return L('時間切れ', 'Out of time', 'Tiempo agotado', '時間到', '시간 초과'); }
+function mLabel(m, c){ return c === 'timeout' ? timeoutLabel() : m.ins ? insChoiceLabel(c) : actionLabel(c); }
 function insQuestion(){
   return P.insEven ? L('イーブンマネーにしますか？', 'Take even money?', '¿Aceptas el pago 1 a 1 (even money)?', '要接受等額賠付嗎？', '이븐 머니를 받으시겠습니까?')
                    : L('インシュランスしますか？', 'Take insurance?', '¿Tomas el seguro?', '要買保險嗎？', '인슈어런스를 하시겠습니까?');
@@ -4352,6 +4418,7 @@ function pMissExplain(m, withLink){
     + (m.reviewAdded ? '<br>' + L('この手は復習リストに入りました。', 'This hand was added to your review list.', 'Esta mano se añadió a tu lista de repaso.', '這手牌已加入複習清單。', '이 손패를 복습 목록에 추가했습니다.') : '') + '</span>' + (withLink === false ? '' : guideReadLink(c.kind));
 }
 function pDecisionTitle(m){
+  if(m.chosen === 'timeout') return L('時間切れ。正解は ' + mLabel(m, m.correct) + ' です。', 'Out of time. The right play is ' + mLabel(m, m.correct) + '.', 'Tiempo agotado. La jugada correcta es ' + mLabel(m, m.correct) + '.', '時間到。正確做法是' + mLabel(m, m.correct) + '。', '시간 초과. 정답은 ' + mLabel(m, m.correct) + '입니다.');
   return m.ok
     ? L('正解！ ' + mLabel(m, m.correct) + ' です。', 'Correct! ' + mLabel(m, m.correct) + '.', '¡Correcto! ' + mLabel(m, m.correct) + '.', '答對了！正確做法是' + mLabel(m, m.correct) + '。', '정답! ' + mLabel(m, m.correct) + '입니다.')
     : L('不正解。正解は ' + mLabel(m, m.correct) + ' です。', 'Not quite. The right play is ' + mLabel(m, m.correct) + '.', 'No exactamente. La jugada correcta es ' + mLabel(m, m.correct) + '.', '答錯了。正確做法是' + mLabel(m, m.correct) + '。', '오답. 정답은 ' + mLabel(m, m.correct) + '입니다.');
@@ -4363,6 +4430,7 @@ function pDecisionLine(m){
 function pMissBanner(i){
   const m = P.mistakes[i];
   // 勝負の途中は正解だけを出す（理由は勝負のあとに「振り返る」でまとめて見る。途中の［理由］ボタンは、手が終わるとすぐ消えて押せないことがあったため置かない）
+  if(m.chosen === 'timeout') return '<span class="p-miss-banner">✕ ' + L('時間切れ。正解は ' + mLabel(m, m.correct), 'Out of time. Right play: ' + mLabel(m, m.correct), 'Tiempo agotado. Lo correcto: ' + mLabel(m, m.correct), '時間到。正確是' + mLabel(m, m.correct), '시간 초과. 정답: ' + mLabel(m, m.correct)) + '</span>';
   return '<span class="p-miss-banner">✕ ' + L('正解は ' + mLabel(m, m.correct), 'Right play: ' + mLabel(m, m.correct), 'Lo correcto: ' + mLabel(m, m.correct), '正確是' + mLabel(m, m.correct), '정답: ' + mLabel(m, m.correct)) + '</span>';
 }
 
@@ -4861,11 +4929,16 @@ document.querySelectorAll('#pChips [data-chip]').forEach(b => b.addEventListener
 document.querySelectorAll('#pBetBar [data-bet]').forEach(b => b.addEventListener('click', () => pBetAction(b.dataset.bet)));
 function betUpdateUI(){ document.querySelectorAll('.cnt-btn[data-betset]').forEach(b => b.classList.toggle('active', (b.dataset.betset === 'on') === practiceBet)); }
 document.querySelectorAll('.cnt-btn[data-betset]').forEach(b => b.addEventListener('click', () => { practiceBet = b.dataset.betset === 'on'; betUpdateUI(); saveState(); }));
+function timeUpdateUI(){
+  document.querySelectorAll('.cnt-btn[data-timeset]').forEach(b => b.classList.toggle('active', +b.dataset.timeset === practiceTime));
+  document.getElementById('practiceView').classList.toggle('time-on', practiceTime > 0);
+}
+document.querySelectorAll('.cnt-btn[data-timeset]').forEach(b => b.addEventListener('click', () => { practiceTime = +b.dataset.timeset; timeUpdateUI(); saveState(); pTimerSync(); }));
 function insUpdateUI(){ document.querySelectorAll('.cnt-btn[data-insset]').forEach(b => b.classList.toggle('active', (b.dataset.insset === 'on') === practiceInsurance)); }
 document.querySelectorAll('.cnt-btn[data-insset]').forEach(b => b.addEventListener('click', () => { practiceInsurance = b.dataset.insset === 'on'; insUpdateUI(); saveState(); }));
 function cntUpdateUI(){ document.querySelectorAll('.cnt-btn[data-cnt]').forEach(b => b.classList.toggle('active', (b.dataset.cnt === 'on') === practiceCounting)); }
 document.querySelectorAll('.cnt-btn[data-cnt]').forEach(b => b.addEventListener('click', () => { practiceCounting = b.dataset.cnt === 'on'; cntUpdateUI(); saveState(); }));
-cntUpdateUI(); insUpdateUI(); betUpdateUI(); callUpdateUI();
+cntUpdateUI(); insUpdateUI(); betUpdateUI(); timeUpdateUI(); callUpdateUI();
 document.getElementById('pContinueBtn').addEventListener('click', () => { pModalOverlay.classList.remove('show'); pModalShown = null; });
 pModalOverlay.addEventListener('click', (e) => { if(e.target === pModalOverlay){ pModalOverlay.classList.remove('show'); pModalShown = null; } });
 // 下から出る小窓（縦長のスマホ）を、つまみ、または中身が一番上のときに下へ引いて閉じる。
