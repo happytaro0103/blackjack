@@ -2986,7 +2986,8 @@ function pickWeightedType(){
 }
 
 function pickWeightedCellValue(category, candidates, dealerV){
-  const weights = candidates.map(v => weightForCell(category, v, dealerV));
+  // ソフトの候補は A の相手（2〜9）だが、記録はソフトの合計（13〜20）の名前なので、合計に直して探す
+  const weights = candidates.map(v => weightForCell(category, category === 'soft' ? 11 + v : v, dealerV));
   const sum = weights.reduce((a,b)=>a+b,0);
   let r = Math.random() * sum;
   for(let i=0;i<candidates.length;i++){
@@ -3305,7 +3306,8 @@ function setText(id, v){ const el = document.getElementById(id); if(el) el.textC
 function masteryPct(){
   const D = [2,3,4,5,6,7,8,9,10,'A'], C = { hard:HARD_TOTAL_CANDIDATES, soft:SOFT_X_CANDIDATES, pair:PAIR_RANK_CANDIDATES };
   let all = 0, ok = 0;
-  for(const c in C) C[c].forEach(v => D.forEach(d => { all++; const st = cellStats[cellKey(c, v, d)]; if(st && st.total >= 2 && st.correct / st.total >= 0.8) ok++; }));
+  // ソフトの記録はソフトの合計（13〜20）の名前なので、A の相手（2〜9）を合計に直して探す
+  for(const c in C) C[c].forEach(v => D.forEach(d => { all++; const st = cellStats[cellKey(c, c === 'soft' ? 11 + v : v, d)]; if(st && st.total >= 2 && st.correct / st.total >= 0.8) ok++; }));
   return Math.round(ok / all * 100);
 }
 function updateStats(){
