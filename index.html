@@ -1683,7 +1683,7 @@ footer .footer-links a:not(:first-child) {
   </div>
 
   <div class="stats">
-    <span><span data-i18n="sTotal">出題数</span>: <b id="statTotal">0</b></span>
+    <span><span data-i18n="sMastery">習熟度</span>: <b id="statMastery">0%</b></span>
     <span><span data-i18n="sRate">正答率</span>: <b id="statRate">-</b></span>
     <span><span data-i18n="sStreak">連続正解</span>: <b id="statStreak">0</b></span>
     <span><span data-i18n="sToday">今日の復習</span>: <b id="statReview">0</b></span>
@@ -2129,7 +2129,7 @@ I18N.en = {
   h1: 'Blackjack', siteParent: 'Games',
   storageWarning: 'Saving is disabled on this device (private browsing, etc.). Your progress will not be recorded.',
   iconAlt: 'App icon',
-  sTotal: 'Played', sRate: 'Accuracy', sBest: 'Best streak', sStreak: 'Streak', sToday: 'Due today',
+  sMastery: 'Skill', sTotal: 'Played', sRate: 'Accuracy', sBest: 'Best streak', sStreak: 'Streak', sToday: 'Due today',
   sHard: 'Hard', sSoft: 'Soft', sPair: 'Pairs',
   howTo: 'How to use',
   mPlay: 'Decision drill', mPlaySub: 'Pick the right play, one hand at a time',
@@ -2166,7 +2166,7 @@ I18N.es = {
   h1: 'Blackjack', siteParent: 'Games',
   storageWarning: 'El guardado está desactivado en este dispositivo (navegación privada, etc.). Tu progreso no se registrará.',
   iconAlt: 'Icono de la app',
-  sTotal: 'Jugadas', sRate: 'Aciertos', sBest: 'Mejor racha', sStreak: 'Racha', sToday: 'Para hoy',
+  sMastery: 'Dominio', sTotal: 'Jugadas', sRate: 'Aciertos', sBest: 'Mejor racha', sStreak: 'Racha', sToday: 'Para hoy',
   sHard: 'Duras', sSoft: 'Blandas', sPair: 'Parejas',
   howTo: 'Cómo usar',
   mPlay: 'Práctica de jugadas', mPlaySub: 'Elige la jugada correcta, mano a mano',
@@ -2203,7 +2203,7 @@ I18N['zh-Hant'] = {
   h1: '21點', siteParent: 'Games',
   storageWarning: '此裝置無法儲存資料（例如正在使用私密瀏覽）。你的進度不會被記錄。',
   iconAlt: '應用程式圖示',
-  sTotal: '題數', sRate: '正確率', sBest: '最高連勝', sStreak: '連續答對', sToday: '今日複習',
+  sMastery: '熟練度', sTotal: '題數', sRate: '正確率', sBest: '最高連勝', sStreak: '連續答對', sToday: '今日複習',
   sHard: '硬牌', sSoft: '軟牌', sPair: '對子',
   howTo: '使用方法',
   mPlay: '判斷練習', mPlaySub: '一手一手選出正確的判斷',
@@ -2240,7 +2240,7 @@ I18N.ko = {
   h1: '블랙잭', siteParent: 'Games',
   storageWarning: '이 기기에서는 저장이 꺼져 있습니다(시크릿 모드 등). 진행 상황이 기록되지 않습니다.',
   iconAlt: '앱 아이콘',
-  sTotal: '출제 수', sRate: '정답률', sBest: '최고 연속', sStreak: '연속 정답', sToday: '오늘 복습',
+  sMastery: '숙련도', sTotal: '출제 수', sRate: '정답률', sBest: '최고 연속', sStreak: '연속 정답', sToday: '오늘 복습',
   sHard: '하드', sSoft: '소프트', sPair: '페어',
   howTo: '사용 방법',
   mPlay: '판단 연습', mPlaySub: '한 손씩 올바른 판단 고르기',
@@ -3280,8 +3280,15 @@ function renderQuestion(){
 }
 
 function setText(id, v){ const el = document.getElementById(id); if(el) el.textContent = v; }
+// 習熟度：判断練習で出るハード・ソフト・ペアの290マスのうち、2回以上出題されて正答率が8割以上のマスの割合（記録は苦手なマスの cellStats）
+function masteryPct(){
+  const D = [2,3,4,5,6,7,8,9,10,'A'], C = { hard:HARD_TOTAL_CANDIDATES, soft:SOFT_X_CANDIDATES, pair:PAIR_RANK_CANDIDATES };
+  let all = 0, ok = 0;
+  for(const c in C) C[c].forEach(v => D.forEach(d => { all++; const st = cellStats[cellKey(c, v, d)]; if(st && st.total >= 2 && st.correct / st.total >= 0.8) ok++; }));
+  return Math.round(ok / all * 100);
+}
 function updateStats(){
-  setText('statTotal', statTotal);
+  setText('statMastery', masteryPct() + '%');
   // まだ1問も解いていないときは「-」（0% だと全部間違えたように見えるため。ハード・ソフト・ペア別や実戦練習と同じ）
   setText('statRate', statTotal === 0 ? '-' : Math.round((statCorrect/statTotal)*100) + '%');
   setText('statReview', todayCount());
